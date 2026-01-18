@@ -3,7 +3,7 @@
     <div class="space-y-2">
       <SessionHeader :title="t('components.icons.title')" :subtitle="t('components.icons.subtitle')" />
       <div class="border border-neutral-200 rounded-lg p-2 bg-white dark:bg-black dark:border-slate-800">
-        <a-input v-model:value="iconQuery" :placeholder="t('components.icons.search')" allowClear />
+        <FieldInput v-model="iconQuery" :placeholder="t('components.icons.search')" allowClear />
       </div>
       <div class="bg-white p-0.5 pr-0 rounded-lg border border-neutral-200 dark:bg-black dark:border-slate-800">
         <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-[calc(100vh-400px)] overflow-y-auto p-1.5 pr-2">
@@ -19,6 +19,7 @@
 
 <script setup>
 import Icon from '@components/ui/Icon.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import * as LucideIcons from 'lucide-vue-next'
 import { message } from 'ant-design-vue'
 import { ref, computed } from 'vue'

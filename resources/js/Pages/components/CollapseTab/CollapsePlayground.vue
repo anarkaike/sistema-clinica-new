@@ -6,7 +6,7 @@
         <div class="mt-2">
           <a-switch v-model:checked="bordered" /><span class="ml-2 text-sm">{{ t('components.collapse.bordered') }}</span>
         </div>
-        <a-input-number v-model:value="count" :min="1" :max="10" :placeholder="t('components.collapse.panelsPlaceholder')" />
+        <FieldInput type="number" v-model="count" :min="1" :max="10" :placeholder="t('components.collapse.panelsPlaceholder')" />
         <a-select v-model:value="collapsibleMode" :options="collapsibleOptions" style="width: 200px" />
         <a-switch v-model:checked="useIcon" /><span class="ml-2 text-sm">{{ t('components.collapse.expandIcon') }}</span>
       </div>
@@ -27,6 +27,7 @@
 import { ref, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
 import AntCollapseWrap from '@components/ui/AntCollapseWrap.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 const accordion = ref(false)
 const bordered = ref(true)
 const count = ref(3)

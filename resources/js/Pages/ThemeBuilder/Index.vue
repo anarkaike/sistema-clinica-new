@@ -8,7 +8,7 @@
             <div>
               <div>{{ menu }}</div>
               <div class="p-2 border-t flex items-center gap-2">
-                <a-input v-model:value="newLabel" :placeholder="t('components.form.selectDropdown.newItemPlaceholder')" />
+                <FieldInput v-model="newLabel" :placeholder="t('components.form.selectDropdown.newItemPlaceholder')" />
                 <a-button type="primary" @click="addItem">{{ t('components.form.selectDropdown.add') }}</a-button>
               </div>
             </div>
@@ -34,6 +34,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()

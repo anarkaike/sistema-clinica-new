@@ -5,11 +5,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-3">
             <a-select v-model:value="inputType" :options="inputTypes" style="width: 200px" />
-            <a-input v-model:value="inputPlaceholder" :placeholder="t('components.form.formPlayground.placeholder')" />
+            <FieldInput v-model="inputPlaceholder" :placeholder="t('components.form.formPlayground.placeholder')" />
             <div v-if="inputType==='number'" class="flex gap-2">
-              <a-input-number v-model:value="inputMin" :min="0" :placeholder="t('components.form.formPlayground.min')" />
-              <a-input-number v-model:value="inputMax" :min="0" :placeholder="t('components.form.formPlayground.max')" />
-              <a-input-number v-model:value="inputStep" :min="1" :placeholder="t('components.form.formPlayground.step')" />
+              <FieldInput type="number" v-model="inputMin" :min="0" :placeholder="t('components.form.formPlayground.min')" />
+              <FieldInput type="number" v-model="inputMax" :min="0" :placeholder="t('components.form.formPlayground.max')" />
+              <FieldInput type="number" v-model="inputStep" :min="1" :placeholder="t('components.form.formPlayground.step')" />
             </div>
           </div>
           <div class="space-y-2">
@@ -39,8 +39,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-3">
             <a-select v-model:value="toggleType" :options="toggleTypes" style="width: 200px" />
-            <a-input v-model:value="toggleOn" placeholder="checked-children" />
-            <a-input v-model:value="toggleOff" placeholder="un-checked-children" />
+            <FieldInput v-model="toggleOn" placeholder="checked-children" />
+            <FieldInput v-model="toggleOff" placeholder="un-checked-children" />
           </div>
           <div class="space-y-2">
             <div class="text-sm">{{ t('components.form.formPlayground.preview') }}</div>
@@ -54,7 +54,7 @@
             <a-switch v-model:checked="uploadDragger" /><span class="ml-2 text-sm">dragger</span>
             <a-switch v-model:checked="uploadMultiple" class="mt-2" /><span class="ml-2 text-sm">multiple</span>
             <a-select v-model:value="uploadListType" :options="listTypes" style="width: 200px" class="mt-2" />
-            <a-input v-model:value="uploadAccept" placeholder="accept (ex: image/*)" />
+            <FieldInput v-model="uploadAccept" placeholder="accept (ex: image/*)" />
           </div>
           <div class="space-y-2">
             <div class="text-sm">{{ t('components.form.formPlayground.preview') }}</div>

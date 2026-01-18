@@ -5,10 +5,10 @@
         <div class="text-sm mb-2">{{ t('components.form.formLayout.horizontal') }}</div>
         <a-form layout="horizontal" :labelCol="{ span: 6 }" :wrapperCol="{ span: 18 }">
           <a-form-item :label="t('components.form.name')">
-            <a-input v-model:value="h1" />
+            <FieldInput v-model="h1" />
           </a-form-item>
           <a-form-item :label="t('components.form.email')">
-            <a-input v-model:value="h2" />
+            <FieldInput v-model="h2" />
           </a-form-item>
         </a-form>
       </div>
@@ -16,7 +16,7 @@
         <div class="text-sm mb-2">{{ t('components.form.formLayout.inline') }}</div>
         <a-form layout="inline">
           <a-form-item :label="t('components.form.formLayout.search')">
-            <a-input v-model:value="i1" :placeholder="t('components.form.textPlaceholder')" />
+            <FieldInput v-model="i1" :placeholder="t('components.form.textPlaceholder')" />
           </a-form-item>
           <a-form-item :label="t('components.form.status')">
             <a-select v-model:value="i2" style="width: 160px">
@@ -36,6 +36,7 @@
 <script setup>
 import { ref } from 'vue'
 import Card from '@components/ui/Card.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const h1 = ref('')

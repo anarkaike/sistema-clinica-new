@@ -9,7 +9,7 @@
         <div class="mt-2">
           <a-switch v-model:checked="animated" /><span class="ml-2 text-sm">{{ t('components.tabs.animated') }}</span>
         </div>
-        <a-input-number v-model:value="tabsCount" :min="1" :max="10" :placeholder="t('components.tabs.count')" />
+        <FieldInput type="number" v-model="tabsCount" :min="1" :max="10" :placeholder="t('components.tabs.count')" />
         <a-switch v-model:checked="disabledSecond" /><span class="ml-2 text-sm">{{ t('components.tabs.disableTab2') }}</span>
       </div>
       <div>
@@ -29,6 +29,7 @@
 import { ref, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
 import AntTabsWrap from '@components/ui/AntTabsWrap.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 const positions = [ { label: 'top', value: 'top' }, { label: 'bottom', value: 'bottom' }, { label: 'left', value: 'left' }, { label: 'right', value: 'right' } ]
 const sizes = [ { label: 'small', value: 'small' }, { label: 'default', value: 'default' }, { label: 'large', value: 'large' } ]
 const types = [ { label: 'line', value: 'line' }, { label: 'card', value: 'card' } ]

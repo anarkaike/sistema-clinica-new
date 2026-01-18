@@ -17,7 +17,7 @@
       </div>
       <div class="space-y-2">
         <div class="text-sm">{{ t('components.form.selectAdvanced.inputWithAddons') }}</div>
-        <a-input v-model:value="i1" addon-before="http://" addon-after=".com" :placeholder="t('components.form.selectAdvanced.site')" />
+        <FieldInput v-model="i1" addon-before="http://" addon-after=".com" :placeholder="t('components.form.selectAdvanced.site')" />
       </div>
       <div class="space-y-2">
         <div class="text-sm">{{ t('components.form.selectAdvanced.inputWithPrefixSuffix') }}</div>

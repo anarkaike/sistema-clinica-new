@@ -2,10 +2,10 @@
   <Card :title="t('components.form.feedbackTitle')" :subtitle="t('components.form.feedbackSubtitle')" headerIcon="Info">
     <a-form :model="model" layout="vertical">
       <a-form-item :label="t('components.form.user')" :validateStatus="userStatus" :help="userHelp">
-        <a-input v-model:value="model.user" :placeholder="t('components.form.user')" />
+        <FieldInput v-model="model.user" :placeholder="t('components.form.user')" />
       </a-form-item>
       <a-form-item :label="t('components.form.email')" :validateStatus="emailStatus" :help="emailHelp">
-        <a-input v-model:value="model.email" :placeholder="t('components.form.emailPlaceholder')" />
+        <FieldInput v-model="model.email" :placeholder="t('components.form.emailPlaceholder')" />
       </a-form-item>
     </a-form>
   </Card>
@@ -14,6 +14,7 @@
 <script setup>
 import { reactive, computed } from 'vue'
 import Card from '@components/ui/Card.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const model = reactive({ user: '', email: '' })

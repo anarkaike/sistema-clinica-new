@@ -5,10 +5,10 @@
         <a-select v-model:value="size" :options="sizes" style="width: 200px" />
         <a-select v-model:value="shape" :options="shapes" style="width: 200px" />
         <a-select v-model:value="mode" :options="modes" style="width: 200px" />
-        <a-input v-if="mode==='letter'" v-model:value="letter" placeholder="Letra(s)" />
-        <a-input v-if="mode==='image'" v-model:value="src" placeholder="URL imagem" />
-        <a-input v-model:value="bg" placeholder="Background color" />
-        <a-input-number v-model:value="gap" :min="0" :max="8" placeholder="gap" />
+        <FieldInput v-if="mode==='letter'" v-model="letter" placeholder="Letra(s)" />
+        <FieldInput v-if="mode==='image'" v-model="src" placeholder="URL imagem" />
+        <FieldInput v-model="bg" placeholder="Background color" />
+        <FieldInput type="number" v-model="gap" :min="0" :max="8" placeholder="gap" />
       </div>
       <div class="space-y-2">
         <div class="text-sm">{{$t('Commons.text.preview')}}</div>
@@ -36,6 +36,7 @@
 import { ref } from 'vue'
 import Card from '@components/ui/Card.vue'
 import AntAvatar from '@components/ui/AntAvatar.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 const sizes = [ { label: 'small', value: 'small' }, { label: 'default', value: 'default' }, { label: 'large', value: 'large' }, { label: '64', value: 64 } ]
 const shapes = [ { label: 'circle', value: 'circle' }, { label: 'square', value: 'square' } ]
 const modes = [ { label: 'letter', value: 'letter' }, { label: 'image', value: 'image' }, { label: 'emoji', value: 'emoji' } ]

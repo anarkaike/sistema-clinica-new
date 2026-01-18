@@ -548,29 +548,36 @@
         <span class="text-xs text-gray-500 flex-1 truncate group-hover:text-gray-700">{{ layers.length }} camada(s) aplicada(s)</span>
         <Icon name="ChevronDown" class="w-4 h-4 text-gray-400 group-hover:text-primary-500" />
     </div>
-    <a-modal
-        v-model:visible="deleteConfirmVisible"
+    <AppModal
+        v-model:open="deleteConfirmVisible"
         title="Excluir Camada?"
-        ok-text="Sim, excluir"
-        cancel-text="Cancelar"
-        :ok-button-props="{ danger: true }"
-        @ok="confirmDeleteLayer"
+        size="sm"
         :z-index="2000"
     >
         <p>{{$t('ThemeBuilder.Components.BackgroundPicker.text.voce_tem_certeza_que')}}</p>
         <p class="text-xs text-gray-500 mt-2">{{$t('ThemeBuilder.Components.BackgroundPicker.text.esta_acao_nao_pode')}}</p>
-    </a-modal>
-    <a-modal
-        v-model:visible="pasteConfirmVisible"
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <a-button @click="deleteConfirmVisible = false">Cancelar</a-button>
+            <a-button danger type="primary" @click="confirmDeleteLayer">Sim, excluir</a-button>
+          </div>
+        </template>
+    </AppModal>
+    <AppModal
+        v-model:open="pasteConfirmVisible"
         title="Substituir Estilo da Camada?"
-        ok-text="Sim, substituir"
-        cancel-text="Cancelar"
-        @ok="confirmPasteStyle"
+        size="sm"
         :z-index="2000"
     >
         <p>{{$t('ThemeBuilder.Components.BackgroundPicker.text.voce_esta_prestes_a')}}</p>
         <p class="text-xs text-gray-500 mt-2">{{$t('ThemeBuilder.Components.BackgroundPicker.text.esta_acao_nao_pode')}}</p>
-    </a-modal>
+        <template #footer>
+          <div class="flex justify-end gap-2 w-full">
+            <a-button @click="pasteConfirmVisible = false">Cancelar</a-button>
+            <a-button type="primary" @click="confirmPasteStyle">Sim, substituir</a-button>
+          </div>
+        </template>
+    </AppModal>
   </a-popover>
 </template>
 
@@ -579,6 +586,7 @@ import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import VueGpickr from 'vue-gpickr';
 import Icon from '@/components/ui/Icon.vue';
 import FieldUpload from '@/components/forms/FieldUpload.vue';
+import AppModal from '@/components/ui/AppModal.vue';
 import { generateBackgroundCSS, getLayerCSS } from '@utils/backgroundStyle';
 import { Modal } from 'ant-design-vue';
 
@@ -611,7 +619,8 @@ export default {
   components: {
     VueGpickr,
     Icon,
-    FieldUpload
+    FieldUpload,
+    AppModal
   },
   props: {
     modelValue: {

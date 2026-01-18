@@ -305,7 +305,7 @@ Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documenta
 ### 📄 Detalhamento dos Templates
 Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicação de seus blocos internos.
 
-#### 1. Folder README ([`TPL--DOC--folder-readme.md`](docs/doc-templates/TPL--DOC--folder-readme.md))
+#### 1. Folder README ([`tmp--global--doc-folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-folder-readme.md))
 *   **Propósito**: Atuar como o "Index" ou "Capa" de cada diretório. Nenhum diretório deve existir sem um README explicativo.
 *   **Visão**: Quem entra na pasta deve entender em 5 segundos: O que tem aqui? Quem cuida disso? O que é importante?
 *   **Estrutura Interna**:
@@ -313,7 +313,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📑 Conteúdo`: Lista curada dos arquivos mais importantes (não liste tudo, apenas o vital).
     *   `🤝 Convenções Locais`: Regras que só valem ali (ex: "Aqui usamos Snake Case").
 
-#### 2. Entidade de Dados ([`TPL--DOC--entity.md`](docs/doc-templates/TPL--DOC--entity.md))
+#### 2. Entidade de Dados ([`tmp--global--doc-entity.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-entity.md))
 *   **Propósito**: Documentar um "Objeto de Negócio" (Model) de ponta a ponta (Banco -> Backend -> Frontend).
 *   **Visão**: Eliminar a necessidade de abrir o banco de dados para entender uma tabela.
 *   **Estrutura Interna**:
@@ -322,7 +322,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔒 Regras & Policies`: Quem pode criar, editar, ver? (Authorization).
     *   `💻 Implementação`: Rotas da API, Observers, e onde estão os arquivos Vue relacionados.
 
-#### 3. Padrão Técnico ([`TPL--DOC--tech-pattern.md`](docs/doc-templates/TPL--DOC--tech-pattern.md))
+#### 3. Padrão Técnico ([`tmp--global--doc-tech-pattern.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-pattern.md))
 *   **Propósito**: Registrar decisões de arquitetura e padrões de código (ADRs - Architecture Decision Records).
 *   **Visão**: Evitar "re-inventar a roda" e debates circulares. Se decidimos um padrão, ele vira lei.
 *   **Estrutura Interna**:
@@ -331,7 +331,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Implementação`: Como fazer na prática (Snippets de código, estrutura de pastas).
     *   `⚠️ Anti-Patterns`: O que **NÃO** fazer. Vacinas contra erros comuns.
 
-#### 4. Tarefa / Feature ([`TPL--TASK--feature.md`](docs/doc-templates/TPL--TASK--feature.md))
+#### 4. Tarefa / Feature ([`___tasks/template.md`](../.ai-doc/ai-modules/___tasks/template.md))
 *   **Propósito**: Especificação técnica de uma demanda antes de escrever código (Tech Spec).
 *   **Visão**: "Pensar antes de codar". Reduzir retrabalho alinhando expectativas técnicas e de negócio.
 *   **Estrutura Interna**:
@@ -339,7 +339,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Plano de Implementação`: Checklist técnico dividido em Backend, Frontend e Validação.
     *   `❓ Dúvidas & Riscos`: Mapeamento prévio de bloqueios (ex: dependência de API externa).
 
-#### 5. Análise / RFC ([`TPL--DOC--analysis-rfc.md`](docs/doc-templates/TPL--DOC--analysis-rfc.md))
+#### 5. Análise / RFC ([`tmp--global--doc-analysis-rfc.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md))
 *   **Propósito**: Investigação profunda de problemas complexos ou propostas de grandes mudanças (Request for Comments).
 *   **Visão**: Debugar com método científico (Hipótese -> Teste -> Conclusão).
 *   **Estrutura Interna**:
@@ -348,7 +348,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔍 Processo`: Diário de bordo da investigação (Logs, Queries, Tentativas).
     *   `💡 Conclusão`: Veredito final e recomendação de correção.
 
-#### 6. Guia do Usuário ([`TPL--DOC--user-guide.md`](docs/doc-templates/TPL--DOC--user-guide.md))
+#### 6. Guia do Usuário ([`tmp--global--doc-user-guide.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-user-guide.md))
 *   **Propósito**: Ensinar o usuário final a realizar uma tarefa no sistema.
 *   **Visão**: Empatia total. Linguagem simples, sem "technobabble" (jargão técnico).
 *   **Estrutura Interna**:
@@ -356,7 +356,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Screenshots`: Imagens ilustrativas (obrigatório).
     *   `❓ FAQ / Troubleshooting`: "Se der erro, faça isso". Antecipar frustrações.
 
-#### 7. Bug Report ([`TPL--TASK--bug-fix.md`](docs/doc-templates/TPL--TASK--bug-fix.md))
+#### 7. Bug Report ([`tmp--global--doc-test-case.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-test-case.md))
 *   **Propósito**: Padronizar o relato de erros para facilitar a reprodução e correção.
 *   **Visão**: Um bug mal relatado é um bug não corrigido. Fatos > Opiniões.
 *   **Estrutura Interna**:
@@ -364,7 +364,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Evidências`: Prints, Logs do Backend, Logs do Console (obrigatório).
     *   `🕵️‍♂️ Análise Técnica`: Espaço para o dev documentar a causa raiz (Root Cause Analysis).
 
-#### 8. Regra de Negócio ([`TPL--DOC--business-rule.md`](docs/doc-templates/TPL--DOC--business-rule.md))
+#### 8. Regra de Negócio ([`tmp--global--doc-business-rule.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-business-rule.md))
 *   **Propósito**: Isolar e documentar uma lógica de negócio complexa e reutilizável.
 *   **Visão**: Regras de negócio não devem ficar escondidas em `if/else` no código. Devem ser explícitas.
 *   **Estrutura Interna**:
@@ -372,7 +372,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🧪 Cenários (Gherkin)`: "Dado que... Quando... Então...". Testes de aceitação legíveis.
     *   `💻 Implementação`: Onde essa regra vive no código (Service/Class) e snippet.
 
-#### 9. Item de Tech Stack ([`TPL--DOC--tech-stack.md`](docs/doc-templates/TPL--DOC--tech-stack.md))
+#### 9. Item de Tech Stack ([`tmp--global--doc-tech-stack.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-stack.md))
 *   **Propósito**: Justificar e explicar o uso de uma tecnologia específica no projeto.
 *   **Visão**: Cada dependência é um compromisso. Precisamos saber por que "casamos" com ela.
 *   **Estrutura Interna**:
@@ -381,7 +381,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `⚠️ Desafios`: Pegadinhas e lições aprendidas (Knowledge Base).
 
 > [!TIP]
-> **Acesso Rápido**: Os templates ficam em [`docs/doc-templates/`](docs/doc-templates/). Copie o conteúdo "raw" e seja feliz!
+> **Acesso Rápido**: Os templates ficam em [`.ai-doc/ai-modules/___templates/assets/`](../.ai-doc/ai-modules/___templates/assets/). Copie o conteúdo "raw" e seja feliz!
 
 ---
 

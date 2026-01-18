@@ -3,11 +3,11 @@
       <div class="flex items-center gap-4">
         <div class="flex-1">
           {{ t('themeBuilder.main.name') }}
-          <a-input v-model:value="localThemeName" />
+          <FieldInput v-model="localThemeName" />
         </div>
         <div class="flex-3">
           {{ t('themeBuilder.main.description') }}
-          <a-input v-model:value="localThemeDescription" />
+          <FieldInput v-model="localThemeDescription" />
         </div>
         <div class="flex-1">
           {{ t('themeBuilder.main.status') }}
@@ -40,6 +40,7 @@
 </template>
 <script setup lang="ts">
 import Card from '@components/ui/Card.vue'
+import FieldInput from '@components/forms/FieldInput.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
