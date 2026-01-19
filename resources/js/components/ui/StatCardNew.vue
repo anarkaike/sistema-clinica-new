@@ -10,7 +10,9 @@
     <template v-else>
       <div class="text-2xl font-semibold -mt-1">{{ formattedValue }}</div>
       <div v-if="deltaDisplay" class="text-xs flex items-center gap-1" :class="deltaClass" :title="deltaTooltip">
-        <Icon v-if="showTrendIcon && trendIconName" :name="trendIconName" class="w-3.5 h-3.5" />
+        <!-- FORCE RENDER SVG for Neutral Trend -->
+        <svg v-if="trendIconName === 'ChevronRight'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5"><path d="m9 18 6-6-6-6"/></svg>
+        <Icon v-else-if="showTrendIcon && trendIconName" :name="trendIconName" class="w-3.5 h-3.5" />
         <span>{{ deltaDisplay }}</span>
       </div>
       <div v-if="footerBadgeText" class="-ml-1">
@@ -89,7 +91,7 @@ const improved = computed(() => {
 })
 
 const trendIconName = computed(() => {
-  if (props.delta === null || props.delta === 0) return 'Minus'
+  if (props.delta === null || props.delta === 0) return 'ChevronRight'
   return improved.value ? 'ArrowUpRight' : 'ArrowDownRight'
 })
 

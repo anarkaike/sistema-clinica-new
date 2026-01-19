@@ -15,6 +15,7 @@
       <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
         <div class="md:col-span-2">
           <ServiceSelectWithAdd
+            data-cy="service-package-items-service-select"
             :businessId="businessId"
             v-model="newItem.service_id"
             @service-added="handleServiceAdded"
@@ -23,6 +24,7 @@
         <div>
           <FormField
             id="unit_price"
+            data-cy="service-package-items-price"
             :label="t('servicePackages.items.fields.price')"
             type="money"
             v-model:value="newItem.unit_price"
@@ -31,6 +33,7 @@
         <div>
           <FormField
             id="sessions_included"
+            data-cy="service-package-items-sessions"
             :label="t('servicePackages.items.fields.sessions')"
             type="number"
             v-model:value="newItem.sessions_included"
@@ -40,6 +43,7 @@
       </div>
       <div class="flex items-center gap-3 mt-3">
         <CreateUpdateButton
+          data-cy="service-package-items-add-button"
           :label="t('servicePackages.items.addButton')"
           icon="Plus"
           @click="handleAddItem"

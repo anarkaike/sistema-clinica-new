@@ -25,10 +25,10 @@
     :createButtonLabel="t('docs.newDoc')"
   >
     <template #pre-body-content>
-      <StatCard class="col-span-12 md:col-span-3" title="Total de Docs" delta-sufix=" usuários inativos" :value="20" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Top Recentes" delta-sufix=" usuários inativos" :value="3" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Top Autor" delta-sufix=" usuários inativos" :value="5" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Top Revisor" delta-sufix=" usuários inativos" :value="15" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Total de Docs" delta-sufix=" arquivos" :value="20" :delta="0" icon="FileText" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Recentes" delta-sufix=" no mês" :value="3" :delta="0" icon="Clock" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Autor" delta-sufix=" docs criados" :value="5" :delta="0" icon="User" variant="sky" variantStyle="soft" />
+      <StatCard class="col-span-12 md:col-span-3" title="Top Revisor" delta-sufix=" revisões" :value="15" :delta="0" icon="CheckCircle" variant="sky" variantStyle="soft" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <ListDocs

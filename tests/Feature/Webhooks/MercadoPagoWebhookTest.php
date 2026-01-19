@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Webhooks;
 
+use App\Models\Business;
 use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
@@ -11,11 +12,14 @@ class MercadoPagoWebhookTest extends TestCase
 
     public function test_webhook_endpoint_accepts_payment_notification(): void
     {
+        $business = Business::factory()->create();
+        
         $payload = [
             'type' => 'payment',
             'action' => 'payment.created',
             'data' => [
                 'id' => '123456789',
+                'external_reference' => "business_{$business->business_id}_payment_123",
             ],
         ];
 
@@ -31,11 +35,13 @@ class MercadoPagoWebhookTest extends TestCase
 
     public function test_webhook_endpoint_handles_subscription_notification(): void
     {
+        $business = Business::factory()->create();
         $payload = [
             'type' => 'subscription',
             'action' => 'subscription.updated',
             'data' => [
                 'id' => 'sub_123',
+                'external_reference' => "business_{$business->business_id}_subscription_123",
             ],
         ];
 
@@ -91,13 +97,17 @@ class MercadoPagoWebhookTest extends TestCase
 
     public function test_webhook_endpoint_accepts_valid_signature(): void
     {
+        $business = Business::factory()->create();
         $secret = 'test_webhook_secret';
         config(['mercadopago.webhook_secret' => $secret]);
 
         $payload = json_encode([
             'type' => 'payment',
             'action' => 'payment.created',
-            'data' => ['id' => '123'],
+            'data' => [
+                'id' => '123',
+                'external_reference' => "business_{$business->business_id}_payment_123",
+            ],
         ]);
 
         $requestId = 'req_456';
@@ -125,13 +135,19 @@ class MercadoPagoWebhookTest extends TestCase
 
     public function test_webhook_endpoint_skips_validation_when_no_secret_configured(): void
     {
+        $business = Business::factory()->create();
         config(['mercadopago.webhook_secret' => null]);
 
         $payload = [
             'type' => 'payment',
             'action' => 'payment.created',
-            'data' => ['id' => '123'],
+            'data' => [
+                'id' => '123456789',
+                'external_reference' => "business_{$business->business_id}_payment_123",
+            ],
         ];
+
+        // dump('Payload being sent:', $payload);
 
         $response = $this->postJson('/api/webhooks/mercadopago', $payload, [
             'x-signature' => 'ts=123,v1=any_hash',

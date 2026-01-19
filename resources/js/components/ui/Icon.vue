@@ -14,7 +14,7 @@ const Resolved = computed(() => {
   const icon = icons[props.name]
   if (!icon) {
     logger.warn(`Icon "${props.name}" not found! Available icons:`, Object.keys(icons).slice(0, 20))
-    return icons.Circle
+    return icons.AlertCircle || icons.Circle
   }
   return icon
 })

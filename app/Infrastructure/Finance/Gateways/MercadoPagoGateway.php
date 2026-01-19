@@ -41,7 +41,7 @@ class MercadoPagoGateway implements PaymentGatewayInterface
                 token: $metadata['card_token'] ?? null,
                 installments: $metadata['installments'] ?? 1,
                 description: $metadata['description'] ?? "Venda #{$saleId}",
-                externalReference: (string) $saleId,
+                externalReference: $businessId ? "business_{$businessId}_sale_{$saleId}" : (string) $saleId,
                 statementDescriptor: $metadata['statement_descriptor'] ?? null,
                 idempotencyKey: $metadata['idempotency_key'] ?? Str::orderedUuid()->toString(),
                 metadata: array_merge($metadata, [

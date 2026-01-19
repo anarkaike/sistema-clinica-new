@@ -32,6 +32,34 @@ class MercadoPagoService
         return new self(MercadoPagoClient::global());
     }
 
+    public function getPayment(string $id): PaymentResponseData
+    {
+        if (! $this->client->isConfigured()) {
+            throw new MercadoPagoException('Mercado Pago client is not configured');
+        }
+
+        $paymentClient = new PaymentClient();
+
+        try {
+            $payment = $paymentClient->get($id);
+
+            return PaymentResponseData::fromMercadoPagoResponse($payment);
+
+        } catch (MPApiException $e) {
+            Log::error('[MercadoPagoService] Get payment failed', [
+                'id' => $id,
+                'status_code' => $e->getApiResponse()->getStatusCode(),
+                'content' => $e->getApiResponse()->getContent(),
+            ]);
+
+            throw new MercadoPagoException(
+                'Get payment failed: '.$e->getMessage(),
+                $e->getApiResponse()->getStatusCode(),
+                $e
+            );
+        }
+    }
+
     public function createPayment(PaymentRequestData $data): PaymentResponseData
     {
         if (! $this->client->isConfigured()) {

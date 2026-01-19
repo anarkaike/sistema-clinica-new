@@ -149,6 +149,9 @@ import {
     XOctagon,
     Book,
     Palette,
+    List,
+    Maximize2,
+    MoveRight,
 } from 'lucide-vue-next'
 
 // Exportar todos os ícones como objeto
@@ -299,6 +302,9 @@ export const icons = {
     XOctagon,
     Book,
     Palette,
+    List,
+    Maximize2,
+    MoveRight,
 }
 
 // Type para autocomplete

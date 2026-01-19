@@ -39,40 +39,56 @@ class MercadoPagoWebhookHandler
         ]);
 
         try {
-            // Buscar ou criar transação
-            $transaction = MercadoPagoTransaction::firstOrNew(
-                ['payment_id' => $paymentId]
-            );
+            // 1. Tentar encontrar transação local para obter business_id
+            $transaction = MercadoPagoTransaction::where('payment_id', $paymentId)->first();
+            $businessId = $transaction?->business_id;
 
-            // Extrair dados do webhook
-            $data = $payload->raw['data'] ?? [];
+            // 2. Se não encontrou, tentar extrair do payload
+            if (! $businessId) {
+                $businessId = $this->extractBusinessId($payload);
+            }
+
+            // 3. Inicializar serviço e buscar dados na API
+            $service = $businessId
+                ? MercadoPagoService::forBusiness($businessId)
+                : MercadoPagoService::global();
+
+            $paymentData = $service->getPayment($paymentId);
+
+            // 4. Se ainda não temos business_id, tentar extrair do metadata da API
+            if (! $businessId && ! empty($paymentData->metadata['business_id'])) {
+                $businessId = (int) $paymentData->metadata['business_id'];
+            }
+
+            // 5. Atualizar dados da transação
+            $transaction = MercadoPagoTransaction::firstOrNew(['payment_id' => $paymentId]);
             
-            // Atualizar dados da transação
             $transaction->fill([
-                'business_id' => $this->extractBusinessId($payload),
-                'status' => $data['status'] ?? 'pending',
-                'status_detail' => $data['status_detail'] ?? null,
-                'amount' => $data['transaction_amount'] ?? 0,
-                'net_amount' => $data['transaction_amount_refunded'] ?? null,
-                'fee_amount' => $data['fee_details'][0]['amount'] ?? null,
-                'currency' => $data['currency_id'] ?? 'BRL',
-                'payment_method_id' => $data['payment_method_id'] ?? null,
-                'payment_type' => $data['payment_type_id'] ?? null,
-                'installments' => $data['installments'] ?? 1,
-                'payer_email' => $data['payer']['email'] ?? null,
-                'payer_name' => $data['payer']['first_name'] ?? null,
-                'payer_document' => $data['payer']['identification']['number'] ?? null,
-                'external_reference' => $data['external_reference'] ?? null,
-                'description' => $data['description'] ?? null,
+                'business_id' => $businessId,
+                'status' => $paymentData->status,
+                'status_detail' => $paymentData->statusDetail,
+                'amount' => $paymentData->transactionAmount,
+                'net_amount' => $paymentData->raw['transaction_details']['net_received_amount'] ?? null,
+                'fee_amount' => $paymentData->raw['fee_details'][0]['amount'] ?? null,
+                'currency' => $paymentData->currencyId,
+                'payment_method_id' => $paymentData->paymentMethodId,
+                'payment_type' => $paymentData->paymentTypeId,
+                'installments' => $paymentData->raw['installments'] ?? 1,
+                'payer_email' => $paymentData->payer['email'] ?? null,
+                'payer_name' => trim(($paymentData->payer['first_name'] ?? '') . ' ' . ($paymentData->payer['last_name'] ?? '')),
+                'payer_document' => $paymentData->payer['identification']['number'] ?? null,
+                'external_reference' => $paymentData->externalReference,
+                'description' => $paymentData->raw['description'] ?? null,
                 'webhook_data' => $payload->raw,
+                'processed_at' => now(),
             ]);
 
             $transaction->save();
-            $transaction->markAsProcessed();
 
             Log::info('[MercadoPagoWebhookHandler] Payment processed successfully', [
                 'transaction_id' => $transaction->transaction_id,
                 'status' => $transaction->status,
+                'business_id' => $businessId,
             ]);
 
             return [
@@ -82,6 +98,7 @@ class MercadoPagoWebhookHandler
                 'action' => $payload->action,
                 'transaction_id' => $transaction->transaction_id,
             ];
+
         } catch (\Exception $e) {
             Log::error('[MercadoPagoWebhookHandler] Error processing payment', [
                 'payment_id' => $paymentId,
