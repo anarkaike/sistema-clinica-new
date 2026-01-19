@@ -77,6 +77,8 @@ async function applyAuthToPage(page: Page, entry: AuthCacheEntry): Promise<void>
     await page.setExtraHTTPHeaders({
         'X-Frontend-Auth': token,
         'X-Playwright-Auth': token,
+        'Authorization': `Bearer ${token}`,
+        'X-Business-Id': String(entry.businessId),
     });
 
     await page.goto(`${BASE_URL}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 15000 });

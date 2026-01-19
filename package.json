@@ -133,6 +133,7 @@
     "@types/dompurify": "^3.0.5",
     "@vee-validate/zod": "^4.15.1",
     "@vitejs/plugin-vue": "^6.0.2",
+    "ai-agent-ide-context-sync": "^2.0.3",
     "ant-design-vue": "^4.2.6",
     "apexcharts": "^5.3.6",
     "dayjs": "^1.11.19",

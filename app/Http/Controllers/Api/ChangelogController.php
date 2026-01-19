@@ -290,12 +290,21 @@ class ChangelogController
         ]);
 
         try {
+            $user = $request->user();
             $businessId = $this->getValidatedBusinessId($request);
+
+            $request->validate([
+                'version' => 'required|string|max:50',
+            ], [], [
+                'version' => __('changelog.version'),
+            ]);
+
+            $version = $request->input('version');
 
             Log::info('incrementOpenCount - Início', [
                 'user_id' => $user?->id,
                 'business_id' => $businessId,
-                'version' => $request->input('version'),
+                'version' => $version,
                 'all_headers' => $request->headers->all(),
             ]);
 
@@ -363,33 +372,12 @@ class ChangelogController
 
             return $this->notFoundResponse(__('changelog.version_not_found'));
         } catch (\Throwable $e) {
-            // Log detalhado do erro
-            Log::error('Erro ao incrementar contador de aberturas', [
-                'error_message' => $e->getMessage(),
-                'error_file' => $e->getFile(),
-                'error_line' => $e->getLine(),
-                'error_trace' => $e->getTraceAsString(),
-                'exception_class' => get_class($e),
-                'user_id' => $request->user()?->id,
-                'business_id' => $request->header('X-Business-Id'),
-                'version' => $request->input('version'),
-                'request_data' => $request->all(),
+            \Illuminate\Support\Facades\Log::error('Erro no incrementOpenCount', [
+                'error' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
             ]);
 
-            $message = __('changelog.error_incrementing_count');
-            $errors = [];
-
-            // Adiciona detalhes de debug se estiver em modo debug
-            if (config('app.debug')) {
-                $errors['debug'] = [
-                    'message' => $e->getMessage(),
-                    'file' => basename($e->getFile()),
-                    'line' => $e->getLine(),
-                    'exception' => get_class($e),
-                ];
-            }
-
-            return $this->errorResponse($message, 500, $errors);
+            return $this->errorResponse(__('changelog.error_incrementing_count'), 500);
         }
     }
 
@@ -399,10 +387,11 @@ class ChangelogController
     public function updateVersionStatus(Request $request): JsonResponse
     {
         try {
-            $businessId = $this->getValidatedBusinessId($request);
+                $user = $request->user();
+                $businessId = $this->getValidatedBusinessId($request);
 
-            Log::info('updateVersionStatus - Início', [
-                'user_id' => $user?->id,
+                Log::info('incrementOpenCount - Início', [
+                    'user_id' => $user?->id,
                 'business_id' => $businessId,
                 'version' => $request->input('version'),
                 'request_data' => $request->all(),
