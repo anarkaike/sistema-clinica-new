@@ -63,6 +63,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { reactive, ref, onMounted } from 'vue'
 import { router, usePage } from '@inertiajs/vue3'
 import AppShell from '@components/layout/AppShell.vue'
@@ -89,12 +90,12 @@ const success = ref('')
 
 onMounted(() => {
   // Load data from API
-  console.log('Loading business unit:', form.id)
+  logger.log('Loading business unit:', form.id)
   fetch(`/api/business-units/${form.id}`)
     .then(response => response.json())
     .then(data => Object.assign(form, data))
     .catch(err => {
-      console.error('Failed to load data', err)
+      logger.error('Failed to load data', err)
       error.value = 'Failed to load business unit'
     })
 })

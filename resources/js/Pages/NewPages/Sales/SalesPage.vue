@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
@@ -92,7 +93,7 @@ const businessId = computed(() => {
 })
 
 watch(businessId, (newId) => {
-  console.log('[SalesPage] businessId mudou para:', newId)
+  logger.log('[SalesPage] businessId mudou para:', newId)
 }, { immediate: true })
 
 const filterFactory = new FilterCategoryFactory(businessId)
@@ -145,7 +146,7 @@ const handleEditSale = (sale: Sale) => {
 }
 
 const handleDeleteSale = (sale: Sale) => {
-  console.log('Delete sale:', sale)
+  logger.log('Delete sale:', sale)
 }
 </script>
 

@@ -39,6 +39,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DeleteConfirmButton from '@components/ui/buttons/DeleteConfirmButton.vue'
@@ -72,7 +73,7 @@ const handleRemove = async (id: number) => {
     await removeMutation.mutateAsync(id)
     emit('item-removed', id)
   } catch (error) {
-    console.error('Erro ao remover item do pacote:', error)
+    logger.error('Erro ao remover item do pacote:', error)
   }
 }
 </script>

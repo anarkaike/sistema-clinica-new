@@ -698,7 +698,7 @@ export default {
                 
                 // Ensure gradient value is up to date from gpickrObj
                 if (l.type === 'gradient' && l.gpickrObj) {
-                    console.log(`[prepareComposite] Processing layer ${l.id} gpickrObj:`, l.gpickrObj);
+                    logger.log(`[prepareComposite] Processing layer ${l.id} gpickrObj:`, l.gpickrObj);
                     
                     layerData.gradientValue = l.gpickrObj.toString();
                     layerData.gradientType = l.gpickrObj.type || 'linear';
@@ -953,7 +953,7 @@ export default {
             await navigator.clipboard.writeText(JSON.stringify(dataToCopy));
             // Optional: Toast or feedback
         } catch (e) {
-            console.error('Erro ao copiar camada:', e);
+            logger.error('Erro ao copiar camada:', e);
         }
     };
 
@@ -990,7 +990,7 @@ export default {
                 emitUpdate();
             }
         } catch (e) {
-            console.error('Erro ao colar camada:', e);
+            logger.error('Erro ao colar camada:', e);
         }
     };
 
@@ -1010,7 +1010,7 @@ export default {
                 pasteConfirmVisible.value = true;
             }
         } catch (e) {
-             console.error('Erro ao colar estilo:', e);
+             logger.error('Erro ao colar estilo:', e);
         }
     };
 

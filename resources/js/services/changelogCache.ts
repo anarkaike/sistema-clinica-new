@@ -1,5 +1,6 @@
 import { getJSON } from '@services/http'
 import type { ChangelogResponse } from '@/types/changelog'
+import { logger } from '@/utils/logger'
 
 const CACHE_KEY = 'changelog:data'
 const CACHE_TIMESTAMP_KEY = 'changelog:data:timestamp'
@@ -21,7 +22,7 @@ function getStorage(): Storage | null {
     try {
         return window.localStorage ?? window.sessionStorage
     } catch (err) {
-        console.warn('[ChangelogCache] Storage inacessível:', err)
+        logger.warn('[ChangelogCache] Storage inacessível:', err)
         return null
     }
 }
@@ -44,7 +45,7 @@ function loadFromStorage(): void {
             cacheTimestamp = parseInt(storedTimestamp, 10) || 0
         }
     } catch (err) {
-        console.warn('[ChangelogCache] Falha ao ler cache:', err)
+        logger.warn('[ChangelogCache] Falha ao ler cache:', err)
         cache = null
         cacheTimestamp = 0
     }
@@ -65,7 +66,7 @@ function persistCache(): void {
             storage.removeItem(CACHE_TIMESTAMP_KEY)
         }
     } catch (err) {
-        console.warn('[ChangelogCache] Falha ao salvar cache:', err)
+        logger.warn('[ChangelogCache] Falha ao salvar cache:', err)
     }
 }
 
@@ -187,7 +188,7 @@ export function getLastViewedSignature(): string | null {
     try {
         return storage.getItem(LAST_VIEWED_SIGNATURE_KEY)
     } catch (err) {
-        console.warn('[ChangelogCache] Falha ao ler signature:', err)
+        logger.warn('[ChangelogCache] Falha ao ler signature:', err)
         return null
     }
 }
@@ -204,6 +205,6 @@ export function setLastViewedSignature(signature: string | null): void {
             storage.removeItem(LAST_VIEWED_SIGNATURE_KEY)
         }
     } catch (err) {
-        console.warn('[ChangelogCache] Falha ao salvar signature:', err)
+        logger.warn('[ChangelogCache] Falha ao salvar signature:', err)
     }
 }

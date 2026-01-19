@@ -56,6 +56,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
@@ -101,7 +102,7 @@ const businessId = computed(() => {
 
 // Log para debug
 watch(businessId, (newId) => {
-  console.log('[ServicesPage] businessId mudou para:', newId)
+  logger.log('[ServicesPage] businessId mudou para:', newId)
 }, { immediate: true })
 
 // Cria factory de filtros
@@ -131,7 +132,7 @@ const profileFilterRef = filterFactory.createProviderFilter({
 
 // Log para debug do filtro de perfil
 watch(profileFilterRef, (filter) => {
-  console.log('[ServicesPage] Filtro de perfil atualizado:', {
+  logger.log('[ServicesPage] Filtro de perfil atualizado:', {
     key: filter.key,
     optionsCount: filter.options?.length || 0,
     options: filter.options

@@ -1,6 +1,7 @@
 import { ref, onMounted } from 'vue'
 import { useModal } from './useModal'
 import ChangelogModal from '@/components/ChangelogModal.vue'
+import { logger } from '@/utils/logger'
 import {
   loadChangelog,
   getCachedChangelog,
@@ -36,14 +37,14 @@ export function useChangelog() {
   const checkChangelog = async (options: { force?: boolean } = {}) => {
     // Evita múltiplas verificações simultâneas
     if (isChecking) {
-      console.log('[Changelog] Verificação já em andamento, ignorando...')
+      logger.log('[Changelog] Verificação já em andamento, ignorando...')
       return
     }
 
     // Cooldown para evitar verificações muito frequentes
     const now = Date.now()
     if (now - lastCheckTime < CHECK_COOLDOWN) {
-      console.log('[Changelog] Cooldown ativo, ignorando verificação...')
+      logger.log('[Changelog] Cooldown ativo, ignorando verificação...')
       return
     }
 
@@ -69,11 +70,11 @@ export function useChangelog() {
         if (!signature || signature === lastViewedSignature) {
           hasUnviewed.value = false
           unviewedCount.value = 0
-          console.log('[Changelog] Versões já vistas anteriormente. Modal não será aberto.')
+          logger.log('[Changelog] Versões já vistas anteriormente. Modal não será aberto.')
         } else {
           hasUnviewed.value = true
           unviewedCount.value = data.unviewed_count || 0
-          console.log('[Changelog] Versões não vistas detectadas:', {
+          logger.log('[Changelog] Versões não vistas detectadas:', {
             count: unviewedCount.value,
             versions: data.unviewed_versions.map((v: any) => v.version)
           })
@@ -81,10 +82,10 @@ export function useChangelog() {
       } else {
         hasUnviewed.value = false
         unviewedCount.value = 0
-        console.log('[Changelog] Nenhuma versão não vista. Modal não será aberto automaticamente.')
+        logger.log('[Changelog] Nenhuma versão não vista. Modal não será aberto automaticamente.')
       }
     } catch (err) {
-      console.error('Erro ao verificar changelog:', err)
+      logger.error('Erro ao verificar changelog:', err)
       hasUnviewed.value = false
       unviewedCount.value = 0
     } finally {
@@ -97,8 +98,7 @@ export function useChangelog() {
     // Verifica se o modal foi fechado recentemente
     const now = Date.now()
     if (now - modalClosedTime < MODAL_CLOSE_COOLDOWN) {
-      console.log('[Changelog] Modal foi fechado recentemente, não reabrindo automaticamente')
-      return
+      logger.log('[Changelog] Modal foi fechado recentemente, não reabrindo automaticamente')
       return
     }
 
@@ -108,7 +108,7 @@ export function useChangelog() {
       url.searchParams.set('changelog', 'open')
       window.history.replaceState({}, '', url.toString())
     } catch (err) {
-      console.error('Erro ao atualizar URL:', err)
+      logger.error('Erro ao atualizar URL:', err)
     }
 
     const initialData = getCachedChangelog()
@@ -132,7 +132,7 @@ export function useChangelog() {
 
   const markModalAsClosed = () => {
     modalClosedTime = Date.now()
-    console.log('[Changelog] Modal fechado, cooldown ativado')
+    logger.log('[Changelog] Modal fechado, cooldown ativado')
   }
 
   const checkUrlForChangelog = (): boolean => {
@@ -156,7 +156,7 @@ export function useChangelog() {
       unviewedCount.value > 0 &&
       !loading.value
 
-    console.log('[Changelog] Verificação de abertura automática:', {
+    logger.log('[Changelog] Verificação de abertura automática:', {
       hasUnviewed: hasUnviewed.value,
       unviewedCount: unviewedCount.value,
       hasUnviewedVersions,
@@ -166,7 +166,7 @@ export function useChangelog() {
 
     if (hasUnviewedVersions) {
       // Pequeno delay para não abrir imediatamente ao carregar a página
-      console.log('[Changelog] Abrindo modal automaticamente - há versões não vistas')
+      logger.log('[Changelog] Abrindo modal automaticamente - há versões não vistas')
       setTimeout(() => {
         openChangelogModal()
       }, 1000)
@@ -174,16 +174,16 @@ export function useChangelog() {
       // Se a URL pedir para abrir mas não houver versões não vistas,
       // remove o parâmetro da URL para evitar abrir novamente
       if (shouldOpenFromUrl) {
-        console.log('[Changelog] URL pede para abrir, mas não há versões não vistas. Removendo parâmetro da URL.')
+        logger.log('[Changelog] URL pede para abrir, mas não há versões não vistas. Removendo parâmetro da URL.')
         try {
           const url = new URL(window.location.href)
           url.searchParams.delete('changelog')
           window.history.replaceState({}, '', url.toString())
         } catch (err) {
-          console.error('Erro ao limpar parâmetro changelog da URL:', err)
+          logger.error('Erro ao limpar parâmetro changelog da URL:', err)
         }
       } else {
-        console.log('[Changelog] Modal não será aberto - não há versões não vistas e não há parâmetro na URL')
+        logger.log('[Changelog] Modal não será aberto - não há versões não vistas e não há parâmetro na URL')
       }
     }
   }

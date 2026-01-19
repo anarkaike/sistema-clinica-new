@@ -5,6 +5,7 @@ import { FilterProviderRegistry } from '../registry/FilterProviderRegistry'
 import { LookupFilterProvider } from '../providers/LookupFilterProvider'
 import type { FilterProvider } from '../types/FilterProvider'
 import { getPredefinedDatePeriods } from '../utils/datePeriods'
+import { logger } from '@/utils/logger'
 
 /**
  * Factory para criar categorias de filtros de forma simplificada
@@ -36,24 +37,24 @@ export class FilterCategoryFactory {
       )
       if (provider) {
         providerOptionsRef = provider.getOptionsReactive()
-        console.log('[FilterCategoryFactory] Provider criado:', {
+        logger.log('[FilterCategoryFactory] Provider criado:', {
           providerKey: config.providerKey,
           hasProvider: !!provider,
           hasOptionsRef: !!providerOptionsRef,
           initialOptionsCount: providerOptionsRef?.value?.length || 0
         })
       } else {
-        console.warn('[FilterCategoryFactory] Provider não encontrado:', config.providerKey)
+        logger.warn('[FilterCategoryFactory] Provider não encontrado:', config.providerKey)
       }
     } else if (config.lookupType) {
-      console.log('[FilterCategoryFactory] Criando LookupFilterProvider para:', config.lookupType)
+      logger.log('[FilterCategoryFactory] Criando LookupFilterProvider para:', config.lookupType)
       try {
         provider = new LookupFilterProvider(config.lookupType, {
           idMode: 'value'
         })
         providerOptionsRef = provider.getOptionsReactive()
       } catch (e) {
-        console.error('[FilterCategoryFactory] Erro ao criar LookupFilterProvider:', e)
+        logger.error('[FilterCategoryFactory] Erro ao criar LookupFilterProvider:', e)
         throw e
       }
     }
@@ -77,7 +78,7 @@ export class FilterCategoryFactory {
         // Acessa o valor dentro do computed para garantir reatividade
         const options = providerOptionsRef.value || []
         baseCategory.options = options
-        console.log('[FilterCategoryFactory] Opções do provider para', config.key + ':', {
+        logger.log('[FilterCategoryFactory] Opções do provider para', config.key + ':', {
           optionsCount: options.length,
           options: options.map((o: any) => ({ value: o.value, label: o.label }))
         })

@@ -22,6 +22,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import ListCard                         from '@components/lists/ListCard.vue'
 import ListEntityItem                   from '@components/lists/ListEntityItem.vue'
 import UserExpandedCard                 from './UserExpandedCard.vue'
@@ -71,11 +72,11 @@ const { items } = useFilteredPagedList(records, {
 })
 
 watch(() => props.businessId, (bid) => {
-  console.log('[ListUsers] businessId changed:', bid)
+  logger.log('[ListUsers] businessId changed:', bid)
 }, { immediate: true })
 
 watch(items, (list) => {
-  console.log('[ListUsers] items updated:', list.length)
+  logger.log('[ListUsers] items updated:', list.length)
 }, { immediate: true, deep: true })
 
 watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })

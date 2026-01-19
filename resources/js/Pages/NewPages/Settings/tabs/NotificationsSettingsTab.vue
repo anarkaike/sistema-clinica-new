@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { ref, computed, watch, reactive } from 'vue'
 import Card from '@components/ui/Card.vue'
 import ToggleSwitch from '@components/ui/ToggleSwitch.vue'
@@ -169,7 +170,7 @@ async function persistSettings() {
 
     successT('components.notifications.saved', 'components.notifications.savedDesc')
   } catch (err) {
-    console.error(err)
+    logger.error(err)
     errorT('components.notifications.serverError', 'components.notifications.tryLater')
   }
 }

@@ -144,6 +144,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { computed, ref, reactive, watch, nextTick } from 'vue'
 import Card from '@components/ui/Card.vue'
 import AppModal from '@components/ui/AppModal.vue'
@@ -437,7 +438,7 @@ async function handleSave() {
     await listQuery.refetch()
   } catch (error) {
     // As notificações padrão já são tratadas no onError do mutation
-    console.error(error)
+    logger.error(error)
   } finally {
     saving.value = false
   }
@@ -456,7 +457,7 @@ async function handleDelete(category) {
     await listQuery.refetch()
   } catch (error) {
     // As notificações de erro já são tratadas no onError do mutation
-    console.error('Erro ao excluir categoria:', error)
+    logger.error('Erro ao excluir categoria:', error)
   }
 }
 </script>

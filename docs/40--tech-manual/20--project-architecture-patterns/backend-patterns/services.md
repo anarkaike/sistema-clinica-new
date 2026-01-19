@@ -244,6 +244,145 @@ if (AiService::isEnabled()) {
 
 > 🔗 Veja mais em: [AI Services](ai-services.md).
 
+### AppointmentService
+
+**Arquivo:** `app/Services/AppointmentService.php`
+
+**Propósito:** Encapsula lógica de negócio relacionada a agendamentos, incluindo sincronização offline-first.
+
+**Uso:**
+```php
+$service = new AppointmentService($appointmentRepository);
+$appointment = $service->findAppointment($id);
+$syncData = $service->performSync($modelClass, $businessId, $since, $excludeIds, $selectFields, $resourceClass);
+```
+
+**Implementação:**
+```php
+public function performSync($modelClass, $businessId, $since, $excludeIds, $selectFields, $resourceClass)
+{
+    $changedQuery = $modelClass::query()->forBusiness($businessId)->changedSince($since)->excludeIds($excludeIds);
+    $deletedQuery = $modelClass::query()->select($selectFields)->forBusiness($businessId)->onlyDeleted()->when($since, function ($q) use ($since) {
+        $q->where('deleted_at', '>=', $since);
+    });
+    
+    return response()->json([
+        'changed' => $resourceClass::collection($changedQuery->get()),
+        'deleted' => $deletedQuery->get(),
+        'serverTime' => now()->toIso8601String(),
+    ]);
+}
+```
+
+### PatientService (Reporting Service)
+
+**Arquivo:** `app/Services/PatientService.php`
+
+**Propósito:** Reporting Service para métricas e listagens agregadas de pacientes. Usa Query Builder direto para performance.
+
+**Uso:**
+```php
+$service = new PatientService();
+$patients = $service->getPatientsList(25);
+$metrics = $service->getPatientsMetrics();
+```
+
+**Implementação:**
+```php
+public function getPatientsMetrics(): array
+{
+    $metricsRow = DB::table('user_patients as up')
+        ->join('users as u', 'u.id', '=', 'up.user_id')
+        ->leftJoin('sales as s', 's.user_patient_id', '=', 'up.user_patient_id')
+        ->select(
+            DB::raw('COUNT(DISTINCT up.user_patient_id) as total'),
+            DB::raw('COUNT(DISTINCT CASE WHEN u.is_active THEN up.user_patient_id END) as ativos'),
+            DB::raw('COALESCE(SUM(s.final_amount),0) as gasto_total')
+        )
+        ->first();
+
+    return [
+        'total' => (int) ($metricsRow->total ?? 0),
+        'ativos' => (int) ($metricsRow->ativos ?? 0),
+        'gastoTotal' => (float) ($metricsRow->gasto_total ?? 0),
+        'gastoMedio' => (float) $gastoMedio,
+    ];
+}
+```
+
+### UserService
+
+**Arquivo:** `app/Services/UserService.php`
+
+**Propósito:** Encapsula lógica de negócio de usuários, incluindo sincronização e queries customizadas.
+
+**Uso:**
+```php
+$service = new UserService($userRepository, $syncService);
+$user = $service->findUser($id);
+$syncData = $service->performSync($businessId, $since, $excludeIds);
+$query = $service->buildUserQuery($businessId, $isAdminSaas);
+```
+
+**Implementação:**
+```php
+public function buildUserQuery(int $businessId, bool $isAdminSaas): Builder
+{
+    $query = User::query()->forBusiness($businessId);
+
+    if (!$isAdminSaas) {
+        $query->whereDoesntHave('memberships', function ($membership) use ($businessId) {
+            $membership->where('business_id', $businessId)
+                ->whereNull('deleted_at')
+                ->whereHas('role', function ($roleQuery) {
+                    $roleQuery->where(function ($roleFilters) {
+                        $roleFilters->where('slug', 'admin-saas')
+                            ->orWhere('is_admin_saas', true);
+                    });
+                });
+        });
+    }
+
+    return $query;
+}
+```
+
+### WebSocketService
+
+**Arquivo:** `app/Services/WebSocketService.php`
+
+**Propósito:** Gerencia comunicação em tempo real via WebSockets (Pusher/Laravel Echo).
+
+**Uso:**
+```php
+$service = new WebSocketService();
+$service->broadcastEvent($channel, $event, $data);
+```
+
+**Características:**
+- Broadcasting de eventos em tempo real
+- Suporte a canais privados e presence channels
+- Integração com Laravel Broadcasting
+
+### QueryOptimizationService
+
+**Arquivo:** `app/Services/QueryOptimizationService.php`
+
+**Propósito:** Otimização automática de queries, detecção de N+1, análise de performance.
+
+**Uso:**
+```php
+$service = new QueryOptimizationService();
+$service->analyzeQuery($query);
+$service->detectN1Problems($model);
+```
+
+**Características:**
+- Detecção automática de problemas N+1
+- Sugestões de eager loading
+- Análise de índices faltantes
+- Logging de queries lentas
+
 ---
 
 ## ✅ Boas Práticas

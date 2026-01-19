@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import EntityIndexPage                    from '@components/pages/EntityIndexPage.vue'
 import FiltersButton                      from '@components/ui/buttons/FiltersButton'
 import StatCard                           from '@components/ui/StatCard.vue'
@@ -171,7 +172,7 @@ const handleDeleteUser = async (user: User) => {
     await onSyncNow()
   } catch (error) {
     // As notificações de erro já são tratadas no onError do mutation
-    console.error('Erro ao excluir usuário:', error)
+    logger.error('Erro ao excluir usuário:', error)
   }
 }
 

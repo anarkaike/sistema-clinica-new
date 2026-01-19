@@ -140,6 +140,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { ref, watch, h, computed, createVNode, reactive } from 'vue'
 import { Modal } from 'ant-design-vue'
 import { router, usePage } from '@inertiajs/vue3'
@@ -241,7 +242,7 @@ const loginPreviewStyle = computed(() => {
   const bgColor = formData.value.business?.colors?.bgLogin || {}
 
   // Debug Log
-  console.log('[GeneralSettingsTab] loginPreviewStyle re-computing', JSON.parse(JSON.stringify(bgColor)));
+  logger.log('[GeneralSettingsTab] loginPreviewStyle re-computing', JSON.parse(JSON.stringify(bgColor)));
 
   return generateBackgroundCSS(bgColor, loginBgFiles.value);
 })
@@ -269,7 +270,7 @@ async function refreshSignedPreview(key, url){
     if (key === 'loginBackground') loginBgFiles.value = makeFile(finalUrl, 'loginBackground')
   } catch (e) {
     // Fallback: use original url if signing fails
-    console.warn('Sign preview failed, using original url', e)
+    logger.warn('Sign preview failed, using original url', e)
     if (key === 'logo') logoFiles.value = makeFile(url, 'logo')
     if (key === 'loginBackground') loginBgFiles.value = makeFile(url, 'loginBackground')
   }
@@ -296,7 +297,7 @@ function updatePreviews(imgs){
         if (!hasLogoBlob) {
             refreshSignedPreview('logo', logoPersisted)
         } else {
-            console.log('Ignoring stale prop update for logo (local blob exists)')
+            logger.log('Ignoring stale prop update for logo (local blob exists)')
         }
     }
   } else {
@@ -316,7 +317,7 @@ function updatePreviews(imgs){
         if (!hasBgBlob) {
             refreshSignedPreview('loginBackground', bgPersisted)
         } else {
-            console.log('Ignoring stale prop update for loginBackground (local blob exists)')
+            logger.log('Ignoring stale prop update for loginBackground (local blob exists)')
         }
      }
   } else {
@@ -415,11 +416,11 @@ async function saveAll() {
   const payload = { ...formData.value.business }
   // Limpeza ou formatação se necessário antes do envio
   await autoModules.businesses.api.update(businessId.value, payload)
-  console.log('Save: success', payload)
+  logger.log('Save: success', payload)
   if (typeof window !== 'undefined' && router?.reload) {
     router.reload({ only: ['branding'], preserveScroll: true, preserveState: true })
   } else {
-    console.debug('Skipping router.reload outside browser environment')
+    logger.debug('Skipping router.reload outside browser environment')
   }
 }
 
@@ -427,7 +428,7 @@ async function runSaveWithHandling() {
   try {
     await saveAll()
   } catch (e) {
-    console.error('AutoSave: error', e)
+    logger.error('AutoSave: error', e)
     if (e.response?.status === 422 && e.response?.data?.errors) {
       serverErrors.value = e.response.data.errors
     }
@@ -471,7 +472,7 @@ function handleLogoUploaded(payload) {
   if (typeof payload === 'object' && payload !== null) {
     url = payload.url || payload.path || ''
   }
-  console.log('handleLogoUploaded', url)
+  logger.log('handleLogoUploaded', url)
 
   formData.value.business.images.logo = url
   // Ensure we save immediately after upload completion
@@ -483,7 +484,7 @@ function handleLoginBgUploaded(payload) {
   if (typeof payload === 'object' && payload !== null) {
     url = payload.url || payload.path || ''
   }
-  console.log('handleLoginBgUploaded', url)
+  logger.log('handleLoginBgUploaded', url)
 
   formData.value.business.images.loginBackground = url
   // Ensure we save immediately after upload completion
@@ -521,7 +522,7 @@ function handleRemoveLoginBg() {
 }
 
 function handleImageError(e, file) {
-  console.warn('Image load error', file)
+  logger.warn('Image load error', file)
   if (file && (file.url || file.thumbUrl) && e.target.src !== (file.url || file.thumbUrl)) {
      // Fallback to url if blob failed
      e.target.src = file.url || file.thumbUrl

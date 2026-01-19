@@ -1,4 +1,5 @@
 import type { Lookup, LookupOption } from './domain/model'
+import { logger } from '@/utils/logger'
 
 export function toOptions(rows: Lookup[], idMode: 'id' | 'value' = 'id'): LookupOption[] {
   return (rows || []).map(r => {
@@ -13,7 +14,7 @@ export function toOptions(rows: Lookup[], idMode: 'id' | 'value' = 'id'): Lookup
       }
     } catch (e) {
       // Se i18n não estiver disponível, usa o label original
-      console.debug('[toOptions] i18n not available, using original label')
+      logger.debug('[toOptions] i18n not available, using original label')
     }
     return {
       id: r.lookup_id,

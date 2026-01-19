@@ -26,6 +26,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { computed } from 'vue'
 import { useAttrs } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -131,7 +132,7 @@ async function beforeUploadToApi(file){
     try { 
       blobUrl = URL.createObjectURL(file) 
     } catch (e) {
-      console.error('Error creating object URL', e)
+      logger.error('Error creating object URL', e)
     }
     
     // Modifica o arquivo original para garantir que o Ant Design use nossos dados
@@ -149,7 +150,7 @@ async function beforeUploadToApi(file){
     
     return false
   } catch (e) {
-    console.error('Before upload error', e)
+    logger.error('Before upload error', e)
     return false
   }
 }
@@ -193,7 +194,7 @@ async function uploadFile(file, uid, blobUrl) {
         emit('uploaded', { url: publicUrl, path: data.path, signed_url: signed, blob: blobUrl, uid: uid }, props.fieldKey)
     }
   } catch (e) {
-    console.error('Upload failed', e)
+    logger.error('Upload failed', e)
     const name = file?.name || 'file'
     const currentList = Array.isArray(props.fileList) ? [...props.fileList] : []
     const errorList = currentList.map((it) => 

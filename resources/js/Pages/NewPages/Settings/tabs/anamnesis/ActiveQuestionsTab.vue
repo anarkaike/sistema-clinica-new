@@ -59,6 +59,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Icon from '@components/ui/Icon.vue'
@@ -115,7 +116,7 @@ const onDrop = async (event, targetIndex) => {
       body: JSON.stringify({ questions: orderData })
     })
   } catch (error) {
-    console.error('Error saving order:', error)
+    logger.error('Error saving order:', error)
   }
 }
 
@@ -134,7 +135,7 @@ const loadQuestions = async () => {
 
     questions.value = data?.data || []
   } catch (error) {
-    console.error('Error loading active questions:', error)
+    logger.error('Error loading active questions:', error)
   } finally {
     isLoading.value = false
   }

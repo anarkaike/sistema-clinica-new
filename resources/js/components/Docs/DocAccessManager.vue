@@ -87,6 +87,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormField from '@components/forms/FormField.vue'
@@ -152,9 +153,9 @@ const copyToken = async () => {
     try {
       await navigator.clipboard.writeText(props.form.public_token)
       // Poderia usar um toast aqui
-      console.log('Token copiado')
+      logger.log('Token copiado')
     } catch (err) {
-      console.error('Erro ao copiar token:', err)
+      logger.error('Erro ao copiar token:', err)
     }
   }
 }

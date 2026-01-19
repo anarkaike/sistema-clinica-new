@@ -35,6 +35,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import dayjs from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 import localizedFormat from 'dayjs/plugin/localizedFormat'
@@ -98,10 +99,10 @@ const loadDayJsLocale = async (localeToLoad) => {
       dayjs.updateLocale(dayjsLocale, { weekStart: 1 })
     }
     
-    console.log(`Day.js locale set to: ${dayjsLocale}`)
+    logger.log(`Day.js locale set to: ${dayjsLocale}`)
     return true
   } catch (error) {
-    console.warn(`Failed to load dayjs locale: ${localeToLoad}`, error)
+    logger.warn(`Failed to load dayjs locale: ${localeToLoad}`, error)
     // Fallback to 'en' if locale not found
     if (localeToLoad !== 'en') {
       return loadDayJsLocale('en')
@@ -230,7 +231,7 @@ watch(() => props.modelValue, (newVal) => {
 // Apply a preset date range
 function applyPreset(preset) {
   if (!preset || !preset.range || !Array.isArray(preset.range) || preset.range.length !== 2) {
-    console.error('Invalid preset format', preset)
+    logger.error('Invalid preset format', preset)
     return
   }
   
@@ -258,7 +259,7 @@ function applyPreset(preset) {
       }))
     })
   } catch (error) {
-    console.error('Error applying preset:', error)
+    logger.error('Error applying preset:', error)
   }
 }
 
@@ -282,7 +283,7 @@ function isPresetActive(preset) {
       presetEnd.isSame(currentEnd, 'day')
     )
   } catch (error) {
-    console.error('Error checking preset active state:', error)
+    logger.error('Error checking preset active state:', error)
     return false
   }
 }
@@ -384,16 +385,16 @@ function onRangeChange(dates, dateStrings) {
               const inputs = rpRef.value?.$el?.querySelectorAll('.ant-picker-input input') || []
               inputs.forEach((el) => el.blur())
             } catch (error) {
-              console.error('Error blurring inputs:', error)
+              logger.error('Error blurring inputs:', error)
             }
           })
         } catch (error) {
-          console.error('Error cleaning up after date selection:', error)
+          logger.error('Error cleaning up after date selection:', error)
         }
       }, 100)
     }
   } catch (error) {
-    console.error('Error in onRangeChange:', error)
+    logger.error('Error in onRangeChange:', error)
   }
 }
 

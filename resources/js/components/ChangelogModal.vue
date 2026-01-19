@@ -316,6 +316,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { ref, onMounted, watch, computed, nextTick, type ComputedRef } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { LoadingOutlined } from '@ant-design/icons-vue'
@@ -631,7 +632,7 @@ const updateUrlParams = (expanded: string[]) => {
     }
     window.history.replaceState({}, '', url.toString())
   } catch (err) {
-    console.error('Erro ao atualizar URL:', err)
+    logger.error('Erro ao atualizar URL:', err)
   }
 }
 
@@ -643,7 +644,7 @@ const readExpandedFromUrl = (): Set<string> => {
       return new Set(expandedParam.split(',').filter(Boolean))
     }
   } catch (err) {
-    console.error('Erro ao ler URL:', err)
+    logger.error('Erro ao ler URL:', err)
   }
   return new Set()
 }
@@ -705,7 +706,7 @@ async function ensureAuthStoreReady(): Promise<void> {
     try {
       auth.loadFromStorage()
     } catch (err) {
-      console.warn('Erro ao carregar auth do storage:', err)
+      logger.warn('Erro ao carregar auth do storage:', err)
     }
   }
 
@@ -718,7 +719,7 @@ async function ensureAuthStoreReady(): Promise<void> {
       try {
         auth.loadFromStorage()
       } catch (err) {
-        console.warn('Erro ao carregar auth do storage (segunda tentativa):', err)
+        logger.warn('Erro ao carregar auth do storage (segunda tentativa):', err)
       }
     }
   }
@@ -760,16 +761,16 @@ const markVersionsAsViewed = async (versions: string[]) => {
 
   try {
     await postJSON('v1/changelog/mark-multiple-viewed', { versions })
-    console.log('✅ Versões marcadas como vistas:', versions)
+    logger.log('✅ Versões marcadas como vistas:', versions)
   } catch (err) {
-    console.error('❌ Erro ao marcar versões como vistas:', err)
+    logger.error('❌ Erro ao marcar versões como vistas:', err)
   }
 }
 
 const fetchChangelog = async () => {
   // Evitar múltiplas chamadas simultâneas
   if (isFetching) {
-    console.warn('fetchChangelog já está em execução, ignorando chamada duplicada')
+    logger.warn('fetchChangelog já está em execução, ignorando chamada duplicada')
     return
   }
 
@@ -787,8 +788,8 @@ const fetchChangelog = async () => {
     // getJSON retorna res.data, então temos { success: true, data: { ... } }
     const data = response?.data || response
 
-    console.log('Changelog response:', response)
-    console.log('Changelog data:', data)
+    logger.log('Changelog response:', response)
+    logger.log('Changelog data:', data)
 
     if (data) {
       hydrateFromData(data, { markViewed: true })
@@ -802,18 +803,18 @@ const fetchChangelog = async () => {
       unviewedVersions.value = []
     }
 
-    console.log('Unviewed versions:', unviewedVersions.value)
+    logger.log('Unviewed versions:', unviewedVersions.value)
   } catch (err: any) {
-    console.error('Erro ao buscar changelog:', err)
+    logger.error('Erro ao buscar changelog:', err)
 
     // Tratar erro 401 especificamente
     if (err?.response?.status === 401) {
       error.value = 'Você precisa estar autenticado para ver o changelog. Por favor, faça login novamente.'
-      console.error('Erro 401: Token de autenticação inválido ou expirado')
+      logger.error('Erro 401: Token de autenticação inválido ou expirado')
     } else if (err?.response?.status === 404) {
       // Erro 404 pode acontecer se a rota não existir ou se o usuário não tiver permissão
       // Não exibir erro para o usuário, apenas logar silenciosamente
-      console.warn('Changelog não disponível (404). Isso pode ser normal se a funcionalidade estiver desabilitada.')
+      logger.warn('Changelog não disponível (404). Isso pode ser normal se a funcionalidade estiver desabilitada.')
       error.value = null // Não mostrar erro para o usuário
     } else {
       error.value = err.response?.data?.message || 'Erro ao carregar changelog'
@@ -848,7 +849,7 @@ const loadVersionData = async (version: string) => {
       })
     }
   } catch (err) {
-    console.error(`Erro ao carregar dados da versão ${version}:`, err)
+    logger.error(`Erro ao carregar dados da versão ${version}:`, err)
     // CRIA um novo objeto completamente isolado para esta versão específica
     await updateVersionStatusValue(version, {
       is_viewed: false,
@@ -869,9 +870,9 @@ const loadVersionData = async (version: string) => {
 
 const incrementOpenCount = async (version: string) => {
   try {
-    console.log('Incrementando open_count para versão:', version)
+    logger.log('Incrementando open_count para versão:', version)
     const response = await postJSON('v1/changelog/increment-open-count', { version })
-    console.log('Resposta do increment-open-count:', response)
+    logger.log('Resposta do increment-open-count:', response)
 
     // Atualiza o estado local com os dados retornados diretamente
     const data = response?.data || response
@@ -892,8 +893,8 @@ const incrementOpenCount = async (version: string) => {
       })
     }
   } catch (err: any) {
-    console.error(`Erro ao incrementar contador para versão ${version}:`, err)
-    console.error('Detalhes do erro:', {
+    logger.error(`Erro ao incrementar contador para versão ${version}:`, err)
+    logger.error('Detalhes do erro:', {
       message: err?.message,
       response: err?.response?.data,
       status: err?.response?.status,
@@ -903,11 +904,11 @@ const incrementOpenCount = async (version: string) => {
 }
 
 const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tested' | 'is_readed', value: boolean) => {
-  console.log(`[updateVersionStatus] === INÍCIO === Versão: ${version}, Campo: ${field}, Valor: ${value}`)
+  logger.log(`[updateVersionStatus] === INÍCIO === Versão: ${version}, Campo: ${field}, Valor: ${value}`)
 
   // Garante que o objeto existe para esta versão específica
   const currentBefore = getVersionStatusRef(version)
-  console.log(`[updateVersionStatus] Estado ANTES para versão ${version}:`, {
+  logger.log(`[updateVersionStatus] Estado ANTES para versão ${version}:`, {
     is_viewed: currentBefore.is_viewed,
     is_tested: currentBefore.is_tested,
     saving: { ...currentBefore.saving },
@@ -927,30 +928,30 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
   })
 
   const currentAfter = getVersionStatusRef(version)
-  console.log(`[updateVersionStatus] Estado DEPOIS de definir loading para versão ${version}:`, {
+  logger.log(`[updateVersionStatus] Estado DEPOIS de definir loading para versão ${version}:`, {
     is_viewed: currentAfter.is_viewed,
     is_tested: currentAfter.is_tested,
     saving: { ...currentAfter.saving },
   })
 
   try {
-    console.log(`Atualizando ${field} para versão ${version}:`, value)
+    logger.log(`Atualizando ${field} para versão ${version}:`, value)
     const response = await postJSON('v1/changelog/update-status', {
       version,
       [field]: value,
     })
 
-    console.log('Resposta do update-status:', response)
+    logger.log('Resposta do update-status:', response)
 
     // postJSON retorna res.data, que já é { success: true, data: { ... } }
     const apiData = response?.data || response
 
-    console.log('Dados extraídos da API:', apiData)
+    logger.log('Dados extraídos da API:', apiData)
 
     if (apiData) {
       // CRIA um novo objeto completamente isolado APENAS para esta versão específica
       const current = getVersionStatusRef(version)
-      console.log(`[updateVersionStatus] Atualizando com dados da API para versão ${version}:`, apiData)
+      logger.log(`[updateVersionStatus] Atualizando com dados da API para versão ${version}:`, apiData)
 
       // Atualiza com os dados da API, garantindo que o campo específico tenha o valor correto
       // IMPORTANTE: Usa o valor enviado para o campo específico, e os dados da API para os outros campos
@@ -971,8 +972,8 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       })
 
       const finalStatus = getVersionStatusRef(version)
-      console.log(`[updateVersionStatus] Status ${field} atualizado com sucesso para versão ${version}:`, value)
-      console.log(`[updateVersionStatus] Estado FINAL para versão ${version}:`, {
+      logger.log(`[updateVersionStatus] Status ${field} atualizado com sucesso para versão ${version}:`, value)
+      logger.log(`[updateVersionStatus] Estado FINAL para versão ${version}:`, {
         is_viewed: finalStatus.is_viewed,
         is_tested: finalStatus.is_tested,
         saving: { ...finalStatus.saving },
@@ -982,7 +983,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       Object.keys(versionStatus.value).forEach(v => {
         if (v !== version) {
           const otherStatus = versionStatus.value[v]
-          console.log(`[updateVersionStatus] Estado de outra versão ${v}:`, {
+          logger.log(`[updateVersionStatus] Estado de outra versão ${v}:`, {
             is_viewed: otherStatus.is_viewed,
             is_tested: otherStatus.is_tested,
             saving: { ...otherStatus.saving },
@@ -990,7 +991,7 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
         }
       })
     } else {
-      console.warn('Resposta vazia ou inválida, mas atualizando localmente')
+      logger.warn('Resposta vazia ou inválida, mas atualizando localmente')
       // CRIA um novo objeto completamente isolado APENAS para esta versão específica
       const current = getVersionStatusRef(version)
       await updateVersionStatusValue(version, {
@@ -1004,8 +1005,8 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       })
     }
   } catch (err: any) {
-    console.error(`Erro ao atualizar ${field} para versão ${version}:`, err)
-    console.error('Detalhes do erro:', {
+    logger.error(`Erro ao atualizar ${field} para versão ${version}:`, err)
+    logger.error('Detalhes do erro:', {
       message: err?.message,
       response: err?.response?.data,
       status: err?.response?.status,
@@ -1106,7 +1107,7 @@ const updateFeedback = async (version: string, field: string, value: any) => {
         }
         // Não mostra toast aqui - apenas o submitFeedback deve mostrar toast
       } catch (err) {
-        console.error(`Erro ao atualizar feedback para versão ${version}:`, err)
+        logger.error(`Erro ao atualizar feedback para versão ${version}:`, err)
         // Não mostra toast aqui - apenas o submitFeedback deve mostrar toast
       } finally {
         // CRIA um novo objeto completamente isolado para esta versão específica
@@ -1172,7 +1173,7 @@ const collapseFeedbackCard = async (version: string): Promise<void> => {
             setTimeout(() => markResolved(), 100)
             return true
           } catch (err) {
-            console.warn('[collapseFeedbackCard] Erro ao chamar collapse():', err)
+            logger.warn('[collapseFeedbackCard] Erro ao chamar collapse():', err)
           }
         }
 
@@ -1192,7 +1193,7 @@ const collapseFeedbackCard = async (version: string): Promise<void> => {
               return true
             }
           } catch (err) {
-            console.warn('[collapseFeedbackCard] Erro ao chamar toggleCollapse():', err)
+            logger.warn('[collapseFeedbackCard] Erro ao chamar toggleCollapse():', err)
           }
         }
 
@@ -1304,7 +1305,7 @@ const submitFeedback = async (version: string) => {
   // Proteção contra múltiplas chamadas simultâneas
   const submittingKey = `submitting-${version}`
   if ((versionStatus.value[version] as any)?.[submittingKey]) {
-    console.warn(`[submitFeedback] Já está enviando feedback para versão ${version}, ignorando chamada duplicada`)
+    logger.warn(`[submitFeedback] Já está enviando feedback para versão ${version}, ignorando chamada duplicada`)
     return
   }
 
@@ -1367,7 +1368,7 @@ const submitFeedback = async (version: string) => {
     await nextTick()
     await collapseFeedbackCard(version)
   } catch (err: any) {
-    console.error(`Erro ao enviar feedback para versão ${version}:`, err)
+    logger.error(`Erro ao enviar feedback para versão ${version}:`, err)
 
     // Mostra toast de erro (apenas uma vez, com proteção contra duplicatas)
     const lastToastTime = feedbackToastShown.value.get(`error-${version}`) || 0

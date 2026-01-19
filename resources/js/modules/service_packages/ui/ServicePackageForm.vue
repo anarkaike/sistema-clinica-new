@@ -197,7 +197,7 @@ const submit = async () => {
     emit('close')
     clearEditingEntity()
   } catch (error) {
-    console.error('Erro ao salvar pacote:', error)
+    logger.error('Erro ao salvar pacote:', error)
   }
 }
 

@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { reactive, computed, ref }       from 'vue'
 import { useI18n }        from 'vue-i18n'
 import { login, getSessionContext }          from '../data/api'
@@ -197,7 +198,7 @@ async function createWebSession(email: string, password: string, slug?: string):
 
     return response.ok
   } catch (e) {
-    console.error('[LoginForm] Erro em createWebSession:', e)
+    logger.error('[LoginForm] Erro em createWebSession:', e)
     return false
   }
 }
