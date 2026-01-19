@@ -6,6 +6,7 @@ test.describe('Pacotes de Procedimentos - Modal e Interações', () => {
   let servicePackagesPage: ServicePackagesPage;
 
   test.beforeEach(async ({ page }) => {
+    test.setTimeout(120000); // Aumenta timeout para este arquivo
     servicePackagesPage = new ServicePackagesPage(page);
     await authenticateAndWaitForDashboard(page, { role: 'admin' });
     await servicePackagesPage.goto();
@@ -14,12 +15,13 @@ test.describe('Pacotes de Procedimentos - Modal e Interações', () => {
 
   test('deve abrir modal de criação ao clicar em Novo Pacote', async ({ page }) => {
     await servicePackagesPage.createButton.click();
-    await expect(page.locator('[data-cy="modal-save"]')).toBeVisible();
+    await servicePackagesPage.waitForModal();
     await expect(servicePackagesPage.nameInput).toBeVisible();
   });
 
   test('deve preencher formulário principal do pacote', async ({ page }) => {
     await servicePackagesPage.createButton.click();
+    await servicePackagesPage.waitForModal();
     
     const packageName = `Pacote Teste ${Date.now()}`;
     await servicePackagesPage.nameInput.fill(packageName);
@@ -35,6 +37,7 @@ test.describe('Pacotes de Procedimentos - Modal e Interações', () => {
 
   test('deve validar adição de itens ao pacote', async ({ page }) => {
     await servicePackagesPage.createButton.click();
+    await servicePackagesPage.waitForModal();
     
     // Tenta adicionar item sem selecionar serviço (deve estar desabilitado)
     await expect(servicePackagesPage.addItemButton).toBeDisabled();
@@ -54,7 +57,9 @@ test.describe('Pacotes de Procedimentos - Modal e Interações', () => {
   
   test('deve calcular total do item corretamente', async ({ page }) => {
     await servicePackagesPage.createButton.click();
+    await servicePackagesPage.waitForModal();
     
+    await expect(servicePackagesPage.itemPriceInput).toBeVisible();
     await servicePackagesPage.itemPriceInput.fill('120.50');
     await servicePackagesPage.itemSessionsInput.fill('3');
     

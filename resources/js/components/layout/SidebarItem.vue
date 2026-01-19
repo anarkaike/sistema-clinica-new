@@ -39,7 +39,7 @@
     </Link>
     <div 
       v-else data-group="menu-group" 
-      :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white dark:bg-gradient-to-br dark:from-sky-950 dark:to-slate-900 mb-5 mt-2' : '', showBorder ? 'border-l-2 border-slate-200 dark:border-slate-800' : '']" 
+      :class="['relative rounded-lg overflow-hidden', (showGradients || showCollapsedGradients) ? 'bg-white dark:bg-gradient-to-br dark:from-sky-950 dark:to-slate-900 mb-5 mt-1' : '', showBorder ? 'border-l-2 border-slate-200 dark:border-slate-800' : '']" 
       role="menu" aria-label="Submenu"
     >
       <span v-if="showGradients" aria-hidden class="absolute -top-1 -left-1 w-[100%] h-[100%] bg-gradient-to-br from-slate-400/35 via-slate-200/8 to-transparent pointer-events-none rounded-[20px] dark:hidden"></span>

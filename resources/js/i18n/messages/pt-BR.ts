@@ -155,7 +155,7 @@ const ptBR: MessageSchema = {
       },
       email: {
         label: 'E-mail',
-        placeholder: 'email@exemplo.com'
+        placeholder: 'exemplo.email.com'
       },
       password: {
         label: 'Senha',
@@ -734,6 +734,8 @@ const ptBR: MessageSchema = {
     label: 'Relatório'
   },
   common: {
+    created_at: 'Criado em',
+    verified: 'Verificado',
     density: {
       title: 'Densidade do Layout',
       compact: {
@@ -1059,6 +1061,9 @@ const ptBR: MessageSchema = {
     subtitlePage: 'Gerencie contas e papéis de usuários',
     newUser: 'Novo Usuário',
     searchPlaceholder: 'Buscar usuários por nome, e‑mail, telefone...',
+    details: {
+      title: 'Detalhes do Usuário'
+    },
     filters: {
       status: 'Status',
       profile: 'Perfil',
