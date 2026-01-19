@@ -16,19 +16,31 @@ use MercadoPago\Exceptions\MPApiException;
 class MercadoPagoService
 {
     protected MercadoPagoClient $client;
+    protected static $factory;
 
     public function __construct(MercadoPagoClient $client)
     {
         $this->client = $client;
     }
 
+    public static function setFactory(?callable $factory): void
+    {
+        self::$factory = $factory;
+    }
+
     public static function forBusiness(int $businessId): self
     {
+        if (self::$factory) {
+            return (self::$factory)($businessId);
+        }
         return new self(MercadoPagoClient::forBusiness($businessId));
     }
 
     public static function global(): self
     {
+        if (self::$factory) {
+            return (self::$factory)(null);
+        }
         return new self(MercadoPagoClient::global());
     }
 
@@ -149,33 +161,6 @@ class MercadoPagoService
 
             throw new MercadoPagoException(
                 'Preference creation failed: '.$e->getMessage(),
-                $e->getApiResponse()->getStatusCode(),
-                $e
-            );
-        }
-    }
-
-    public function getPayment(string $paymentId): PaymentResponseData
-    {
-        if (! $this->client->isConfigured()) {
-            throw new MercadoPagoException('Mercado Pago client is not configured');
-        }
-
-        $paymentClient = new PaymentClient();
-
-        try {
-            $payment = $paymentClient->get((int) $paymentId);
-
-            return PaymentResponseData::fromMercadoPagoResponse($payment);
-
-        } catch (MPApiException $e) {
-            Log::error('[MercadoPagoService] Get payment failed', [
-                'payment_id' => $paymentId,
-                'status_code' => $e->getApiResponse()->getStatusCode(),
-            ]);
-
-            throw new MercadoPagoException(
-                'Get payment failed: '.$e->getMessage(),
                 $e->getApiResponse()->getStatusCode(),
                 $e
             );

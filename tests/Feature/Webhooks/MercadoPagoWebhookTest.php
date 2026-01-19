@@ -3,12 +3,47 @@
 namespace Tests\Feature\Webhooks;
 
 use App\Models\Business;
+use App\Services\Integrations\MercadoPago\DTOs\PaymentResponseData;
+use App\Services\Integrations\MercadoPago\MercadoPagoService;
+use Mockery;
 use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
 class MercadoPagoWebhookTest extends TestCase
 {
     use RefreshesPostgresDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        MercadoPagoService::setFactory(function ($businessId) {
+            $mock = Mockery::mock(MercadoPagoService::class);
+            $mock->shouldReceive('getPayment')
+                ->andReturn(new PaymentResponseData(
+                    id: '123456789',
+                    status: 'approved',
+                    statusDetail: 'accredited',
+                    transactionAmount: 100.00,
+                    currencyId: 'BRL',
+                    paymentMethodId: 'master',
+                    paymentTypeId: 'credit_card',
+                    externalReference: $businessId ? "business_{$businessId}_payment_123" : "payment_123",
+                    dateCreated: now()->toIso8601String(),
+                    dateApproved: now()->toIso8601String(),
+                    payer: [],
+                    metadata: ['business_id' => $businessId ?? 1]
+                ));
+            return $mock;
+        });
+    }
+
+    protected function tearDown(): void
+    {
+        MercadoPagoService::setFactory(null);
+        Mockery::close();
+        parent::tearDown();
+    }
 
     public function test_webhook_endpoint_accepts_payment_notification(): void
     {

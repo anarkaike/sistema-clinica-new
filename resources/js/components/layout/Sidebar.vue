@@ -19,7 +19,7 @@
     </div>
 
     <div class="flex-1 overflow-y-auto">
-      <nav class="p-2 pl-0 pr-0 space-y-1">
+      <nav class="p-1 space-y-1">
         <SidebarItem
           v-for="item in items"
           :key="item.key"
