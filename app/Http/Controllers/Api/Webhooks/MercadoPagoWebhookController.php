@@ -52,6 +52,7 @@ class MercadoPagoWebhookController extends Controller
             return response()->json($result);
 
         } catch (\Throwable $e) {
+            fwrite(STDERR, "Exception caught in MercadoPagoWebhookController: " . $e->getMessage() . "\n" . $e->getTraceAsString() . "\n");
             Log::error('[MercadoPagoWebhook] Error processing webhook', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),

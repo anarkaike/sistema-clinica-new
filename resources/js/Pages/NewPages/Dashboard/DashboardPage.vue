@@ -33,9 +33,6 @@
 
       <ChartCardBar :class="cardMaxMaxClass" :title="t('dashboard.barTitle')" :subtitle="t('dashboard.barSubtitle')" legendAlign="center" :height="240" :options="barOptions" :series="barSeries" />
     </template>
-    <template #footer-content>
-      {{ cardMiniClass }}
-    </template>
   </AppShell>
 </template>
 

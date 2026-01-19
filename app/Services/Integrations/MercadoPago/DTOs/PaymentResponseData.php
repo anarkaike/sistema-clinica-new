@@ -18,6 +18,7 @@ class PaymentResponseData extends Data
         public ?string $dateCreated = null,
         public ?string $dateApproved = null,
         public ?array $payer = null,
+        public ?array $metadata = null,
         public ?array $raw = null,
     ) {}
 
@@ -35,6 +36,7 @@ class PaymentResponseData extends Data
             dateCreated: $payment->date_created ?? null,
             dateApproved: $payment->date_approved ?? null,
             payer: isset($payment->payer) ? (array) $payment->payer : null,
+            metadata: isset($payment->metadata) ? (array) $payment->metadata : null,
             raw: (array) $payment,
         );
     }

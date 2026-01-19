@@ -3,11 +3,12 @@
     <div v-if="items.length === 0" class="text-sm text-neutral-500 dark:text-neutral-400 py-4 text-center">
       {{ t('servicePackages.items.empty') }}
     </div>
-    <div v-else class="space-y-2">
+    <div v-else class="space-y-2" data-cy="service-package-items-list">
       <div
-        v-for="item in items"
+        v-for="(item, index) in items"
         :key="item.id"
         class="flex items-center gap-3 p-3 border border-neutral-200 dark:border-neutral-700 rounded-lg"
+        :data-cy="`service-package-item-${index}`"
       >
         <div class="flex-1 grid grid-cols-4 gap-3">
           <div>
@@ -28,6 +29,7 @@
           </div>
         </div>
         <DeleteConfirmButton
+          :data-cy="`service-package-item-delete-${index}`"
           :tooltip="t('common.delete')"
           appearance="ghost"
           onlyicon
