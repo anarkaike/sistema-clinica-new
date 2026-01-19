@@ -79,6 +79,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import Card from '@components/ui/Card.vue'
 import AppModal from '@components/ui/AppModal.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
@@ -175,18 +176,18 @@ const handleSave = async () => {
   try {
     const formData = formRef.value.getFormData()
     if (!formData) {
-      console.error('Form data is empty')
+      logger.error('Form data is empty')
       return
     }
 
     const name = String(formData.name || '').trim()
     if (!name) {
-      console.error('Name is required')
+      logger.error('Name is required')
       return
     }
 
     if (!businessId.value) {
-      console.error('Business ID is required')
+      logger.error('Business ID is required')
       return
     }
 
@@ -216,7 +217,7 @@ const handleSave = async () => {
     await onSyncNow()
   } catch (error) {
     // As notificações de erro já são tratadas no onError do mutation
-    console.error('Error saving API key:', error)
+    logger.error('Error saving API key:', error)
   }
 }
 
@@ -247,7 +248,7 @@ const handleDeleteApiKey = async (apiKey: ApiKey) => {
     // Em caso de erro, remove do Set para parar a animação
     deletingIds.value.delete(apiKey.id)
     // As notificações de erro já são tratadas no onError do mutation
-    console.error('Error deleting API key:', error)
+    logger.error('Error deleting API key:', error)
   }
 }
 
@@ -270,7 +271,7 @@ const copySecret = async () => {
     await navigator.clipboard.writeText(createdSecret.value)
     successT('api_keys.secretCopied', 'api_keys.secretCopiedDescription')
   } catch (error) {
-    console.error('Erro ao copiar chave:', error)
+    logger.error('Erro ao copiar chave:', error)
   }
 }
 </script>

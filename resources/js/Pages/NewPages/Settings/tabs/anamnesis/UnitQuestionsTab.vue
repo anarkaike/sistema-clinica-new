@@ -17,6 +17,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -25,7 +26,7 @@ const { t } = useI18n()
 const question = ref('')
 
 const onSubmit = () => {
-  console.log('Submit question:', question.value)
+  logger.log('Submit question:', question.value)
 }
 
 const props = defineProps({

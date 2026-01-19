@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { computed, ref, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import FormField from '@components/forms/FormField.vue'
@@ -196,7 +197,7 @@ const handleOpenAddModal = async () => {
       await query.refetch?.()
     }
   } catch (error) {
-    console.error('Erro ao abrir modal de cadastro de serviço:', error)
+    logger.error('Erro ao abrir modal de cadastro de serviço:', error)
   }
 }
 </script>

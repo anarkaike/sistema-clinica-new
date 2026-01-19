@@ -57,6 +57,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { getJSON, postJSON } from '@services/http'
@@ -110,7 +111,7 @@ const updateScope = async (questionId, scopeType) => {
       scopes.value.push(scopeData)
     }
   } catch (error) {
-    console.error('Error updating scope:', error)
+    logger.error('Error updating scope:', error)
   }
 }
 
@@ -120,7 +121,7 @@ const loadQuestions = async () => {
     const data = await getJSON('/api/v1/anamnesis-questions/globals')
     questions.value = data?.data || []
   } catch (error) {
-    console.error('Error loading global questions:', error)
+    logger.error('Error loading global questions:', error)
   } finally {
     isLoading.value = false
   }

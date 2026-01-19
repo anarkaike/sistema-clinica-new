@@ -9,6 +9,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import DropdownButton from './DropdownButton.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -26,7 +27,7 @@ const printButtons = computed(() => [
     label: 'Pré-Visualizar',
     icon: 'Eye',
     onClick: () => {
-      console.log('Botão Imprimir A4 clicado!')
+      logger.log('Botão Imprimir A4 clicado!')
       // Lógica de impressão A4 aqui
     }
   },
@@ -34,7 +35,7 @@ const printButtons = computed(() => [
     label: 'Imprimir A4',
     icon: 'Printer',
     onClick: () => {
-      console.log('Botão Imprimir A4 clicado!')
+      logger.log('Botão Imprimir A4 clicado!')
       // Lógica de impressão A4 aqui
     }
   },
@@ -42,7 +43,7 @@ const printButtons = computed(() => [
     label: 'Imprimir Ticket',
     icon: 'Printer',
     onClick: () => {
-      console.log('Botão Imprimir Ticket clicado!')
+      logger.log('Botão Imprimir Ticket clicado!')
       // Lógica de impressão de Ticket aqui
     }
   },
@@ -50,7 +51,7 @@ const printButtons = computed(() => [
     label: 'Baixar Imagem',
     icon: 'Download',
     onClick: () => {
-      console.log('Botão Baixar Imagem clicado!')
+      logger.log('Botão Baixar Imagem clicado!')
       // Lógica de baixar imagem aqui
     }
   }

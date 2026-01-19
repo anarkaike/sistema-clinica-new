@@ -61,6 +61,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { ref, computed } from 'vue'
 import { useModal } from '@composables/useModal'
 import AppModal from '@components/ui/AppModal.vue'
@@ -102,7 +103,7 @@ const handleSave = () => {
   if (componentInstance.value && typeof componentInstance.value.submit === 'function') {
     componentInstance.value.submit()
   } else {
-    console.warn('The modal content component does not expose a "submit" method.')
+    logger.warn('The modal content component does not expose a "submit" method.')
   }
 }
 
@@ -126,7 +127,7 @@ const handleClose = () => {
       window.history.replaceState({}, '', url.toString())
     }
   } catch (err) {
-    console.error('Erro ao atualizar URL:', err)
+    logger.error('Erro ao atualizar URL:', err)
   }
   
   closeModal()

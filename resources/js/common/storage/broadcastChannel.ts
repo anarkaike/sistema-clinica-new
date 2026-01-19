@@ -1,3 +1,5 @@
+import { logger } from '@/utils/logger'
+
 /**
  * Sistema de sincronização entre abas usando BroadcastChannel API
  * Sincroniza atualizações de catalog stores entre múltiplas abas do mesmo tenant
@@ -29,7 +31,7 @@ export function initBroadcastChannel(businessId: number | null | undefined): voi
       try {
         listener(event.data)
       } catch (error) {
-        console.warn('Error in broadcast channel listener:', error)
+        logger.warn('Error in broadcast channel listener:', error)
       }
     })
   }
@@ -51,7 +53,7 @@ export function onCatalogUpdate(callback: (data: { type: string; entity?: any; e
  */
 export function broadcastCatalogUpdate(data: { type: string; entity?: any; entityKey?: string; businessId?: number }): void {
   if (!channel) {
-    console.warn('BroadcastChannel not initialized')
+    logger.warn('BroadcastChannel not initialized')
     return
   }
 
@@ -61,7 +63,7 @@ export function broadcastCatalogUpdate(data: { type: string; entity?: any; entit
       timestamp: Date.now()
     })
   } catch (error) {
-    console.warn('Failed to broadcast catalog update:', error)
+    logger.warn('Failed to broadcast catalog update:', error)
   }
 }
 

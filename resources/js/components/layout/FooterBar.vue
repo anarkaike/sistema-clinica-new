@@ -159,6 +159,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import Icon from '@components/ui/Icon.vue'
 import { router } from '@inertiajs/vue3'
 import { PropType, ref, computed, useSlots } from 'vue'
@@ -189,8 +190,8 @@ const props = defineProps({
 const { changelogUnviewedCount, openChangelogModal } = useChangelog()
 
 // Debug: verifica se o composable está funcionando
-console.log('FooterBar - changelogUnviewedCount:', changelogUnviewedCount.value)
-console.log('FooterBar - openChangelogModal:', typeof openChangelogModal)
+logger.log('FooterBar - changelogUnviewedCount:', changelogUnviewedCount.value)
+logger.log('FooterBar - openChangelogModal:', typeof openChangelogModal)
 
 const mobileBadgePopoverOpen = ref(false)
 const mobileTextPopoverOpen = ref(false)
@@ -238,7 +239,7 @@ const textToggleFallback = computed(() => props.textButtonLabel || 'Ver texto')
 const actionsToggleLabel = computed(() => props.actionsButtonLabel || 'Ver ações')
 
 function goAction(action: ActionFooter) {
-  console.log('goAction', action)
+  logger.log('goAction', action)
   if (action.action === 'changelog') {
     openChangelogModal()
   } else if (action.href) {
@@ -247,7 +248,7 @@ function goAction(action: ActionFooter) {
 }
 
 function handleChangelogClick() {
-  console.log('Changelog button clicked')
+  logger.log('Changelog button clicked')
   openChangelogModal()
 }
 

@@ -7,6 +7,7 @@ import { useListRoles } from '@modules/roles/data/queries'
 import { useRolesCatalog } from '@modules/roles/catalog/roles.store'
 import { pinia } from '@/stores'
 import { storeToRefs } from 'pinia'
+import { logger } from '@/utils/logger'
 
 export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<FilterCategory[]> {
   const { t } = useI18n()
@@ -63,7 +64,7 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
   // Create the filter inside a computed to ensure it updates when options change
   const roleFilter = computed(() => {
     const options = roleOptions.value
-    console.log('[useUserFilters] roleOptions updated:', options.length)
+    logger.log('[useUserFilters] roleOptions updated:', options.length)
 
     // We create the filter config manually or use factory and override options
     // Since factory.createStaticFilter returns a computed, we can use it but we need to pass current options

@@ -54,6 +54,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLocaleStore } from '@stores/locale'
@@ -125,15 +126,15 @@ function getDisplayName(localeCode: string): string {
 }
 
 async function onChange(val: LocaleCode) {
-  console.log('[LocaleSwitcher] 🌍 Iniciando troca de idioma para:', val)
-  console.log('[LocaleSwitcher] 📍 Locale atual:', store.current)
+  logger.log('[LocaleSwitcher] 🌍 Iniciando troca de idioma para:', val)
+  logger.log('[LocaleSwitcher] 📍 Locale atual:', store.current)
   
   try {
     // Obtém o token CSRF do meta tag
     const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
-    console.log('[LocaleSwitcher] 🔑 CSRF Token:', token ? 'Encontrado' : 'NÃO ENCONTRADO')
+    logger.log('[LocaleSwitcher] 🔑 CSRF Token:', token ? 'Encontrado' : 'NÃO ENCONTRADO')
 
-    console.log('[LocaleSwitcher] 📡 Enviando requisição POST para /locale...')
+    logger.log('[LocaleSwitcher] 📡 Enviando requisição POST para /locale...')
     const response = await fetch('/locale', {
       method: 'POST',
       headers: {
@@ -144,30 +145,30 @@ async function onChange(val: LocaleCode) {
       body: JSON.stringify({ locale: val }),
     })
 
-    console.log('[LocaleSwitcher] 📥 Resposta recebida:', response.status, response.statusText)
+    logger.log('[LocaleSwitcher] 📥 Resposta recebida:', response.status, response.statusText)
     
     if (!response.ok) {
       const errorText = await response.text()
-      console.error('[LocaleSwitcher] ❌ Erro na resposta:', errorText)
+      logger.error('[LocaleSwitcher] ❌ Erro na resposta:', errorText)
     } else {
       const data = await response.json()
-      console.log('[LocaleSwitcher] ✅ Resposta do servidor:', data)
+      logger.log('[LocaleSwitcher] ✅ Resposta do servidor:', data)
     }
 
     // Atualiza o idioma localmente mesmo se a requisição falhar
-    console.log('[LocaleSwitcher] 🔄 Atualizando locale na store...')
+    logger.log('[LocaleSwitcher] 🔄 Atualizando locale na store...')
     const success = await store.setLocale(val)
-    console.log('[LocaleSwitcher] 🎯 Locale atualizado na store:', success ? 'Sucesso' : 'Falhou')
-    console.log('[LocaleSwitcher] 📍 Novo locale na store:', store.current)
-    console.log('[LocaleSwitcher] 💾 LocalStorage:', localStorage.getItem('userLocale'))
+    logger.log('[LocaleSwitcher] 🎯 Locale atualizado na store:', success ? 'Sucesso' : 'Falhou')
+    logger.log('[LocaleSwitcher] 📍 Novo locale na store:', store.current)
+    logger.log('[LocaleSwitcher] 💾 LocalStorage:', localStorage.getItem('userLocale'))
   } catch (error) {
-    console.error('[LocaleSwitcher] ❌ Error changing locale:', error)
+    logger.error('[LocaleSwitcher] ❌ Error changing locale:', error)
     // Tenta atualizar localmente mesmo se a requisição falhar
     try {
-      console.log('[LocaleSwitcher] 🔄 Tentando atualizar localmente após erro...')
+      logger.log('[LocaleSwitcher] 🔄 Tentando atualizar localmente após erro...')
       await store.setLocale(val)
     } catch (e) {
-      console.error('[LocaleSwitcher] ❌ Failed to set locale locally:', e)
+      logger.error('[LocaleSwitcher] ❌ Failed to set locale locally:', e)
       // Reverte para o valor anterior em caso de erro
       selectedLocale.value = store.current
     }

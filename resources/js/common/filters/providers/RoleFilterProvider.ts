@@ -7,6 +7,7 @@ import { useAuthStore } from '@stores/auth'
 import type { Role } from '@modules/roles/domain/model'
 import type { FilterProvider } from '../types/FilterProvider'
 import type { FilterOption } from '../types/FilterCategory'
+import { logger } from '@/utils/logger'
 
 /**
  * Provider centralizado para filtros de perfis de usuários (roles)
@@ -50,7 +51,7 @@ export class RoleFilterProvider implements FilterProvider {
       const effectiveNewId = newId > 0 ? newId : 1
       const effectiveOldId = (oldId ?? 0) > 0 ? oldId : 1
 
-      console.log('[RoleFilterProvider] businessId mudou:', {
+      logger.log('[RoleFilterProvider] businessId mudou:', {
         oldId: effectiveOldId,
         newId: effectiveNewId,
         hasRefetch: !!this.rolesQuery.refetch
@@ -59,11 +60,11 @@ export class RoleFilterProvider implements FilterProvider {
       if (this.rolesQuery.refetch && effectiveNewId !== effectiveOldId) {
         // Usa setTimeout para garantir que seja executado após o ciclo de renderização
         setTimeout(() => {
-          console.log('[RoleFilterProvider] Executando refetch após mudança de businessId...')
+          logger.log('[RoleFilterProvider] Executando refetch após mudança de businessId...')
           this.rolesQuery.refetch().then(() => {
-            console.log('[RoleFilterProvider] Refetch concluído com sucesso')
+            logger.log('[RoleFilterProvider] Refetch concluído com sucesso')
           }).catch((e) => {
-            console.error('[RoleFilterProvider] Erro no refetch:', e)
+            logger.error('[RoleFilterProvider] Erro no refetch:', e)
           })
         }, 100)
       }
@@ -77,7 +78,7 @@ export class RoleFilterProvider implements FilterProvider {
         const isLoading = this.rolesQuery.isLoading?.value
         const isError = this.rolesQuery.isError?.value
 
-        console.log('[RoleFilterProvider] Estado inicial do query:', {
+        logger.log('[RoleFilterProvider] Estado inicial do query:', {
           hasData,
           isLoading,
           isError,
@@ -91,11 +92,11 @@ export class RoleFilterProvider implements FilterProvider {
         })
 
         if (!hasData && !isLoading && !isError) {
-          console.log('[RoleFilterProvider] Forçando execução inicial do query...')
+          logger.log('[RoleFilterProvider] Forçando execução inicial do query...')
           this.rolesQuery.refetch().then(() => {
-            console.log('[RoleFilterProvider] Execução inicial concluída')
+            logger.log('[RoleFilterProvider] Execução inicial concluída')
           }).catch((e) => {
-            console.error('[RoleFilterProvider] Erro na execução inicial:', e)
+            logger.error('[RoleFilterProvider] Erro na execução inicial:', e)
           })
         }
       }
@@ -176,7 +177,7 @@ export class RoleFilterProvider implements FilterProvider {
       // Primeiro tenta usar dados do catálogo (mais rápido e reativo)
       const catalogOptions = this.catalogOptions.value
       if (catalogOptions.length > 0) {
-        console.log('[RoleFilterProvider] ✅ Usando dados do catálogo:', catalogOptions.length, 'perfis', catalogOptions.map(r => r.label))
+        logger.log('[RoleFilterProvider] ✅ Usando dados do catálogo:', catalogOptions.length, 'perfis', catalogOptions.map(r => r.label))
         return catalogOptions
       }
 
@@ -186,7 +187,7 @@ export class RoleFilterProvider implements FilterProvider {
       const isError = this.rolesQuery.isError?.value
       const error = this.rolesQuery.error?.value
 
-      console.log('[RoleFilterProvider] 📊 Estado do query:', {
+      logger.log('[RoleFilterProvider] 📊 Estado do query:', {
         hasData: !!queryData,
         isLoading,
         isError,
@@ -220,7 +221,7 @@ export class RoleFilterProvider implements FilterProvider {
       }
 
       if (Array.isArray(queryRows) && queryRows.length > 0) {
-        console.log('[RoleFilterProvider] ✅ Usando dados do query:', queryRows.length, 'perfis', queryRows.map((r: any) => r?.role_name || r?.label))
+        logger.log('[RoleFilterProvider] ✅ Usando dados do query:', queryRows.length, 'perfis', queryRows.map((r: any) => r?.role_name || r?.label))
 
         const auth = useAuthStore(pinia)
         const userRole = auth.user?.role || auth.membership?.role || null
@@ -241,23 +242,23 @@ export class RoleFilterProvider implements FilterProvider {
             description: role.description
           }))
           .sort((a, b) => a.label.localeCompare(b.label))
-        console.log('[RoleFilterProvider] ✅ Opções filtradas:', options.length, options.map(o => o.label))
+        logger.log('[RoleFilterProvider] ✅ Opções filtradas:', options.length, options.map(o => o.label))
         return options
       }
 
       // Se está carregando, retorna array vazio (será atualizado quando carregar)
       if (isLoading) {
-        console.log('[RoleFilterProvider] ⏳ Query ainda carregando...')
+        logger.log('[RoleFilterProvider] ⏳ Query ainda carregando...')
         return []
       }
 
       // Se há erro, loga e retorna vazio
       if (isError) {
-        console.error('[RoleFilterProvider] ❌ Erro no query:', error)
+        logger.error('[RoleFilterProvider] ❌ Erro no query:', error)
         return []
       }
 
-      console.log('[RoleFilterProvider] ⚠️ Nenhuma opção disponível - catálogo vazio e query sem dados')
+      logger.log('[RoleFilterProvider] ⚠️ Nenhuma opção disponível - catálogo vazio e query sem dados')
       return []
     })
   }

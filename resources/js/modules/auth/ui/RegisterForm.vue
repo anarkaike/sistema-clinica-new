@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { reactive, computed, ref }         from 'vue'
 import { useI18n }          from 'vue-i18n'
 import { registerBusiness, getSessionContext } from '../data/api'
@@ -161,7 +162,7 @@ async function submit() {
       serverMessage.value = (session as any).message || ''
     }
   } catch (error: any) {
-    console.error('Registration error:', error)
+    logger.error('Registration error:', error)
     // Tratar erro de validação
     if (error.response?.data?.errors) {
       serverErrors.value = error.response.data.errors

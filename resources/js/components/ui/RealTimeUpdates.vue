@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { usePage } from '@inertiajs/vue3'
 import Icon from '@components/ui/Icon.vue'
@@ -111,7 +112,7 @@ const connect = () => {
 
     setupEventHandlers()
   } catch (error) {
-    console.error('SSE connection error:', error)
+    logger.error('SSE connection error:', error)
     connectionStatus.value = 'error'
     handleReconnect()
   }
@@ -161,7 +162,7 @@ const setupEventHandlers = () => {
 
       handleSseEvent(data)
     } catch (error) {
-      console.error('Error parsing SSE message:', error)
+      logger.error('Error parsing SSE message:', error)
     }
   }
 
@@ -205,7 +206,7 @@ const handleSseEvent = (data: any) => {
       break
 
     default:
-      console.log('Unknown SSE event type:', data.type)
+      logger.log('Unknown SSE event type:', data.type)
   }
 }
 

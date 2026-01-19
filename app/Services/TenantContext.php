@@ -82,7 +82,7 @@ class TenantContext
                 \DB::reconnect();
                 // \Illuminate\Support\Facades\Log::info('TenantContext: Reconnected');
             } else {
-                 dump('TenantContext: Reconnect SKIPPED');
+                // Reconnect skipped in unit tests
             }
 
             $membership = $user->memberships()

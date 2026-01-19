@@ -1,6 +1,7 @@
 import type { User } from '../domain/model'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
+import { logger } from '@/utils/logger'
 
 export function normalize(val: any) {
   return String(val || '').toLowerCase()
@@ -71,7 +72,7 @@ export function scopeByBusiness(users: User[], businessId: number | null | undef
       return true
     })
   } catch (e) {
-    console.error('[scopeByBusiness] Error filtering users:', e)
+    logger.error('[scopeByBusiness] Error filtering users:', e)
     return users
   }
 }

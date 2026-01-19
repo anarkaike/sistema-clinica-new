@@ -83,8 +83,8 @@ const emit = defineEmits(['update:modelValue'])
 
 const localForm = computed({
   get: () => {
-    console.log('ServiceMainLine - localForm.is_active:', props.modelValue.is_active)
-    console.log('ServiceMainLine - Component to render:', props.modelValue.is_active ? 'CheckCircleOutlined' : 'PauseCircleOutlined')
+    logger.log('ServiceMainLine - localForm.is_active:', props.modelValue.is_active)
+    logger.log('ServiceMainLine - Component to render:', props.modelValue.is_active ? 'CheckCircleOutlined' : 'PauseCircleOutlined')
     return props.modelValue
   },
   set: (value) => emit('update:modelValue', value),

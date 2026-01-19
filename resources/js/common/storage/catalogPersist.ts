@@ -1,4 +1,5 @@
 import { createStore, get, set } from 'idb-keyval'
+import { logger } from '@/utils/logger'
 
 const idbNew = createStore('sistema-clinica', 'catalog')
 const idbLegacy = createStore('catalog-users', 'data')
@@ -7,7 +8,7 @@ const idbLegacy = createStore('catalog-users', 'data')
 const storageEvents = {
   idbFailed: (error: Error, entityKey: string) => {
     if (import.meta.env.DEV) {
-      console.warn('[Storage] IndexedDB failed, falling back to localStorage', { entityKey, error: error.message })
+      logger.warn('[Storage] IndexedDB failed, falling back to localStorage', { entityKey, error: error.message })
     }
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('storage:idb-failed', {
@@ -16,7 +17,7 @@ const storageEvents = {
     }
   },
   localStorageFailed: (error: Error, entityKey: string) => {
-    console.error('[Storage] All storage mechanisms failed', { entityKey, error: error.message })
+    logger.error('[Storage] All storage mechanisms failed', { entityKey, error: error.message })
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('storage:all-failed', {
         detail: { entityKey, error: error.message }

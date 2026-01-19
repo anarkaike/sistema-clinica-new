@@ -82,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { logger } from '@/utils/logger'
 import ListCard from '@components/lists/ListCard.vue'
 import ListEntityItem from '@components/lists/ListEntityItem.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
@@ -167,7 +168,7 @@ const copySecret = async (secret: string) => {
     await navigator.clipboard.writeText(secret)
     successT('api_keys.secretCopied', 'api_keys.secretCopiedDescription')
   } catch (error) {
-    console.error('Erro ao copiar chave:', error)
+    logger.error('Erro ao copiar chave:', error)
   }
 }
 

@@ -263,6 +263,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { computed, ref, reactive, watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePage } from '@inertiajs/vue3'
@@ -447,7 +448,7 @@ async function refreshContext() {
       lastSyncedAt.value = new Date().toISOString()
     }
   } catch (error) {
-    console.error('[Profile] Failed to fetch context', error)
+    logger.error('[Profile] Failed to fetch context', error)
   } finally {
     loadingContext.value = false
   }
@@ -460,7 +461,7 @@ function goToPasswordPage() {
 }
 
 function revokeSessions() {
-  console.info('[Profile] revokeSessions requested')
+  logger.info('[Profile] revokeSessions requested')
 }
 
 function copyToken(token) {

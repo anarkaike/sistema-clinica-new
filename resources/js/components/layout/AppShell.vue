@@ -56,6 +56,7 @@
 </template>
 
 <script setup>
+import { logger } from '@/utils/logger'
 import { ref, computed, watch, onMounted, onUnmounted, useSlots } from 'vue'
 import Sidebar from './Sidebar.vue'
 import HeaderBar from './HeaderBar.vue'
@@ -207,7 +208,7 @@ onMounted(() => {
         sessionStorage.setItem('changelog_check_timestamp', now.toString())
       })
     } else {
-      console.log('[Changelog] Verificação recente detectada, pulando verificação automática')
+      logger.log('[Changelog] Verificação recente detectada, pulando verificação automática')
     }
   }
 })
@@ -267,7 +268,7 @@ async function onLogout() {
       await authStore.logout()
       return
     } catch (error) {
-      console.error('[AppShell] logout via store failed, falling back to Inertia logout', error)
+      logger.error('[AppShell] logout via store failed, falling back to Inertia logout', error)
     }
   }
   router.post('/logout')

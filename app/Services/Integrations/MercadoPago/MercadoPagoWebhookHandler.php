@@ -2,10 +2,13 @@
 
 namespace App\Services\Integrations\MercadoPago;
 
+use App\Models\MercadoPagoTransaction;
+use App\Models\MercadoPagoSubscription;
 use App\Services\Integrations\MercadoPago\DTOs\WebhookPayloadData;
 use App\Services\Integrations\MercadoPago\Exceptions\MercadoPagoException;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\DB;
 
 class MercadoPagoWebhookHandler
 {
@@ -35,17 +38,58 @@ class MercadoPagoWebhookHandler
             'action' => $payload->action,
         ]);
 
-        // TODO: Fetch payment details and update transaction status
-        // $service = MercadoPagoService::global();
-        // $payment = $service->getPayment($paymentId);
-        // Update transaction in database based on payment status
+        try {
+            // Buscar ou criar transação
+            $transaction = MercadoPagoTransaction::firstOrNew(
+                ['payment_id' => $paymentId]
+            );
 
-        return [
-            'processed' => true,
-            'type' => 'payment',
-            'resource_id' => $paymentId,
-            'action' => $payload->action,
-        ];
+            // Extrair dados do webhook
+            $data = $payload->raw['data'] ?? [];
+            
+            // Atualizar dados da transação
+            $transaction->fill([
+                'business_id' => $this->extractBusinessId($payload),
+                'status' => $data['status'] ?? 'pending',
+                'status_detail' => $data['status_detail'] ?? null,
+                'amount' => $data['transaction_amount'] ?? 0,
+                'net_amount' => $data['transaction_amount_refunded'] ?? null,
+                'fee_amount' => $data['fee_details'][0]['amount'] ?? null,
+                'currency' => $data['currency_id'] ?? 'BRL',
+                'payment_method_id' => $data['payment_method_id'] ?? null,
+                'payment_type' => $data['payment_type_id'] ?? null,
+                'installments' => $data['installments'] ?? 1,
+                'payer_email' => $data['payer']['email'] ?? null,
+                'payer_name' => $data['payer']['first_name'] ?? null,
+                'payer_document' => $data['payer']['identification']['number'] ?? null,
+                'external_reference' => $data['external_reference'] ?? null,
+                'description' => $data['description'] ?? null,
+                'webhook_data' => $payload->raw,
+            ]);
+
+            $transaction->save();
+            $transaction->markAsProcessed();
+
+            Log::info('[MercadoPagoWebhookHandler] Payment processed successfully', [
+                'transaction_id' => $transaction->transaction_id,
+                'status' => $transaction->status,
+            ]);
+
+            return [
+                'processed' => true,
+                'type' => 'payment',
+                'resource_id' => $paymentId,
+                'action' => $payload->action,
+                'transaction_id' => $transaction->transaction_id,
+            ];
+        } catch (\Exception $e) {
+            Log::error('[MercadoPagoWebhookHandler] Error processing payment', [
+                'payment_id' => $paymentId,
+                'error' => $e->getMessage(),
+            ]);
+
+            throw $e;
+        }
     }
 
     protected function handleSubscription(WebhookPayloadData $payload): array
@@ -57,14 +101,55 @@ class MercadoPagoWebhookHandler
             'action' => $payload->action,
         ]);
 
-        // TODO: Update subscription status in database
+        try {
+            // Buscar ou criar assinatura
+            $subscription = MercadoPagoSubscription::firstOrNew(
+                ['preapproval_id' => $subscriptionId]
+            );
 
-        return [
-            'processed' => true,
-            'type' => 'subscription',
-            'resource_id' => $subscriptionId,
-            'action' => $payload->action,
-        ];
+            // Extrair dados do webhook
+            $data = $payload->raw['data'] ?? [];
+            
+            // Atualizar dados da assinatura
+            $subscription->fill([
+                'business_id' => $this->extractBusinessId($payload),
+                'status' => $data['status'] ?? 'pending',
+                'reason' => $data['reason'] ?? null,
+                'plan_id' => $data['preapproval_plan_id'] ?? null,
+                'amount' => $data['auto_recurring']['transaction_amount'] ?? 0,
+                'currency' => $data['auto_recurring']['currency_id'] ?? 'BRL',
+                'frequency' => $data['auto_recurring']['frequency'] ?? null,
+                'frequency_type' => $data['auto_recurring']['frequency_type'] ?? null,
+                'start_date' => $data['start_date'] ?? null,
+                'end_date' => $data['end_date'] ?? null,
+                'next_payment_date' => $data['next_payment_date'] ?? null,
+                'payer_email' => $data['payer_email'] ?? null,
+                'external_reference' => $data['external_reference'] ?? null,
+                'webhook_data' => $payload->raw,
+            ]);
+
+            $subscription->save();
+
+            Log::info('[MercadoPagoWebhookHandler] Subscription processed successfully', [
+                'subscription_id' => $subscription->subscription_id,
+                'status' => $subscription->status,
+            ]);
+
+            return [
+                'processed' => true,
+                'type' => 'subscription',
+                'resource_id' => $subscriptionId,
+                'action' => $payload->action,
+                'subscription_id' => $subscription->subscription_id,
+            ];
+        } catch (\Exception $e) {
+            Log::error('[MercadoPagoWebhookHandler] Error processing subscription', [
+                'subscription_id' => $subscriptionId,
+                'error' => $e->getMessage(),
+            ]);
+
+            throw $e;
+        }
     }
 
     protected function handleInvoice(WebhookPayloadData $payload): array
@@ -76,14 +161,59 @@ class MercadoPagoWebhookHandler
             'action' => $payload->action,
         ]);
 
-        // TODO: Update invoice status in database
+        try {
+            // Invoices são geralmente relacionados a subscriptions
+            // Buscar a subscription relacionada e atualizar próximo pagamento
+            $data = $payload->raw['data'] ?? [];
+            $preapprovalId = $data['preapproval_id'] ?? null;
 
-        return [
-            'processed' => true,
-            'type' => 'invoice',
-            'resource_id' => $invoiceId,
-            'action' => $payload->action,
-        ];
+            if ($preapprovalId) {
+                $subscription = MercadoPagoSubscription::where('preapproval_id', $preapprovalId)->first();
+                
+                if ($subscription) {
+                    // Atualizar próxima data de pagamento se disponível
+                    if (isset($data['next_payment_date'])) {
+                        $subscription->next_payment_date = $data['next_payment_date'];
+                        $subscription->save();
+                    }
+
+                    Log::info('[MercadoPagoWebhookHandler] Invoice processed, subscription updated', [
+                        'subscription_id' => $subscription->subscription_id,
+                        'invoice_id' => $invoiceId,
+                    ]);
+                }
+            }
+
+            return [
+                'processed' => true,
+                'type' => 'invoice',
+                'resource_id' => $invoiceId,
+                'action' => $payload->action,
+            ];
+        } catch (\Exception $e) {
+            Log::error('[MercadoPagoWebhookHandler] Error processing invoice', [
+                'invoice_id' => $invoiceId,
+                'error' => $e->getMessage(),
+            ]);
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Extrai business_id do payload (pode vir do external_reference)
+     */
+    protected function extractBusinessId(WebhookPayloadData $payload): ?int
+    {
+        $data = $payload->raw['data'] ?? [];
+        $externalRef = $data['external_reference'] ?? null;
+        
+        // Formato esperado: "business_{id}_..."
+        if ($externalRef && preg_match('/business_(\d+)/', $externalRef, $matches)) {
+            return (int) $matches[1];
+        }
+
+        return null;
     }
 
     protected function handleMerchantOrder(WebhookPayloadData $payload): array

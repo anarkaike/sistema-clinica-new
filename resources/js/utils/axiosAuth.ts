@@ -2,6 +2,7 @@ import type { AxiosInstance, AxiosError, InternalAxiosRequestConfig } from 'axio
 import { pinia } from '../stores'
 import { useAuthStore } from '@stores/auth'
 import { storeToRefs } from 'pinia'
+import { logger } from '@/utils/logger'
 // lazy import to avoid pulling axios/http in test environments unnecessarily
 
 type NavigateFn = (url: string) => void;
@@ -53,12 +54,12 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
                 auth.setSession({ token: data.token })
               }
             } catch (err) {
-              console.warn('Erro ao parsear auth do localStorage:', err)
+              logger.warn('Erro ao parsear auth do localStorage:', err)
             }
           }
         }
       } catch (err) {
-        console.warn('Erro ao carregar auth do storage:', err)
+        logger.warn('Erro ao carregar auth do storage:', err)
       }
     }
 
@@ -72,7 +73,7 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
         const isSelectTenant = url.includes('/select-tenant')
 
         if (!isAuthEndpoint && !isSelectTenant && navigate) {
-          console.warn('[Tenant] No valid membership, redirecting to tenant selection')
+          logger.warn('[Tenant] No valid membership, redirecting to tenant selection')
           navigate('/select-tenant')
           return Promise.reject(new Error('No valid tenant membership'))
         }
@@ -83,7 +84,7 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
       if (requestedBusinessId && auth.membership) {
         const membershipBusinessId = String(auth.membership.business_id)
         if (requestedBusinessId !== membershipBusinessId) {
-          console.warn('[Tenant] Mismatch between request tenant and membership', {
+          logger.warn('[Tenant] Mismatch between request tenant and membership', {
             requested: requestedBusinessId,
             membership: membershipBusinessId
           })
@@ -94,7 +95,7 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
     const token = auth.token
     // Remover console.log em produção - apenas debug
     if (process.env.NODE_ENV === 'development') {
-      console.log('axiosAuth:token', token ? 'present' : 'null', 'isAuthenticated:', auth.isAuthenticated)
+      logger.log('axiosAuth:token', token ? 'present' : 'null', 'isAuthenticated:', auth.isAuthenticated)
     }
 
     if (token) {
@@ -105,7 +106,7 @@ export function configureAxiosAuth(client: AxiosInstance, navigate?: NavigateFn)
       // Se não tem token mas está tentando acessar endpoint protegido, pode ser problema de auth
       const url = (config.url || '').toString()
       if (!url.includes('/login') && !url.includes('/register') && !url.includes('/auth/')) {
-        console.warn('axiosAuth: Tentando acessar endpoint protegido sem token:', url)
+        logger.warn('axiosAuth: Tentando acessar endpoint protegido sem token:', url)
       }
     }
     if (businessId.value > 0) {

@@ -116,7 +116,7 @@ const submit = async () => {
     emit('success')
     emit('close')
   } catch (error) {
-    console.error('Error saving doc:', error)
+    logger.error('Error saving doc:', error)
   }
 }
 

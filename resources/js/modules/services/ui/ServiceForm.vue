@@ -100,7 +100,7 @@ watch(editingEntity, (service) => {
 }, { immediate: true })
 
 watch(() => form.value.name, (newName) => {
-  console.log('form.name updated:', newName)
+  logger.log('form.name updated:', newName)
 })
 
 const submit = () => {
