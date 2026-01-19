@@ -98,10 +98,15 @@ export class ServicePackagesPage {
     }
 
     async save(): Promise<void> {
-        await this.saveButton.click();
-        await this.page.waitForResponse(response => 
+        const responsePromise = this.page.waitForResponse(response => 
             response.url().includes('/api/service-packages') && 
             (response.status() === 200 || response.status() === 201)
         );
+        await this.saveButton.click();
+        await responsePromise;
+    }
+
+    async waitForModal(): Promise<void> {
+        await expect(this.saveButton).toBeVisible();
     }
 }

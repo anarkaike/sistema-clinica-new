@@ -7,7 +7,7 @@
         :label="t('entities.user.avatar.label')"
         type="image"
         v-model="localForm.avatar_url"
-        imageVariant="circle"
+        imageVariant="square"
         class="col-span-full flex justify-center"
       />
       <div class="flex-1 space-y-3">
@@ -35,7 +35,7 @@
             v-model:value="localForm.phone"
             type="phone"
             :phoneMask="'br_full'"
-            :placeholder="t('Enter phone')"
+            :placeholder="t('entities.user.phone.placeholder')"
             theme="light"
             :error="getFieldError('phone').value"
           />

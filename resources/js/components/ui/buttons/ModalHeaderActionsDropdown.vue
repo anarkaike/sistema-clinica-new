@@ -12,7 +12,7 @@
             <SendDropdownButton appearance="ghost" label="Enviar" class="w-full" />
           </div>
         </template>
-        <GlobalButton onlyicon icon="menu" />
+        <GlobalButton onlyicon icon="Menu" />
         <a-button type="text" class="!p-0 !h-auto !-mt-2 !mb-2">
           <MenuFoldOutlined class="text-lg" />
         </a-button>
