@@ -131,10 +131,10 @@ export class ChangelogModalPage {
    */
   async findVersionCards(): Promise<{ cards: Locator; count: number }> {
     const candidateLocators: Locator[] = [
-      // Priorizar o card-header que contém os botões
-      this.page.locator('[data-testid="card-header"]'),
-      this.page.locator('.changelog-modal [data-testid="card"]'),
-      this.page.locator('.changelog-modal .ant-card-head'),
+      // Priorizar o card-header que contém os botões, mas APENAS dentro do modal
+      this.modal.locator('[data-testid="card-header"]'),
+      this.modal.locator('[data-testid="card"]'),
+      this.modal.locator('.ant-card-head'),
     ];
 
     for (const locator of candidateLocators) {
@@ -145,7 +145,7 @@ export class ChangelogModalPage {
     }
 
     // Fallback
-    const fallback = this.page.locator('.changelog-modal');
+    const fallback = this.modal;
     const fallbackCards = fallback.locator('section');
     const fallbackCount = await fallbackCards.count().catch(() => 0);
     return { cards: fallbackCards, count: fallbackCount };
