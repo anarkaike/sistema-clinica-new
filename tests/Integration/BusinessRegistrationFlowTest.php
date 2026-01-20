@@ -215,6 +215,10 @@ class BusinessRegistrationFlowTest extends TestCase
 
     public function test_registration_flow_with_existing_role_and_market_vertical(): void
     {
+        // Limpar tabelas para evitar conflitos de unique constraint
+        DB::statement('TRUNCATE TABLE roles, market_verticals RESTART IDENTITY CASCADE');
+
+        // Criar role e market vertical existentes
         $existingRole = Role::factory()->create(['slug' => 'admin']);
         $mv = \App\Models\MarketVertical::factory()->create(['key' => 'healthcare']);
 

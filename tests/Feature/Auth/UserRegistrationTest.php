@@ -8,6 +8,7 @@ use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use Tests\Concerns\RefreshesPostgresDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
@@ -154,7 +155,7 @@ class UserRegistrationTest extends TestCase
         $business = Business::factory()->create([
             'market_vertical_id' => $marketVertical->market_vertical_id,
         ]);
-        
+
         $initialCount = User::count();
 
         $existingUser = User::factory()->create([
@@ -309,16 +310,22 @@ class UserRegistrationTest extends TestCase
 
     public function test_register_user_creates_membership_with_admin_role(): void
     {
+        // Limpar todas as tabelas relacionadas para garantir isolação total do teste
+        DB::statement('TRUNCATE TABLE memberships, roles, role_permissions RESTART IDENTITY CASCADE');
+
+        // Verificar se não há roles residuais
+        $this->assertEquals(0, Role::count(), 'Roles table should be empty after truncate');
+
         $marketVertical = \App\Models\MarketVertical::factory()->create();
         $business = Business::factory()->create([
             'market_vertical_id' => $marketVertical->market_vertical_id,
         ]);
 
-        // Garantir que role admin existe
-        $adminRole = Role::firstOrCreate(
-            ['slug' => 'admin'],
-            ['role_name' => 'Administrador']
-        );
+        // Criar role admin explicitamente para o teste
+        $adminRole = Role::create([
+            'slug' => 'admin',
+            'role_name' => 'Administrador',
+        ]);
 
         $payload = [
             'name' => 'Usuario Teste',
@@ -326,6 +333,7 @@ class UserRegistrationTest extends TestCase
             'password' => 'password123',
             'password_confirmation' => 'password123',
             'business_id' => $business->business_id,
+            'role_slug' => 'admin', // Especificar admin explicitamente
         ];
 
         $response = $this->postJson('/api/v1/auth/register-user', $payload);

@@ -21,7 +21,7 @@ export function useValidationNotification() {
     ) => {
         if (errors.length === 0) return
 
-        const { title = '❌ Erro de Validação', duration = 0, persistent = true } = options || {}
+        const { title = 'Erro de Validação', duration = 0, persistent = true } = options || {}
 
         // Formatar mensagens de erro com campo e motivo
         const errorMessages = errors

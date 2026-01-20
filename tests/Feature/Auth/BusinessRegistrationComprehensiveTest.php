@@ -9,6 +9,7 @@ use App\Models\Role;
 use App\Models\User;
 use Tests\Concerns\RefreshesPostgresDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class BusinessRegistrationComprehensiveTest extends TestCase
@@ -333,8 +334,8 @@ class BusinessRegistrationComprehensiveTest extends TestCase
     {
         $marketVertical = \App\Models\MarketVertical::factory()->create();
 
-        // Garantir que role admin não existe
-        Role::where('slug', 'admin')->delete();
+        // Garantir que role admin não existe - truncar para evitar FK constraints
+        DB::statement('TRUNCATE TABLE roles RESTART IDENTITY CASCADE');
 
         $payload = [
             'business' => [

@@ -81,7 +81,7 @@
     class="inline-block"
     v-bind="attrs"
   />
-  <input v-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="[inputClass, 'w-full']" @keypress="handleKeypress" @paste="handlePaste" v-bind="attrs" />
+  <input v-else-if="type === 'password'" type="password" :value="model" @input="e => { model = e.target.value; emit('update:value', e.target.value); emit('change', e.target.value) }" :placeholder="compProps.placeholder" :disabled="compProps.disabled" :class="[inputClass, 'w-full']" @keypress="handleKeypress" @paste="handlePaste" v-bind="attrs" />
   <component v-else-if="!isSelectWithIcon && type !== 'phone'" :is="compName" v-model:value="model" v-bind="compProps" :class="inputClass" @keypress="handleKeypress" @paste="handlePaste">
     <template v-if="type==='textarea' && rows">
       <slot />

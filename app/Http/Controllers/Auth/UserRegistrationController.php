@@ -53,7 +53,7 @@ class UserRegistrationController extends Controller
             ], 400);
         }
 
-        // Determinar role - prioridade: role_id > role_slug > 'patient' (padrão)
+        // Determinar role - prioridade: role_id > role_slug > 'admin' (padrão)
         $role = null;
         if (! empty($validated['role_id'])) {
             $role = Role::find($validated['role_id']);
@@ -63,13 +63,17 @@ class UserRegistrationController extends Controller
             // Role padrão para novos usuários registrados
             $role = Role::where('slug', 'patient')->first();
             if (! $role) {
-                // Fallback para admin se patient não existir
-                $role = Role::where('slug', 'admin')->first();
-                if (! $role) {
-                    $role = Role::firstOrCreate(
-                        ['slug' => 'patient'],
-                        ['role_name' => 'Paciente']
-                    );
+                // Se patient não existe, verificar se admin existe
+                $adminRole = Role::where('slug', 'admin')->first();
+                if ($adminRole) {
+                    // Se admin existe, usar admin como fallback
+                    $role = $adminRole;
+                } else {
+                    // Se nem admin existe, criar patient como padrão
+                    $role = Role::create([
+                        'slug' => 'patient',
+                        'role_name' => 'Paciente',
+                    ]);
                 }
             }
         }

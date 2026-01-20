@@ -7,6 +7,7 @@ use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
 use App\Observers\UserObserver;
+use Illuminate\Support\Facades\DB;
 use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
@@ -57,8 +58,8 @@ class UserObserverRegistrationTest extends TestCase
             'market_vertical_id' => $marketVertical->market_vertical_id,
         ]);
 
-        // Garantir que role admin não existe
-        Role::where('slug', 'admin')->forceDelete();
+        // Garantir que role admin não existe - truncar para evitar FK constraints
+        DB::statement('TRUNCATE TABLE role_permissions, memberships, roles RESTART IDENTITY CASCADE');
 
         $user = User::create([
             'name' => 'Test User',

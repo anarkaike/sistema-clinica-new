@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Models\Membership;
 use App\Models\User;
 use App\Services\TenantContext;
+use Illuminate\Support\Facades\Log;
 
 class UserObserver
 {
@@ -29,16 +30,15 @@ class UserObserver
                     ->where('business_id', $businessId)
                     ->exists();
                 if (! $exists) {
-                    // Obter role admin padrão
-                    $adminRole = \App\Models\Role::withTrashed()->where('slug', 'admin')->first();
-                    
+                    // Apenas criar membership se não existir nenhuma
+                    // O controller já deve ter criado com role apropriada
+                    $adminRole = \App\Models\Role::where('slug', 'admin')->first();
+
                     if (!$adminRole) {
                         $adminRole = \App\Models\Role::create([
                             'slug' => 'admin',
                             'role_name' => 'Administrador',
                         ]);
-                    } elseif ($adminRole->trashed()) {
-                         $adminRole->restore();
                     }
 
                     Membership::query()->create([
