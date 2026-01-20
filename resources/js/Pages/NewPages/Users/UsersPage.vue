@@ -1,40 +1,14 @@
 <template>
   <EntityIndexPage
-    data-cy="users-page"
-    ref="entityIndexPageRef"
-    :title="t('users.title')"
-    :subtitle="t('users.subtitle')"
-    :title-page="t('users.titlePage')"
-    :subtitle-page="t('users.subtitlePage')"
-    :pages="pages"
-    :lastSyncLabel="lastSyncLabel"
-    :lastSyncText="t('common.lastSync')"
-    :syncing="syncing"
-    :onSyncNow="onSyncNow"
-    :searchPlaceholder="t('users.searchPlaceholder')"
-    v-model:search="search"
-    v-model:page="page"
-    v-model:pageSize="pageSize"
-    v-model:filters="filters"
-    v-model:editingEntity="editingEntity"
-    :formComponent="UserForm"
-    :formModalTitle="t('users.newUser')"
-    :formModalSubtitle="t('components.modals.quickRegister')"
-    :formModalEditTitle="t('users.editUser')"
-    :formModalEditSubtitle="t('users.editingUser')"
-    :createButtonLabel="t('users.newUser')"
+    data-cy="users-page" ref="entityIndexPageRef"
+    :title="t('users.title')" :subtitle="t('users.subtitle')" :title-page="t('users.titlePage')" :subtitle-page="t('users.subtitlePage')" :pages="pages"
+    :lastSyncLabel="lastSyncLabel" :lastSyncText="t('common.lastSync')" :syncing="syncing" :onSyncNow="onSyncNow" :searchPlaceholder="t('users.searchPlaceholder')"
+    v-model:search="search" v-model:page="page" v-model:pageSize="pageSize" v-model:filters="filters" v-model:editingEntity="editingEntity"
+    :formComponent="UserForm" :formModalTitle="t('users.newUser')" :formModalSubtitle="t('components.modals.quickRegister')" :formModalEditTitle="t('users.editUser')"
+    :formModalEditSubtitle="t('users.editingUser')" :createButtonLabel="t('users.newUser')"
   >
-
-
     <template #header-actions>
-      <FiltersButton
-        data-cy="filters-button"
-        :categories="userFilterCategories"
-        v-model:modelValue="filters"
-        :persistInUrl="true"
-        paramPrefix="uf"
-        :counts="filterCounts"
-      />
+      <FiltersButton data-cy="filters-button" :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
     <template #pre-body-content>
       <StatCard class="col-span-12 md:col-span-3" title="Usuários Ativos" delta-sufix=" usuários inativos" :value="usersStats.ativos" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
@@ -44,16 +18,7 @@
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg" data-cy="users-list-wrapper">
-        <ListUsers
-          :businessId="businessId"
-          :search="search"
-          :searchLive="searchLive"
-          :page="page"
-          :per_page="per_page"
-          :filters="filters"
-          @edit-click="handleEditUser"
-          @delete-click="handleDeleteUser"
-        />
+        <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @edit-click="handleEditUser" @delete-click="handleDeleteUser" />
       </div>
     </template>
   </EntityIndexPage>
