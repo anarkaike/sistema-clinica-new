@@ -135,7 +135,7 @@ const submit = () => {
             formErrors.fromZodError(error)
             const allErrors = formErrors.getAllErrors()
             validationNotification.showValidationErrors(allErrors, {
-              title: '❌ Erro de Validação (Frontend)',
+              title: 'Erro de Validação',
               persistent: true
             })
             return
@@ -146,7 +146,7 @@ const submit = () => {
           const allErrors = formErrors.getAllErrors()
           if (allErrors.length > 0) {
             validationNotification.showValidationErrors(allErrors, {
-              title: '❌ Erro ao Atualizar Usuário (Backend)',
+              title: 'Não foi possível atualizar o usuário',
               persistent: true
             })
           }
@@ -165,7 +165,7 @@ const submit = () => {
           formErrors.fromZodError(error)
           const allErrors = formErrors.getAllErrors()
           validationNotification.showValidationErrors(allErrors, {
-            title: '❌ Erro de Validação (Frontend)',
+            title: 'Erro de Validação',
             persistent: true
           })
           return
@@ -176,7 +176,7 @@ const submit = () => {
         const allErrors = formErrors.getAllErrors()
         if (allErrors.length > 0) {
           validationNotification.showValidationErrors(allErrors, {
-            title: '❌ Erro ao Criar Usuário (Backend)',
+            title: 'Não foi possível criar o usuário',
             persistent: true
           })
         }

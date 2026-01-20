@@ -7,6 +7,7 @@ use App\Models\BusinessUnit;
 use App\Models\Membership;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Tests\Concerns\RefreshesPostgresDatabase;
 use Tests\TestCase;
 
@@ -123,11 +124,14 @@ class UserRegistrationEdgeCasesTest extends TestCase
             'market_vertical_id' => $marketVertical->market_vertical_id,
         ]);
 
-        // Criar apenas role admin (não patient)
-        $adminRole = Role::firstOrCreate(
-            ['slug' => 'admin'],
-            ['role_name' => 'Administrador']
-        );
+        // Limpar completamente a tabela roles para evitar conflitos
+        DB::statement('TRUNCATE TABLE roles RESTART IDENTITY CASCADE');
+
+        // Criar role admin para o controller usar como fallback
+        $adminRole = Role::create([
+            'slug' => 'admin',
+            'role_name' => 'Administrador',
+        ]);
 
         $payload = [
             'name' => 'Usuario Fallback',
@@ -147,6 +151,9 @@ class UserRegistrationEdgeCasesTest extends TestCase
             ->first();
 
         $this->assertNotNull($membership);
+
+        // Refresh admin role from DB to ensure we match what the observer found/used
+        $adminRole = Role::where('slug', 'admin')->first();
         $this->assertEquals($adminRole->role_id, $membership->role_id);
     }
 

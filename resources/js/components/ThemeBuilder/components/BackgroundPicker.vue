@@ -8,7 +8,7 @@
                 <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">
                   Camadas
                 </span>
-                
+
                 <a-popover trigger="click" placement="bottomLeft">
                     <template #content>
                         <div class="flex flex-col w-32 py-1">
@@ -34,14 +34,14 @@
 
             <div class="flex-1 overflow-y-auto flex flex-col gap-1 pr-1">
                 <!-- Result Item -->
-                <div 
+                <div
                     @click="activeLayerId = 'result'"
-                    :class="['group flex items-center gap-2 px-2 py-2 text-xs rounded border transition-all cursor-pointer relative', 
-                        activeLayerId === 'result' 
-                            ? 'bg-primary-50 border-primary-200 text-primary-700 shadow-sm' 
+                    :class="['group flex items-center gap-2 px-2 py-2 text-xs rounded border transition-all cursor-pointer relative',
+                        activeLayerId === 'result'
+                            ? 'bg-primary-50 border-primary-200 text-primary-700 shadow-sm'
                             : 'bg-white border-gray-100 text-gray-600 hover:border-gray-300 hover:bg-gray-50']"
                 >
-                    <div class="w-8 h-8 rounded border border-gray-200 shadow-sm shrink-0 bg-cover bg-center overflow-hidden relative bg-checkerboard" 
+                    <div class="w-8 h-8 rounded border border-gray-200 shadow-sm shrink-0 bg-cover bg-center overflow-hidden relative bg-checkerboard"
                          :style="previewStyle">
                     </div>
                     <div class="flex-1 min-w-0 flex flex-col">
@@ -53,7 +53,7 @@
                         </span>
                     </div>
                 </div>
-                
+
                 <div class="h-px bg-gray-100 my-1 mx-2"></div>
 
                 <div v-if="layers.length === 0" class="flex flex-col items-center justify-center h-32 text-gray-400 text-xs px-4 text-center border-2 border-dashed border-gray-100 rounded-lg mx-2">
@@ -68,9 +68,9 @@
                     @dragenter.prevent
                     @drop="onDrop($event, index)"
                     @click="activeLayerId = layer.id"
-                    :class="['group flex items-center gap-2 px-2 py-2 text-xs rounded border transition-all cursor-pointer relative', 
-                        activeLayerId === layer.id 
-                            ? 'bg-primary-50 border-primary-200 text-primary-700 shadow-sm' 
+                    :class="['group flex items-center gap-2 px-2 py-2 text-xs rounded border transition-all cursor-pointer relative',
+                        activeLayerId === layer.id
+                            ? 'bg-primary-50 border-primary-200 text-primary-700 shadow-sm'
                             : 'bg-white border-gray-100 text-gray-600 hover:border-gray-300 hover:bg-gray-50',
                         !layer.visible ? 'opacity-50' : '']"
                 >
@@ -80,7 +80,7 @@
                     </div>
 
                     <!-- Layer Icon/Preview -->
-                    <div class="w-8 h-8 rounded border border-gray-200 shadow-sm shrink-0 bg-cover bg-center overflow-hidden relative bg-checkerboard" 
+                    <div class="w-8 h-8 rounded border border-gray-200 shadow-sm shrink-0 bg-cover bg-center overflow-hidden relative bg-checkerboard"
                          :style="getLayerPreviewStyle(layer)">
                          <div v-if="layer.type === 'image' && !layer.data.url" class="absolute inset-0 flex items-center justify-center bg-gray-50">
                              <Icon name="Image" class="w-3 h-3 text-gray-300" />
@@ -95,11 +95,11 @@
                                 <Icon name="EyeOff" class="w-3 h-3" />
                             </span>
                         </span>
-                        
+
                         <!-- Details (Hidden on Hover) -->
                         <span class="text-[10px] opacity-75 truncate flex items-center gap-1 leading-4 transition-opacity duration-200 group-hover:opacity-0">
-                            {{ layer.opacity }}% 
-                            <span class="w-0.5 h-0.5 rounded-full bg-current"></span> 
+                            {{ layer.opacity }}%
+                            <span class="w-0.5 h-0.5 rounded-full bg-current"></span>
                             {{ getBlendModeLabel(layer.blendMode) }}
                         </span>
 
@@ -113,8 +113,8 @@
                                         {{$t('ThemeBuilder.Components.BackgroundPicker.text.cria_uma_copia_exata')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.camada_e_a_insere')}}
                                     </div>
                                 </template>
-                                <button 
-                                    @click.stop="duplicateLayer(index)" 
+                                <button
+                                    @click.stop="duplicateLayer(index)"
                                     class="text-gray-400 hover:text-primary-600 transition-colors"
                                 >
                                     <Icon name="Copy" class="w-3 h-3" />
@@ -129,8 +129,8 @@
                                         {{$t('ThemeBuilder.Components.BackgroundPicker.text.copia_as_configuracoes_desta')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.para_a_area_de')}}
                                     </div>
                                 </template>
-                                <button 
-                                    @click.stop="copyLayer(layer)" 
+                                <button
+                                    @click.stop="copyLayer(layer)"
                                     class="text-gray-400 hover:text-primary-600 transition-colors"
                                 >
                                     <Icon name="ClipboardCopy" class="w-3 h-3" />
@@ -145,14 +145,14 @@
                                         {{$t('ThemeBuilder.Components.BackgroundPicker.text.aplica_o_estilo_copiado')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.camada_substituindo_configuracoes')}}
                                     </div>
                                 </template>
-                                <button 
-                                    @click.stop="pasteLayerStyle(layer)" 
+                                <button
+                                    @click.stop="pasteLayerStyle(layer)"
                                     class="text-gray-400 hover:text-primary-600 transition-colors"
                                 >
                                     <Icon name="Clipboard" class="w-3 h-3" />
                                 </button>
                              </a-tooltip>
-                             
+
                              <div class="w-px h-3 bg-gray-200"></div>
 
                              <!-- Move Up -->
@@ -163,8 +163,8 @@
                                         {{$t('ThemeBuilder.Components.BackgroundPicker.text.move_esta_camada_para')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.superior_alterando_a_renderizacao')}}
                                     </div>
                                 </template>
-                                <button 
-                                    @click.stop="moveLayer(index, -1)" 
+                                <button
+                                    @click.stop="moveLayer(index, -1)"
                                     :disabled="index === 0"
                                     class="text-gray-400 hover:text-primary-600 disabled:opacity-30 disabled:hover:text-gray-400 transition-colors"
                                 >
@@ -180,8 +180,8 @@
                                         {{$t('ThemeBuilder.Components.BackgroundPicker.text.move_esta_camada_para')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.inferior_alterando_a_renderizacao')}}
                                     </div>
                                 </template>
-                                <button 
-                                    @click.stop="moveLayer(index, 1)" 
+                                <button
+                                    @click.stop="moveLayer(index, 1)"
                                     :disabled="index === layers.length - 1"
                                     class="text-gray-400 hover:text-primary-600 disabled:opacity-30 disabled:hover:text-gray-400 transition-colors"
                                 >
@@ -197,8 +197,8 @@
                                         {{$t('ThemeBuilder.Components.BackgroundPicker.text.alterna_a_exibicao_desta')}}<br>{{$t('ThemeBuilder.Components.BackgroundPicker.text.no_resultado_final')}}
                                     </div>
                                 </template>
-                                <button 
-                                    @click.stop="toggleVisibility(layer)" 
+                                <button
+                                    @click.stop="toggleVisibility(layer)"
                                     class="text-gray-400 hover:text-primary-600 transition-colors"
                                 >
                                     <Icon :name="layer.visible ? 'Eye' : 'EyeOff'" class="w-3 h-3" />
@@ -235,7 +235,7 @@
 
         <!-- Layer Settings (Right Panel) -->
         <div class="picker-container flex-1 min-w-0 h-full flex flex-col pl-1 pr-1">
-            
+
             <!-- Result View -->
             <div v-if="activeLayerId === 'result'" class="flex flex-col h-full pt-[3px] gap-4">
                 <div class="border-b border-gray-300 pb-0 flex items-center justify-between shrink-0 ">
@@ -246,12 +246,12 @@
                         {{$t('Commons.heading.resultado_final')}}
                     </h3>
                 </div>
-                
+
                 <div class="flex-1 flex flex-col gap-4 overflow-y-auto custom-scrollbar pr-1">
-                    <div class="w-full aspect-[5/1] rounded-lg border border-gray-200 shadow-sm bg-cover bg-center bg-checkerboard relative overflow-hidden" 
+                    <div class="w-full aspect-[5/1] rounded-lg border border-gray-200 shadow-sm bg-cover bg-center bg-checkerboard relative overflow-hidden"
                          :style="previewStyle">
                     </div>
-                    
+
                     <div class="flex flex-col gap-2">
                          <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">{{$t('ThemeBuilder.Components.BackgroundPicker.heading.resumo_das_camadas')}}</h4>
                          <div class="text-sm text-gray-600 bg-gray-50 rounded-lg p-3 border border-gray-100">
@@ -292,11 +292,11 @@
                         <div class="flex flex-col">
                             <label class="text-[10px] pt-1 uppercase font-bold text-gray-400 tracking-wider">Opacidade</label>
                             <div class="flex items-center gap-2 h-9">
-                                <input 
-                                    type="range" 
-                                    v-model.number="activeLayer.opacity" 
-                                    min="0" 
-                                    max="100" 
+                                <input
+                                    type="range"
+                                    v-model.number="activeLayer.opacity"
+                                    min="0"
+                                    max="100"
                                     step="1"
                                     @input="emitUpdate"
                                     class="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500"
@@ -306,8 +306,8 @@
                         </div>
                         <div class="flex flex-col gap-1.5">
                             <label class="text-[10px] uppercase font-bold text-gray-400 tracking-wider">{{$t('Commons.label.mesclagem')}}</label>
-                            <select 
-                                v-model="activeLayer.blendMode" 
+                            <select
+                                v-model="activeLayer.blendMode"
                                 @change="emitUpdate"
                                 class="w-full text-xs border border-gray-200 rounded px-2 py-1 bg-white text-gray-700 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500"
                             >
@@ -319,13 +319,13 @@
                     </div>
 
                     <!-- Type Specific Settings -->
-                    
+
                     <!-- IMAGE Settings -->
                     <div v-if="activeLayer.type === 'image'" class="flex flex-col gap-4">
                          <!-- File Upload -->
                          <div class="flex flex-col gap-2">
                             <label class="text-xs font-medium text-gray-700">{{$t('ThemeBuilder.Components.BackgroundPicker.label.arquivo_de_imagem')}}</label>
-                            
+
                             <div v-if="activeLayer.data.url" class="relative group w-full h-40 border border-gray-200 rounded-lg bg-gray-50 bg-cover bg-center shadow-sm overflow-hidden"
                                 :style="{ backgroundImage: `url(${activeLayer.data.url})` }">
                                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors"></div>
@@ -337,7 +337,7 @@
                                     :ok-button-props="{ danger: true }"
                                     @confirm="removeLayerImage(activeLayer)"
                                 >
-                                    <button 
+                                    <button
                                         class="absolute top-2 right-2 bg-white text-red-500 rounded-full p-1.5 shadow-md hover:bg-red-50 transition-all opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100"
                                         title="Remover imagem"
                                     >
@@ -345,7 +345,7 @@
                                     </button>
                                 </a-popconfirm>
                             </div>
-                            
+
                             <FieldUpload
                                 v-else
                                 class="w-full"
@@ -378,7 +378,7 @@
                              <div class="flex flex-col gap-2">
                                 <label class="text-xs text-gray-600">Tamanho</label>
                                 <div class="flex bg-gray-100 p-1 rounded-lg">
-                                    <button 
+                                    <button
                                         v-for="mode in [
                                             { id: 'cover', label: 'Preencher', icon: 'Maximize' },
                                             { id: 'contain', label: 'Ajustar', icon: 'Minimize' },
@@ -387,22 +387,22 @@
                                         :key="mode.id"
                                         @click="activeLayer.data.size = mode.id; emitUpdate()"
                                         :class="['flex-1 py-1.5 px-2 rounded-md text-[10px] font-medium transition-all flex items-center justify-center gap-1',
-                                            activeLayer.data.size === mode.id 
-                                                ? 'bg-white text-primary-600 shadow-sm' 
+                                            activeLayer.data.size === mode.id
+                                                ? 'bg-white text-primary-600 shadow-sm'
                                                 : 'text-gray-500 hover:text-gray-700 hover:bg-gray-200/50']"
                                     >
                                         <Icon :name="mode.icon" class="w-3 h-3" />
                                         {{ mode.label }}
                                     </button>
                                 </div>
-                                
+
                                 <!-- Custom Size Slider -->
                                 <div v-if="activeLayer.data.size === 'custom'" class="flex items-center gap-2 mt-1 animate-in fade-in slide-in-from-top-1 duration-200">
-                                    <input 
-                                        type="range" 
-                                        v-model.number="activeLayer.data.customSize" 
-                                        min="1" 
-                                        max="100" 
+                                    <input
+                                        type="range"
+                                        v-model.number="activeLayer.data.customSize"
+                                        min="1"
+                                        max="100"
                                         step="1"
                                         @input="emitUpdate"
                                         class="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500"
@@ -416,7 +416,7 @@
                                 <div class="flex items-center justify-between">
                                     <label class="text-xs text-gray-600">Posição</label>
                                     <label class="flex items-center gap-1.5 text-[10px] text-gray-500 cursor-pointer">
-                                        <input type="checkbox" 
+                                        <input type="checkbox"
                                             :checked="activeLayer.data.repeat === 'repeat'"
                                             @change="e => { activeLayer.data.repeat = e.target.checked ? 'repeat' : 'no-repeat'; emitUpdate(); }"
                                             class="rounded text-primary-600 focus:ring-primary-500 border-gray-300 w-3 h-3"
@@ -424,9 +424,9 @@
                                         {{$t('Commons.placeholder.repetir')}}
                                     </label>
                                 </div>
-                                
+
                                 <div class="grid grid-cols-3 gap-1 w-24 mx-auto bg-gray-50 p-1 rounded border border-gray-200">
-                                    <button 
+                                    <button
                                         v-for="pos in [
                                             'left top', 'center top', 'right top',
                                             'left center', 'center center', 'right center',
@@ -435,8 +435,8 @@
                                         :key="pos"
                                         @click="activeLayer.data.position = pos; emitUpdate()"
                                         :class="['w-full aspect-square rounded hover:bg-primary-50 transition-colors border relative',
-                                            (activeLayer.data.position || 'center center') === pos 
-                                                ? 'bg-primary-100 border-primary-300 z-10' 
+                                            (activeLayer.data.position || 'center center') === pos
+                                                ? 'bg-primary-100 border-primary-300 z-10'
                                                 : 'bg-white border-gray-100 text-gray-300']"
                                         :title="pos"
                                     >
@@ -462,24 +462,24 @@
                              <div class="flex items-center justify-between">
                                 <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider">{{$t('Commons.heading.efeitos')}}</h4>
                              </div>
-                            
+
                              <div class="grid grid-cols-1 gap-4">
                                 <div class="flex flex-col gap-1.5">
                                     <div class="flex justify-between">
                                         <label class="text-xs text-gray-600">Desfoque (Blur)</label>
                                         <span class="text-xs font-mono text-gray-500">{{ activeLayer.data.blur || 0 }}px</span>
                                     </div>
-                                    <input 
-                                        type="range" 
-                                        v-model.number="activeLayer.data.blur" 
-                                        min="0" 
-                                        max="20" 
+                                    <input
+                                        type="range"
+                                        v-model.number="activeLayer.data.blur"
+                                        min="0"
+                                        max="20"
                                         step="1"
                                         @input="emitUpdate"
                                         class="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500"
                                     />
                                 </div>
-                                
+
                                 <div class="flex flex-col gap-1.5">
                                     <div class="flex justify-between">
                                         <label class="text-xs text-gray-600">Brilho</label>
@@ -487,11 +487,11 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <span class="text-[10px] text-gray-400">{{$t('Commons.text.escuro')}}</span>
-                                        <input 
-                                            type="range" 
-                                            v-model.number="activeLayer.data.brightness" 
-                                            min="0" 
-                                            max="200" 
+                                        <input
+                                            type="range"
+                                            v-model.number="activeLayer.data.brightness"
+                                            min="0"
+                                            max="200"
                                             step="5"
                                             @input="emitUpdate"
                                             class="flex-1 h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-500"
@@ -522,9 +522,9 @@
                     <!-- GRADIENT Settings -->
                     <div v-else-if="activeLayer.type === 'gradient'" class="flex flex-col gap-0 !mt-0 !px-0 !mx-0">
                       <label class="text-xs font-medium text-gray-500">{{$t('ThemeBuilder.Components.BackgroundPicker.label.editor_de_gradiente')}}</label>
-                      <vue-gpickr 
+                      <vue-gpickr
                       class="!shadow-none !-mx-[10px] !px-0 !w-full"
-                          :model-value="activeLayer.gpickrObj" 
+                          :model-value="activeLayer.gpickrObj"
                           @update:model-value="handleGradientUpdate"
                       />
                     </div>
@@ -589,6 +589,7 @@ import FieldUpload from '@/components/forms/FieldUpload.vue';
 import AppModal from '@/components/ui/AppModal.vue';
 import { generateBackgroundCSS, getLayerCSS } from '@utils/backgroundStyle';
 import { Modal } from 'ant-design-vue';
+import { logger } from '@utils/logger';
 
 // Shim for LinearGradient
 class LinearGradient {
@@ -662,10 +663,10 @@ export default {
 
     const onDrop = (event, targetIndex) => {
         if (draggedIndex.value === null || draggedIndex.value === targetIndex) return;
-        
+
         const item = layers.value.splice(draggedIndex.value, 1)[0];
         layers.value.splice(targetIndex, 0, item);
-        
+
         draggedIndex.value = null;
         emitUpdate();
     };
@@ -695,11 +696,11 @@ export default {
             type: 'composite',
             layers: layers.value.map(l => {
                 const layerData = { ...l.data };
-                
+
                 // Ensure gradient value is up to date from gpickrObj
                 if (l.type === 'gradient' && l.gpickrObj) {
                     logger.log(`[prepareComposite] Processing layer ${l.id} gpickrObj:`, l.gpickrObj);
-                    
+
                     layerData.gradientValue = l.gpickrObj.toString();
                     layerData.gradientType = l.gpickrObj.type || 'linear';
                     layerData.gradientAngle = l.gpickrObj.angle;
@@ -710,9 +711,9 @@ export default {
                                  return { color: s[0], stop: s[1] * 100 };
                              } else {
                                  // Handle potential object format from library
-                                 return { 
-                                     color: s.color, 
-                                     stop: (s.position !== undefined ? s.position : (s.offset !== undefined ? s.offset : 0)) * 100 
+                                 return {
+                                     color: s.color,
+                                     stop: (s.position !== undefined ? s.position : (s.offset !== undefined ? s.offset : 0)) * 100
                                  };
                              }
                          }).sort((a, b) => a.stop - b.stop);
@@ -737,8 +738,8 @@ export default {
         if (!css) return '';
         const parts = [];
         const safe = (val) => val.toString().replace(/\s+/g, '_').replace(/,/g, '\\,').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
-        
-        // Simplified safe function that mainly handles spaces. 
+
+        // Simplified safe function that mainly handles spaces.
         // Tailwind JIT is smart but complex values might need more careful escaping.
         // For now, replacing spaces with underscores is the most critical step.
         const simpleSafe = (val) => val.toString().replace(/\s+/g, '_');
@@ -749,13 +750,13 @@ export default {
         if (css.backgroundSize) parts.push(`bg-[size:${simpleSafe(css.backgroundSize)}]`);
         if (css.backgroundPosition) parts.push(`bg-[position:${simpleSafe(css.backgroundPosition)}]`);
         if (css.backgroundRepeat) parts.push(`bg-[repeat:${simpleSafe(css.backgroundRepeat)}]`);
-        
+
         return parts.join(' ');
     };
 
     const handleGradientUpdate = (val) => {
         if (!activeLayer.value || activeLayer.value.type !== 'gradient') return;
-        
+
         // Directly update the object to ensure reactivity
         activeLayer.value.gpickrObj = val;
         // Force update call
@@ -772,7 +773,7 @@ export default {
 
         const composite = prepareComposite();
         const json = JSON.stringify(composite);
-        
+
         // Avoid emitting if nothing changed
         if (json === lastEmittedJSON.value) return;
 
@@ -804,9 +805,9 @@ export default {
                      if (Array.isArray(s)) {
                          return { color: s[0], stop: s[1] * 100 };
                      } else {
-                         return { 
-                             color: s.color, 
-                             stop: (s.position !== undefined ? s.position : (s.offset !== undefined ? s.offset : 0)) * 100 
+                         return {
+                             color: s.color,
+                             stop: (s.position !== undefined ? s.position : (s.offset !== undefined ? s.offset : 0)) * 100
                          };
                      }
                  });
@@ -814,9 +815,9 @@ export default {
                  tempLayer.data.angle = layer.gpickrObj.angle;
             }
         }
-        
+
         const cssLayers = getLayerCSS(tempLayer);
-        
+
         if (Array.isArray(cssLayers) && cssLayers.length > 0) {
             return {
                 backgroundImage: cssLayers.map(l => l.image).join(', '),
@@ -826,7 +827,7 @@ export default {
                 backgroundRepeat: cssLayers.map(l => l.repeat).join(', ')
             };
         }
-        
+
         return {};
     };
 
@@ -838,7 +839,7 @@ export default {
         if (layer.type === 'gradient') return 'Gradiente';
         return 'Camada';
     };
-    
+
     const getLayerIcon = (type) => {
         if (type === 'image') return 'Image';
         if (type === 'solid') return 'Droplet';
@@ -876,9 +877,9 @@ export default {
                 stops: [{ color: '#ffffff', stop: 0 }, { color: '#000000', stop: 100 }]
             };
         } else if (type === 'image') {
-            newLayer.data = { 
-                url: '', 
-                blur: 0, 
+            newLayer.data = {
+                url: '',
+                blur: 0,
                 brightness: 100,
                 size: 'cover',
                 customSize: 100,
@@ -907,12 +908,12 @@ export default {
     const moveLayer = (index, direction) => {
         const newIndex = index + direction;
         if (newIndex < 0 || newIndex >= layers.value.length) return;
-        
+
         const item = layers.value.splice(index, 1)[0];
         layers.value.splice(newIndex, 0, item);
         emitUpdate();
     };
-    
+
     const toggleVisibility = (layer) => {
         layer.visible = !layer.visible;
         emitUpdate();
@@ -923,13 +924,13 @@ export default {
         const layer = layers.value[index];
         const newLayer = JSON.parse(JSON.stringify(layer));
         newLayer.id = Date.now() + Math.random().toString(36).substr(2, 9);
-        
+
         // Rehydrate Gradient Object if needed
         if (newLayer.type === 'gradient') {
             const angle = newLayer.data.angle || 90;
             const stops = newLayer.data.stops || [];
             const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
-            
+
             const gObj = new LinearGradient({
                 angle: angle,
                 stops: gpickrStops.length > 0 ? gpickrStops : [['#ffffff', 0], ['#000000', 1]]
@@ -961,7 +962,7 @@ export default {
         try {
             const text = await navigator.clipboard.readText();
             if (!text) return;
-            
+
             let data;
             try {
                 data = JSON.parse(text);
@@ -970,13 +971,13 @@ export default {
             if (data && data.type === 'app-layer-style' && data.layer) {
                 const newLayer = { ...data.layer };
                 newLayer.id = Date.now() + Math.random().toString(36).substr(2, 9);
-                
+
                 // Rehydrate Gradient
                 if (newLayer.type === 'gradient') {
                      const angle = newLayer.data.angle || 90;
                      const stops = newLayer.data.stops || [];
                      const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
-                     
+
                      const gObj = new LinearGradient({
                          angle: angle,
                          stops: gpickrStops.length > 0 ? gpickrStops : [['#ffffff', 0], ['#000000', 1]]
@@ -1016,20 +1017,20 @@ export default {
 
     const confirmPasteStyle = () => {
         if (!pendingPasteData.value) return;
-        
+
         const { targetLayer, data } = pendingPasteData.value;
-        
+
         targetLayer.type = data.type;
         targetLayer.data = JSON.parse(JSON.stringify(data.data));
         targetLayer.opacity = data.opacity;
         targetLayer.blendMode = data.blendMode;
-        
+
         // Rehydrate Gradient
         if (targetLayer.type === 'gradient') {
                 const angle = targetLayer.data.angle || 90;
                 const stops = targetLayer.data.stops || [];
                 const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
-                
+
                 const gObj = new LinearGradient({
                     angle: angle,
                     stops: gpickrStops.length > 0 ? gpickrStops : [['#ffffff', 0], ['#000000', 1]]
@@ -1047,12 +1048,12 @@ export default {
 
     const confirmDeleteLayer = () => {
         if (!pendingDeleteLayer.value) return;
-        
+
         const index = layers.value.findIndex(l => l.id === pendingDeleteLayer.value.id);
         if (index !== -1) {
             removeLayer(index);
         }
-        
+
         deleteConfirmVisible.value = false;
         pendingDeleteLayer.value = null;
     };
@@ -1065,7 +1066,7 @@ export default {
         const tagName = document.activeElement.tagName.toLowerCase();
         if (tagName === 'input' || tagName === 'textarea' || document.activeElement.isContentEditable) {
             // Allow default behavior for inputs
-            return; 
+            return;
         }
 
         const isCtrl = e.ctrlKey || e.metaKey;
@@ -1079,7 +1080,7 @@ export default {
              }
              return;
         }
-        
+
         if (!isCtrl) return;
 
         switch (key) {
@@ -1119,7 +1120,7 @@ export default {
     onUnmounted(() => {
         window.removeEventListener('keydown', handleKeydown);
     });
-    
+
     // Image Handling
     const handleLayerImageUploaded = (layer, file) => {
         const url = file.url || file.blob || file.thumbUrl;
@@ -1147,7 +1148,7 @@ export default {
     const initFromModel = () => {
         isSyncing.value = true;
         const mv = props.modelValue;
-        
+
         layers.value = [];
 
         if (!mv) {
@@ -1183,10 +1184,10 @@ export default {
                     // Rehydrate gpickr object
                     const stops = layer.data.stops || [];
                     const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
-                    
+
                     // Create object based on type (shim mostly handles linear, but we can try to pass type)
                     const gradientType = layer.data.gradientType || 'linear';
-                    
+
                     // Use shim but override type if needed (Shim doesn't support type in constructor but we can set it)
                     const gObj = new LinearGradient({
                         angle: layer.data.angle || 90,
@@ -1209,7 +1210,7 @@ export default {
             // 1. Image (if present in fileList, but here we deal with modelValue config)
             // Actually image was handled separately in old code via `fileList`.
             // We need to merge that if possible, or rely on `mv` if it has image url.
-            
+
             // 2. Solid
             if (mv.solidColor || (mv.type === 'solid' && mv.color) || typeof mv === 'string') {
                 layers.value.push({
@@ -1233,7 +1234,7 @@ export default {
                     if (Array.isArray(s)) return { color: s[0], stop: s[1] * 100 };
                     return { color: s.color, stop: s.stop ?? 0 };
                 });
-                
+
                 const gpickrStops = stops.map(s => [s.color, s.stop / 100]);
 
                 layers.value.push({
@@ -1247,7 +1248,7 @@ export default {
                 });
             }
         }
-        
+
         isSyncing.value = false;
     };
 
@@ -1312,13 +1313,13 @@ export default {
   width: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #f1f1f1; 
+  background: #f1f1f1;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #ccc; 
+  background: #ccc;
   border-radius: 2px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #bbb; 
+  background: #bbb;
 }
 </style>

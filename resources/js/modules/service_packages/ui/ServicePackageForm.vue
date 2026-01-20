@@ -1,6 +1,6 @@
 <template>
   <a-form class="ctn-service-package-form space-y-3" :form="form">
-    <Collapse v-model:activeKey="activeFormTab" :panels="panels" v-model="form" />
+    <Collapse v-model:activeKey="activeFormTab" :panels="panels" v-model="form" :accordion="false" />
   </a-form>
 </template>
 

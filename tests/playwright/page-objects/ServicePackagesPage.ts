@@ -53,7 +53,7 @@ export class ServicePackagesPage {
     }
 
     get addItemButton(): Locator {
-        return this.page.locator('[data-cy="service-package-items-add-button"] button');
+        return this.page.locator('[data-cy="service-package-items-add-button"]');
     }
 
     get itemsList(): Locator {

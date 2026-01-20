@@ -44,11 +44,11 @@ export const UserSchema = z.object({
 
 // Schema para validação frontend (antes de remover password_confirmation)
 export const CreateUserInputFrontend = z.object({
-  business_id: z.number(),
-  name: z.string().min(1),
-  email: z.string().email(),
-  password: z.string().min(8),
-  password_confirmation: z.string().min(8),
+  business_id: z.number({ required_error: 'Empresa é obrigatória' }),
+  name: z.string({ required_error: 'Nome é obrigatório' }).min(1, 'Nome é obrigatório'),
+  email: z.string({ required_error: 'E-mail é obrigatório' }).email('E-mail inválido'),
+  password: z.string({ required_error: 'Senha é obrigatória' }).min(8, 'Senha deve ter no mínimo 8 caracteres'),
+  password_confirmation: z.string({ required_error: 'Confirmação de senha é obrigatória' }).min(8, 'Confirmação de senha deve ter no mínimo 8 caracteres'),
   phone: z.string().optional(),
   full_name: z.string().optional(),
   cpf: z.string().optional(),
@@ -78,10 +78,10 @@ export const CreateUserInput = z.object({
 
 // Schema para validação frontend (antes de remover password_confirmation)
 export const UpdateUserInputFrontend = z.object({
-  name: z.string().min(1).optional(),
-  email: z.string().email().optional(),
-  password: z.string().min(8).optional(),
-  password_confirmation: z.string().min(8).optional(),
+  name: z.string({ required_error: 'Nome é obrigatório' }).min(1, 'Nome é obrigatório').optional(),
+  email: z.string({ required_error: 'E-mail é obrigatório' }).email('E-mail inválido').optional(),
+  password: z.string().min(8, 'Senha deve ter no mínimo 8 caracteres').optional(),
+  password_confirmation: z.string().min(8, 'Confirmação de senha deve ter no mínimo 8 caracteres').optional(),
   phone: z.string().optional(),
   full_name: z.string().optional(),
   cpf: z.string().optional(),

@@ -26,8 +26,8 @@ class BusinessRegistrationServiceTest extends TestCase
 
     public function test_service_creates_admin_role_if_not_exists(): void
     {
-        // Garantir que role admin não existe
-        Role::where('slug', 'admin')->delete();
+        // Garantir que role admin não existe - truncar para evitar FK constraints
+        DB::statement('TRUNCATE TABLE roles RESTART IDENTITY CASCADE');
 
         $marketVertical = \App\Models\MarketVertical::factory()->create();
 
@@ -56,8 +56,8 @@ class BusinessRegistrationServiceTest extends TestCase
 
     public function test_service_creates_market_vertical_if_not_exists(): void
     {
-        // Garantir que não há market vertical
-        DB::table('market_verticals')->delete();
+        // Garantir que não há market vertical - truncar para evitar FK constraints
+        DB::statement('TRUNCATE TABLE businesses, business_units, users, memberships, market_verticals RESTART IDENTITY CASCADE');
 
         $payload = [
             'business' => [
