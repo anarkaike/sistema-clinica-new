@@ -1,202 +1,96 @@
-# TanStack Query + Pinia: cache inteligente
+⚡ TANSTACK QUERY + PINIA: CACHE INTELIGENTE
 
-**Qual a diferença entre uma aplicação que parece lenta e uma que parece mágica?**
+Qual a diferença entre uma aplicação que parece lenta e uma que parece mágica?
 
-Não é a velocidade do servidor. Não é a qualidade do código backend. É a **percepção de latência** do usuário.
+Não é a velocidade do servidor. É a **percepção de latência**.
+A forma mais eficaz de eliminar essa percepção é através de **cache inteligente**.
 
-E a forma mais eficaz de eliminar essa percepção é através de **cache inteligente**.
-
-## O problema que frustra usuários
+O PROBLEMA QUE FRUSTRA USUÁRIOS 😡
 
 Cenário comum:
-1. Usuário abre listagem de pacientes → **2 segundos de loading**
-2. Clica em um paciente → **2 segundos de loading**
-3. Volta para a listagem → **2 segundos de loading NOVAMENTE**
+1. Usuário abre listagem → **2s de loading**
+2. Clica em um item → **2s de loading**
+3. Volta para a listagem → **2s de loading NOVAMENTE**
 
-**Por quê?** Porque a aplicação não lembra de nada.
+Por que a aplicação não "lembra" do que acabou de ver?
 
-Agora imagine:
-1. Usuário abre listagem → 2 segundos (primeira vez, inevitável)
-2. Clica em um paciente → **instantâneo** (dados já estão em cache)
-3. Volta para a listagem → **instantâneo** (cache ainda válido)
-
-**Isso é UX profissional.**
-
-## A estratégia: TanStack Query + Catalog Store
+A ESTRATÉGIA: TANSTACK QUERY + CATALOG STORE 🤝
 
 A recomendação é combinar duas ferramentas poderosas:
 
-### 1. TanStack Query: gerenciamento de cache e requisições
+1️⃣ TANSTACK QUERY GERENCIA AS REQUISIÇÕES
+Ele sabe quando buscar, quando usar cache e quando dedublicar.
+👉 [VER IMAGEM 1: Configuração Básica]
+
+2️⃣ CATALOG STORE ARMAZENA OS DADOS
+Use o Pinia como fonte da verdade. O TanStack Query busca, mas popula o Catálogo.
+👉 [VER IMAGEM 2: Integração]
+
+3️⃣ PLACEHOLDER DATA = MÁGICA
+Use os dados do Catálogo como "placeholder" enquanto o servidor revalida. Resultado: **Transição instantânea**.
+👉 [VER IMAGEM 3: Zero Latência]
+
+OS BENEFÍCIOS QUE TRANSFORMAM A EXPERIÊNCIA 🚀
+
+⚡ **Latência Percebida = Zero**: Telas abrem instantaneamente.
+🔄 **Deduplicação Automática**: 5 componentes pedem a mesma coisa? Só 1 request sai.
+📡 **Revalidação Inteligente**: Dados sempre frescos, sem refresh manual.
+
+O QUE EVITAR (ARMADILHAS COMUNS) ⚠️
+
+❌ **Cache Infinito**: `staleTime: Infinity` é perigoso. Use tempos sensatos (ex: 5 min).
+❌ **Invalidação Manual Excessiva**: Deixe o Query Client cuidar disso.
+❌ **Ignorar Placeholder**: Mostrar spinner quando você JÁ TEM os dados é um crime de UX.
+
+A PERGUNTA QUE DEFINE PRODUTOS PREMIUM 🤔
+
+**Sua aplicação parece rápida ou É rápida?**
+
+Usuários medem latência com **frustração**.
+- Spinner de 200ms? **Frustrante.**
+- Dados instantâneos enquanto revalida? **Mágico.**
+
+👇 Como você gerencia cache? Já usa TanStack Query?
+
+#tanstackquery #reactquery #vuejs #react #frontend #performance #cache #ux #webdev #javascript
+
+---
+
+📸 SUGESTÃO DE IMAGENS (CARROSSEL)
+
+IMAGEM 1 (Query):
 ```typescript
-const { data, isLoading, error } = useQuery({
+const { data } = useQuery({
   queryKey: ['patients', filters],
   queryFn: () => api.patients.list(filters),
-  staleTime: 5 * 60 * 1000, // 5 minutos
-  gcTime: 10 * 60 * 1000, // 10 minutos
-  placeholderData: () => {
-    // ✨ Dados instantâneos do catálogo enquanto busca no servidor
-    return catalogStore.getPatientsByFilter(filters);
-  }
+  staleTime: 5 * 60 * 1000, // 5 min fresco
+  gcTime: 10 * 60 * 1000,   // 10 min em memória
 });
 ```
 
-**O que acontece aqui?**
-- Primeira carga: busca no servidor (inevitável)
-- Cargas seguintes: retorna cache se ainda válido
-- Enquanto revalida: mostra dados do catálogo (instantâneo)
-- Deduplicação: múltiplos componentes usando mesma query = 1 request
-
-### 2. Catalog Store: persistência e normalização
-```typescript
-const catalogStore = defineStore('catalog', () => {
-  const entities = reactive(new Map<string, Patient>());
-  
-  // Integração com TanStack Query
-  function syncFromQuery(data: Patient[]) {
-    data.forEach(p => entities.set(p.id, p));
-  }
-  
-  // Placeholder data para queries
-  function getPatientsByFilter(filters: Filters): Patient[] {
-    return [...entities.values()].filter(matchesFilters(filters));
-  }
-  
-  return { entities, syncFromQuery, getPatientsByFilter };
-});
-```
-
-### 3. Integração perfeita
+IMAGEM 2 (Integração):
 ```typescript
 const { data } = useQuery({
   queryKey: ['patients'],
   queryFn: async () => {
     const response = await api.patients.list();
-    
-    // ✅ Atualiza o catálogo automaticamente
+    // ✅ Popula o catálogo global
     catalogStore.syncFromQuery(response.data);
-    
     return response.data;
-  },
-  placeholderData: () => catalogStore.getAllPatients()
-});
-```
-
-## Os benefícios que transformam a experiência
-
-### ⚡ Latência percebida = zero
-```typescript
-// Usuário clica em "Detalhes"
-const { data: patient } = useQuery({
-  queryKey: ['patient', id],
-  queryFn: () => api.patients.get(id),
-  placeholderData: () => catalogStore.entities.get(id)
-  // ✨ Tela renderiza INSTANTANEAMENTE com dados do catálogo
-  // Enquanto revalida no background
-});
-```
-
-### 🔄 Deduplicação automática
-```typescript
-// 5 componentes usam a mesma query
-const query1 = useQuery({ queryKey: ['patients'] });
-const query2 = useQuery({ queryKey: ['patients'] });
-const query3 = useQuery({ queryKey: ['patients'] });
-
-// ✅ TanStack Query faz apenas 1 request
-// ✅ Todos os componentes recebem os mesmos dados
-```
-
-### 📡 Revalidação inteligente
-```typescript
-const queryClient = useQueryClient();
-
-// Após criar/editar/deletar
-await api.patients.create(data);
-
-// Invalida cache (próxima query busca dados frescos)
-queryClient.invalidateQueries({ queryKey: ['patients'] });
-```
-
-### 💾 Offline-First natural
-```typescript
-// Persiste queries no localStorage
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      persister: createSyncStoragePersister({
-        storage: window.localStorage
-      })
-    }
   }
 });
-
-// ✅ Aplicação funciona offline com dados em cache
 ```
 
-## Armadilhas a evitar
-
-❌ **Cache sem expiração**
+IMAGEM 3 (Zero Latência):
 ```typescript
-// NUNCA:
-staleTime: Infinity // Dados nunca revalidam
-```
-
-✅ **Cache com estratégia clara**
-```typescript
-// SEMPRE:
-staleTime: 5 * 60 * 1000, // Dados "frescos" por 5min
-gcTime: 10 * 60 * 1000, // Mantém em memória por 10min
-```
-
-❌ **Invalidação manual em todo lugar**
-```typescript
-// NUNCA:
-await api.patients.create(data);
-await api.patients.list(); // Busca novamente manualmente
-```
-
-✅ **Invalidação automática**
-```typescript
-// SEMPRE:
-await api.patients.create(data);
-queryClient.invalidateQueries({ queryKey: ['patients'] });
-// Próximo useQuery busca automaticamente
-```
-
-❌ **Ignorar placeholder data**
-```typescript
-// NUNCA:
-const { data, isLoading } = useQuery({ ... });
-if (isLoading) return <Spinner />; // Tela branca enquanto carrega
-```
-
-✅ **Placeholder data para UX instantânea**
-```typescript
-// SEMPRE:
-const { data, isLoading } = useQuery({
-  placeholderData: () => catalogStore.getData()
+const { data } = useQuery({
+  queryKey: ['patient', id],
+  queryFn: () => api.patients.get(id),
+  // ✨ Mágica aqui:
+  placeholderData: () => catalogStore.entities.get(id)
 });
-// Renderiza dados imediatamente, atualiza quando server responde
+// A tela abre NA HORA com dados do catálogo!
 ```
 
-## A pergunta que define produtos premium
-
-**Sua aplicação parece rápida ou É rápida?**
-
-Usuários não medem latência com ferramentas. Eles medem com **frustração**.
-
-- Spinner de 200ms? **Frustrante.**
-- Dados instantâneos enquanto revalida? **Mágico.**
-
-Cache inteligente não é otimização prematura. É **respeito pelo tempo do usuário**.
-
----
-
-**Como você gerencia cache no frontend?** Já usou TanStack Query ou React Query? Qual sua estratégia para reduzir latência percebida? Compartilhe nos comentários. 👇
-
-#tanstackquery #reactquery #vuejs #react #frontend #performance #cache #ux #webdev #javascript #typescript #statemanagement #techlead
-
----
-
-## Prompt de imagem (Nano Banana)
-Gráfico minimalista mostrando dados fluindo de um cache (representado por um cilindro brilhante) para múltiplas telas de interface, estilo tech clean, tons verdes e azuis, sensação de velocidade e eficiência.
+IMAGEM 4 (Capa):
+Gráfico minimalista mostrando dados fluindo de um cache (representado por um cubo brilhante) para a tela instantaneamente.
