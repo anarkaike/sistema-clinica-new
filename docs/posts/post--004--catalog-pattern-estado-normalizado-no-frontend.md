@@ -1,181 +1,91 @@
-# Catalog Pattern: estado normalizado no frontend
+🗂️ CATALOG PATTERN: ESTADO NORMALIZADO NO FRONTEND
 
-**Por que suas telas ficam lentas e inconsistentes conforme a aplicação cresce?**
+Por que suas telas ficam lentas e inconsistentes conforme a aplicação cresce?
 
 A resposta está em como você gerencia estado. E a maioria das aplicações faz isso de forma **fundamentalmente errada**.
 
-## O problema que todo frontend enfrenta
+O PROBLEMA QUE TODO FRONTEND ENFRENTA 🕸️
 
 Imagine esta situação comum:
+1. Página de listagem tem dados dos pacientes.
+2. Página de detalhes tem dados do paciente 42.
+3. Usuário edita o paciente 42 nos detalhes.
+❌ **Resultado**: Dados duplicados e inconsistentes. A listagem continua mostrando o nome antigo!
 
-```typescript
-// Página de listagem
-const patients = ref([...100 pacientes...]);
-
-// Página de detalhes
-const patient = ref({...dados do paciente 42...});
-
-// Usuário edita o paciente 42
-// ❌ Agora você tem dados duplicados e inconsistentes!
-```
-
-**O que acontece?**
-- Edição na tela de detalhes não reflete na listagem
-- Dados duplicados ocupam memória
-- Bugs de sincronização aparecem do nada
-- Performance degrada com o tempo
-
-## A estratégia: normalização como no backend
+A ESTRATÉGIA: NORMALIZAÇÃO COMO NO BACKEND 🏗️
 
 A recomendação é clara: **trate o estado do frontend como um banco de dados**.
 
-### Estrutura normalizada com Map
+1️⃣ ESTRUTURA NORMALIZADA COM MAP
+Uma única fonte da verdade. O `id` é a chave, o objeto é o valor.
+👉 [VER IMAGEM 1: Estrutura do Catálogo]
+
+2️⃣ ÍNDICES PARA QUERIES RÁPIDAS
+Precisa filtrar por status? Não use `filter()`. Use um Map de índices. Busca O(1).
+👉 [VER IMAGEM 2: Exemplo de Indexação]
+
+3️⃣ ATUALIZAÇÃO REATIVA GLOBAL
+Editou em um lugar? Todas as telas atualizam automaticamente.
+👉 [VER IMAGEM 3: Atualização Atômica]
+
+OS BENEFÍCIOS QUE TRANSFORMAM A APLICAÇÃO 🚀
+
+⚡ **Performance Brutal**: Busca por ID é O(1). Navegação instantânea.
+🎯 **Consistência Garantida**: Nunca mais mostre dados velhos.
+💾 **Offline-First Natural**: Persistir o catálogo é trivial.
+
+O QUE EVITAR (ARMADILHAS COMUNS) ⚠️
+
+❌ **Arrays de Objetos Duplicados**: O caminho mais rápido para bugs.
+❌ **Mutações Diretas**: Sempre use métodos do catálogo para garantir a reatividade.
+
+A PERGUNTA QUE DEFINE APLICAÇÕES ESCALÁVEIS 🤔
+
+**Quantos bugs de "dados desatualizados" você já enfrentou?**
+
+O Catalog Pattern não é modismo. É sobre **eliminar uma classe inteira de bugs**.
+
+👇 Como você gerencia estado global? Já usou Maps no frontend?
+
+#vuejs #react #frontend #statemanagement #pinia #redux #arquitetura #performance #webdev
+
+---
+
+📸 SUGESTÃO DE IMAGENS (CARROSSEL)
+
+IMAGEM 1 (Estrutura):
 ```typescript
 interface CatalogState {
-  // Dados normalizados (fonte única da verdade)
+  // Fonte única da verdade (Normalizada)
   entities: Map<string, Patient>;
   
-  // Índices para queries rápidas
+  // Índices para performance
   indexes: {
     byStatus: Map<string, Set<string>>;
-    byDoctor: Map<string, Set<string>>;
   };
-  
-  // Metadados de paginação/filtros
-  views: Map<string, {
-    ids: string[];
-    total: number;
-    page: number;
-  }>;
 }
 ```
 
-### Como funciona na prática
-
-**1. Adicionar dados**
+IMAGEM 2 (Indexação):
 ```typescript
-function addPatients(patients: Patient[]) {
-  patients.forEach(p => {
-    // Entidade única
-    catalog.entities.set(p.id, p);
-    
-    // Atualiza índices
-    const statusSet = catalog.indexes.byStatus.get(p.status) || new Set();
-    statusSet.add(p.id);
-    catalog.indexes.byStatus.set(p.status, statusSet);
-  });
-}
-```
-
-**2. Buscar dados (instantâneo)**
-```typescript
-// Por ID (O(1))
-const patient = catalog.entities.get('42');
-
-// Por filtro (O(1) no índice)
+// Busca O(1) - Instantânea
 const activeIds = catalog.indexes.byStatus.get('active');
-const activePatients = [...activeIds].map(id => catalog.entities.get(id));
+const patients = [...activeIds].map(id => catalog.entities.get(id));
 ```
 
-**3. Atualizar dados (propagação automática)**
+IMAGEM 3 (Atualização):
 ```typescript
 function updatePatient(id: string, changes: Partial<Patient>) {
-  const patient = catalog.entities.get(id);
-  const updated = { ...patient, ...changes };
+  const current = catalog.entities.get(id);
   
-  catalog.entities.set(id, updated);
+  // Atualiza a única instância em memória
+  catalog.entities.set(id, { ...current, ...changes });
   
-  // ✅ TODAS as telas que usam esse paciente são atualizadas!
-  // Porque todas consultam a mesma fonte: catalog.entities
+  // ✅ Listagem atualiza
+  // ✅ Detalhes atualiza
+  // ✅ Sidebar atualiza
 }
 ```
 
-## Os benefícios que transformam a aplicação
-
-### ⚡ Performance brutal
-- Busca por ID: **O(1)** (Map lookup)
-- Busca por filtro: **O(1)** no índice + O(n) no map (n = resultados, não total)
-- Navegação entre telas: **instantânea** (dados já estão em memória)
-
-### 🎯 Consistência garantida
-```typescript
-// Usuário edita paciente na tela de detalhes
-updatePatient('42', { status: 'inactive' });
-
-// ✅ Listagem atualiza automaticamente
-// ✅ Cards de resumo atualizam automaticamente
-// ✅ Gráficos atualizam automaticamente
-// Porque TODOS consultam catalog.entities.get('42')
-```
-
-### 💾 Offline-First natural
-```typescript
-// Persiste o catálogo inteiro
-localStorage.setItem('catalog', JSON.stringify([...catalog.entities]));
-
-// Restaura ao carregar
-const stored = JSON.parse(localStorage.getItem('catalog'));
-catalog.entities = new Map(stored);
-```
-
-### 🔄 Integração com Sync Delta
-```typescript
-function applyDelta(delta: SyncDelta) {
-  // Atualiza o catálogo
-  delta.patients.updated.forEach(p => catalog.entities.set(p.id, p));
-  
-  // ✅ Todas as telas refletem as mudanças instantaneamente
-}
-```
-
-## Armadilhas a evitar
-
-❌ **Arrays de objetos duplicados**
-```typescript
-// NUNCA:
-const listPatients = ref([...]);
-const detailPatient = ref({...});
-// Dados duplicados = bugs garantidos
-```
-
-✅ **Catálogo normalizado + views**
-```typescript
-// SEMPRE:
-const catalog = reactive({
-  entities: new Map(),
-  views: {
-    list: computed(() => [...catalog.entities.values()]),
-    detail: (id) => catalog.entities.get(id)
-  }
-});
-```
-
-❌ **Mutações diretas**
-```typescript
-// NUNCA:
-patient.value.name = 'Novo nome'; // Quebra reatividade
-```
-
-✅ **Atualizações imutáveis**
-```typescript
-// SEMPRE:
-catalog.entities.set(id, { ...patient, name: 'Novo nome' });
-```
-
-## A pergunta que define aplicações escaláveis
-
-**Quantos bugs de "dados desatualizados" você já enfrentou?**  
-**Quanto tempo você gasta sincronizando estado entre componentes?**
-
-O Catalog Pattern não é sobre seguir modismos. É sobre **eliminar uma classe inteira de bugs**.
-
----
-
-**Como você gerencia estado em aplicações grandes?** Já enfrentou problemas de dados duplicados? Qual sua estratégia? Compartilhe nos comentários. 👇
-
-#vuejs #react #frontend #statemanagement #pinia #redux #arquitetura #performance #webdev #javascript #typescript #techlead
-
----
-
-## Prompt de imagem (Nano Banana)
-Ilustração de um "catálogo" digital organizado em cartões conectados por linhas, estilo moderno e limpo, cores suaves (azul e roxo), sensação de ordem e eficiência.
+IMAGEM 4 (Capa):
+Ilustração de um "catálogo" digital organizado em cartões conectados por linhas, estilo moderno e limpo, cores suaves.
