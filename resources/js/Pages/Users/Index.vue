@@ -49,7 +49,7 @@ import { router } from '@inertiajs/vue3'
 const onCreateUser = () => { router.visit('/users/create') }
 const userStatusOptions = useUserStatusOptions('value')
 const userFilterCategories = computed(() => ([
-  { key:'status', label: t('users.filters.status'), icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
+  { key:'status', label: t('users.filters.status'), icon:'BadgeCheck', type:'options', selection:'multiple', options: userStatusOptions.data?.value || [] },
   { key:'perfil', field:'role', label: t('users.filters.profile'), icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), options:[
     { value:'admin', label: t('users.filters.admin') },
     { value:'operador', label: t('users.filters.operator') },

@@ -11,6 +11,7 @@
       :for-id="id"
       :text="label"
       :theme="theme"
+      :required="required"
       :class="type === 'rating-10' ? 'rating-10-label' : ''"
     />
     <div :class="[themeClass, (type === 'switch' || type === 'checkbox') ? 'switch-field-wrapper' : '', error ? 'field-error' : '']">
@@ -102,6 +103,7 @@ const props = defineProps({
   labelPosition: { type: String, default: null, validator: (value: string | null) => !value || ['top', 'bottom', 'left', 'right'].includes(value) },
   phoneMask: { type: String, default: 'br' },
   error: { type: String, default: undefined },
+  required: { type: Boolean, default: false },
   multiple: { type: Boolean, default: false }, // Para segmented: permite múltipla seleção
   iconOnly: { type: Boolean, default: false }, // Para segmented: apenas ícones (sem labels)
 })
