@@ -8,7 +8,7 @@
 ## ✅ IMPLEMENTADO (100% MVP)
 
 ### 1. Arquitetura Desacoplada
-- ✅ **Kernel Global** (`~/.ai-doc/kernel/`): 71 arquivos, versionado, módulos universais.
+- ✅ **Kernel (Package)** (`node_modules/ai-agent-ide-context-sync/`): módulos universais versionados via npm.
 - ✅ **Soul Portável** (`~/.ai-doc/soul/`): Estrutura pronta, insights iniciais de Laravel.
 - ✅ **Workspace Local** (`.ai-workspace/`): 93 arquivos migrados, config.yaml, README.
 
@@ -53,7 +53,7 @@ ai-doc soul export my-experience.tar.gz
 ## 🔜 PRÓXIMOS PASSOS (Pós-MVP)
 
 1. **Auto-triggering Heuristics**: Automatizar a detecção de padrões via scripts de análise periódica.
-2. **Package NPM**: Publicar `@ai-doc/kernel` para instalação `npm install -g`.
+2. **Package NPM**: Publicar `ai-agent-ide-context-sync` para instalação `npm install -g`.
 3. **Extensão VS Code**: Interface visual para gerenciar o workspace.
 4. **Cloud Soul**: Sincronização automática do Soul via Git.
 

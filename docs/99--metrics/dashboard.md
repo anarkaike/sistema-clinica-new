@@ -55,22 +55,22 @@ pie title Personas: Idle vs Locked
 
 ### 2026-01-05T00:43:45.955Z
 - Tasks:
-    - Task: @.ai-doc/data/tasks/AI-JAY--TASK-20260104-zerar-lint-report.md
-    - Task: @.ai-doc/data/tasks/AI-JAY--TASK-20260104-processar-queue.md
+    - Task: @.ai-workspace/tasks/AI-JAY--TASK-20260104-zerar-lint-report.md
+    - Task: @.ai-workspace/tasks/AI-JAY--TASK-20260104-processar-queue.md
 - Análises:
     - Nenhuma análise
 - Resumo:
-- 1. ⚠️ Lint report ainda aponta avisos — rodar `npm run ai:lint` e zerar pendências (.ai-doc/data/reports/lint-report.md). → Task: @.ai-doc/data/tasks/AI-JAY--TASK-20260104-zerar-lint-report.md
-- 2. 📥 Queue ainda tem 0 itens na playlist e 1 arquivos no inbox — priorizar processamento. → Task: @.ai-doc/data/tasks/AI-JAY--TASK-20260104-processar-queue.md
+- 1. ⚠️ Lint report ainda aponta avisos — rodar `npm run ai:lint` e zerar pendências (.ai-workspace/analysis/lint-report.md). → Task: @.ai-workspace/tasks/AI-JAY--TASK-20260104-zerar-lint-report.md
+- 2. 📥 Queue ainda tem 0 itens na playlist e 1 arquivos no inbox — priorizar processamento. → Task: @.ai-workspace/tasks/AI-JAY--TASK-20260104-processar-queue.md
 - 3. ✅ Fila única sem tasks ativas — aproveitar para rodar manutenções preventivas.
 
 ### 2026-01-05T19:18:58.326Z
 - Tasks:
-    - Task: @.ai-doc/data/tasks/AI-JAY--TASK-20260105-zerar-lint-report.md → Analysis: @.ai-doc/data/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md
+    - Task: @.ai-workspace/tasks/AI-JAY--TASK-20260105-zerar-lint-report.md → Analysis: @.ai-workspace/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md
 - Análises:
-    - Analysis: @.ai-doc/data/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md
+    - Analysis: @.ai-workspace/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md
 - Resumo:
-- 1. ⚠️ Lint report ainda aponta avisos — rodar `npm run ai:lint` e zerar pendências (.ai-doc/data/reports/lint-report.md). → Task: @.ai-doc/data/tasks/AI-JAY--TASK-20260105-zerar-lint-report.md → Analysis: @.ai-doc/data/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md
+- 1. ⚠️ Lint report ainda aponta avisos — rodar `npm run ai:lint` e zerar pendências (.ai-workspace/analysis/lint-report.md). → Task: @.ai-workspace/tasks/AI-JAY--TASK-20260105-zerar-lint-report.md → Analysis: @.ai-workspace/analysis/AI-JAY--ANALYSIS-20260105-health-check-lint.md
 - 2. ✅ Queue está vazia — nada bloqueando a esteira de automações.
 - 3. ✅ Fila única sem tasks ativas — aproveitar para rodar manutenções preventivas.
 

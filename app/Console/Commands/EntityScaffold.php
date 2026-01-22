@@ -28,7 +28,7 @@ class EntityScaffold extends Command
     public function handle(): int
     {
         $slug = Str::snake($this->argument('slug'));
-        $blueprintPath = base_path(".ai-doc/data/blueprints/entities/{$slug}.json");
+        $blueprintPath = base_path(".ai-workspace/blueprints/entities/{$slug}.json");
         if (! $this->files->exists($blueprintPath)) {
             $this->error("Blueprint não encontrado: {$blueprintPath}");
 

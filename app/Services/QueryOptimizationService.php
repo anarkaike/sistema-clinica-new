@@ -2,6 +2,15 @@
 
 namespace App\Services;
 
+use App\Models\Appointment;
+use App\Models\Business;
+use App\Models\Lookup;
+use App\Models\Membership;
+use App\Models\Sale;
+use App\Models\SaleItem;
+use App\Models\Service;
+use App\Models\User;
+use App\Models\UserPatient;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -139,36 +148,31 @@ class QueryOptimizationService
 
         return Cache::remember($cacheKey, 300, function () use ($businessId) {
             return [
-                'total_patients' => DB::table('user_patients')
-                    ->join('users', 'user_patients.user_id', '=', 'users.id')
-                    ->join('memberships', 'users.id', '=', 'memberships.user_id')
-                    ->where('memberships.business_id', $businessId)
-                    ->whereNull('user_patients.deleted_at')
+                'total_patients' => UserPatient::query()
+                    ->whereHas('user.memberships', fn ($query) => $query->where('business_id', $businessId))
                     ->count(),
 
-                'total_appointments' => DB::table('appointments')
-                    ->where('business_id', $businessId)
-                    ->whereNull('deleted_at')
+                'total_appointments' => Appointment::query()
+                    ->forBusiness($businessId)
                     ->count(),
 
-                'appointments_today' => DB::table('appointments')
-                    ->where('business_id', $businessId)
+                'appointments_today' => Appointment::query()
+                    ->forBusiness($businessId)
                     ->whereDate('start_time', today())
-                    ->whereNull('deleted_at')
                     ->count(),
 
-                'revenue_this_month' => DB::table('sales')
-                    ->join('sale_items', 'sales.sale_id', '=', 'sale_items.sale_id')
-                    ->where('sales.business_id', $businessId)
-                    ->whereMonth('sales.created_at', now()->month)
-                    ->whereYear('sales.created_at', now()->year)
-                    ->sum('sale_items.total_amount'),
+                'revenue_this_month' => SaleItem::query()
+                    ->whereHas('sale', function ($query) use ($businessId) {
+                        $query->forBusiness($businessId)
+                            ->whereMonth('created_at', now()->month)
+                            ->whereYear('created_at', now()->year);
+                    })
+                    ->sum('total_amount'),
 
-                'upcoming_appointments' => DB::table('appointments')
-                    ->where('business_id', $businessId)
+                'upcoming_appointments' => Appointment::query()
+                    ->forBusiness($businessId)
                     ->where('start_time', '>=', now())
                     ->where('start_time', '<=', now()->addDays(7))
-                    ->whereNull('deleted_at')
                     ->count(),
             ];
         });
@@ -179,29 +183,189 @@ class QueryOptimizationService
      */
     public static function warmupCache(int $businessId): void
     {
-        // Pre-load dashboard stats
-        self::getDashboardStats($businessId);
+        self::warmBusinessCache($businessId);
+    }
 
-        // Pre-load active appointments
+    public static function warmBusinessCache(int $businessId): void
+    {
+        self::getDashboardStats($businessId);
+        self::warmAppointmentsCache($businessId);
+        self::warmPatientsCache($businessId);
+        self::warmServicesCache($businessId);
+        self::warmMembershipsCache($businessId);
+        self::warmSalesCache($businessId);
+    }
+
+    public static function warmGlobalCache(): void
+    {
+        Cache::remember('system_lookups', 3600, function () {
+            return Lookup::query()
+                ->orderBy('category')
+                ->orderBy('name')
+                ->get(['lookup_id', 'category', 'name', 'value']);
+        });
+
+        Cache::remember('active_businesses_count', 300, function () {
+            return Business::query()->count();
+        });
+
+        Cache::remember('system_stats', 600, function () {
+            return [
+                'total_users' => User::query()->count(),
+                'total_businesses' => Business::query()->count(),
+                'total_appointments_today' => Appointment::query()
+                    ->whereDate('start_time', today())
+                    ->count(),
+            ];
+        });
+    }
+
+    public static function warmAppointmentsCache(int $businessId): void
+    {
         Cache::remember("active_appointments:{$businessId}", 600, function () use ($businessId) {
-            return DB::table('appointments')
+            return Appointment::query()
+                ->forBusiness($businessId)
                 ->with(['userPatient.user', 'service'])
-                ->where('business_id', $businessId)
                 ->where('start_time', '>=', now()->subHours(2))
                 ->where('start_time', '<=', now()->addHours(24))
-                ->whereNull('deleted_at')
                 ->orderBy('start_time')
                 ->limit(50)
                 ->get();
         });
 
-        // Pre-load services
+        Cache::remember("today_appointments:{$businessId}", 300, function () use ($businessId) {
+            return Appointment::query()
+                ->forBusiness($businessId)
+                ->with(['userPatient.user', 'service'])
+                ->whereDate('start_time', today())
+                ->orderBy('start_time')
+                ->limit(50)
+                ->get();
+        });
+
+        Cache::remember("upcoming_appointments:{$businessId}:24", 60, function () use ($businessId) {
+            return Appointment::query()
+                ->forBusiness($businessId)
+                ->with(['userPatient.user', 'service'])
+                ->where('start_time', '>=', now())
+                ->where('start_time', '<=', now()->addHours(24))
+                ->orderBy('start_time')
+                ->limit(30)
+                ->get();
+        });
+
+        Cache::remember("week_appointments:{$businessId}", 600, function () use ($businessId) {
+            return Appointment::query()
+                ->forBusiness($businessId)
+                ->with(['userPatient.user', 'service'])
+                ->whereBetween('start_time', [now()->startOfWeek(), now()->endOfWeek()])
+                ->orderBy('start_time')
+                ->get();
+        });
+    }
+
+    public static function warmPatientsCache(int $businessId): void
+    {
+        Cache::remember("active_patients:{$businessId}", 3600, function () use ($businessId) {
+            return UserPatient::query()
+                ->with(['user'])
+                ->join('users', 'user_patients.user_id', '=', 'users.id')
+                ->join('memberships', 'users.id', '=', 'memberships.user_id')
+                ->where('memberships.business_id', $businessId)
+                ->orderBy('users.name')
+                ->limit(100)
+                ->get(['user_patients.*']);
+        });
+
+        Cache::remember("recent_patients:{$businessId}", 600, function () use ($businessId) {
+            return UserPatient::query()
+                ->with(['user'])
+                ->join('users', 'user_patients.user_id', '=', 'users.id')
+                ->join('memberships', 'users.id', '=', 'memberships.user_id')
+                ->where('memberships.business_id', $businessId)
+                ->orderBy('user_patients.created_at', 'desc')
+                ->limit(20)
+                ->get(['user_patients.*']);
+        });
+
+        Cache::remember("patients_with_appointments:{$businessId}", 300, function () use ($businessId) {
+            return UserPatient::query()
+                ->with(['user'])
+                ->join('users', 'user_patients.user_id', '=', 'users.id')
+                ->join('memberships', 'users.id', '=', 'memberships.user_id')
+                ->leftJoin('appointments', 'user_patients.user_patient_id', '=', 'appointments.user_patient_id')
+                ->where('memberships.business_id', $businessId)
+                ->where('appointments.start_time', '>=', now())
+                ->distinct('user_patients.user_patient_id')
+                ->orderBy('appointments.start_time')
+                ->limit(50)
+                ->get(['user_patients.*']);
+        });
+    }
+
+    public static function warmServicesCache(int $businessId): void
+    {
         Cache::remember("services:{$businessId}", 3600, function () use ($businessId) {
-            return DB::table('services')
-                ->where('business_id', $businessId)
-                ->whereNull('deleted_at')
+            return Service::query()
+                ->forBusiness($businessId)
                 ->orderBy('name')
+                ->get(['service_id', 'name', 'duration', 'price', 'description']);
+        });
+
+        Cache::remember("popular_services:{$businessId}", 1800, function () use ($businessId) {
+            return Service::query()
+                ->forBusiness($businessId)
+                ->withCount(['appointments' => function ($query) use ($businessId) {
+                    $query->forBusiness($businessId)
+                        ->where('start_time', '>=', now()->subMonths(3));
+                }])
+                ->orderBy('appointments_count', 'desc')
+                ->limit(10)
                 ->get(['service_id', 'name', 'duration', 'price']);
+        });
+    }
+
+    public static function warmMembershipsCache(int $businessId): void
+    {
+        Cache::remember("business_users:{$businessId}", 1800, function () use ($businessId) {
+            return Membership::query()
+                ->join('users', 'users.id', '=', 'memberships.user_id')
+                ->where('memberships.business_id', $businessId)
+                ->whereNull('users.deleted_at')
+                ->select('users.id', 'users.name', 'users.email', 'memberships.role_id')
+                ->orderBy('users.name')
+                ->get();
+        });
+
+        Cache::remember("role_stats:{$businessId}", 3600, function () use ($businessId) {
+            return Membership::query()
+                ->join('roles', 'memberships.role_id', '=', 'roles.role_id')
+                ->where('memberships.business_id', $businessId)
+                ->select('roles.name', DB::raw('COUNT(*) as count'))
+                ->groupBy('roles.role_id', 'roles.name')
+                ->orderBy('count', 'desc')
+                ->get();
+        });
+    }
+
+    public static function warmSalesCache(int $businessId): void
+    {
+        Cache::remember("today_sales:{$businessId}", 300, function () use ($businessId) {
+            return Sale::query()
+                ->forBusiness($businessId)
+                ->with(['userPatient.user'])
+                ->whereDate('created_at', today())
+                ->orderBy('created_at', 'desc')
+                ->limit(20)
+                ->get();
+        });
+
+        Cache::remember("monthly_revenue:{$businessId}", 600, function () use ($businessId) {
+            return Sale::query()
+                ->forBusiness($businessId)
+                ->whereMonth('created_at', now()->month)
+                ->whereYear('created_at', now()->year)
+                ->sum('total_amount');
         });
     }
 }

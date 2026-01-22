@@ -51,9 +51,7 @@ import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { usePatientsCatalog } from '@modules/patients/catalog/patients.store'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
-import { patientsKeys } from '@modules/patients/data/keys'
+import { patientsKeys, keyToString } from '@modules/patients/data/keys'
 import { resyncStalePatients, useRemovePatient } from '@modules/patients/data/queries'
 import { useI18n } from 'vue-i18n'
 import { patientMatches, scopeByBusiness } from '@modules/patients/utils/filter'
@@ -61,37 +59,15 @@ import { useLookupsByType } from '@modules/lookups/data/queries'
 import { Modal } from 'ant-design-vue'
 import type { FilterCategory } from '@/common/filters/types/FilterCategory'
 import type { Patient } from '@modules/patients/domain/model'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(10)
-const filters = ref({})
-const editingEntity = ref<Patient | null>(null)
 const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
 const { businessId } = storeToRefs(auth)
 const store = usePatientsCatalog(pinia)
-const { records } = storeToRefs(store)
-
-const { meta } = useFilteredPagedList(records, {
-  businessIdRef: businessId,
-  searchRef: search,
-  pageRef: page,
-  perPageRef: pageSize,
-  matchFn: patientMatches as any,
-  scopeFn: scopeByBusiness as any,
-})
-
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(
-  businessId,
-  store,
-  patientsKeys,
-  resyncStalePatients,
-  { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters }
-)
 
 // Filtros
 const patientOrigin = useLookupsByType('patient_origin', { idMode: 'value' })
@@ -119,33 +95,27 @@ const patientFilterCategories = computed<FilterCategory[]>(() => [
   },
 ]);
 
-const filterCounts = computed(() => {
-  const sumKey = patientsKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const fromSummary = summary?.counts
-  if (fromSummary && typeof fromSummary === 'object') return fromSummary
-  const all = Array.from(records.value.values())
-  const scoped = scopeByBusiness(all, businessId.value)
-  const filtered = search.value ? scoped.filter((p) => patientMatches(p, search.value)) : scoped
-  const result: Record<string, Record<string, number>> = {}
-  ;(Array.isArray(patientFilterCategories.value) ? patientFilterCategories.value : []).forEach((cat) => {
-    if (cat.type !== 'options') return
-    const field = cat.field || cat.key
-    result[cat.key] = {}
-    const opts = Array.isArray(cat.options) ? cat.options : []
-    opts.forEach((o) => {
-      result[cat.key][o.value] = 0
-    })
-    filtered.forEach((p: any) => {
-      const val = String(p?.[field] || '').toLowerCase()
-      const match = opts.find((o) => String(o.value).toLowerCase() === val)
-      if (match) {
-        result[cat.key][match.value] = (result[cat.key][match.value] || 0) + 1
-      }
-    })
-  })
-  return result
+const {
+  search,
+  page,
+  pageSize,
+  filters,
+  editingEntity,
+  pages,
+  lastSyncLabel,
+  onSyncNow,
+  filterCounts
+} = useEntityPage<Patient>({
+  store,
+  keys: patientsKeys,
+  resyncFn: resyncStalePatients,
+  matchFn: patientMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories: patientFilterCategories,
+  keyToString,
+  businessIdRef: businessId
 })
+
 
 const removeMutation = useRemovePatient()
 

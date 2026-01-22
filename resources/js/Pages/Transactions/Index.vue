@@ -27,24 +27,35 @@ import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useTransactionsCatalog } from '@modules/transactions/catalog/transactions.store'
 import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
-import { transactionsKeys } from '@modules/transactions/data/keys'
+import { transactionsKeys, keyToString } from '@modules/transactions/data/keys'
 import { resyncStaleTransactions } from '@modules/transactions/data/queries'
+import type { Transaction } from '@modules/transactions/domain/model'
 import { useI18n } from 'vue-i18n'
+import { useEntityPage } from '@common/lists/useEntityPage'
 const { t } = useI18n()
-
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(10)
-const filters = ref({})
 
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
 const { businessId } = storeToRefs(auth)
 const saleId = ref(0)
 const store = useTransactionsCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: (() => true) as any, scopeFn: ((arr, bid) => arr.filter(x => x?.business_id == null || x?.business_id === bid)) as any })
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, transactionsKeys, resyncStaleTransactions, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
+const filterCategories = computed(() => [])
+const {
+  search,
+  page,
+  pageSize,
+  filters,
+  pages,
+  lastSyncLabel,
+  onSyncNow
+} = useEntityPage<Transaction>({
+  store,
+  keys: transactionsKeys,
+  resyncFn: resyncStaleTransactions,
+  matchFn: () => true,
+  scopeFn: (arr, bid) => arr.filter(x => x?.business_id == null || x?.business_id === bid),
+  filterCategories,
+  keyToString,
+  businessIdRef: businessId
+})
 </script>

@@ -10,7 +10,7 @@ updated_at: 2026-01-07
 
 # ⚙️ Visão Geral
 
-O contexto Financeiro passou a utilizar o **padrão Outbox** para publicar eventos externos de forma resiliente. Os eventos são persistidos em `finance_event_outbox` e processados em lotes pelo `ProcessFinanceOutboxJob`, que delega a entrega para handlers específicos. A partir de 2026‑01‑07 o pipeline também gera telemetria no SSoT `.ai-doc/data/analysis/insights/events`.
+O contexto Financeiro passou a utilizar o **padrão Outbox** para publicar eventos externos de forma resiliente. Os eventos são persistidos em `finance_event_outbox` e processados em lotes pelo `ProcessFinanceOutboxJob`, que delega a entrega para handlers específicos. A partir de 2026‑01‑07 o pipeline também gera telemetria no SSoT `.ai-workspace/analysis/insights/events`.
 
 ## Fluxo resumido
 
@@ -42,13 +42,13 @@ O contexto Financeiro passou a utilizar o **padrão Outbox** para publicar event
 
 1. `Config/insights.php` define:
    - `INSIGHTS_ENABLED` (default `true` em `APP_DEBUG`).
-   - `INSIGHTS_EVENTS_PATH` (SSoT: `.ai-doc/data/analysis/insights/events`).
+   - `INSIGHTS_EVENTS_PATH` (SSoT: `.ai-workspace/analysis/insights/events`).
 2. `InsightsRecorder::record()` agrega eventos diários (`YYYYMMDD-<source>.json`) com:
    - `source`: `finance_outbox`
    - `type`: `dispatcher`
    - `severity`: `high` quando `failed > 0`, caso contrário `info`
    - `metadata`: `processed`, `failed`, `skipped`, `remaining`, `chunk`.
-3. Os arquivos alimentam o watcher `node .ai-doc/kernel/scripts/analysis/insights-watcher.mjs`, que atualiza `insights.json`, dashboards e bundles (`insights_bundle`).
+3. Os arquivos alimentam o watcher `npm run ai:insights:watch`, que atualiza `insights.json`, dashboards e bundles (`insights_bundle`).
 
 ## Testes e Resiliência
 
@@ -65,7 +65,7 @@ O contexto Financeiro passou a utilizar o **padrão Outbox** para publicar event
 - **Job Scheduler**: adicione `ProcessFinanceOutboxJob::dispatch()` ao cron (por exemplo, a cada minuto) ou use Horizon para dispatch contínuo.
 - **Monitoramento**:
   - `storage/logs/laravel.log` linhas `[FinanceOutbox]`.
-  - `.ai-doc/data/analysis/insights/events/YYYYMMDD-finance_outbox.json`.
+  - `.ai-workspace/analysis/insights/events/YYYYMMDD-finance_outbox.json`.
   - `insights.json` / `insights-recommend.mjs` para alertas automáticos.
 - **Requeue manual**:
   ```bash
@@ -79,4 +79,4 @@ O contexto Financeiro passou a utilizar o **padrão Outbox** para publicar event
 > ℹ️ Sempre que novos handlers ou integrações forem adicionados, atualizar:
 > - `config/finance.php` (handlers e chunk)
 > - Esta página (componentes & telemetria)
-> - Changelog (`.ai-doc/data/changelog/changelog.json`)
+> - Changelog (`.ai-workspace/changelog/changelog.json`)

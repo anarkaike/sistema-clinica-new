@@ -17,7 +17,7 @@ status: in_use
 > ![Status](https://img.shields.io/badge/Status-Em_Uso-blue?style=flat-square)
 > ![Licença](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue?style=flat-square)
 
-> 📄 _Gerado automaticamente a partir de `.ai-doc/data/memory/tech-stack-items.json`._
+> 📄 _Gerado automaticamente a partir de `.ai-workspace/memory/tech-stack-items.json`._
 
 ---
 

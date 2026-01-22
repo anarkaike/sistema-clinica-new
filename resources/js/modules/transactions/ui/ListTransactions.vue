@@ -51,6 +51,6 @@ const { items } = useFilteredPagedList(records, {
 })
 
 watch([() => props.businessId, () => props.saleId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
+const removeQ = useRemoveTransaction()
 async function onRemove(id){ try { await removeQ.mutateAsync(id) } catch {} }
 </script>
-const removeQ = useRemoveTransaction()

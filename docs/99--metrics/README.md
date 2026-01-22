@@ -18,7 +18,7 @@ status: active
 
 ## 🎯 Visão Geral
 
-Esta pasta funciona como a “sala de controle” da documentação. Tudo que for medido automaticamente sobre `/docs` ou `.ai-doc` deve resultar em arquivos aqui para consulta rápida (ex.: lint report, dashboards, índices históricos).
+Esta pasta funciona como a “sala de controle” da documentação. Tudo que for medido automaticamente sobre `/docs` ou `.ai-workspace` deve resultar em arquivos aqui para consulta rápida (ex.: lint report, dashboards, índices históricos).
 
 > [!TIP]
 > Antes de abrir um PR importante, consulte o `lint-report.md` e execute `npm run ai:lint` + `npm run ai:publish-lint` para manter o status verde.
@@ -26,16 +26,16 @@ Esta pasta funciona como a “sala de controle” da documentação. Tudo que fo
 ## 📑 Conteúdo
 
 ### 📄 Relatórios principais
-- **[`lint-report.md`](./lint-report.md)**: Resultado publicado do `npm run ai:publish-lint`. O SSoT permanece em `.ai-doc/data/reports/lint-report.md`.
-- **[`dashboard.md`](./dashboard.md)** *(se existente)*: Visão consolidada dos scanners DocOps. Os links `@.ai-doc/...` apontam para os arquivos privados originais.
+- **[`lint-report.md`](./lint-report.md)**: Resultado publicado do `npm run ai:publish-lint`. O SSoT permanece em `.ai-workspace/analysis/lint-report.md`.
+- **[`dashboard.md`](./dashboard.md)** *(se existente)*: Visão consolidada dos scanners DocOps. Os links `@.ai-workspace/...` apontam para os arquivos privados originais.
 
 ### 📁 Convenções
 - Relatórios gerados automaticamente devem citar o script responsável e timestamp.
-- Relatórios antigos podem ser arquivados em `.ai-doc/data/reports/` (SSoT) ou compactados quando ultrapassarem 30 dias. Use `/docs/99--metrics` apenas como espelho público.
+- Relatórios antigos podem ser arquivados em `.ai-workspace/analysis/` (SSoT) ou compactados quando ultrapassarem 30 dias. Use `/docs/99--metrics` apenas como espelho público.
 
 ## 🤝 Convenções Locais
 
-1. **Somente arquivos derivados de scripts**: nada feito manualmente aqui; use `.ai-doc/data/reports` para rascunhos (privado) e publique em `/docs/99--metrics` apenas o espelho validado.
+1. **Somente arquivos derivados de scripts**: nada feito manualmente aqui; use `.ai-workspace/analysis` para rascunhos (privado) e publique em `/docs/99--metrics` apenas o espelho validado.
 2. **Metadados obrigatórios**: cada relatório precisa indicar script, autor (usuário), data/hora e status (erros/avisos).
 
 ---
@@ -43,6 +43,6 @@ Esta pasta funciona como a “sala de controle” da documentação. Tudo que fo
 ## 🔗 Links Relacionados
 
 > 🔗 **Veja também**:
-> *   **[Docs Health Report](../../.ai-doc/data/reports/docs-health.md)**: Lista completa de issues detectadas.
-> *   **[Kernel DocOps](../../.ai-doc/ai-modules/___analysis/)**: Scripts que geram os relatórios.
+> *   **[Docs Health Report](../../.ai-workspace/analysis/docs-health.md)**: Lista completa de issues detectadas.
+> *   **[Kernel DocOps](../../node_modules/ai-agent-ide-context-sync/modules/analysis/)**: Scripts que geram os relatórios.
 > *   **[Workflow `/go-task`](../../.windsurf/workflows/go-task.md)**: Use para registrar ações corretivas como tasks oficiais.

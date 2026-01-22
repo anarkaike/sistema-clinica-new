@@ -37,6 +37,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Sale } from '@modules/sales/domain/model'
 import { DollarCircleOutlined, PauseCircleOutlined, CheckCircleOutlined } from '@ant-design/icons-vue'
+import { logger } from '@utils/logger'
 
 const { t } = useI18n()
 

@@ -1,13 +1,13 @@
-import { ref, computed, type Ref, type ComputedRef } from 'vue'
+import { ref, computed, toRef, type Ref } from 'vue'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '../stores'
-import { storeToRefs, type StoreGeneric } from 'pinia'
+import { type StoreGeneric } from 'pinia'
 import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
 import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { useFilterCounts } from './useFilterCounts'
 
 interface EntityStore<T> extends StoreGeneric {
-  records: Ref<Map<any, T>>
+  records: Map<any, T>
 }
 
 interface UseEntityPageOptions<T> {
@@ -19,8 +19,9 @@ interface UseEntityPageOptions<T> {
   resyncFn: (businessId: number, params: any) => Promise<any>
   matchFn: (item: T, searchTerm: string) => boolean
   scopeFn: (items: T[], businessId: number) => T[]
-  filterCategories: ComputedRef<any[]>
+  filterCategories: Ref<any[]>
   keyToString: (key: readonly unknown[]) => string
+  businessIdRef?: Ref<number>
 }
 
 export function useEntityPage<T extends { id?: string | number }>(options: UseEntityPageOptions<T>) {
@@ -35,9 +36,9 @@ export function useEntityPage<T extends { id?: string | number }>(options: UseEn
   } = options
 
   const auth = useAuthStore(pinia)
-  const businessId = computed(() => Number(auth?.user?.business_id || 0))
+  const businessId = options.businessIdRef ?? computed(() => Number(auth?.user?.business_id || 0))
   
-  const { records } = storeToRefs(store)
+  const records = toRef(store as EntityStore<T>, 'records')
   
   const search = ref('')
   const page = ref(1)
@@ -94,9 +95,6 @@ export function useEntityPage<T extends { id?: string | number }>(options: UseEn
     filterCounts
   }
 }
-
-
-
 
 
 

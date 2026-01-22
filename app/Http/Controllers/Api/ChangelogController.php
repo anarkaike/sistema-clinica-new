@@ -4,11 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Resources\ChangelogResource;
 use App\Http\Traits\ApiResponseTrait;
-use App\Models\Business;
-use App\Repositories\Contracts\UserChangelogViewRepositoryInterface;
+use App\Services\ChangelogService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 
 class ChangelogController
@@ -16,38 +14,8 @@ class ChangelogController
     use ApiResponseTrait;
 
     public function __construct(
-        protected UserChangelogViewRepositoryInterface $changelogViewRepository
+        protected ChangelogService $changelogService
     ) {}
-
-    /**
-     * Obtém e valida o business_id do header
-     */
-    private function getValidatedBusinessId(Request $request): ?int
-    {
-        $businessIdHeader = $request->header('X-Business-Id');
-        $businessId = null;
-
-        if ($businessIdHeader) {
-            $headerValue = trim((string) $businessIdHeader);
-            if ($headerValue !== '' && $headerValue !== 'null' && $headerValue !== '0' && is_numeric($headerValue)) {
-                $businessId = (int) $headerValue;
-                if ($businessId <= 0) {
-                    $businessId = null;
-                }
-            }
-        }
-
-        // Valida se o business_id existe
-        if ($businessId !== null && ! Business::where('business_id', $businessId)->exists()) {
-            Log::warning('Business não encontrado no header X-Business-Id - usando null', [
-                'business_id_invalid' => $businessId,
-                'path' => $request->path(),
-            ]);
-            $businessId = null;
-        }
-
-        return $businessId;
-    }
 
     /**
      * Retorna o changelog completo e identifica versões não vistas pelo usuário
@@ -57,124 +25,34 @@ class ChangelogController
         try {
             Log::info('ChangelogController@index - Início');
             $user = $request->user();
-            $businessId = $this->getValidatedBusinessId($request);
+            $businessId = $this->changelogService->getValidatedBusinessId($request);
 
             if (! $user) {
                 Log::warning('ChangelogController@index - Usuário não autenticado');
                 return $this->unauthorizedResponse(__('api.unauthorized'));
             }
 
-            $changelogPath = base_path('.ai-doc/data/changelog/changelog.json');
-
-            if (! File::exists($changelogPath)) {
-                return $this->errorResponse(__('changelog.file_not_found'), 404);
-            }
-
-            $changelogContent = File::get($changelogPath);
-            $changelogData = json_decode($changelogContent, true);
-
-            if (json_last_error() !== JSON_ERROR_NONE) {
-                Log::error('Erro ao decodificar changelog.json', ['error' => json_last_error_msg()]);
-
-                return $this->errorResponse(__('changelog.invalid_json'), 500);
-            }
-
-            // Detecta versões duplicadas
-            $versions = $changelogData['versions'] ?? [];
-            $versionCounts = [];
-            $duplicateVersions = [];
-
-            foreach ($versions as $index => $version) {
-                $versionString = $version['version'] ?? '';
-                if (! isset($versionCounts[$versionString])) {
-                    $versionCounts[$versionString] = [];
+            try {
+                $indexData = $this->changelogService->buildIndexData($user->id, $businessId);
+            } catch (\RuntimeException $e) {
+                if ($e->getMessage() === 'file_not_found') {
+                    return $this->errorResponse(__('changelog.file_not_found'), 404);
                 }
-                $versionCounts[$versionString][] = $index;
-            }
-
-            // Identifica versões que aparecem mais de uma vez
-            foreach ($versionCounts as $versionString => $indices) {
-                if (count($indices) > 1) {
-                    $duplicateVersions[] = $versionString;
+                if ($e->getMessage() === 'invalid_json') {
+                    return $this->errorResponse(__('changelog.invalid_json'), 500);
                 }
-            }
-
-            // Marca versões duplicadas e adiciona índice de duplicata
-            $processedVersions = [];
-            $duplicateIndexes = [];
-
-            foreach ($versions as $index => $version) {
-                $versionString = $version['version'] ?? '';
-                $isDuplicate = in_array($versionString, $duplicateVersions, true);
-
-                if ($isDuplicate) {
-                    if (! isset($duplicateIndexes[$versionString])) {
-                        $duplicateIndexes[$versionString] = 0;
-                    }
-                    $version['is_duplicate'] = true;
-                    $version['duplicate_index'] = $duplicateIndexes[$versionString]++;
-                } else {
-                    $version['is_duplicate'] = false;
-                    $version['duplicate_index'] = 0;
-                }
-
-                $processedVersions[] = $version;
-            }
-
-            // Log warning se houver duplicatas
-            if (! empty($duplicateVersions)) {
-                Log::warning('Versões duplicadas detectadas no changelog.json', [
-                    'duplicate_versions' => $duplicateVersions,
-                    'user_id' => $user->id,
-                    'business_id' => $businessId,
-                ]);
-            }
-
-            $viewedVersions = $this->changelogViewRepository->getViewedVersions($user->id, $businessId);
-            $unviewedVersions = [];
-
-            Log::debug('[Changelog] Verificando versões não vistas', [
-                'user_id' => $user->id,
-                'business_id' => $businessId,
-                'total_versions' => count($processedVersions),
-                'viewed_versions' => $viewedVersions,
-                'viewed_count' => count($viewedVersions),
-            ]);
-
-            foreach ($processedVersions as $version) {
-                if (! in_array($version['version'], $viewedVersions, true)) {
-                    $unviewedVersions[] = $version;
-                }
-            }
-
-            Log::debug('[Changelog] Resultado da verificação', [
-                'user_id' => $user->id,
-                'unviewed_count' => count($unviewedVersions),
-                'unviewed_versions' => array_map(fn ($v) => $v['version'], $unviewedVersions),
-                'has_unviewed' => count($unviewedVersions) > 0,
-            ]);
-
-            // Prepara mensagem de alerta se houver duplicatas
-            $duplicateWarning = null;
-            if (! empty($duplicateVersions)) {
-                $duplicateWarning = [
-                    'message' => __('changelog.duplicate_versions_detected'),
-                    'affected_versions' => $duplicateVersions,
-                    'recommendation' => __('changelog.duplicate_recommendation'),
-                    'why_happened' => __('changelog.duplicate_why_happened'),
-                    'how_to_fix' => __('changelog.duplicate_how_to_fix'),
-                ];
+                throw $e;
             }
 
             return $this->successResponse([
-                'current_version' => $changelogData['current_version'] ?? '1.0.0',
-                'versions' => array_map(fn ($v) => (new ChangelogResource($v))->toArray($request), $processedVersions),
-                'unviewed_versions' => array_map(fn ($v) => (new ChangelogResource($v))->toArray($request), $unviewedVersions),
-                'has_unviewed' => count($unviewedVersions) > 0,
-                'unviewed_count' => count($unviewedVersions),
-                'has_duplicates' => ! empty($duplicateVersions),
-                'duplicate_versions' => $duplicateVersions,
-                'duplicate_warning' => $duplicateWarning,
+                'current_version' => $indexData['current_version'],
+                'versions' => array_map(fn ($v) => (new ChangelogResource($v))->toArray($request), $indexData['processed_versions']),
+                'unviewed_versions' => array_map(fn ($v) => (new ChangelogResource($v))->toArray($request), $indexData['unviewed_versions']),
+                'has_unviewed' => count($indexData['unviewed_versions']) > 0,
+                'unviewed_count' => count($indexData['unviewed_versions']),
+                'has_duplicates' => ! empty($indexData['duplicate_versions']),
+                'duplicate_versions' => $indexData['duplicate_versions'],
+                'duplicate_warning' => $indexData['duplicate_warning'],
             ]);
         } catch (\Exception $e) {
             Log::error('Erro ao buscar changelog', [
@@ -194,7 +72,7 @@ class ChangelogController
         try {
             Log::info('ChangelogController@markAsViewed - Início', ['data' => $request->all()]);
             $user = $request->user();
-            $businessId = $this->getValidatedBusinessId($request);
+            $businessId = $this->changelogService->getValidatedBusinessId($request);
 
             if (! $user) {
                 Log::warning('ChangelogController@markAsViewed - Usuário não autenticado');
@@ -209,7 +87,7 @@ class ChangelogController
 
             $version = $request->input('version');
 
-            $this->changelogViewRepository->markAsViewed($user->id, $businessId, $version);
+            $this->changelogService->markAsViewed($user->id, $businessId, $version);
 
             return $this->successResponse([
                 'version' => $version,
@@ -235,7 +113,7 @@ class ChangelogController
         try {
             Log::info('ChangelogController@markMultipleAsViewed - Início', ['data' => $request->all()]);
             $user = $request->user();
-            $businessId = $this->getValidatedBusinessId($request);
+            $businessId = $this->changelogService->getValidatedBusinessId($request);
 
             if (! $user) {
                 Log::warning('ChangelogController@markMultipleAsViewed - Usuário não autenticado');
@@ -251,12 +129,7 @@ class ChangelogController
             ]);
 
             $versions = $request->input('versions');
-            $marked = [];
-
-            foreach ($versions as $version) {
-                $this->changelogViewRepository->markAsViewed($user->id, $businessId, $version);
-                $marked[] = $version;
-            }
+            $marked = $this->changelogService->markMultipleAsViewed($user->id, $businessId, $versions);
 
             return $this->successResponse([
                 'versions' => $marked,
@@ -291,7 +164,7 @@ class ChangelogController
 
         try {
             $user = $request->user();
-            $businessId = $this->getValidatedBusinessId($request);
+            $businessId = $this->changelogService->getValidatedBusinessId($request);
 
             $request->validate([
                 'version' => 'required|string|max:50',
@@ -314,7 +187,7 @@ class ChangelogController
                 'version' => $version,
             ]);
 
-            $view = $this->changelogViewRepository->incrementOpenCount($user->id, $businessId, $version);
+            $view = $this->changelogService->incrementOpenCount($user->id, $businessId, $version);
 
             Log::info('Open count incrementado com sucesso', [
                 'user_id' => $user->id,
@@ -388,7 +261,7 @@ class ChangelogController
     {
         try {
                 $user = $request->user();
-                $businessId = $this->getValidatedBusinessId($request);
+                $businessId = $this->changelogService->getValidatedBusinessId($request);
 
                 Log::info('incrementOpenCount - Início', [
                     'user_id' => $user?->id,
@@ -457,7 +330,7 @@ class ChangelogController
                 'request_all' => $request->all(),
             ]);
 
-            $view = $this->changelogViewRepository->updateVersionStatus($user->id, $businessId, $version, $data);
+            $view = $this->changelogService->updateVersionStatus($user->id, $businessId, $version, $data);
 
             Log::info('Status da versão atualizado com sucesso', [
                 'user_id' => $user->id,
@@ -550,13 +423,13 @@ class ChangelogController
     {
         try {
             $user = $request->user();
-            $businessId = $this->getValidatedBusinessId($request);
+            $businessId = $this->changelogService->getValidatedBusinessId($request);
 
             if (! $user) {
                 return $this->unauthorizedResponse(__('api.unauthorized'));
             }
 
-            $view = $this->changelogViewRepository->getVersionData($user->id, $businessId, $version);
+            $view = $this->changelogService->getVersionData($user->id, $businessId, $version);
 
             if (! $view) {
                 return $this->successResponse([

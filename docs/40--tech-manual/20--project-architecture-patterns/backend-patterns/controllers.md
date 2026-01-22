@@ -23,7 +23,7 @@ status: done
 
 ## 📂 Visão Geral
 
-Todos os controllers de API no sistema herdam de `ResourceController`, que por sua vez estende `Orion\Http\Controllers\Controller`. Este padrão fornece:
+Todos os controllers de API que **representam entidades** herdam de `ResourceController`, que por sua vez estende `Orion\Http\Controllers\Controller`. Este padrão fornece:
 
 -   **Filtro automático multi-tenant** por `business_id`
 -   **Scaffolding completo** via Laravel Orion (CRUD automático)
@@ -44,7 +44,7 @@ graph TD
 
 ### Propósito
 
-O `ResourceController` é a classe base que todos os controllers de API devem herdar. Ele fornece:
+O `ResourceController` é a classe base que controllers de API **baseados em entidade** devem herdar. Ele fornece:
 
 1.  **Filtro automático por tenant** (`business_id`)
 2.  **Cache de verificação de colunas** para evitar queries repetidas ao Schema
@@ -94,6 +94,16 @@ Array de colunas candidatas para filtro direto. Padrão: `['business_id', 'creat
 #### `tableHasColumnCached(string $table, string $column): bool`
 
 Verifica se uma tabela tem uma coluna, usando cache estático para evitar queries repetidas ao Schema.
+
+## 🧭 Exceções Permitidas
+
+Controllers focados em **processos de negócio** ou **integrações** que não representam uma entidade persistida podem **não** herdar de `ResourceController`. Nesses casos, priorize:
+
+- Fluxos transacionais ou orquestrações de domínio.
+- Endpoints utilitários (ex: logs, webhooks, integrações externas).
+- Recursos que não possuem tabela própria.
+
+Exemplo típico: `ChangelogController`, que não possui entidade dedicada em banco.
 
 ## 🚀 Criando um Controller
 

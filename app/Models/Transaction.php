@@ -48,4 +48,9 @@ class Transaction extends Model
     {
         return $this->belongsTo(\App\Models\Sale::class, 'sale_id', 'sale_id');
     }
+
+    public function status()
+    {
+        return $this->belongsTo(\App\Models\Lookup::class, 'status_lookup_id', 'lookup_id');
+    }
 }

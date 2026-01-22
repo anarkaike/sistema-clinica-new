@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\ServiceRequest;
 use App\Models\Service;
-use App\Services\ServiceService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 
@@ -17,9 +16,8 @@ class ServiceController extends ResourceController
 
     protected $request = ServiceRequest::class;
 
-    public function __construct(
-        protected ServiceService $serviceService
-    ) {
+    public function __construct()
+    {
         parent::__construct();
     }
 

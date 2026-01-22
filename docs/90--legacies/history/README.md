@@ -21,7 +21,7 @@ status: archived
 Este diretório armazena arquivos de referência vindos do projeto legado (React + Node + Postgres). Inclui diagramas ER, políticas de segurança multi-tenant e scripts SQL que embasaram migrações para o novo stack Laravel/Inertia.
 
 > [!TIP]
-> Sempre que precisar resgatar contexto do legado, consulte aqui antes de abrir scripts antigos. Se criar novos artefatos históricos, avalie movê-los para `.ai-doc/data/legacies` (SSoT privado) e apenas linkar nesta pasta pública.
+> Sempre que precisar resgatar contexto do legado, consulte aqui antes de abrir scripts antigos. Se criar novos artefatos históricos, avalie movê-los para `.ai-workspace/analysis/legacies` (SSoT privado) e apenas linkar nesta pasta pública.
 
 ## 📑 Conteúdo
 
@@ -44,8 +44,8 @@ Este diretório armazena arquivos de referência vindos do projeto legado (React
 
 ## 🤝 Convenções Locais
 
-1. **Imutabilidade**: Não altere os arquivos históricos. Em caso de correção, documente em `.ai-doc/data/changelog/changelog.json`.
-2. **Novos artefatos**: Adicione apenas materiais confirmados como legados. Conteúdo ativo deve ficar em `/docs` ou `.ai-doc/data`.
+1. **Imutabilidade**: Não altere os arquivos históricos. Em caso de correção, documente em `.ai-workspace/changelog/changelog.json`.
+2. **Novos artefatos**: Adicione apenas materiais confirmados como legados. Conteúdo ativo deve ficar em `/docs` ou `.ai-workspace`.
 3. **Referências cruzadas**: Sempre que citar estes arquivos em novas docs, deixe claro que são “Legacy/Read-only”.
 
 ---

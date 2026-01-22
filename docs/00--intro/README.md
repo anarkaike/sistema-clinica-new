@@ -32,7 +32,7 @@ status: active
 ## 🤝 Convenções
 
 1. Todo novo guia deve vir com frontmatter completo (`title`, `description`, `status`).
-2. Quando referenciar arquivos fora de `/docs`, cite o caminho completo (ex.: `.ai-doc/…`) e o contexto de uso.
+2. Quando referenciar arquivos fora de `/docs`, cite o caminho completo (ex.: `.ai-workspace/…` ou `node_modules/ai-agent-ide-context-sync/…`) e o contexto de uso.
 3. Use uma linguagem levemente informal, como se estivéssemos conversando com o leitor.
 
 ---

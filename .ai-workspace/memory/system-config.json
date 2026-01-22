@@ -1,29 +1,29 @@
 {
-  "backup": {
-    "enabled": false,
-    "path": ".ai-doc/.backups",
-    "retention_days": 7,
-    "notes": "Backups são mantidos localmente em .ai-doc/.backups e ignorados por IA/CI."
-  },
+    "backup": {
+      "enabled": false,
+      "path": ".ai-workspace/.backups",
+      "retention_days": 7,
+      "notes": "Backups são mantidos localmente em .ai-workspace/.backups e ignorados por IA/CI."
+    },
   "markers": {
     "start": "<!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION START ------------------------------------ -->",
     "end": "<!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION END ------------------------------------ -->"
   },
-  "paths": {
-    "doc": ".ai-doc",
-    "modules": ".ai-doc/ai-modules",
-    "data": ".ai-doc/data",
-    "tasks": ".ai-doc/data/tasks",
-    "analysis": ".ai-doc/data/analysis",
-    "scrum": ".ai-doc/data/scrum",
-    "changelog": ".ai-doc/data/changelog",
-    "reports": ".ai-doc/data/reports",
-    "memory": ".ai-doc/data/memory",
-    "templates": ".ai-doc/ai-modules/___templates/assets",
-    "instructions": ".ai-doc/ai-instructions.md",
-    "sandbox": "docs-sandbox",
-    "docs_tech_stack": "docs/55--tech-stack"
-  },
+    "paths": {
+      "doc": ".ai-workspace",
+      "modules": "node_modules/ai-agent-ide-context-sync/modules",
+      "data": ".ai-workspace",
+      "tasks": ".ai-workspace/tasks",
+      "analysis": ".ai-workspace/analysis",
+      "scrum": ".ai-workspace/scrum",
+      "changelog": ".ai-workspace/changelog",
+      "reports": ".ai-workspace/analysis",
+      "memory": ".ai-workspace/memory",
+      "templates": "node_modules/ai-agent-ide-context-sync/modules/templates/assets",
+      "instructions": ".ai-workspace/cache/compiled/ai-instructions.md",
+      "sandbox": "docs-sandbox",
+      "docs_tech_stack": "docs/55--tech-stack"
+    },
   "reports": {
     "dashboard": {
       "sections": {

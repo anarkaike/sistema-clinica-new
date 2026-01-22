@@ -15,6 +15,13 @@ class UploadService
         $directory = sprintf('uploads/%s/%s', $businessId, now()->format('Y/m/d'));
         $name = sprintf('%s_%s.%s', now()->timestamp, Str::random(8), $file->getClientOriginalExtension());
 
+        return $this->uploadToDirectory($file, $directory, $name);
+    }
+
+    public function uploadToDirectory(UploadedFile $file, string $directory, ?string $name = null): array
+    {
+        $name = $name ?: sprintf('%s_%s.%s', now()->timestamp, Str::random(8), $file->getClientOriginalExtension());
+
         $path = $file->storeAs($directory, $name, 's3');
         if (! is_string($path) || $path === '') {
             throw new \RuntimeException('Upload path is empty');
@@ -27,6 +34,15 @@ class UploadService
             'url' => $this->resolveUrl($path),
             'signed_url' => $this->temporaryUrl($path),
         ];
+    }
+
+    public function deletePath(?string $path): void
+    {
+        if (! $path) {
+            return;
+        }
+
+        Storage::disk('s3')->delete($path);
     }
 
     public function generateSignedUrl(?string $path, ?string $url, int $expiresMinutes): string

@@ -63,23 +63,15 @@ import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useSalesCatalog } from '@modules/sales/catalog/sales.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { saleMatches, scopeByBusiness } from '@modules/sales/utils/filter'
 import { salesKeys, keyToString } from '@modules/sales/data/keys'
 import { resyncStaleSales } from '@modules/sales/data/queries'
-import { useFilterCounts } from '@composables/useFilterCounts'
 import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
 import type { Sale } from '@modules/sales/domain/model'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
 
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(5)
-const filters = ref({})
-const editingEntity = ref<Sale | null>(null)
 const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 const auth = useAuthStore(pinia)
@@ -124,20 +116,25 @@ const saleFilterCategories = computed(() => {
 
 const syncing = ref(false)
 const store = useSalesCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: saleMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, salesKeys, resyncStaleSales, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
-
-const { filterCounts } = useFilterCounts({
+const {
   search,
+  page,
+  pageSize,
   filters,
-  records,
-  businessId,
-  filterCategories: saleFilterCategories,
-  matchFunction: saleMatches,
-  summaryKeyGenerator: (businessId, params) => keyToString(salesKeys.summary(businessId, params)),
+  editingEntity,
+  pages,
+  lastSyncLabel,
+  onSyncNow,
+  filterCounts
+} = useEntityPage<Sale>({
   store,
-  scopeFunction: scopeByBusiness
+  keys: salesKeys,
+  resyncFn: resyncStaleSales,
+  matchFn: saleMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories: saleFilterCategories,
+  keyToString,
+  businessIdRef: businessId
 })
 
 const handleEditSale = (sale: Sale) => {

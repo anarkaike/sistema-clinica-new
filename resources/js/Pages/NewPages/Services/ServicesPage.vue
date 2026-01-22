@@ -69,23 +69,15 @@ import { router } from '@inertiajs/vue3'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useServicesCatalog } from '@modules/services/catalog/services.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { serviceMatches, scopeByBusiness } from '@modules/services/utils/filter'
 import { servicesKeys, keyToString } from '@modules/services/data/keys'
 import { resyncStaleServices } from '@modules/services/data/queries'
-import { useFilterCounts } from '@composables/useFilterCounts'
 import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
 import type { Service } from '@modules/services/domain/model'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
 
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(5)
-const filters = ref({})
-const editingEntity = ref<Service | null>(null)
 const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 // Obtém businessId para a factory
@@ -165,20 +157,25 @@ const serviceFilterCategories = computed(() => {
 
 const syncing = ref(false)
 const store = useServicesCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: serviceMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, servicesKeys, resyncStaleServices, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
-
-const { filterCounts } = useFilterCounts({
+const {
   search,
+  page,
+  pageSize,
   filters,
-  records,
-  businessId,
-  filterCategories: serviceFilterCategories,
-  matchFunction: serviceMatches,
-  summaryKeyGenerator: (businessId, params) => keyToString(servicesKeys.summary(businessId, params)),
+  editingEntity,
+  pages,
+  lastSyncLabel,
+  onSyncNow,
+  filterCounts
+} = useEntityPage<Service>({
   store,
-  scopeFunction: scopeByBusiness
+  keys: servicesKeys,
+  resyncFn: resyncStaleServices,
+  matchFn: serviceMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories: serviceFilterCategories,
+  keyToString,
+  businessIdRef: businessId
 })
 
 const handleEditService = (service: Service) => {

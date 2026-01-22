@@ -14,6 +14,7 @@ class TransactionResource extends BaseResource
             'amount' => $this->amount,
             'payment_method' => $this->payment_method,
             'status_lookup_id' => $this->status_lookup_id,
+            'status' => $this->whenLoaded('status', fn () => $this->status->label),
             'transaction_date' => $this->iso($this->transaction_date),
             'external_payment_id' => $this->external_payment_id,
             'created_at' => $this->iso($this->created_at),

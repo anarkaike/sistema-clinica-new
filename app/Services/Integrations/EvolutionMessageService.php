@@ -93,7 +93,7 @@ class EvolutionMessageService
     public function sendAudio(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
 
         $body = [
@@ -103,7 +103,7 @@ class EvolutionMessageService
             'quoted' => $validated['quoted'] ?? null,
         ];
 
-        $res = $api->messageSendWhatsAppAudio($instance, $body);
+        $res = $service->sendAudio($body, $instance);
         $externalId = $this->resolveExternalId($res);
 
         $this->persistMessage(
@@ -126,9 +126,9 @@ class EvolutionMessageService
     public function sendStatus(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
-        $res = $api->messageSendStatus($instance, $validated);
+        $res = $service->sendStatus($validated, $instance);
         $externalId = $this->resolveExternalId($res);
         $to = isset($validated['statusJidList']) && is_array($validated['statusJidList'])
             ? implode(',', $validated['statusJidList'])
@@ -158,7 +158,7 @@ class EvolutionMessageService
     public function sendSticker(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
         $body = [
             'number' => (string) $validated['number'],
@@ -166,7 +166,7 @@ class EvolutionMessageService
             'delay' => $validated['delay'] ?? null,
             'quoted' => $validated['quoted'] ?? null,
         ];
-        $res = $api->messageSendSticker($instance, $body);
+        $res = $service->sendSticker($body, $instance);
         $externalId = $this->resolveExternalId($res);
 
         $this->persistMessage(
@@ -189,9 +189,9 @@ class EvolutionMessageService
     public function sendLocation(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
-        $res = $api->messageSendLocation($instance, $validated);
+        $res = $service->sendLocation($validated, $instance);
         $externalId = $this->resolveExternalId($res);
 
         $this->persistMessage(
@@ -248,9 +248,9 @@ class EvolutionMessageService
     public function sendReaction(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
-        $res = $api->messageSendReaction($instance, $validated);
+        $res = $service->sendReaction($validated, $instance);
         $externalId = $this->resolveExternalId($res);
 
         $this->persistMessage(
@@ -276,9 +276,9 @@ class EvolutionMessageService
     public function sendPoll(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
-        $res = $api->messageSendPoll($instance, $validated);
+        $res = $service->sendPoll($validated, $instance);
         $externalId = $this->resolveExternalId($res);
 
         $this->persistMessage(
@@ -304,9 +304,9 @@ class EvolutionMessageService
     public function sendList(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
-        $res = $api->messageSendList($instance, $validated);
+        $res = $service->sendList($validated, $instance);
         $externalId = $this->resolveExternalId($res);
 
         $this->persistMessage(
@@ -332,9 +332,9 @@ class EvolutionMessageService
     public function sendButtons(array $validated): array
     {
         $businessId = (int) $validated['business_id'];
-        $api = $this->makeEvolutionApi($businessId);
+        $service = $this->makeEvolutionService($businessId);
         $instance = (string) $validated['instance'];
-        $res = $api->messageSendButtons($instance, $validated);
+        $res = $service->sendButtons($validated, $instance);
         $externalId = $this->resolveExternalId($res);
 
         $this->persistMessage(
@@ -405,8 +405,4 @@ class EvolutionMessageService
         return new EvolutionService($businessId);
     }
 
-    protected function makeEvolutionApi(int $businessId): EvolutionApi
-    {
-        return new EvolutionApi($businessId);
-    }
 }

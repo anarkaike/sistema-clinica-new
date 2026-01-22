@@ -154,7 +154,7 @@ Documentação específica sobre entidades implementadas:
 
 ### 📋 Tarefas e Análises
 
-*   **Fila Viva de Tasks** → use o CLI abaixo (ou `/go-task`) para consultar o SSoT localizado em `.ai-doc/data/tasks/` sem precisar abrir o diretório privado:
+*   **Fila Viva de Tasks** → use o CLI abaixo (ou `/go-task`) para consultar o SSoT localizado em `.ai-workspace/tasks/` sem precisar abrir o diretório privado:
     ```bash
     npm run ai:tasks:view -- --status in-dev
     npm run ai:tasks:view -- --status backlog
@@ -164,7 +164,7 @@ Documentação específica sobre entidades implementadas:
     ```bash
     npm run ai:analysis:list
     ```
-    O comando lista os arquivos de `.ai-doc/data/analysis/` e fornece o caminho seguro para leitura. Se precisar de um diagnóstico específico, peça o link ao time técnico.
+    O comando lista os arquivos de `.ai-workspace/analysis/` e fornece o caminho seguro para leitura. Se precisar de um diagnóstico específico, peça o link ao time técnico.
 
 ### 🏛️ Documentação Histórica
 
@@ -261,4 +261,3 @@ Para informações sobre:
 Para análise completa dos padrões implementados e lacunas na documentação, consulte:
 
 *   **[Relatório de Padrões e Lacunas](../80--analyses-wip/RELATORIO-PADROES-E-LACUNAS.md)** - Análise detalhada de todos os padrões e oportunidades de melhoria
-

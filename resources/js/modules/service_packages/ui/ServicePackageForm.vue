@@ -19,6 +19,7 @@ import Collapse from '@/components/ui/Collapse.vue'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useCreateServicePackage, useUpdateServicePackage } from '../data/queries'
+import { logger } from '@utils/logger'
 
 const { t } = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
@@ -205,4 +206,3 @@ defineExpose({
   submit
 })
 </script>
-
