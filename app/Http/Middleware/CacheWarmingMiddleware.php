@@ -5,7 +5,6 @@ namespace App\Http\Middleware;
 use App\Services\QueryOptimizationService;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 
 class CacheWarmingMiddleware
 {
@@ -40,15 +39,15 @@ class CacheWarmingMiddleware
         $path = $request->path();
 
         if (str_contains($path, 'dashboard')) {
-            QueryOptimizationService::warmupCache($businessId);
+            QueryOptimizationService::warmBusinessCache($businessId);
         }
 
         if (str_contains($path, 'appointments')) {
-            $this->warmAppointmentCaches($businessId);
+            QueryOptimizationService::warmAppointmentsCache($businessId);
         }
 
         if (str_contains($path, 'patients')) {
-            $this->warmPatientCaches($businessId);
+            QueryOptimizationService::warmPatientsCache($businessId);
         }
     }
 
@@ -76,57 +75,4 @@ class CacheWarmingMiddleware
         return null;
     }
 
-    /**
-     * Warm appointment-related caches
-     */
-    private function warmAppointmentCaches(int $businessId): void
-    {
-        Cache::remember("upcoming_appointments:{$businessId}:24", 60, function () use ($businessId) {
-            return \App\Models\Appointment::with(['userPatient.user', 'service'])
-                ->where('business_id', $businessId)
-                ->where('start_time', '>=', now())
-                ->where('start_time', '<=', now()->addHours(24))
-                ->whereNull('deleted_at')
-                ->orderBy('start_time')
-                ->limit(20)
-                ->get();
-        });
-
-        Cache::remember("today_appointments:{$businessId}", 300, function () use ($businessId) {
-            return \App\Models\Appointment::with(['userPatient.user', 'service'])
-                ->where('business_id', $businessId)
-                ->whereDate('start_time', today())
-                ->whereNull('deleted_at')
-                ->orderBy('start_time')
-                ->get();
-        });
-    }
-
-    /**
-     * Warm patient-related caches
-     */
-    private function warmPatientCaches(int $businessId): void
-    {
-        Cache::remember("active_patients:{$businessId}", 3600, function () use ($businessId) {
-            return \App\Models\UserPatient::with(['user'])
-                ->join('users', 'user_patients.user_id', '=', 'users.id')
-                ->join('memberships', 'users.id', '=', 'memberships.user_id')
-                ->where('memberships.business_id', $businessId)
-                ->whereNull('user_patients.deleted_at')
-                ->orderBy('users.name')
-                ->limit(100)
-                ->get(['user_patients.*']);
-        });
-
-        Cache::remember("recent_patients:{$businessId}", 600, function () use ($businessId) {
-            return \App\Models\UserPatient::with(['user'])
-                ->join('users', 'user_patients.user_id', '=', 'users.id')
-                ->join('memberships', 'users.id', '=', 'memberships.user_id')
-                ->where('memberships.business_id', $businessId)
-                ->whereNull('user_patients.deleted_at')
-                ->orderBy('user_patients.created_at', 'desc')
-                ->limit(20)
-                ->get(['user_patients.*']);
-        });
-    }
 }

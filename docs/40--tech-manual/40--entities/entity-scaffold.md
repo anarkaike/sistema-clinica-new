@@ -3,8 +3,8 @@
 > Comando: `php artisan entity:scaffold {slug} {--force} {--dry-run}`
 
 ## Blueprint
-- Arquivo: `.ai-doc/data/blueprints/entities/{slug}.json`
-- Veja o schema em `.ai-doc/data/blueprints/README.md`
+- Arquivo: `.ai-workspace/blueprints/entities/{slug}.json`
+- Veja o schema em `.ai-workspace/blueprints/README.md`
 
 ## O que é gerado
 - Backend: migration, model, request, policy, controller, resource/collection, factory, seeder, observer, provider, rotas (routes/generated), teste de feature.

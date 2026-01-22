@@ -31,28 +31,37 @@ import { useDebounceFn } from '@common/utils/debounce'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useRolesCatalog } from '@modules/roles/catalog/roles.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { roleMatches, scopeGlobal } from '@modules/roles/utils/filter'
-import { rolesKeys } from '@modules/roles/data/keys'
+import { rolesKeys, keyToString } from '@modules/roles/data/keys'
 import { resyncStaleRoles } from '@modules/roles/data/queries'
 import { router } from '@inertiajs/vue3'
 import { useI18n } from 'vue-i18n'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(10)
-const filters = ref({})
-
 const syncing = ref(false)
 const auth = useAuthStore(pinia)
-const { businessId } = storeToRefs(auth)
+const businessId = computed(() => auth.businessId)
 const store = useRolesCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: roleMatches as any, scopeFn: ((arr) => scopeGlobal(arr, 0)) as any })
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, rolesKeys, resyncStaleRoles, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
+const filterCategories = computed(() => [])
+const {
+  search,
+  page,
+  pageSize,
+  filters,
+  pages,
+  lastSyncLabel,
+  onSyncNow
+} = useEntityPage({
+  store,
+  keys: rolesKeys,
+  resyncFn: resyncStaleRoles,
+  matchFn: roleMatches,
+  scopeFn: (arr) => scopeGlobal(arr, 0),
+  filterCategories,
+  keyToString,
+  businessIdRef: businessId
+})
 
 // onSyncNow provided by useEntityIndex
 

@@ -94,9 +94,6 @@ import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useApiKeysCatalog } from '@modules/api_keys/catalog/apiKeys.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { apiKeyMatches, scopeByBusiness } from '@modules/api_keys/utils/filter'
 import { apiKeysKeys, keyToString } from '@modules/api_keys/data/keys'
 import { resyncStaleApiKeys, useCreateApiKey, useUpdateApiKey, useRemoveApiKey } from '@modules/api_keys/data/queries'
@@ -106,16 +103,13 @@ import { RefreshCcw } from 'lucide-vue-next'
 import { useListApiKeys } from '@modules/api_keys/data/queries'
 import { successT } from '@components/ui/notify-i18n'
 import type { ApiKey } from '@modules/api_keys/domain/model'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
 const { editingEntity, clearEditingEntity } = useEditingEntity()
 
 defineProps<{ businessUnit: { type: Object; default: () => null } }>()
 
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(10)
-const filters = ref<Record<string, any>>({})
 const syncing = ref(false)
 const modalOpen = ref(false)
 const secretModalOpen = ref(false)
@@ -127,28 +121,25 @@ const auth = useAuthStore(pinia)
 const businessId = computed(() => Number(auth?.business?.business_id || 0))
 
 const store = useApiKeysCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, {
-  businessIdRef: businessId,
-  searchRef: search,
-  pageRef: page,
-  perPageRef: pageSize,
-  matchFn: apiKeyMatches as any,
-  scopeFn: scopeByBusiness as any
-})
-
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(
-  businessId,
+const filterCategories = computed(() => [])
+const {
+  search,
+  page,
+  pageSize,
+  filters,
+  pages,
+  lastSyncLabel,
+  onSyncNow
+} = useEntityPage<ApiKey>({
   store,
-  apiKeysKeys,
-  resyncStaleApiKeys,
-  {
-    searchRef: search,
-    pageRef: page,
-    pageSizeRef: pageSize,
-    filtersRef: filters
-  }
-)
+  keys: apiKeysKeys,
+  resyncFn: resyncStaleApiKeys,
+  matchFn: apiKeyMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories,
+  keyToString,
+  businessIdRef: businessId
+})
 
 const createMutation = useCreateApiKey()
 const updateMutation = useUpdateApiKey()

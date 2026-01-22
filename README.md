@@ -30,7 +30,7 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 
 ### 📊 Estado Operacional Atual · Wave 1 (AI-GAARA)
 
-> Fonte oficial: `.ai-doc/data/memory/project-state.json`
+> Fonte oficial: `.ai-workspace/memory/project-state.json`
 
 | Item | Valor |
 | :--- | :--- |
@@ -43,16 +43,16 @@ O propósito central do projeto é servir como uma **Implementação de Referên
 
 > 🔗 **Veja também**:
 > *   **[Manual do Usuário](docs/30--user-manual/README.md)**: Visão funcional do sistema para quem opera.
-> *   **[Tarefas e Backlog](.ai-doc/data/tasks/README.md)**: O que estamos construindo e o que já foi entregue.
+> *   **[Tarefas e Backlog](.ai-workspace/tasks/README.md)**: O que estamos construindo e o que já foi entregue.
 > *   **[Manual Técnico](docs/40--tech-manual/README.md)**: Documentação profunda para desenvolvedores.
 
 ---
 
 ## 🤖 Instruções para Agentes de IA e Humanos
 
-**⚠️ LEITURA OBRIGATÓRIA**: Antes de começar, leia o **[Kernel do Agente (.ai-doc)](.ai-doc/README.md)**. Ele explica nossa filosofia "Docs First", o uso de Personas e os scripts de automação.
+**⚠️ LEITURA OBRIGATÓRIA**: Antes de começar, leia o **[Kernel do Agente (ai-agent-ide-context-sync)](node_modules/ai-agent-ide-context-sync/README.md)**. Ele explica nossa filosofia "Docs First", o uso de Personas e os scripts de automação.
 
-Sempre que ler este README.md da raiz, consulte as identidades em `.ai-doc/data/identity/identities.json`. Esse arquivo contém o estado de sessão e a identidade ativa.
+Sempre que ler este README.md da raiz, consulte as identidades em `.ai-workspace/personas/README.md` e o estado em `.ai-workspace/memory/project-state.json`.
 
 ---
 
@@ -82,9 +82,9 @@ Abaixo listamos as decisões arquiteturais que diferenciam este projeto de um CR
 
 ### 🛰️ Insights Contextuais do Kernel
 - `npm run ai:insights:add-event -- --source ci --type tests --severity high --message "Playwright falhou"`  
-  Registra eventos normalizados em `.ai-doc/data/analysis/insights/events/<data>-<fonte>.json`.
+  Registra eventos normalizados em `.ai-workspace/analysis/insights/events/<data>-<fonte>.json`.
 - `npm run ai:insights:watch`  
-  Consolida todos os eventos e atualiza `.ai-doc/data/analysis/insights/insights.json` com totais, alertas e recomendações.
+  Consolida todos os eventos e atualiza `.ai-workspace/analysis/insights/insights.json` com totais, alertas e recomendações.
 - Integração sugerida em CI (GitHub Actions):
   ```yaml
   - name: Registrar evento CI
@@ -280,8 +280,8 @@ graph TD
     *   **Interceptors**: Gerenciamento automático de ETag (Cache) e Tokens.
     *   **Retry Logic**: Re-tentativa automática em falhas de rede (429, 503).
 *   **Factories (`common/`)**:
-    *   **EntityFactory**: Reduz boilerplate gerando métodos padrão de API e Queries.
-    *   **FiltersRegistry**: Sistema dinâmico de filtros globais.
+    *   **createEntityApi**: Reduz boilerplate gerando métodos padrão de API e Queries.
+    *   **FilterProviderRegistry**: Sistema dinâmico de filtros globais.
 
 > 🔗 **Veja também**:
 > *   **[Arquitetura de Projeto](docs/40--tech-manual/20--project-architecture-patterns/README.md)**: Visão completa dos padrões.
@@ -305,7 +305,7 @@ Nossa documentação segue uma **Filosofia de "Docs as Code"**, onde a documenta
 ### 📄 Detalhamento dos Templates
 Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicação de seus blocos internos.
 
-#### 1. Folder README ([`tmp--global--doc-folder-readme.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-folder-readme.md))
+#### 1. Folder README ([`tmp--global--doc-folder-readme.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-folder-readme.md))
 *   **Propósito**: Atuar como o "Index" ou "Capa" de cada diretório. Nenhum diretório deve existir sem um README explicativo.
 *   **Visão**: Quem entra na pasta deve entender em 5 segundos: O que tem aqui? Quem cuida disso? O que é importante?
 *   **Estrutura Interna**:
@@ -313,7 +313,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📑 Conteúdo`: Lista curada dos arquivos mais importantes (não liste tudo, apenas o vital).
     *   `🤝 Convenções Locais`: Regras que só valem ali (ex: "Aqui usamos Snake Case").
 
-#### 2. Entidade de Dados ([`tmp--global--doc-entity.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-entity.md))
+#### 2. Entidade de Dados ([`tmp--global--doc-entity.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-entity.md))
 *   **Propósito**: Documentar um "Objeto de Negócio" (Model) de ponta a ponta (Banco -> Backend -> Frontend).
 *   **Visão**: Eliminar a necessidade de abrir o banco de dados para entender uma tabela.
 *   **Estrutura Interna**:
@@ -322,7 +322,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔒 Regras & Policies`: Quem pode criar, editar, ver? (Authorization).
     *   `💻 Implementação`: Rotas da API, Observers, e onde estão os arquivos Vue relacionados.
 
-#### 3. Padrão Técnico ([`tmp--global--doc-tech-pattern.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-pattern.md))
+#### 3. Padrão Técnico ([`tmp--global--doc-tech-pattern.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-tech-pattern.md))
 *   **Propósito**: Registrar decisões de arquitetura e padrões de código (ADRs - Architecture Decision Records).
 *   **Visão**: Evitar "re-inventar a roda" e debates circulares. Se decidimos um padrão, ele vira lei.
 *   **Estrutura Interna**:
@@ -331,7 +331,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Implementação`: Como fazer na prática (Snippets de código, estrutura de pastas).
     *   `⚠️ Anti-Patterns`: O que **NÃO** fazer. Vacinas contra erros comuns.
 
-#### 4. Tarefa / Feature ([`___tasks/template.md`](../.ai-doc/ai-modules/___tasks/template.md))
+#### 4. Tarefa / Feature ([`___tasks/template.md`](../node_modules/ai-agent-ide-context-sync/modules/tasks/instruction.md))
 *   **Propósito**: Especificação técnica de uma demanda antes de escrever código (Tech Spec).
 *   **Visão**: "Pensar antes de codar". Reduzir retrabalho alinhando expectativas técnicas e de negócio.
 *   **Estrutura Interna**:
@@ -339,7 +339,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🛠 Plano de Implementação`: Checklist técnico dividido em Backend, Frontend e Validação.
     *   `❓ Dúvidas & Riscos`: Mapeamento prévio de bloqueios (ex: dependência de API externa).
 
-#### 5. Análise / RFC ([`tmp--global--doc-analysis-rfc.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-analysis-rfc.md))
+#### 5. Análise / RFC ([`tmp--global--doc-analysis-rfc.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-analysis-rfc.md))
 *   **Propósito**: Investigação profunda de problemas complexos ou propostas de grandes mudanças (Request for Comments).
 *   **Visão**: Debugar com método científico (Hipótese -> Teste -> Conclusão).
 *   **Estrutura Interna**:
@@ -348,7 +348,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🔍 Processo`: Diário de bordo da investigação (Logs, Queries, Tentativas).
     *   `💡 Conclusão`: Veredito final e recomendação de correção.
 
-#### 6. Guia do Usuário ([`tmp--global--doc-user-guide.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-user-guide.md))
+#### 6. Guia do Usuário ([`tmp--global--doc-user-guide.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-user-guide.md))
 *   **Propósito**: Ensinar o usuário final a realizar uma tarefa no sistema.
 *   **Visão**: Empatia total. Linguagem simples, sem "technobabble" (jargão técnico).
 *   **Estrutura Interna**:
@@ -356,7 +356,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Screenshots`: Imagens ilustrativas (obrigatório).
     *   `❓ FAQ / Troubleshooting`: "Se der erro, faça isso". Antecipar frustrações.
 
-#### 7. Bug Report ([`tmp--global--doc-test-case.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-test-case.md))
+#### 7. Bug Report ([`tmp--global--doc-test-case.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-test-case.md))
 *   **Propósito**: Padronizar o relato de erros para facilitar a reprodução e correção.
 *   **Visão**: Um bug mal relatado é um bug não corrigido. Fatos > Opiniões.
 *   **Estrutura Interna**:
@@ -364,7 +364,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `📸 Evidências`: Prints, Logs do Backend, Logs do Console (obrigatório).
     *   `🕵️‍♂️ Análise Técnica`: Espaço para o dev documentar a causa raiz (Root Cause Analysis).
 
-#### 8. Regra de Negócio ([`tmp--global--doc-business-rule.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-business-rule.md))
+#### 8. Regra de Negócio ([`tmp--global--doc-business-rule.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-business-rule.md))
 *   **Propósito**: Isolar e documentar uma lógica de negócio complexa e reutilizável.
 *   **Visão**: Regras de negócio não devem ficar escondidas em `if/else` no código. Devem ser explícitas.
 *   **Estrutura Interna**:
@@ -372,7 +372,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `🧪 Cenários (Gherkin)`: "Dado que... Quando... Então...". Testes de aceitação legíveis.
     *   `💻 Implementação`: Onde essa regra vive no código (Service/Class) e snippet.
 
-#### 9. Item de Tech Stack ([`tmp--global--doc-tech-stack.md`](../.ai-doc/ai-modules/___templates/assets/tmp--global--doc-tech-stack.md))
+#### 9. Item de Tech Stack ([`tmp--global--doc-tech-stack.md`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-tech-stack.md))
 *   **Propósito**: Justificar e explicar o uso de uma tecnologia específica no projeto.
 *   **Visão**: Cada dependência é um compromisso. Precisamos saber por que "casamos" com ela.
 *   **Estrutura Interna**:
@@ -381,7 +381,7 @@ Abaixo, detalhamos cada template disponível, sua filosofia de uso e a explicaç
     *   `⚠️ Desafios`: Pegadinhas e lições aprendidas (Knowledge Base).
 
 > [!TIP]
-> **Acesso Rápido**: Os templates ficam em [`.ai-doc/ai-modules/___templates/assets/`](../.ai-doc/ai-modules/___templates/assets/). Copie o conteúdo "raw" e seja feliz!
+> **Acesso Rápido**: Os templates ficam em [`node_modules/ai-agent-ide-context-sync/modules/templates/assets/`](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/). Copie o conteúdo "raw" e seja feliz!
 
 ---
 
@@ -531,7 +531,7 @@ O sistema é dividido em módulos funcionais isolados, cobrindo 100% das operaç
 
 > 🔗 **Veja também**:
 > *   **[Catálogo de Entidades](docs/40--tech-manual/40--entities/README.md)**: Detalhes de banco de dados.
-> *   **[Estrutura de Pastas](.ai-doc/README.md)**: Onde encontrar cada coisa.
+> *   **[Estrutura de Pastas](node_modules/ai-agent-ide-context-sync/README.md)**: Onde encontrar cada coisa.
 
 ---
 
@@ -820,15 +820,15 @@ Use as credenciais abaixo para explorar os diferentes perfis:
 Abaixo, a estrutura completa em árvore da nossa documentação:
 
 - **[`docs/`](docs/)**
-    - **[`.ai-doc/`](.ai-doc/)** _(Kernel Cognitivo)_
-        - [`README.md`](.ai-doc/README.md): Visão geral do Kernel e como operar (boot, build, health).
-        - [`ai-instructions.md`](.ai-doc/ai-instructions.md): Artefato compilado consumido pelo agente.
-        - [`ai-package.json`](.ai-doc/ai-package.json): Manifesto do Kernel.
-        - [`data/analysis/active-state.json`](.ai-doc/data/analysis/active-state.json): Cache do estado técnico do projeto.
-    - **[`tasks/`](.ai-doc/data/tasks/)** _(Gestão de Projetos e Kanban · SSoT Atual)_
-        - [`README.md`](.ai-doc/data/tasks/README.md): Fluxo oficial de tasks, incluindo convenção `AI-{PERSONA}--TASK-YYYYMMDD-slug.md`.
-        - 🌀 **Fila Viva**: Tasks ficam diretamente nesta raiz (as subpastas `33--in-dev`, `55--backlog`, `77--done` foram descontinuadas). Utilize `npm run ai:tasks:view` ou o workflow `/go-task` para filtrar por status.
-        - [`analysis/`](.ai-doc/data/analysis/): Planos e diagnósticos que originam tasks (linkados no README de tasks).
+    - **[`.ai-workspace/`](.ai-workspace/)** _(SSoT local do workspace)_
+        - [`README.md`](.ai-workspace/README.md): Visão geral do workspace e estrutura mínima.
+        - [`memory/`](.ai-workspace/memory/): Estado do projeto e memória operacional.
+        - [`analysis/`](.ai-workspace/analysis/): Relatórios, insights e diagnósticos.
+        - [`tasks/`](.ai-workspace/tasks/): Kanban e backlog ativo do projeto.
+    - **[`node_modules/ai-agent-ide-context-sync/`](node_modules/ai-agent-ide-context-sync/)** _(Kernel + módulos)_
+        - [`README.md`](node_modules/ai-agent-ide-context-sync/README.md): Visão geral do kernel e CLI.
+        - [`modules/`](node_modules/ai-agent-ide-context-sync/modules/): Módulos oficiais (core, analysis, templates, etc.).
+        - [`cli/`](node_modules/ai-agent-ide-context-sync/cli/): Entrypoints e comandos do `ai-doc`.
     - **[`20--changelog/`](docs/20--changelog/)** _(Registro de Mudanças)_
         - [`README.md`](docs/20--changelog/README.md): Histórico de versões, releases e atualizações do sistema.
     - **[`30--user-manual/`](docs/30--user-manual/)** _(Documentação para Usuários Finais)_
@@ -926,17 +926,15 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
     - **[`99--tmps/`](docs/99--tmps/)** _(Temporários)_
         - [`README.md`](docs/99--tmps/README.md): Área de arquivos temporários e descartáveis.
         - [`theme.json`](docs/99--tmps/theme.json): Configuração de tema temporária.
-    - **[`.ai-doc/ai-modules/___templates/assets/`](.ai-doc/ai-modules/___templates/assets/)** _(Modelos de Documentação)_
-        - [`README.md`](.ai-doc/ai-modules/___templates/assets/README.md): Guia de uso dos templates.
-        - [`TPL--DOC--folder-readme.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--folder-readme.md): Template para README de diretório.
-        - [`TPL--DOC--entity.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--entity.md): Template para documentação de Entidade.
-        - [`TPL--DOC--tech-pattern.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-pattern.md): Template para Padrão Técnico.
-        - [`TPL--TASK--feature.md`](.ai-doc/ai-modules/___templates/assets/TPL--TASK--feature.md): Template para Tarefa ou Feature.
-        - [`TPL--DOC--analysis-rfc.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--analysis-rfc.md): Template para RFC ou Análise Técnica.
-        - [`TPL--DOC--user-guide.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--user-guide.md): Template para Guia do Usuário.
-        - [`TPL--TASK--bug-fix.md`](.ai-doc/ai-modules/___templates/assets/TPL--TASK--bug-fix.md): Template para Relatório de Bug/Erro.
-        - [`TPL--DOC--business-rule.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--business-rule.md): Template para Regra de Negócio.
-        - [`TPL--DOC--tech-stack.md`](.ai-doc/ai-modules/___templates/assets/TPL--DOC--tech-stack.md): Template para Item de Stack Tecnológica.
+    - **[`node_modules/ai-agent-ide-context-sync/modules/templates/assets/`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/)** _(Modelos de Documentação)_
+        - [`README.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/README.md): Guia de uso dos templates.
+        - [`tmp--global--doc-folder-readme.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-folder-readme.md): Template para README de diretório.
+        - [`tmp--global--doc-entity.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-entity.md): Template para documentação de Entidade.
+        - [`tmp--global--doc-tech-pattern.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-tech-pattern.md): Template para Padrão Técnico.
+        - [`tmp--global--doc-analysis-rfc.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-analysis-rfc.md): Template para RFC ou Análise Técnica.
+        - [`tmp--global--doc-user-guide.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-user-guide.md): Template para Guia do Usuário.
+        - [`tmp--global--doc-business-rule.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-business-rule.md): Template para Regra de Negócio.
+        - [`tmp--global--doc-tech-stack.md`](node_modules/ai-agent-ide-context-sync/modules/templates/assets/tmp--global--doc-tech-stack.md): Template para Item de Stack Tecnológica.
 
 ---
 
@@ -1017,4 +1015,3 @@ Abaixo, a estrutura completa em árvore da nossa documentação:
 <div align="center">
   <small>Documentação markdown mantida com 💜</small>
 </div>
-

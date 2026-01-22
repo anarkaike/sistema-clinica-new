@@ -98,24 +98,16 @@ import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useServicePackagesCatalog } from '@modules/service_packages/catalog/service_packages.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { servicePackageMatches, scopeByBusiness } from '@modules/service_packages/utils/filter'
 import { servicePackagesKeys, keyToString } from '@modules/service_packages/data/keys'
 import { resyncStaleServicePackages } from '@modules/service_packages/data/queries'
-import { useFilterCounts } from '@composables/useFilterCounts'
 import { FilterCategoryFactory } from '@common/filters/factory/FilterCategoryFactory'
 import type { ServicePackage } from '@modules/service_packages/domain/model'
 import { useRemoveServicePackage } from '@modules/service_packages/data/queries'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
 
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(5)
-const filters = ref({})
-const editingEntity = ref<ServicePackage | null>(null)
 const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 // Obtém businessId para a factory
@@ -153,20 +145,25 @@ const servicePackageFilterCategories = computed(() => {
 
 const syncing = ref(false)
 const store = useServicePackagesCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: servicePackageMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, servicePackagesKeys, resyncStaleServicePackages, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
-
-const { filterCounts } = useFilterCounts({
+const {
   search,
+  page,
+  pageSize,
   filters,
-  records,
-  businessId,
-  filterCategories: servicePackageFilterCategories,
-  matchFunction: servicePackageMatches,
-  summaryKeyGenerator: (businessId, params) => keyToString(servicePackagesKeys.summary(businessId, params)),
+  editingEntity,
+  pages,
+  lastSyncLabel,
+  onSyncNow,
+  filterCounts
+} = useEntityPage<ServicePackage>({
   store,
-  scopeFunction: scopeByBusiness
+  keys: servicePackagesKeys,
+  resyncFn: resyncStaleServicePackages,
+  matchFn: servicePackageMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories: servicePackageFilterCategories,
+  keyToString,
+  businessIdRef: businessId
 })
 
 const handleEditServicePackage = (servicePackage: ServicePackage) => {
@@ -223,4 +220,3 @@ const handleDeleteServicePackage = async (servicePackage: ServicePackage) => {
   margin-right: 5px !important;
 }
 </style>
-

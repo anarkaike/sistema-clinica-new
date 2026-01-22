@@ -69,7 +69,7 @@ Crie uma subpasta (`45--business-flows/<slug>/README.md`) usando a estrutura aba
 ## 🔗 Referências Cruzadas
 - Manual do Usuário
 - Tech Manual
-- Tasks (use `npm run ai:tasks:view -- --status in-dev` para copiar o link oficial do SSoT `.ai-doc/data/tasks/`)
+- Tasks (use `npm run ai:tasks:view -- --status in-dev` para copiar o link oficial do SSoT `.ai-workspace/tasks/`)
 - Coffee-posts / Changelog
 ```
 
@@ -82,7 +82,7 @@ Crie uma subpasta (`45--business-flows/<slug>/README.md`) usando a estrutura aba
 | **SSoT** | Sempre usar links relativos para docs existentes. Se precisar repetir conteúdo, cite com `> Referência`. |
 | **Estrutura** | Uma pasta por fluxo (`45--business-flows/<slug>/`). Coloque anexos em `attachments/` e diagramas em `diagrams/`. |
 | **Terminologia** | Reutilize nomes oficiais de entidades (ver `40--tech-manual/40--entities/`). |
-| **Telemetria** | Referencie `.ai-doc/data/reports/*`, `.ai-doc/data/analysis/insights/*` ou dashboards em `docs/99--metrics/`. |
+| **Telemetria** | Referencie `.ai-workspace/analysis/*` e dashboards em `docs/99--metrics/`. |
 | **Kernel** | Alterações nesta pasta exigem rodar `npm run ai:lint` e, se afetarem regras, executar `tool--sys-autoconfig.md`. |
 
 ---
@@ -94,4 +94,4 @@ Crie uma subpasta (`45--business-flows/<slug>/README.md`) usando a estrutura aba
 
 ---
 
-> ℹ️ Dúvidas? Consulte `docs/40--tech-manual/README.md` ou o módulo ___core em `.ai-doc/ai-modules/___core/instruction.md`.
+> ℹ️ Dúvidas? Consulte `docs/40--tech-manual/README.md` ou o módulo core em `node_modules/ai-agent-ide-context-sync/modules/core/instruction.md`.

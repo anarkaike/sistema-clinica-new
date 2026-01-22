@@ -51,7 +51,7 @@ class EntityFillMissing extends Command
         // Blueprint
         $bpRow = collect($files)->first(fn ($r) => ($r['segment'] ?? '') === 'Blueprint');
         if ($bpRow && ($bpRow['status'] ?? '') === 'MISSING') {
-            $target = $bpRow['path'] ?? base_path(".ai-doc/data/blueprints/entities/{$slug}.json");
+            $target = $bpRow['path'] ?? base_path(".ai-workspace/blueprints/entities/{$slug}.json");
             if ($this->generateBlueprintFromReport($report, $target, $force)) {
                 $this->line("Blueprint gerado: {$target}");
                 $count++;

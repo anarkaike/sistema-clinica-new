@@ -5,6 +5,7 @@ export type Transaction = {
   sale_id: number
   amount: number
   payment_method?: string | null
+  status_lookup_id?: number | null
   status?: string | null
   transaction_date?: string | null
   created_at?: string | null

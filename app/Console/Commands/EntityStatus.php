@@ -24,7 +24,7 @@ class EntityStatus extends Command
     {
         parent::__construct();
         $this->files = $files;
-        $this->blueprintBase = base_path('.ai-doc/data/blueprints/entities');
+        $this->blueprintBase = base_path('.ai-workspace/blueprints/entities');
     }
 
     public function handle(): int

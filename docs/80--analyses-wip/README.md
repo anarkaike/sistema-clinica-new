@@ -18,7 +18,7 @@ status: draft
 
 ## 🎯 Visão Geral
 
-Use esta pasta para hospedar planos, investigações e relatórios intermediários enquanto consolidamos o conteúdo. Assim que uma análise for concluída ou convertida em task/epic, mova o arquivo correspondente para o diretório definitivo (ex.: `docs/40--tech-manual` ou `.ai-doc/data/analysis`).
+Use esta pasta para hospedar planos, investigações e relatórios intermediários enquanto consolidamos o conteúdo. Assim que uma análise for concluída ou convertida em task/epic, mova o arquivo correspondente para o diretório definitivo (ex.: `docs/40--tech-manual` ou `.ai-workspace/analysis`).
 
 > [!TIP]
 > Sempre linke a task associada (criada via `/go-task`) no topo do documento para manter rastreabilidade.
@@ -41,4 +41,4 @@ Use esta pasta para hospedar planos, investigações e relatórios intermediári
 > 🔗 **Veja também**:
 > *   **[Workflow `/ai-analysis-create`](../../.windsurf/workflows/ai-analysis-create.md)**: passo a passo oficial para novas análises.
 > *   **[Manual Técnico](../40--tech-manual/README.md)**: destino final da maior parte das investigações.
-> *   **[Kernel Analysis Scripts](../../.ai-doc/ai-modules/___analysis/)**: scanners e automações de suporte.
+> *   **[Kernel Analysis Scripts](../../node_modules/ai-agent-ide-context-sync/modules/analysis/)**: scanners e automações de suporte.

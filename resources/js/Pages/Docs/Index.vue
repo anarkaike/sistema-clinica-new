@@ -55,31 +55,18 @@ import DocForm from '@modules/docs/ui/DocForm.vue'
 import { ref, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { router } from '@inertiajs/vue3'
-import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useDocsCatalog } from '@modules/docs/catalog/docs.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
-import { docsKeys } from '@modules/docs/data/keys'
+import { docsKeys, keyToString } from '@modules/docs/data/keys'
 import { resyncStaleDocs } from '@modules/docs/data/queries'
 import type { Doc } from '@modules/docs/domain/model'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
 
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(10)
-const filters = ref({})
-const editingEntity = ref<Doc | null>(null)
-const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
-
-const auth = useAuthStore(pinia)
-const { businessId } = storeToRefs(auth)
-
-const syncing = ref(false)
 const store = useDocsCatalog(pinia)
-const { records } = storeToRefs(store)
+const syncing = ref(false)
+const entityIndexPageRef = ref<InstanceType<typeof EntityIndexPage> | null>(null)
 
 // Simple scope function for docs
 const scopeByBusiness = (arr: Doc[], bid: number) => {
@@ -104,22 +91,27 @@ const docMatches = (doc: Doc, search: string) => {
   )
 }
 
-const { meta } = useFilteredPagedList(records, {
-  businessIdRef: businessId,
-  searchRef: search,
-  pageRef: page,
-  perPageRef: pageSize,
-  matchFn: docMatches as any,
-  scopeFn: scopeByBusiness as any
-})
+const filterCategories = computed(() => [])
 
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(
+const {
   businessId,
+  search,
+  page,
+  pageSize,
+  filters,
+  editingEntity,
+  pages,
+  lastSyncLabel,
+  onSyncNow
+} = useEntityPage<Doc>({
   store,
-  docsKeys,
-  resyncStaleDocs,
-  { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters }
-)
+  keys: docsKeys,
+  resyncFn: resyncStaleDocs,
+  matchFn: docMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories,
+  keyToString
+})
 
 const handleEditDoc = (doc: Doc) => {
   editingEntity.value = doc
@@ -140,4 +132,3 @@ const handleDeleteDoc = (doc: Doc) => {
   }
 }
 </script>
-

@@ -743,8 +743,8 @@ vendor/bin/phpunit tests/Feature/Webhooks/MercadoPagoWebhookTest.php --testdox
 ### Recursos Internos
 
 - [Issue GitHub #18](https://github.com/anarkaike/sistema-clinica-new/issues/18)
-- [Task Local](.ai-doc/data/tasks/done/AI-JAY--TASK-20260107--mercadopago-integration.md)
-- [Changelog v1.6.0](.ai-doc/data/changelog/changelog.json)
+- [Task Local](.ai-workspace/tasks/active/done/AI-JAY--TASK-20260107--mercadopago-integration.md)
+- [Changelog v1.6.0](.ai-workspace/changelog/changelog.json)
 
 ### Credenciais
 

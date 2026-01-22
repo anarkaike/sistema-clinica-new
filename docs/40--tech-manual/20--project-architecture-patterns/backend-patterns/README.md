@@ -74,6 +74,14 @@ Lógica de negócio complexa, integrações externas e operações que envolvem 
 
 > 📘 **Detalhes**: Veja [Services](./services.md) para regras de negócio complexas.
 
+### 🔌 MCP Laravel Boost
+
+Integração MCP para ferramentas de diagnóstico e análise, incluindo o AI Log Processor para inspeção de logs do navegador via SSE.
+
+- **Servidor MCP**: `app/Mcp/Servers/LaravelBoost.php`
+- **Ferramenta**: `app/Mcp/Tools/AiLogProcessor.php`
+- **Contrato**: [AI Log Processor](ai-log-processor.md)
+
 ## 📚 Índice de Padrões
 
 | Padrão | Descrição |
@@ -85,6 +93,7 @@ Lógica de negócio complexa, integrações externas e operações que envolvem 
 | **[Observers](observers.md)** | Eventos de modelo (audit, logs). |
 | **[Sync Endpoints](sync-endpoints.md)** | Protocolo de sincronização offline-first. |
 | **[AI Services](ai-services.md)** | Integração com LLMs (OpenAI, Gemini). |
+| **[AI Log Processor](ai-log-processor.md)** | Fluxo MCP/SSE para análise de logs do navegador. |
 | **[Error Handling](error-handling.md)** | Tratamento de exceções e logs. |
 | **[Multi-Tenancy](multi-tenancy.md)** | Isolamento de dados por Business. |
 | **[Finance Outbox Dispatcher](finance-outbox.md)** | Outbox do contexto Financeiro com telemetria. |

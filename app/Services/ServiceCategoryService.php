@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\DB;
 class ServiceCategoryService
 {
     public function __construct(
-        protected ServiceCategoryRepositoryInterface $repository
+        protected ServiceCategoryRepositoryInterface $repository,
+        protected UploadService $uploadService
     ) {}
 
     /**
@@ -54,14 +55,7 @@ class ServiceCategoryService
 
         // Processar upload de imagem se fornecido
         if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
-            // Deletar imagem antiga se existir
-            if ($model->image) {
-                try {
-                    \Illuminate\Support\Facades\Storage::disk('s3')->delete($model->image);
-                } catch (\Throwable $e) {
-                    // Ignorar erros ao deletar imagem antiga
-                }
-            }
+            $this->uploadService->deletePath($model->image);
             $data['image'] = $this->handleImageUpload($data['image'], $model->business_id ?? 0);
         }
 
@@ -85,19 +79,9 @@ class ServiceCategoryService
     {
         $dir = 'service-categories/'.$businessId.'/'.date('Y/m/d');
         $name = time().'_'.\Illuminate\Support\Str::random(8).'.'.$file->getClientOriginalExtension();
-        $path = $file->storeAs($dir, $name, 's3');
+        $upload = $this->uploadService->uploadToDirectory($file, $dir, $name);
 
-        if (!is_string($path) || $path === '') {
-            throw new \RuntimeException('Upload path is empty');
-        }
-
-        try {
-            \Illuminate\Support\Facades\Storage::disk('s3')->setVisibility($path, 'public');
-        } catch (\Throwable $e) {
-            // Ignorar erros de visibilidade
-        }
-
-        return $path;
+        return $upload['path'];
     }
 
     /**

@@ -49,6 +49,11 @@ class TransactionController extends ResourceController
         return ['transaction_id', 'business_id', 'business_unit_id', 'sale_id', 'status_lookup_id', 'created_at', 'updated_at'];
     }
 
+    public function includes(): array
+    {
+        return ['status', 'sale', 'business', 'businessUnit'];
+    }
+
     public function exposedScopes(): array
     {
         return ['forBusiness', 'changedSince', 'excludeIds', 'onlyDeleted'];

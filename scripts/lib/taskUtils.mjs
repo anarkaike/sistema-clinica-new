@@ -2,9 +2,9 @@ import fs from 'fs';
 import path from 'path';
 
 const ROOT_DIR = process.cwd();
-const TASKS_DIR = path.join(ROOT_DIR, '.ai-doc/data/tasks');
-const IDENTITIES_FILE = path.join(ROOT_DIR, '.ai-doc/data/identity/identities.json');
-const PROJECT_STATE_FILE = path.join(ROOT_DIR, '.ai-doc/data/memory/project-state.json');
+const TASKS_DIR = path.join(ROOT_DIR, '.ai-workspace/tasks');
+const IDENTITIES_FILE = path.join(ROOT_DIR, '.ai-workspace/personas/identities.json');
+const PROJECT_STATE_FILE = path.join(ROOT_DIR, '.ai-workspace/memory/project-state.json');
 
 const DEFAULT_FALLBACK_LINE = '- Nenhuma referência declarada.';
 

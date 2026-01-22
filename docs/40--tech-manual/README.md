@@ -44,7 +44,7 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 
 > 🔗 **Veja também**:
 > *   **[Tech Stack](../55--tech-stack/README.md)**: Lista de tecnologias e versões.
-> *   **Fila viva de tasks**: execute `npm run ai:tasks:view -- --status in-dev` (ou `/go-task`) para consultar o SSoT localizado em `.ai-doc/data/tasks/`. O arquivo privado `README.md` é acessado automaticamente pelos scripts; não abra manualmente.
+> *   **Fila viva de tasks**: execute `npm run ai:tasks:view -- --status in-dev` (ou `/go-task`) para consultar o SSoT localizado em `.ai-workspace/tasks/`. O arquivo privado `README.md` é acessado automaticamente pelos scripts; não abra manualmente.
 
 ---
 
@@ -54,7 +54,7 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 | :--- | :--- | :--- |
 | **[Migração de DB](00--database-migration.md)** | Estratégia de migração do legado. | ![Status](https://img.shields.io/badge/Status-Active-success) |
 | **[Lookups](00--lookups.md)** | Tabelas auxiliares e cache. | ![Status](https://img.shields.io/badge/Status-Stable-success) |
-| **[Templates](../.ai-doc/ai-modules/___templates/assets/README.md)** | Modelos padrão (acesso local ao `.ai-doc`). | ![Status](https://img.shields.io/badge/Status-Active-success) |
+| **[Templates](../node_modules/ai-agent-ide-context-sync/modules/templates/assets/README.md)** | Modelos padrão (pacote `ai-agent-ide-context-sync`). | ![Status](https://img.shields.io/badge/Status-Active-success) |
 | **[Nomenclatura](00--nomenclatura.md)** | Padrões de nomes (camelCase, snake_case, etc). | ![Status](https://img.shields.io/badge/Status-Mandatory-red) |
 | **[i18n](i18n.md)** | Estrutura de traduções. | ![Status](https://img.shields.io/badge/Status-Stable-success) |
 | **[Arquitetura](20--project-architecture-patterns/README.md)** | MVC, Services, Repositories. | ![Status](https://img.shields.io/badge/Status-Active-success) |

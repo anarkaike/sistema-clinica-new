@@ -38,21 +38,15 @@ import dayjs from 'dayjs'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useUsersCatalog } from '@modules/users/catalog/users.store'
-import { storeToRefs } from 'pinia'
-import { useFilteredPagedList } from '@common/lists/useFilteredPagedList'
-import { useEntityIndex } from '@common/lists/useEntityIndex'
 import { userMatches, scopeByBusiness } from '@modules/users/utils/filter'
-import { usersKeys } from '@modules/users/data/keys'
+import { usersKeys, keyToString } from '@modules/users/data/keys'
 import { resyncStale } from '@modules/users/data/queries'
 import { useUserStatusOptions } from '@modules/users/data/lookups'
+import { useEntityPage } from '@common/lists/useEntityPage'
 
 const { t } = useI18n()
-const search = ref('')
-const page = ref(1)
-const pageSize = ref(5)
 import { router } from '@inertiajs/vue3'
 const onCreateUser = () => { router.visit('/users/create') }
-const filters = ref({})
 const userStatusOptions = useUserStatusOptions('value')
 const userFilterCategories = computed(() => ([
   { key:'status', label: t('users.filters.status'), icon:'BadgeCheck', type:'options', selection:'single', options: userStatusOptions.data?.value || [] },
@@ -70,33 +64,24 @@ const syncing = ref(false)
 const auth = useAuthStore(pinia)
 const businessId = computed(() => auth.businessId)
 const store = useUsersCatalog(pinia)
-const { records } = storeToRefs(store)
-const { meta } = useFilteredPagedList(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches as any, scopeFn: ((arr, bid) => scopeByBusiness(arr, bid)) as any })
-const onSyncNowVoid = () => { try { onSyncNow() } catch {} }
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
-
-const filterCounts = computed(() => {
-  const sumKey = usersKeys.summary(businessId.value, { search: search.value, filters: filters.value })
-  const summary = store.getSummary(sumKey)
-  const fromSummary = summary?.counts
-  if (fromSummary && typeof fromSummary === 'object') return fromSummary
-  const all = Array.from(records.value.values())
-  const scoped = scopeByBusiness(all, businessId.value)
-  const filtered = search.value ? scoped.filter(u => userMatches(u, search.value)) : scoped
-  const result = {}
-  ;(Array.isArray(userFilterCategories.value) ? userFilterCategories.value : []).forEach(cat => {
-    if (cat.type !== 'options') return
-    const field = cat.field || cat.key
-    result[cat.key] = {}
-    const opts = Array.isArray(cat.options) ? cat.options : []
-    opts.forEach(o => { result[cat.key][o.value] = 0 })
-    filtered.forEach((u: any) => {
-      const val = String(u?.[field] || '').toLowerCase()
-      const match = opts.find(o => String(o.value).toLowerCase() === val)
-      if (match) result[cat.key][match.value] = (result[cat.key][match.value] || 0) + 1
-    })
-  })
-  return result
+const {
+  search,
+  page,
+  pageSize,
+  filters,
+  pages,
+  lastSyncLabel,
+  onSyncNow,
+  filterCounts
+} = useEntityPage({
+  store,
+  keys: usersKeys,
+  resyncFn: resyncStale,
+  matchFn: userMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories: userFilterCategories,
+  keyToString,
+  businessIdRef: businessId
 })
 
 </script>

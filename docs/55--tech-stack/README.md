@@ -1,9 +1,9 @@
 # 📚 Stack Tecnológica
 
-> Documento sincronizado automaticamente a partir de `.ai-doc/data/memory/tech-stack.md`.
+> Documento sincronizado automaticamente a partir de `.ai-workspace/memory/tech-stack.md`.
 > Última geração: 2026-01-05T18:58:00.951Z
 
-_Não edite manualmente: utilize o SSoT ou ajuste o builder em `.ai-doc/kernel/scripts/docs/build-tech-stack.js`._
+_Não edite manualmente: utilize o SSoT ou ajuste o builder via `npx ai-doc build`._
 
 <!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION START ------------------------------------ -->
 ## 🛠️ Stack Principal

@@ -59,6 +59,51 @@ class EvolutionService
         );
     }
 
+    public function sendAudio(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendWhatsAppAudio/{$instance}", $payload);
+    }
+
+    public function sendStatus(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendStatus/{$instance}", $payload);
+    }
+
+    public function sendSticker(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendSticker/{$instance}", $payload);
+    }
+
+    public function sendLocation(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendLocation/{$instance}", $payload);
+    }
+
+    public function sendContact(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendContact/{$instance}", $payload);
+    }
+
+    public function sendReaction(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendReaction/{$instance}", $payload);
+    }
+
+    public function sendPoll(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendPoll/{$instance}", $payload);
+    }
+
+    public function sendList(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendList/{$instance}", $payload);
+    }
+
+    public function sendButtons(array $payload, string $instance): array
+    {
+        return $this->sendPayload("message/sendButtons/{$instance}", $payload);
+    }
+
     /**
      * Cria cliente HTTP com baseUrl, header apikey, timeout e retry.
      * Inclui cabeçalho de idempotência quando fornecido.
@@ -82,6 +127,16 @@ class EvolutionService
         }
 
         return $client;
+    }
+
+    protected function sendPayload(string $path, array $payload): array
+    {
+        $idempotencyKey = $payload['idempotencyKey'] ?? $payload['idempotency_key'] ?? null;
+        unset($payload['idempotencyKey'], $payload['idempotency_key']);
+
+        return $this->client($idempotencyKey)
+            ->post($path, $payload)
+            ->json();
     }
 
     /**

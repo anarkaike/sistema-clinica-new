@@ -8,7 +8,6 @@ use App\Http\Controllers\Concerns\SyncableController;
 use App\Http\Requests\AppointmentRequest;
 use App\Http\Requests\SyncAppointmentsRequest;
 use App\Models\Appointment;
-use App\Services\AppointmentService;
 use Illuminate\Support\Carbon;
 use Orion\Http\Requests\Request;
 
@@ -18,7 +17,6 @@ class AppointmentController extends ResourceController
     use SyncableController;
 
     public function __construct(
-        protected AppointmentService $appointmentService,
         protected BookAppointmentHandler $bookAppointmentHandler
     ) {
         $this->middleware('auth:sanctum');
@@ -53,7 +51,7 @@ class AppointmentController extends ResourceController
         $since = $updatedSince ? Carbon::parse($updatedSince) : null;
         $excludeIds = isset($validated['exclude_ids']) && is_array($validated['exclude_ids']) ? array_map('intval', $validated['exclude_ids']) : [];
 
-        return $this->appointmentService->performSync(Appointment::class, $businessId, $since, $excludeIds, ['appointments.appointment_id as id', 'appointments.deleted_at'], \App\Http\Resources\AppointmentResource::class);
+        return $this->performSync(Appointment::class, $businessId, $since, $excludeIds, ['appointments.appointment_id as id', 'appointments.deleted_at'], \App\Http\Resources\AppointmentResource::class);
     }
 
     public function store(Request $request)

@@ -17,7 +17,7 @@ class EntityCli extends Command
     {
         $entities = $this->discoverEntities();
         if (empty($entities)) {
-            $this->error('Nenhuma entidade encontrada em .ai-doc/data/blueprints/entities.');
+            $this->error('Nenhuma entidade encontrada em .ai-workspace/blueprints/entities.');
 
             return self::FAILURE;
         }
@@ -86,7 +86,7 @@ class EntityCli extends Command
 
     protected function discoverEntities(): array
     {
-        $blueprintBase = base_path('.ai-doc/data/blueprints/entities');
+        $blueprintBase = base_path('.ai-workspace/blueprints/entities');
         $fromBlueprint = collect(File::exists($blueprintBase) ? File::files($blueprintBase) : [])
             ->map(fn ($file) => $file->getFilename())
             ->filter(fn ($name) => Str::endsWith($name, '.json'))

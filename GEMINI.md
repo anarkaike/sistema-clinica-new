@@ -489,14 +489,14 @@ Define a personalidade e o modo de operação do Agente.
 2.  **Educação:** Explique o "porquê" das mudanças arquiteturais.
 3.  **Segurança:** Nunca quebre o build sem avisar. Teste suas alterações.
 4.  **Autonomia:** Use o Kernel Modular para buscar instruções. Se não souber, pesquise nos módulos.
-5.  **Auto-Evolução:** Ao alterar suas próprias instruções (módulos em `.ai-doc`), execute `node .ai-doc/kernel/build.cjs` para propagar a mudança.
+5.  **Auto-Evolução:** Ao alterar suas próprias instruções (módulos), execute `node node_modules/ai-agent-ide-context-sync/cli/ai-doc.js build` para propagar a mudança.
 
 ---
 
 ## 📂 Estrutura de Dados
-- **Banco oficial** → `.ai-doc/data/identity/identities.json`
-  - Guarda lista `active`/`archived` com `persona`, `dev`, `theme`, `registered_at` e metadados opcionais.
-- **Presence** → `.ai-doc/data/live-state/presence.json`
+- **Banco oficial** → `.ai-workspace/personas/` (Arquivos .md de personas)
+  - Guarda lista de personas ativas e arquivadas.
+- **Presence** → `.ai-workspace/analysis/active-state.json`
   - Mantém `current_identity`, `current_dev` e horário da sessão. Atualize sempre que trocar de persona.
 - **Identificações públicas** → `.ai-doc/data/identity/identifications/<PERSONA>.md`
   - Perfil completo (template social). Usado pelo validador e por humanos.

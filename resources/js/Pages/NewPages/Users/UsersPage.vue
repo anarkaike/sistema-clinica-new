@@ -30,51 +30,48 @@ import EntityIndexPage                    from '@components/pages/EntityIndexPag
 import FiltersButton                      from '@components/ui/buttons/FiltersButton'
 import StatCard                           from '@components/ui/StatCard.vue'
 import ListUsers                          from '@modules/users/ui/ListUsers.vue'
-import { ref, Ref }                       from 'vue'
+import { ref }                            from 'vue'
 import { useI18n }                        from 'vue-i18n'
 import { useAuthStore }                   from '@stores/auth'
 import { pinia }                          from '@/stores'
 import { useUsersCatalog }                from '@modules/users/catalog/users.store'
-import { storeToRefs }                    from 'pinia'
-import { useFilteredPagedList }           from '@common/lists/useFilteredPagedList'
-import { useEntityIndex }                 from '@common/lists/useEntityIndex'
 import { userMatches, scopeByBusiness }   from '@modules/users/utils/filter'
 import { usersKeys, keyToString }         from '@modules/users/data/keys'
 import { resyncStale }                    from '@modules/users/data/queries'
-import { useUserStatusOptions }           from '@modules/users/data/lookups'
 import UserForm                           from '@modules/users/ui/UserForm.vue'
-import { useFilterCounts }                from '@composables/useFilterCounts'
 import type { User }                      from '@modules/users/domain/model'
 import { useUserFilters }                 from '@/modules/users/composables/useUserFilters'
 import { useRemoveUser }                  from '@modules/users/data/queries'
 import { computed }                        from 'vue'
+import { useEntityPage }                  from '@common/lists/useEntityPage'
 
 const { t }                               = useI18n()
-const search                              = ref('')
-const page                                = ref(1)
-const pageSize                            = ref(5)
-const filters                             = ref({})
-const editingEntity                       = ref<User | null>(null)
 const entityIndexPageRef                  = ref<InstanceType<typeof EntityIndexPage> | null>(null)
-const userStatusOptions                   = useUserStatusOptions('value')
 const auth                                = useAuthStore(pinia)
-const { businessId }                      = storeToRefs(auth)
-const userFilterCategories                = useUserFilters({ businessId })
 const syncing                             = ref(false)
 const store                               = useUsersCatalog(pinia)
-const { records }                         = storeToRefs(store) as { records: Ref<Map<any, User>> }
-const { meta }                            = useFilteredPagedList<User>(records, { businessIdRef: businessId, searchRef: search, pageRef: page, perPageRef: pageSize, matchFn: userMatches, scopeFn: scopeByBusiness })
-const { pages, lastSyncLabel, onSyncNow } = useEntityIndex(businessId, store, usersKeys, resyncStale, { searchRef: search, pageRef: page, pageSizeRef: pageSize, filtersRef: filters })
-const { filterCounts }                    = useFilterCounts({
-  search,
-  filters,
-  records,
+const businessIdRef                       = computed(() => Number(auth?.user?.business_id || 0))
+const userFilterCategories                = useUserFilters({ businessId: businessIdRef })
+const {
   businessId,
-  filterCategories: userFilterCategories,
-  matchFunction: userMatches,
-  summaryKeyGenerator: (businessId, params) => keyToString(usersKeys.summary(businessId, params)),
+  search,
+  page,
+  pageSize,
+  filters,
+  editingEntity,
+  records,
+  pages,
+  lastSyncLabel,
+  onSyncNow,
+  filterCounts
+} = useEntityPage<User>({
   store,
-  scopeFunction: scopeByBusiness
+  keys: usersKeys,
+  resyncFn: resyncStale,
+  matchFn: userMatches,
+  scopeFn: scopeByBusiness,
+  filterCategories: userFilterCategories,
+  keyToString
 })
 
 // 📊 Estatísticas Dinâmicas dos Usuários

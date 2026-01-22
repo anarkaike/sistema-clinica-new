@@ -31,7 +31,7 @@ O `AiLogProcessor` é uma ferramenta MCP exposta pelo Laravel Boost que processa
    - Body: `{ logs: [...], levels?, message_contains?, start_time?, end_time?, limit? }`.
    - Comportamento: grava logs do navegador, roda limpeza automática e retorna o JSON completo do tool.
 
-2. `GET /_boost/browser-logs/stream`
+2. `GET /_boost/browser-logs/stream` (principal) e `GET /browser-logs/stream` (legado)
    - SSE (Content-Type `text/event-stream`).
    - Mesmo payload aceito via querystring; eventos emitidos: `analysis`, `sources`, `meta`, `done`.
 

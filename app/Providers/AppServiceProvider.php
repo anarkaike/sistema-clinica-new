@@ -290,52 +290,61 @@ class AppServiceProvider extends ServiceProvider
                 return response()->json(['status' => 'logged']);
             })->name('boost.browser-logs')->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
 
-            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:30,1'])
-                ->get('/browser-logs/stream', function (\Illuminate\Http\Request $request) {
-                    $token = $request->header('X-Boost-Token');
-                    $expectedToken = config('ai.log_processor.token');
-                    if ($expectedToken && ! hash_equals($expectedToken, (string) $token)) {
-                        return response()->json([
-                            'status' => 'error',
-                            'message' => 'Token inválido para acesso ao endpoint /browser-logs/stream.',
-                        ], 401);
-                    }
+            $streamHandler = function (\Illuminate\Http\Request $request) {
+                $token = $request->header('X-Boost-Token');
+                $expectedToken = config('ai.log_processor.token');
+                if ($expectedToken && ! hash_equals($expectedToken, (string) $token)) {
+                    return response()->json([
+                        'status' => 'error',
+                        'message' => 'Token inválido para acesso ao endpoint /_boost/browser-logs/stream.',
+                    ], 401);
+                }
 
-                    $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
-                    $payload = [
-                        'levels' => $request->get('levels'),
-                        'message_contains' => $request->get('message_contains'),
-                        'start_time' => $request->get('start_time'),
-                        'end_time' => $request->get('end_time'),
-                        'limit' => $request->get('limit'),
+                $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
+                $payload = [
+                    'levels' => $request->get('levels'),
+                    'message_contains' => $request->get('message_contains'),
+                    'start_time' => $request->get('start_time'),
+                    'end_time' => $request->get('end_time'),
+                    'limit' => $request->get('limit'),
+                ];
+
+                $toolResponse = $aiLogProcessor->handle(new McpRequest($payload));
+                $decoded = json_decode($toolResponse->content(), true) ?? [];
+
+                return response()->stream(function () use ($decoded) {
+                    $chunks = [
+                        'analysis' => $decoded['analysis'] ?? [],
+                        'sources' => $decoded['sources'] ?? [],
+                        'meta' => $decoded['meta'] ?? [],
                     ];
 
-                    $toolResponse = $aiLogProcessor->handle(new McpRequest($payload));
-                    $decoded = json_decode($toolResponse->content(), true) ?? [];
+                    foreach ($chunks as $event => $data) {
+                        echo "event: {$event}\n";
+                        echo 'data: '.json_encode($data, JSON_UNESCAPED_UNICODE)."\n\n";
+                    }
 
-                    return response()->stream(function () use ($decoded) {
-                        $chunks = [
-                            'analysis' => $decoded['analysis'] ?? [],
-                            'sources' => $decoded['sources'] ?? [],
-                            'meta' => $decoded['meta'] ?? [],
-                        ];
+                    echo "event: done\n";
+                    echo "data: {}\n\n";
 
-                        foreach ($chunks as $event => $data) {
-                            echo "event: {$event}\n";
-                            echo 'data: '.json_encode($data, JSON_UNESCAPED_UNICODE)."\n\n";
-                        }
+                    @ob_flush();
+                    @flush();
+                }, 200, [
+                    'Content-Type' => 'text/event-stream',
+                    'Cache-Control' => 'no-cache',
+                    'X-Accel-Buffering' => 'no',
+                ]);
+            };
 
-                        echo "event: done\n";
-                        echo "data: {}\n\n";
+            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:30,1'])
+                ->get('/_boost/browser-logs/stream', $streamHandler)
+                ->name('boost.browser-logs.stream')
+                ->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
 
-                        @ob_flush();
-                        @flush();
-                    }, 200, [
-                        'Content-Type' => 'text/event-stream',
-                        'Cache-Control' => 'no-cache',
-                        'X-Accel-Buffering' => 'no',
-                    ]);
-                })->name('browser-logs.stream')->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
+            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:30,1'])
+                ->get('/browser-logs/stream', $streamHandler)
+                ->name('browser-logs.stream')
+                ->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
         }
     }
 
