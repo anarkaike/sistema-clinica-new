@@ -17,12 +17,14 @@
             :label="t('entities.user.fullName.label')" v-model:value="localForm.full_name"
             :placeholder="t('entities.user.fullName.placeholder')"
             :error="getFieldError('full_name').value"
+            required
           />
           <FormField id="email" data-cy="user-form-email" type="email"
             :label="t('entities.user.email.label')" v-model:value="localForm.email"
             :placeholder="t('entities.user.email.placeholder')"
             theme="light"
             :error="getFieldError('email').value"
+            required
           />
         </div>
 
@@ -58,6 +60,8 @@
             :options="roleOptions"
             :placeholder="t('entities.user.role.placeholder')"
             :error="getFieldError('role').value"
+            :searchable="false"
+            required
           />
           <FormField
             id="status"
@@ -67,6 +71,8 @@
             v-model:value="displayStatus"
             :options="statusOptions"
             :error="getFieldError('status').value"
+            :searchable="false"
+            required
           />
         </div>
 
@@ -92,6 +98,7 @@
             theme="light"
             autocomplete="new-password"
             :error="getFieldError('password').value"
+            required
           />
           <FormField
             v-else
@@ -115,6 +122,7 @@
             theme="light"
             autocomplete="new-password"
             :error="getFieldError('password_confirmation').value"
+            required
           />
           <FormField
             v-else
@@ -227,8 +235,18 @@ const { businessId } = storeToRefs(auth)
 const statusQuery = useUserStatusOptions('value')
 const statusOptions = computed(() => {
   const data = statusQuery.data?.value
-  const result = Array.isArray(data) ? data : []
-  return result
+  if (Array.isArray(data) && data.length > 0) {
+    return data
+  }
+  
+  // Fallback options in case lookups are not loaded yet or fail
+  // This ensures the dropdown is never empty
+  return [
+    { value: 'active', label: t('lookups.user_status.active', 'Ativo') },
+    { value: 'inactive', label: t('lookups.user_status.inactive', 'Inativo') },
+    { value: 'blocked', label: t('lookups.user_status.blocked', 'Bloqueado') },
+    { value: 'suspended', label: t('lookups.user_status.suspended', 'Suspenso') }
+  ]
 })
 
 // Busca opções de role via query e catálogo
@@ -253,7 +271,9 @@ const roleOptions = computed(() => {
     return catalogRoles
       .filter((role: any) => {
         // Filtra roles admin-saas se o usuário não for admin-saas
-        if (!isAdminSaas && role.is_admin_saas) {
+        // Verifica explicitamente por 1, true ou '1'
+        const isRoleAdminSaas = role.is_admin_saas === true || role.is_admin_saas === 1 || role.is_admin_saas === '1'
+        if (!isAdminSaas && isRoleAdminSaas) {
           return false
         }
         return role.slug && role.role_name
@@ -275,7 +295,9 @@ const roleOptions = computed(() => {
     return queryRows
       .filter((role: any) => {
         // Filtra roles admin-saas se o usuário não for admin-saas
-        if (!isAdminSaas && role?.is_admin_saas) {
+        // Verifica explicitamente por 1, true ou '1'
+        const isRoleAdminSaas = role?.is_admin_saas === true || role?.is_admin_saas === 1 || role?.is_admin_saas === '1'
+        if (!isAdminSaas && isRoleAdminSaas) {
           return false
         }
         return role?.slug && role?.role_name

@@ -13,6 +13,7 @@
           class="flex-1 -mt-1 mb-1"
         />
         <SecondaryButton
+          v-if="activeSummary.length > 0"
           :label="t('filters.clearAll')"
           icon="X"
           appearance="ghost"
