@@ -105,7 +105,11 @@ const roleLabel = computed(() => {
 })
 
 // Sanitiza a tradução interpolada para prevenir XSS
-const safeUserRegistrationText = computed(() => 
-  safe(computed(() => t('users.registeredNewUser', { name: localForm.value.name })))
-)
+const safeUserRegistrationText = safe(computed(() => {
+  if (localForm.value.id) {
+    return t('users.editingUser', { name: localForm.value.name }, `Editando: ${localForm.value.name}`)
+  }
+  return t('users.registeredNewUser', { name: localForm.value.name })
+}))
+
 </script>
