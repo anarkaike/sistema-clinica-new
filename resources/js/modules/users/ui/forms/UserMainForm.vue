@@ -23,7 +23,7 @@
             :label="t('entities.user.email.label')" v-model:value="localForm.email"
             :placeholder="t('entities.user.email.placeholder')"
             theme="light"
-            autocomplete="off"
+            autocomplete="new-password"
             :error="getFieldError('email').value"
             required
           />
@@ -281,12 +281,12 @@ const checkEmail = async (email: string) => {
           content: t('entities.user.email_conflict.content_no_view', 'Este email já está em uso por outro usuário neste tenant e você não tem permissão para visualizá-lo. Por favor, utilize outro email.'),
           okText: t('common.actions.ok', 'OK'),
         })
-        formErrors.setError('email', { value: t('validation.unique', { attribute: 'email' }) })
+        formErrors.setError('email', t('validation.unique', { attribute: 'email' }))
       }
     } else {
        // Status available (globally or completely new)
        // Clear error if it was set by this check
-       const currentError = formErrors.getError('email')?.value
+       const currentError = formErrors.getError('email')
        if (currentError === t('validation.unique', { attribute: 'email' })) {
           formErrors.clearError('email')
        }
