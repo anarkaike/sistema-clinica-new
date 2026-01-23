@@ -149,6 +149,13 @@ html { -webkit-text-size-adjust: 100%; }
   margin-top: -3px;
 }
 
+.ant-notification,
+.ant-notification-notice,
+.ant-message,
+div[class*="ant-notification"] {
+    z-index: 2147483647 !important; /* Max Int32 */
+    pointer-events: auto !important;
+}
 
 :where(.css-dev-only-do-not-override-1p3hq3p).ant-btn >.anticon:first-child {
   transform: translateY(1px);
