@@ -87,6 +87,7 @@ Route::post('v1/auth/register-user', [\App\Http\Controllers\Auth\UserRegistratio
 Route::middleware(['api'])->group(function () {
     // Alias públicos de sync (sem autenticação) para testes e bootstrap
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
+    Route::post('users/check-email', [\App\Http\Controllers\Api\UserController::class, 'checkEmail']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
 

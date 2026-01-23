@@ -191,12 +191,23 @@ import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@stores/auth'
 import { useEditingEntity } from '@composables/useEditingEntity'
+import { getUserById } from '@/modules/users/data/api'
 import type { User } from '@/modules/users/domain/model'
+import { Modal } from 'ant-design-vue'
 
 const { t } = useI18n()
-const { editingEntity } = useEditingEntity()
+const { editingEntity, setEditingEntity } = useEditingEntity()
 
 const formId = (id: string) => `user-form-${id}`
+
+// Helper debounce function
+function debounce<T extends (...args: any[]) => any>(fn: T, delay: number) {
+  let timeoutId: ReturnType<typeof setTimeout>
+  return (...args: Parameters<T>) => {
+    clearTimeout(timeoutId)
+    timeoutId = setTimeout(() => fn(...args), delay)
+  }
+}
 
 // Injetar formErrors do componente pai
 const formErrors = inject<FormErrorsState>('formErrors', {
@@ -227,6 +238,70 @@ const localForm = computed({
   get: () => props.modelValue,
   set: (value) => emit('update:modelValue', value),
 })
+
+// --- Email Check Logic ---
+const checkEmail = async (email: string) => {
+  if (!email || !email.includes('@')) return
+
+  // Skip if editing existing entity
+  if (editingEntity.value) return
+
+  try {
+    const { data } = await (window as any).axios.post('/api/users/check-email', { email })
+
+    if (data.status === 'conflict') {
+      // User exists in tenant
+      if (data.can_view) {
+        Modal.confirm({
+          title: t('entities.user.email_conflict.title', 'Usuário já existe'),
+          content: t('entities.user.email_conflict.content_view', 'Este email já está cadastrado neste tenant. Deseja carregar os dados deste usuário?'),
+          okText: t('common.actions.load', 'Carregar'),
+          cancelText: t('common.actions.cancel', 'Cancelar'),
+          onOk: async () => {
+            try {
+              // Carrega os dados do usuário usando o padrão de catálogo/API
+              // Como users não têm business_id direto na tabela users, passamos o businessId atual para contexto
+              const user = await getUserById(businessId.value || 0, data.user_id)
+              
+              // Define a entidade de edição, o que acionará o watch no useUserForm
+              // e mudará o estado do formulário para edição
+              setEditingEntity(user)
+            } catch (error) {
+              console.error('Failed to load user for editing', error)
+              Modal.error({
+                title: t('common.error'),
+                content: t('errors.load_user_failed', 'Falha ao carregar dados do usuário.')
+              })
+            }
+          }
+        })
+      } else {
+        Modal.warning({
+          title: t('entities.user.email_conflict.title', 'Usuário já existe'),
+          content: t('entities.user.email_conflict.content_no_view', 'Este email já está em uso por outro usuário neste tenant e você não tem permissão para visualizá-lo. Por favor, utilize outro email.'),
+          okText: t('common.actions.ok', 'OK'),
+        })
+        formErrors.setError('email', { value: t('validation.unique', { attribute: 'email' }) })
+      }
+    } else {
+       // Status available (globally or completely new)
+       // Clear error if it was set by this check
+       const currentError = formErrors.getError('email')?.value
+       if (currentError === t('validation.unique', { attribute: 'email' })) {
+          formErrors.clearError('email')
+       }
+    }
+  } catch (error) {
+    console.error('Error checking email', error)
+  }
+}
+
+const debouncedCheckEmail = debounce(checkEmail, 500)
+
+watch(() => localForm.value.email, (newEmail) => {
+  debouncedCheckEmail(newEmail)
+})
+// -------------------------
 
 // Obtém businessId para buscar roles
 // ⚠️ NOTA: business_id vem do auth.user (injetado pelo middleware para contexto de sessão)

@@ -27,6 +27,133 @@ class UserController extends ResourceController
 
     protected $request = UserRequest::class;
 
+    /**
+     * Verifica a disponibilidade do e-mail no contexto do tenant atual.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function checkEmail(\Illuminate\Http\Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+
+        $email = $request->get('email');
+        $user = User::where('email', $email)->first();
+
+        if (! $user) {
+            return response()->json([
+                'exists' => false,
+                'status' => 'available',
+                'message' => 'Email available',
+            ]);
+        }
+
+        $ctx = \App\Services\TenantContext::fromRequest($request);
+        $businessId = $ctx->businessId();
+
+        $inTenant = false;
+        $canView = false;
+
+        if ($businessId) {
+            $membership = $user->memberships()
+                ->where('business_id', $businessId)
+                ->first();
+
+            if ($membership) {
+                $inTenant = true;
+                // Verifica permissão do usuário atual para ver este usuário
+                // Se o usuário já está no tenant, o admin deveria poder vê-lo se tiver permissão de 'users.view'
+                // Aqui assumimos que se ele pode chamar o check-email, ele tem algum nível de acesso
+                // Mas vamos retornar o ID para que o frontend possa decidir se carrega
+                $canView = $request->user()->can('view', $user);
+            }
+        }
+
+        // Se o usuário existe mas não está no tenant, retornamos como 'available' para o "Silent Attach"
+        // Se está no tenant, retornamos conflito
+        if ($inTenant) {
+            return response()->json([
+                'exists' => true,
+                'in_tenant' => true,
+                'status' => 'conflict',
+                'message' => 'User already exists in this tenant',
+                'user_id' => $user->id,
+                'can_view' => $canView,
+            ]);
+        }
+
+        return response()->json([
+            'exists' => true, // Existe globalmente
+            'in_tenant' => false,
+            'status' => 'available', // Mas disponível para attach neste tenant
+            'message' => 'User exists globally but not in tenant (Silent Attach candidate)',
+        ]);
+    }
+
+    /**
+     * Sobrescreve o método store para implementar a lógica de "Silent Attach".
+     */
+    public function store(\Orion\Http\Requests\Request $request)
+    {
+        // Validação manual ou via Request (já relaxamos o unique:users no UserRequest)
+        // Se quisermos validar unique SOMENTE se for criar novo, teríamos que fazer condicional
+        // Mas como a regra é "Se existir, attach", a validação de unique não deve impedir.
+
+        $email = $request->input('email');
+        
+        // Verifica se usuário existe globalmente
+        $existingUser = User::where('email', $email)->first();
+
+        if ($existingUser) {
+            $ctx = \App\Services\TenantContext::fromRequest($request);
+            $businessId = $ctx->businessId();
+
+            if (!$businessId) {
+                // Se não tem business context e usuário existe, é erro de duplicidade global (ex: admin criando user solto)
+                // Mas no nosso sistema, usuários quase sempre são criados em contexto de business
+                return response()->json(['message' => 'User already exists.', 'errors' => ['email' => ['The email has already been taken.']]], 422);
+            }
+
+            // Verifica se já está no tenant
+            $membership = $existingUser->memberships()->where('business_id', $businessId)->first();
+
+            if ($membership) {
+                 return response()->json(['message' => 'User already exists in this business.', 'errors' => ['email' => ['User already active in this business.']]], 422);
+            }
+
+            // Silent Attach: Criar membership para o usuário existente
+            $roleId = $request->input('role_id') ?? $request->input('role');
+            // Se vier slug, precisa resolver (assumindo que o frontend manda id ou o service resolve)
+            // Vamos usar o UserService ou lógica manual aqui.
+            // O UserRequest pode ter passado dados de user profile (nome, phone), 
+            // mas como é attach, DEVEMOS ignorar ou atualizar? 
+            // Regra segura: NÃO atualizar dados globais sensíveis (nome, senha) sem consentimento explícito.
+            // Apenas criar membership.
+            
+            // Mas o frontend manda 'status', 'role'. Isso vai no membership.
+            
+            $membershipData = [
+                'business_id' => $businessId,
+                'user_id' => $existingUser->id,
+                'role_id' => $roleId, // Assumindo que o ID vem correto
+                'status' => $request->input('status', 'active'),
+            ];
+
+             // Criar membership
+            $existingUser->memberships()->create($membershipData);
+
+            // Carregar o user atualizado para retorno
+            $resource = new $this->resource($existingUser);
+            return $resource->response($request)->setStatusCode(201);
+        }
+
+        // Se não existe, chama o parent::store que vai criar o user e depois (via hooks/service) criar o membership?
+        // Orion não cria membership automaticamente a menos que configurado.
+        // O comportamento padrão do Orion para `store` é `performStore`.
+        
+        return parent::store($request);
+    }
+
     public function searchableBy(): array
     {
         return ['name', 'email', 'phone', 'full_name'];
