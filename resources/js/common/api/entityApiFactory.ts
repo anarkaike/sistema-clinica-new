@@ -1,5 +1,6 @@
 import { getJSON, getJSONNoCache, postJSON, putJSON, deleteJSON } from '@services/http'
 import { buildListParams } from '@common/http/queryParams'
+import { objectToFormData, hasFile } from '@common/utils/formData'
 
 type NormalizeFn = (entity: any, business_id: number) => any
 
@@ -33,14 +34,30 @@ export function createEntityApi(options: {
   }
 
   async function create(payload: any) {
-    const raw = await postJSON(basePath, payload)
+    let finalPayload = payload
+    if (hasFile(payload)) {
+      finalPayload = objectToFormData(payload)
+    }
+    const raw = await postJSON(basePath, finalPayload)
     const data = (raw && typeof raw === 'object' && 'data' in raw) ? (raw as any).data : raw
     const bid = (payload?.business_id ?? data?.business_id ?? 0) as number
     return normalizeById(data, bid)
   }
 
   async function update(id: number, payload: any) {
-    const raw = await putJSON(`${basePath}/${id}`, payload)
+    let finalPayload = payload
+    let isMultipart = false
+
+    if (hasFile(payload)) {
+      finalPayload = objectToFormData(payload)
+      finalPayload.append('_method', 'PUT')
+      isMultipart = true
+    }
+
+    const raw = isMultipart 
+      ? await postJSON(`${basePath}/${id}`, finalPayload)
+      : await putJSON(`${basePath}/${id}`, finalPayload)
+
     const data = (raw && typeof raw === 'object' && 'data' in raw) ? (raw as any).data : raw
     const bid = (payload?.business_id ?? data?.business_id ?? 0) as number
     return normalizeById(data, bid)

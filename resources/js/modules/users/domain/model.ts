@@ -3,6 +3,7 @@ export interface Membership {
   business_id: number
   business_unit_id?: number | null
   role_id: number
+  status?: string | null
   status_lookup_id?: number | null
   role?: {
     id: number
@@ -33,6 +34,7 @@ export interface User {
   birth_date?: string | null
   avatar_url?: string | null
   is_active?: boolean
+  status?: string | null
   role?: string | null
   initials?: string | null
   updated_at?: string | null

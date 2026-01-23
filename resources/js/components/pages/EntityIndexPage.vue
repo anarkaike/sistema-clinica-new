@@ -185,4 +185,5 @@ watch(() => props.editingEntity, (val) => { editingEntity.value = val })
 watch(editingEntity, (val) => emit('update:editingEntity', val))
 watch(() => props.formData, (val) => { formData.value = val })
 watch(formData, (val) => emit('update:formData', val), { deep: true })
+watch(() => props.filters, (val) => { filters.value = val }, { deep: true, immediate: true })
 </script>

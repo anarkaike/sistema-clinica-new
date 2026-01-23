@@ -68,7 +68,7 @@
             data-cy="user-form-status"
             :label="t('entities.user.status.label')"
             type="select"
-            v-model:value="displayStatus"
+            v-model:value="localForm.status"
             :options="statusOptions"
             :error="getFieldError('status').value"
             :searchable="false"
@@ -184,6 +184,7 @@ import { useBusinessesPage } from '@/modules/businesses/composables/useBusinesse
 import { useLookupsByType } from '@/modules/lookups/data/queries'
 import type { FormErrorsState, FieldError } from '@/composables/useFormErrors'
 import { useUserStatusOptions } from '@/modules/users/data/lookups'
+import { useRoleOptions, useFilteredRoles } from '@/modules/roles/data/options'
 import { useRolesCatalog } from '@/modules/roles/catalog/roles.store'
 import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
@@ -230,6 +231,10 @@ const localForm = computed({
 // ⚠️ NOTA: business_id vem do auth.user (injetado pelo middleware para contexto de sessão)
 const auth = useAuthStore(pinia)
 const { businessId } = storeToRefs(auth)
+const isAdminSaas = computed(() => {
+  const userRole = auth.user?.role || auth.membership?.role || null
+  return userRole === 'admin-saas'
+})
 
 // Busca opções de status dinamicamente
 const statusQuery = useUserStatusOptions('value')
@@ -257,39 +262,27 @@ const rolesParams = computed(() => ({
   filters: {}
 }))
 const rolesQuery = useListRoles(businessId.value || 1, rolesParams)
-const rolesStore = useRolesCatalog(pinia)
-const { records: rolesRecords } = storeToRefs(rolesStore)
+
+const filteredRoles = useFilteredRoles()
 
 const roleOptions = computed(() => {
-  // Verifica se o usuário logado é admin-saas
-  const userRole = auth.user?.role || auth.membership?.role || null
-  const isAdminSaas = userRole === 'admin-saas'
-
-  // Primeiro tenta usar dados do catálogo
-  const catalogRoles = Array.from(rolesRecords.value.values())
-  if (catalogRoles.length > 0) {
-    return catalogRoles
-      .filter((role: any) => {
-        // Filtra roles admin-saas se o usuário não for admin-saas
-        // Verifica explicitamente por 1, true ou '1'
-        const isRoleAdminSaas = role.is_admin_saas === true || role.is_admin_saas === 1 || role.is_admin_saas === '1'
-        if (!isAdminSaas && isRoleAdminSaas) {
-          return false
-        }
-        return role.slug && role.role_name
-      })
-      .map((role: any) => ({
-        value: role.id || role.role_id,
-        label: role.role_name,
-        id: role.id || role.role_id,
-        description: role.description
-      }))
-      .sort((a, b) => a.label.localeCompare(b.label))
+  // Primeiro tenta usar dados do catálogo via hook filtrado
+  if (filteredRoles.value.length > 0) {
+    return filteredRoles.value.map((role: any) => ({
+      value: role.id || role.role_id,
+      label: role.role_name,
+      id: role.id || role.role_id,
+      description: role.description
+    }))
   }
 
   // Se catálogo vazio, tenta usar dados do query
   const queryData = rolesQuery.data?.value
   const queryRows = queryData?.rows || []
+
+  // ... (fallback logic kept for safety, though catalog should cover it)
+  // ...
+
 
   if (Array.isArray(queryRows) && queryRows.length > 0) {
     return queryRows
@@ -312,12 +305,5 @@ const roleOptions = computed(() => {
   }
 
   return []
-})
-
-const displayStatus = computed({
-  get: () => (localForm.value.is_active !== false ? 'active' : 'inactive'),
-  set: (value) => {
-    localForm.value.is_active = value === 'active'
-  },
 })
 </script>

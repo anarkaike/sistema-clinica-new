@@ -23,6 +23,7 @@
         <slot name="item" :item="item" :index="idx" />
       </template>
       <template #actions>
+        <slot name="item-actions-prefix" :item="item" :index="idx" />
         <EditButton v-if="hasEditClick" data-cy="list-item-edit" :tooltip="t('common.edit')" appearance="ghost" onlyicon @click="editClick(item)" />
         <DeleteConfirmButton v-if="hasDeleteClick" data-cy="list-item-delete" :tooltip="t('common.delete')" appearance="ghost" onlyicon  @confirm="deleteClick(item)" />
         <ViewButton v-if="hasViewClick" :tooltip="t('common.view')" appearance="ghost" onlyicon @click="viewClick(item)" />

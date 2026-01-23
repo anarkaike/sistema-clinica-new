@@ -20,6 +20,12 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
     lookupType: 'user_status',
     selection: 'multiple',
     icon: 'CircleCheck',
+    valueMapper: (user: any) => {
+      if (user?.membership?.status) return user.membership.status
+      if (user?.is_active === true) return 'active'
+      if (user?.is_active === false) return 'inactive'
+      return 'active'
+    }
   })
 
   const rolesParams = computed(() => ({
@@ -66,14 +72,13 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
     const options = roleOptions.value
     logger.log('[useUserFilters] roleOptions updated:', options.length)
 
-    // We create the filter config manually or use factory and override options
-    // Since factory.createStaticFilter returns a computed, we can use it but we need to pass current options
-    return factory.createStaticFilter({
-      key: 'role',
+    return factory.create({
+      key: 'perfil',
       label: t('users.filters.profile'),
-      options: options,
+      staticOptions: options,
       selection: 'multiple',
       icon: 'User',
+      valueMapper: (user: any) => user?.membership?.role?.slug || user?.role
     }).value
   })
 

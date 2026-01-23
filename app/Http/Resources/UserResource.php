@@ -41,6 +41,7 @@ class UserResource extends BaseResource
                 'business_id' => $membership->business_id,
                 'business_unit_id' => $membership->business_unit_id,
                 'role_id' => $membership->role_id,
+                'status' => $membership->status,
                 'role' => $membership->relationLoaded('role') && $membership->role
                     ? new RoleResource($membership->role)
                     : null,

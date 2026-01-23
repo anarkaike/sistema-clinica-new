@@ -81,3 +81,41 @@ export function filterUsers(users: any[], term: any) {
   if (!term) return users
   return users.filter((u: any) => userMatches(u, term))
 }
+
+/**
+ * Verifica se um usuário corresponde aos filtros aplicados
+ * @param user Usuário a verificar
+ * @param filters Objeto com filtros { status: ['active'], perfil: ['admin'], ... }
+ * @returns true se o usuário corresponde a todos os filtros
+ */
+export function userMatchesFilters(user: User, filters: Record<string, any>): boolean {
+  if (!filters || Object.keys(filters).length === 0) return true
+
+  // Filtro de status (via membership ou is_active como fallback)
+  if (filters.status && Array.isArray(filters.status) && filters.status.length > 0) {
+    // Primeiro tenta membership.status
+    let userStatus = user?.membership?.status
+    // Fallback: usa is_active para determinar
+    if (!userStatus) {
+      userStatus = user?.is_active === true ? 'active' : (user?.is_active === false ? 'inactive' : 'active')
+    }
+    if (!filters.status.includes(userStatus)) {
+      return false
+    }
+  }
+
+  // Filtro de perfil/role (via membership.role.slug)
+  const roleFilter = Array.isArray(filters.perfil) && filters.perfil.length > 0
+    ? filters.perfil
+    : (Array.isArray(filters.role) && filters.role.length > 0 ? filters.role : [])
+  if (roleFilter.length > 0) {
+    const userRole = user?.membership?.role?.slug || user?.role
+    if (!userRole || !roleFilter.includes(userRole)) {
+      return false
+    }
+  }
+
+  // Outros filtros podem ser adicionados aqui (criado_em, hora_acesso, etc)
+
+  return true
+}

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { passwordRules, passwordMatchRefinement } from '@/composables/usePasswordRules'
 
 export const MembershipSchema = z.object({
   membership_id: z.number(),
@@ -35,6 +36,7 @@ export const UserSchema = z.object({
   birth_date: z.string().optional().nullable(),
   avatar_url: z.string().optional().nullable(),
   is_active: z.boolean().optional(),
+  status: z.string().optional().nullable(),
   role: z.string().optional().nullable(),
   initials: z.string().optional().nullable(),
   updated_at: z.string().optional().nullable(),
@@ -42,73 +44,48 @@ export const UserSchema = z.object({
   membership: MembershipSchema,
 })
 
+const UserOptionalFields = z.object({
+  phone: z.string().nullable().optional(),
+  full_name: z.string().nullable().optional(),
+  cpf: z.string().nullable().optional(),
+  birth_date: z.string().nullable().optional(),
+  avatar_url: z.string().nullable().optional(),
+  is_active: z.boolean().optional(),
+  status: z.string().optional().nullable(),
+  role: z.union([z.string(), z.number()], { required_error: 'Perfil é obrigatório' })
+})
+
 // Schema para validação frontend (antes de remover password_confirmation)
 export const CreateUserInputFrontend = z.object({
   business_id: z.number({ required_error: 'Empresa é obrigatória' }),
   name: z.string({ required_error: 'Nome é obrigatório' }).min(1, 'Nome é obrigatório'),
   email: z.string({ required_error: 'E-mail é obrigatório' }).email('E-mail inválido'),
-  password: z.string({ required_error: 'Senha é obrigatória' }).min(8, 'Senha deve ter no mínimo 8 caracteres'),
-  password_confirmation: z.string({ required_error: 'Confirmação de senha é obrigatória' }).min(8, 'Confirmação de senha deve ter no mínimo 8 caracteres'),
-  phone: z.string().optional(),
-  full_name: z.string().optional(),
-  cpf: z.string().optional(),
-  birth_date: z.string().optional(),
-  avatar_url: z.string().optional().nullable(),
-  is_active: z.boolean().optional(),
-  role: z.union([z.string(), z.number()]).optional()
-}).refine((data) => data.password === data.password_confirmation, {
-  message: 'As senhas não coincidem',
-  path: ['password_confirmation']
-})
+  ...passwordRules
+}).merge(UserOptionalFields).superRefine(passwordMatchRefinement)
 
 // Schema para validação backend (após remover password_confirmation)
 export const CreateUserInput = z.object({
   business_id: z.number(),
   name: z.string().min(1),
   email: z.string().email(),
-  password: z.string().min(8),
-  phone: z.string().optional(),
-  full_name: z.string().optional(),
-  cpf: z.string().optional(),
-  birth_date: z.string().optional(),
-  avatar_url: z.string().optional(),
-  is_active: z.boolean().optional(),
-  role: z.union([z.string(), z.number()]).optional()
-})
+  password: z.string().min(8)
+}).merge(UserOptionalFields)
 
 // Schema para validação frontend (antes de remover password_confirmation)
 export const UpdateUserInputFrontend = z.object({
   name: z.string({ required_error: 'Nome é obrigatório' }).min(1, 'Nome é obrigatório').optional(),
   email: z.string({ required_error: 'E-mail é obrigatório' }).email('E-mail inválido').optional(),
-  password: z.string().min(8, 'Senha deve ter no mínimo 8 caracteres').optional(),
-  password_confirmation: z.string().min(8, 'Confirmação de senha deve ter no mínimo 8 caracteres').optional(),
-  phone: z.string().optional(),
-  full_name: z.string().optional(),
-  cpf: z.string().optional(),
-  birth_date: z.string().optional(),
-  avatar_url: z.string().optional().nullable(),
-  is_active: z.boolean().optional(),
-  role: z.union([z.string(), z.number()]).optional()
-}).refine((data) => {
+  password: z.string().min(8, 'Senha deve ter no mínimo 8 caracteres').optional().nullable().or(z.literal('')),
+  password_confirmation: z.string().min(8, 'Confirmação de senha deve ter no mínimo 8 caracteres').optional().nullable().or(z.literal(''))
+}).merge(UserOptionalFields).superRefine((data, ctx) => {
   if (data.password || data.password_confirmation) {
-    return data.password === data.password_confirmation
+    passwordMatchRefinement(data, ctx)
   }
-  return true
-}, {
-  message: 'As senhas não coincidem',
-  path: ['password_confirmation']
 })
 
 // Schema para validação backend (após remover password_confirmation)
 export const UpdateUserInput = z.object({
   name: z.string().min(1).optional(),
   email: z.string().email().optional(),
-  password: z.string().min(8).optional(),
-  phone: z.string().optional(),
-  full_name: z.string().optional(),
-  cpf: z.string().optional(),
-  birth_date: z.string().optional(),
-  avatar_url: z.string().optional(),
-  is_active: z.boolean().optional(),
-  role: z.union([z.string(), z.number()]).optional()
-})
+  password: z.string().min(8).optional()
+}).merge(UserOptionalFields)

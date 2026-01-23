@@ -10,12 +10,12 @@ import type { Role } from '../domain/model'
  * Roles são globais (não multi-tenant), então não precisa de business_id
  * Filtra roles admin-saas se o usuário não for admin-saas
  */
-export function useRoleOptions() {
+export function useFilteredRoles() {
   const store = useRolesCatalog(pinia)
   const { records } = storeToRefs(store)
   const auth = useAuthStore(pinia)
-  
-  const options = computed(() => {
+
+  return computed(() => {
     // Verifica se o usuário logado é admin-saas
     const userRole = auth.user?.role || auth.membership?.role || null
     const isAdminSaas = userRole === 'admin-saas'
@@ -24,18 +24,33 @@ export function useRoleOptions() {
     return roles
       .filter((role: Role) => {
         // Filtra roles admin-saas se o usuário não for admin-saas
-        if (!isAdminSaas && role.is_admin_saas) {
+        // Verifica explicitamente por 1, true ou '1'
+        const isRoleAdminSaas = role.is_admin_saas === true || String(role.is_admin_saas) === '1'
+        if (!isAdminSaas && isRoleAdminSaas) {
           return false
         }
         return role.slug && role.role_name
       })
+      .sort((a, b) => a.role_name.localeCompare(b.role_name))
+  })
+}
+
+/**
+ * Retorna as opções de roles formatadas para uso em filtros/selects
+ * Roles são globais (não multi-tenant), então não precisa de business_id
+ * Filtra roles admin-saas se o usuário não for admin-saas
+ */
+export function useRoleOptions() {
+  const filteredRoles = useFilteredRoles()
+  
+  const options = computed(() => {
+    return filteredRoles.value
       .map((role: Role) => ({
         value: role.slug,
         label: role.role_name,
         id: role.id,
         description: role.description
       }))
-      .sort((a, b) => a.label.localeCompare(b.label))
   })
   
   return { options }
@@ -72,4 +87,3 @@ export async function getRoleOptions(): Promise<Array<{ value: string; label: st
     }))
     .sort((a, b) => a.label.localeCompare(b.label))
 }
-

@@ -5,184 +5,29 @@
 </template>
 
 <script lang="ts" setup>
-import { useI18n } from 'vue-i18n'
-import { watch, ref, Ref, computed, provide } from 'vue'
-import { User } from '../domain/model'
-import { useEditingEntity } from '@composables/useEditingEntity'
+import { ref, Ref, provide } from 'vue'
 import UserMainForm from './forms/UserMainForm.vue'
 import UserMainLine from './forms/UserMainLine.vue'
 import Collapse from '@/components/ui/Collapse.vue'
-import { useAuthStore } from '@stores/auth'
-import { pinia } from '@/stores'
-import { useCreateUser, useUpdateUser } from '../data/queries'
-import { storeToRefs } from 'pinia'
-import { useFormErrors } from '@/composables/useFormErrors'
-import { useValidationNotification } from '@/composables/useValidationNotification'
+import { useUserForm } from '../composables/useUserForm'
 
 const props = defineProps({
   editingEntity: { type: Object, default: null },
 })
 const emit = defineEmits(['close'])
 
-const formErrors = useFormErrors()
-const validationNotification = useValidationNotification()
+const { form, formErrors, submit, editingEntity } = useUserForm(emit)
 
 // Prover formErrors para componentes filhos
 provide('formErrors', formErrors)
 
-const { t } = useI18n()
-const { editingEntity, clearEditingEntity } = useEditingEntity()
 const activeFormTab: Ref<string[]> = ref(['main'])
-const activeClass = (tab: string) => (activeFormTab.value || []).includes(tab) ? '!font-bold' : ''
 
 const panels = {
   main: {
     header: UserMainLine,
     content: UserMainForm,
   },
-}
-
-const auth = useAuthStore(pinia)
-const { businessId } = storeToRefs(auth)
-
-const createMutation = useCreateUser()
-const updateMutation = useUpdateUser()
-
-const form = ref<User>({
-  id: Number(editingEntity.value?.id) || 0,
-  business_id: Number(editingEntity.value?.business_id || businessId.value) || 0,
-  name: editingEntity.value?.name || '',
-  email: editingEntity.value?.email || '',
-  password: '',
-  password_confirmation: '',
-  phone: editingEntity.value?.phone || null,
-  full_name: editingEntity.value?.full_name || null,
-  cpf: editingEntity.value?.cpf || null,
-  birth_date: editingEntity.value?.birth_date || '',
-  avatar_url: editingEntity.value?.avatar_url || null,
-  is_active: editingEntity.value?.is_active !== undefined ? editingEntity.value.is_active : true,
-  role: editingEntity.value?.role || null,
-  membership: editingEntity.value?.membership || null,
-})
-
-watch(editingEntity, (user) => {
-  if (user) {
-    form.value = {
-      ...(user as any),
-      id: Number((user as any)?.id ?? 0),
-      password: '',
-      password_confirmation: '',
-    } as User
-  } else {
-    form.value = {
-      id: 0,
-      name: '',
-      email: '',
-      password: '',
-      password_confirmation: '',
-      phone: null,
-      full_name: null,
-      cpf: null,
-      birth_date: '',
-      avatar_url: null,
-      is_active: true,
-      role: null,
-      membership: null,
-    } as User
-  }
-}, { immediate: true, deep: true })
-
-const submit = () => {
-  // ⚠️ IMPORTANTE: business_id é necessário para criar membership (via UserObserver)
-  // Mas não faz parte do objeto User - é enviado separadamente
-  const payload: any = {
-    ...form.value,
-    business_id: businessId.value || 0, // Necessário para criar membership
-  }
-
-  if (typeof payload.full_name === 'string' && (!payload.name || payload.name.trim().length === 0)) {
-    const trimmed = payload.full_name.trim()
-    payload.name = trimmed ? trimmed.split(/\s+/)[0] : ''
-  }
-
-  if (typeof payload.cpf === 'string') {
-    const digitsOnly = payload.cpf.replace(/\D/g, '')
-    payload.cpf = digitsOnly.length ? digitsOnly : null
-  }
-
-  // Remove password_confirmation do payload (não é enviado ao backend)
-  delete payload.password_confirmation
-
-  // Se estiver editando e não forneceu senha, remove do payload
-  if (editingEntity.value && !payload.password) {
-    delete payload.password
-  }
-
-  // Limpar erros anteriores antes de submeter
-  formErrors.clearAll()
-
-  if (editingEntity.value) {
-    updateMutation.mutate(
-      { id: Number(editingEntity.value.id), payload },
-      {
-        onSuccess: () => {
-          emit('close')
-          clearEditingEntity()
-        },
-        onError: (error: any) => {
-          // Verificar se é erro de validação Zod (frontend)
-          if (error?.issues) {
-            formErrors.fromZodError(error)
-            const allErrors = formErrors.getAllErrors()
-            validationNotification.showValidationErrors(allErrors, {
-              title: 'Erro de Validação',
-              persistent: true
-            })
-            return
-          }
-
-          // Erro da API (backend)
-          formErrors.fromApiError(error)
-          const allErrors = formErrors.getAllErrors()
-          if (allErrors.length > 0) {
-            validationNotification.showValidationErrors(allErrors, {
-              title: 'Não foi possível atualizar o usuário',
-              persistent: true
-            })
-          }
-        }
-      }
-    )
-  } else {
-    createMutation.mutate(payload, {
-      onSuccess: () => {
-        emit('close')
-        clearEditingEntity()
-      },
-      onError: (error: any) => {
-        // Verificar se é erro de validação Zod (frontend)
-        if (error?.issues) {
-          formErrors.fromZodError(error)
-          const allErrors = formErrors.getAllErrors()
-          validationNotification.showValidationErrors(allErrors, {
-            title: 'Erro de Validação',
-            persistent: true
-          })
-          return
-        }
-
-        // Erro da API (backend)
-        formErrors.fromApiError(error)
-        const allErrors = formErrors.getAllErrors()
-        if (allErrors.length > 0) {
-          validationNotification.showValidationErrors(allErrors, {
-            title: 'Não foi possível criar o usuário',
-            persistent: true
-          })
-        }
-      }
-    })
-  }
 }
 
 defineExpose({

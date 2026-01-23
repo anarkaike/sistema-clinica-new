@@ -28,15 +28,17 @@ Eu sou **AI-CYPHER**, um especialista focado em **detecção de padrões, debugg
 
 ## 📋 Gestão de Tarefas
 ### Task Atual
-- **ID**: Fixing Users Filter
+- **ID**: Users Filter - Status Badge & Fallback Fix
 - **Status**: Concluído ✅
 - **Contexto**: 
-  - Banco populado com seed `LookupSeeder` (faltavam status).
-  - Teste Playwright criado em `tests/playwright/users/users-filter.spec.ts`.
-  - Frontend ajustado para seleção múltipla.
+  - ✅ **Badge SEMPRE visível** - removida condição `v-if`, sempre mostra status.
+  - ✅ **Função `getUserStatus`** - usa `is_active` como fallback quando `membership.status` não existe.
+  - ✅ **`valueMapper` atualizado** - contadores usam mesma lógica de fallback.
+  - ✅ **`userMatchesFilters` atualizado** - filtragem usa mesma lógica de fallback.
+  - ✅ Todos usuários com `is_active=true` mostrarão "Ativo".
 
 ### Próximas Tasks
-- [ ] Aguardar feedback do usuário.
+- [ ] Aguardar usuário testar e validar.
 
 ## 📝 Rascunhos & Notas
 - Verificar se `AppFilter` ou `FiltersButton` está sendo usado.

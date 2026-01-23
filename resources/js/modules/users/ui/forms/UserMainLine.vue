@@ -48,6 +48,10 @@ import { User } from '@modules/users/domain/model'
 import { CheckCircleOutlined, PauseCircleOutlined, UserOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons-vue'
 import { useRoleOptions } from '@modules/roles/data/options'
 import { useSanitize } from '@composables/useSanitize'
+import { useListRoles } from '@modules/roles/data/queries'
+import { useAuthStore } from '@stores/auth'
+import { storeToRefs } from 'pinia'
+import { pinia } from '@/stores'
 
 const { t } = useI18n()
 const { safe } = useSanitize()
@@ -64,12 +68,40 @@ const localForm = computed({
 })
 
 // Busca label do role
-const { options: roleOptionsComputed } = useRoleOptions()
+const auth = useAuthStore(pinia)
+const { businessId } = storeToRefs(auth)
+const rolesParams = computed(() => ({
+  search: '',
+  page: 1,
+  per_page: 100,
+  filters: {}
+}))
+const rolesQuery = useListRoles(businessId.value || 1, rolesParams)
+const { options: roleOptionsCatalog } = useRoleOptions()
+
 const roleLabel = computed(() => {
   if (!localForm.value.role) return null
-  const opts = roleOptionsComputed.value
-  const role = Array.isArray(opts) ? opts.find((r: any) => r.value === localForm.value.role) : null
-  return role?.label || null
+  
+  // Tenta buscar do catálogo (useRoleOptions)
+  const opts = roleOptionsCatalog.value
+  let role = Array.isArray(opts) ? opts.find((r: any) => r.value === localForm.value.role || r.id === localForm.value.role) : null
+  
+  // Se não encontrar, tenta buscar da query (useListRoles)
+  if (!role) {
+    const queryData = rolesQuery.data?.value
+    const queryRows = queryData?.rows || []
+    if (Array.isArray(queryRows)) {
+      role = queryRows.find((r: any) => r.slug === localForm.value.role || r.id === localForm.value.role || r.role_id === localForm.value.role)
+    }
+  }
+  
+  // Se for objeto role direto no form (às vezes acontece)
+  if (!role && typeof localForm.value.role === 'object') {
+    // @ts-ignore
+    return localForm.value.role.role_name || localForm.value.role.label
+  }
+
+  return role?.label || (role as any)?.role_name || null
 })
 
 // Sanitiza a tradução interpolada para prevenir XSS
@@ -77,4 +109,3 @@ const safeUserRegistrationText = computed(() =>
   safe(computed(() => t('users.registeredNewUser', { name: localForm.value.name })))
 )
 </script>
-
