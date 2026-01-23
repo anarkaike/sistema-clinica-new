@@ -1,4 +1,4 @@
-import { notification } from 'ant-design-vue'
+import * as notify from '@/components/ui/notify'
 import { h } from 'vue'
 import type { FieldError } from './useFormErrors'
 
@@ -33,16 +33,10 @@ export function useValidationNotification() {
             ])
         }))
 
-        notification.error({
+        notify.error({
             message: title,
-            description: description as any, // Cast necessário pois tipos do ant-design podem não estar atualizados
-            duration: persistent ? duration : 4.5,
-            placement: 'topRight',
-            style: {
-                width: '450px',
-                backgroundColor: '#fff1f0',
-                border: '2px solid #ff4d4f',
-            },
+            description: description,
+            duration: persistent ? 0 : 4.5,
         })
     }
 
@@ -80,7 +74,7 @@ export function useValidationNotification() {
      * Fecha todas as notificações de erro
      */
     const closeAll = () => {
-        notification.destroy()
+        notify.destroy()
     }
 
     return {

@@ -118,6 +118,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         CreateUserInputFrontend.parse(normalized)
       }
     } catch (error: any) {
+      console.error('Validation/Submission Error:', error) // Debug log
       if (error?.issues) {
         formErrors.fromZodError(error)
         const allErrors = formErrors.getAllErrors()
