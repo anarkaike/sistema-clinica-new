@@ -1,6 +1,6 @@
 <template>
   <div 
-    class="relative w-full max-w-md overflow-hidden rounded-xl border shadow-lg transition-all duration-300 pointer-events-auto z-[9999]"
+    class="relative w-full max-w-md overflow-hidden rounded-xl border shadow-lg transition-all duration-300 pointer-events-auto z-[9999] backdrop-blur-xl"
     :class="containerClasses"
   >
     <div class="flex p-4">
@@ -26,11 +26,11 @@
       </div>
 
       <!-- Close Button -->
-      <div class="ml-4 flex flex-shrink-0">
+      <div class="ml-4 flex flex-shrink-0 items-start">
         <button
           v-if="onClose"
           type="button"
-          class="inline-flex rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2"
+          class="inline-flex rounded-md p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer transition-colors"
           :class="focusRingClasses"
           @click="onClose"
         >
@@ -75,20 +75,20 @@ const iconComponent = computed(() => {
 
 const containerClasses = computed(() => {
   switch (props.type) {
-    case 'success': return 'bg-emerald-50 border-emerald-100'
-    case 'error': return 'bg-rose-50 border-rose-100'
-    case 'warning': return 'bg-amber-50 border-amber-100'
-    case 'info': return 'bg-blue-50 border-blue-100'
-    default: return 'bg-white border-gray-200'
+    case 'success': return 'bg-gradient-to-br from-emerald-200/80 via-emerald-100/60 to-white/40 border-white'
+    case 'error': return 'bg-gradient-to-br from-rose-300/80 via-rose-200/60 to-white/40 border-white'
+    case 'warning': return 'bg-gradient-to-br from-amber-200/80 via-amber-100/60 to-white/40 border-white'
+    case 'info': return 'bg-gradient-to-br from-blue-200/80 via-blue-100/60 to-white/40 border-white'
+    default: return 'bg-white/60 border-white'
   }
 })
 
 const iconContainerClasses = computed(() => {
   switch (props.type) {
-    case 'success': return 'ring-emerald-100'
-    case 'error': return 'ring-rose-100'
-    case 'warning': return 'ring-amber-100'
-    case 'info': return 'ring-blue-100'
+    case 'success': return 'ring-emerald-200'
+    case 'error': return 'ring-rose-200'
+    case 'warning': return 'ring-amber-200'
+    case 'info': return 'ring-blue-200'
     default: return 'ring-gray-200'
   }
 })
