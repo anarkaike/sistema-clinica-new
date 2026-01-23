@@ -271,9 +271,11 @@ const inputProps = computed(() => {
 .field-error :deep(.ant-picker),
 .field-error :deep(.ant-select .ant-select-selector),
 .field-error :deep(.ant-cascader-picker),
-.field-error :deep(.ant-textarea) {
+.field-error :deep(.ant-textarea),
+.field-error :deep(input:not([type="checkbox"]):not([type="radio"])) {
   border-color: #ff4d4f !important;
-  border-width: 2px !important;
+  border-width: 1px !important;
+  box-shadow: none !important;
 }
 
 /* Texto vermelho nos campos com erro */
@@ -283,7 +285,8 @@ const inputProps = computed(() => {
 .field-error :deep(.ant-picker input),
 .field-error :deep(.ant-select .ant-select-selection-item),
 .field-error :deep(.ant-select .ant-select-selection-placeholder),
-.field-error :deep(.ant-textarea) {
+.field-error :deep(.ant-textarea),
+.field-error :deep(input:not([type="checkbox"]):not([type="radio"])) {
   color: #ff4d4f !important;
 }
 

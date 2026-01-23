@@ -1,8 +1,8 @@
 import { z } from 'zod'
 
 export const passwordRules = {
-  password: z.string().min(8),
-  password_confirmation: z.string().min(8)
+  password: z.string({ required_error: 'Senha obrigatória' }).min(8, 'A senha deve ter no mínimo 8 caracteres'),
+  password_confirmation: z.string({ required_error: 'Confirmação de senha obrigatória' }).min(8, 'A senha deve ter no mínimo 8 caracteres')
 }
 
 export const passwordMatchRefinement = (data: { password?: string | null; password_confirmation?: string | null }, ctx: z.RefinementCtx) => {
