@@ -126,7 +126,7 @@ const matchFn = (u, term) => {
 
 const { items, meta } = useFilteredPagedList(records, {
   businessIdRef: computed(() => props.businessId),
-  searchRef: computed(() => props.searchLive || (hasFilters.value ? '__filters__' : '')),
+  searchRef: computed(() => props.searchLive || props.search || (hasFilters.value ? '__filters__' : '')),
   pageRef: computed(() => props.page),
   perPageRef: computed(() => props.per_page),
   matchFn,
@@ -137,17 +137,6 @@ const { items, meta } = useFilteredPagedList(records, {
 watch(meta, (newMeta) => {
   emit('update:meta', newMeta)
 }, { deep: true, immediate: true })
-
-watch(() => props.businessId, (bid) => {
-  logger.log('[ListUsers] businessId changed:', bid)
-}, { immediate: true })
-
-watch(items, (list) => {
-  logger.log('[ListUsers] items updated:', list.length)
-}, { immediate: true, deep: true })
-
-watch(() => props.filters, (f) => {
-}, { immediate: true, deep: true })
 
 watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
 </script>
