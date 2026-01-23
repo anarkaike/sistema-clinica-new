@@ -3,11 +3,11 @@
     class="relative w-full max-w-md overflow-hidden rounded-xl border shadow-lg transition-all duration-300 pointer-events-auto z-[9999] backdrop-blur-xl"
     :class="containerClasses"
   >
-    <div class="flex p-4">
+    <div class="flex p-2">
       <!-- Icon Section -->
-      <div class="flex-shrink-0 mr-4">
+      <div class="flex-shrink-0 mr-3">
         <div 
-          class="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-inset"
+          class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 shadow-sm ring-1 ring-inset pb-0.5"
           :class="iconContainerClasses"
         >
           <component :is="iconComponent" class="h-5 w-5" :class="iconClasses" />
@@ -16,10 +16,10 @@
 
       <!-- Content Section -->
       <div class="flex-1 pt-0.5">
-        <h3 class="text-md font-semibold leading-5 text-black"> 
+        <h3 class="text-md font-semibold leading-5" :class="titleClasses">
           {{ message }}
         </h3>
-        <div v-if="description" class="mt-1 text-xs leading-5 text-gray-700">
+        <div v-if="description" class="mt-1 text-xs leading-3 text-gray-700">
           <component :is="description" v-if="isVNode(description)" />
           <span v-else>{{ description }}</span>
         </div>
@@ -85,8 +85,8 @@ const containerClasses = computed(() => {
 
 const iconContainerClasses = computed(() => {
   switch (props.type) {
-    case 'success': return 'ring-emerald-200'
-    case 'error': return 'ring-rose-200'
+    case 'success': return 'ring-green-200'
+    case 'error': return 'ring-red-200'
     case 'warning': return 'ring-amber-200'
     case 'info': return 'ring-blue-200'
     default: return 'ring-gray-200'
@@ -103,10 +103,20 @@ const iconClasses = computed(() => {
   }
 })
 
+const titleClasses = computed(() => {
+  switch (props.type) {
+    case 'success': return 'text-green-900'
+    case 'error': return 'text-red-900'
+    case 'warning': return 'text-amber-900'
+    case 'info': return 'text-blue-900'
+    default: return 'text-gray-900'
+  }
+})
+
 const focusRingClasses = computed(() => {
   switch (props.type) {
-    case 'success': return 'focus:ring-emerald-500'
-    case 'error': return 'focus:ring-rose-500'
+    case 'success': return 'focus:ring-green-500'
+    case 'error': return 'focus:ring-red-500'
     case 'warning': return 'focus:ring-amber-500'
     case 'info': return 'focus:ring-blue-500'
     default: return 'focus:ring-gray-500'
