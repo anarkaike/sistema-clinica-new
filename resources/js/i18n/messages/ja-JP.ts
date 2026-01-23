@@ -1,6 +1,24 @@
 import { MessageSchema } from '../index';
 
 const jaJP: MessageSchema = {
+  validation: {
+    required: '必須項目です',
+    required_fields: '必須項目を入力してください',
+    invalid: '無効な値',
+    requiredField: '{field}は必須です',
+    invalidType: '無効なタイプ',
+    invalidString: '無効なテキスト',
+    invalidNumber: '無効な数値',
+    email: '無効なメールアドレス',
+    url: '無効なURL',
+    minChars: '{count}文字以上で入力してください',
+    maxChars: '{count}文字以下で入力してください',
+    minItems: '少なくとも{count}個選択してください',
+    maxItems: '最大{count}個選択してください',
+    tooSmall: '値が小さすぎます',
+    tooBig: '値が大きすぎます',
+    passwordsMismatch: 'パスワードが一致しません'
+  },
   Components: {
     CardAppearanceMatrix: {
       text: {

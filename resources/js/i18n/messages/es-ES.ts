@@ -15,8 +15,9 @@ const esES: MessageSchema = {
     url: 'URL inválida',
     minItems: 'Selecione pelo menos {count} itens',
     maxItems: 'Selecione no máximo {count} itens',
-    tooSmall: 'Valor muito pequeno',
-    tooBig: 'Valor muito grande'
+    tooSmall: 'Valor muy pequeño',
+    tooBig: 'Valor muy grande',
+    passwordsMismatch: 'Las contraseñas no coinciden'
   },
   pagination: {
     page: 'Página',

@@ -1,5 +1,6 @@
 import { ref, computed, type Ref } from 'vue'
 import type { ZodError } from 'zod'
+import { translateIssue } from '@/common/i18n/zod'
 
 export interface FieldError {
     field: string
@@ -68,7 +69,7 @@ export function useFormErrors(): FormErrorsState {
     const fromZodError = (error: ZodError): void => {
         const fieldErrors: FieldError[] = error.issues.map(issue => ({
             field: issue.path.join('.'),
-            message: issue.message
+            message: translateIssue(issue)
         }))
         setErrors(fieldErrors)
     }

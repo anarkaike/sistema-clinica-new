@@ -1,6 +1,24 @@
 import { MessageSchema } from '../index';
 
 const deDE: MessageSchema = {
+  validation: {
+    required: 'Pflichtfeld',
+    required_fields: 'Bitte füllen Sie die Pflichtfelder aus',
+    invalid: 'Ungültiger Wert',
+    requiredField: '{field} ist erforderlich',
+    invalidType: 'Ungültiger Typ',
+    invalidString: 'Ungültiger Text',
+    invalidNumber: 'Ungültige Nummer',
+    email: 'Ungültige E-Mail',
+    url: 'Ungültige URL',
+    minChars: 'Mindestens {count} Zeichen',
+    maxChars: 'Maximal {count} Zeichen',
+    minItems: 'Wählen Sie mindestens {count} Elemente',
+    maxItems: 'Wählen Sie maximal {count} Elemente',
+    tooSmall: 'Wert zu klein',
+    tooBig: 'Wert zu groß',
+    passwordsMismatch: 'Passwörter stimmen nicht überein'
+  },
   Components: {
     CardAppearanceMatrix: {
       text: {
