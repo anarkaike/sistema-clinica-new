@@ -16,7 +16,8 @@ const ptBR: MessageSchema = {
     minItems: 'Selecione pelo menos {count} itens',
     maxItems: 'Selecione no máximo {count} itens',
     tooSmall: 'Valor muito pequeno',
-    tooBig: 'Valor muito grande'
+    tooBig: 'Valor muito grande',
+    passwordsMismatch: 'As senhas não coincidem'
   },
   pagination: {
     page: 'Página',

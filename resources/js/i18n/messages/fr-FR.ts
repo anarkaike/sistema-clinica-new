@@ -1,6 +1,24 @@
 import { MessageSchema } from '../index';
 
 const frFR: MessageSchema = {
+  validation: {
+    required: 'Champ obligatoire',
+    required_fields: 'Veuillez remplir les champs obligatoires',
+    invalid: 'Valeur invalide',
+    requiredField: '{field} est obligatoire',
+    invalidType: 'Type invalide',
+    invalidString: 'Texte invalide',
+    invalidNumber: 'Nombre invalide',
+    email: 'E-mail invalide',
+    url: 'URL invalide',
+    minChars: 'Minimum {count} caractères',
+    maxChars: 'Maximum {count} caractères',
+    minItems: 'Sélectionnez au moins {count} éléments',
+    maxItems: 'Sélectionnez au plus {count} éléments',
+    tooSmall: 'Valeur trop petite',
+    tooBig: 'Valeur trop grande',
+    passwordsMismatch: 'Les mots de passe ne correspondent pas'
+  },
   pagination: {
     of: 'de',
     page: 'Página',

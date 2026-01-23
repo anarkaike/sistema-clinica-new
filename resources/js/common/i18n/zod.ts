@@ -7,6 +7,7 @@ export function translateIssue(issue: ZodIssue): string {
   const code = issue.code
   switch (code) {
     case 'invalid_type': {
+      if (issue.received === 'undefined' || issue.received === 'null') return t('validation.required') as string
       if (issue.expected === 'string' && issue.received !== 'string') return t('validation.invalidString') as string
       if (issue.expected === 'number' && issue.received !== 'number') return t('validation.invalidNumber') as string
       return t('validation.invalidType') as string
@@ -27,6 +28,9 @@ export function translateIssue(issue: ZodIssue): string {
       return t('validation.tooBig') as string
     }
     case 'custom': {
+      if (issue.message && issue.message.startsWith('validation.')) {
+        return t(issue.message) as string
+      }
       return (issue.message || (t('validation.invalid') as string))
     }
     default:

@@ -1,6 +1,24 @@
 import { MessageSchema } from '../index';
 
 const zhCN: MessageSchema = {
+  validation: {
+    required: '必填项',
+    required_fields: '请填写必填项',
+    invalid: '无效值',
+    requiredField: '{field} 是必填项',
+    invalidType: '无效类型',
+    invalidString: '无效文本',
+    invalidNumber: '无效数字',
+    email: '无效的电子邮件',
+    url: '无效的 URL',
+    minChars: '至少 {count} 个字符',
+    maxChars: '最多 {count} 个字符',
+    minItems: '请至少选择 {count} 项',
+    maxItems: '请最多选择 {count} 项',
+    tooSmall: '数值太小',
+    tooBig: '数值太大',
+    passwordsMismatch: '密码不匹配'
+  },
   Components: {
     CardAppearanceMatrix: {
       text: {

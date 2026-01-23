@@ -1,6 +1,24 @@
 import { MessageSchema } from '../index';
 
 const itIT: MessageSchema = {
+  validation: {
+    required: 'Campo obbligatorio',
+    required_fields: 'Compila i campi obbligatori',
+    invalid: 'Valore non valido',
+    requiredField: '{field} è obbligatorio',
+    invalidType: 'Tipo non valido',
+    invalidString: 'Testo non valido',
+    invalidNumber: 'Numero non valido',
+    email: 'E-mail non valida',
+    url: 'URL non valido',
+    minChars: 'Minimo {count} caratteri',
+    maxChars: 'Massimo {count} caratteri',
+    minItems: 'Seleziona almeno {count} elementi',
+    maxItems: 'Seleziona al massimo {count} elementi',
+    tooSmall: 'Valore troppo piccolo',
+    tooBig: 'Valore troppo grande',
+    passwordsMismatch: 'Le password non corrispondono'
+  },
   Components: {
     CardAppearanceMatrix: {
       text: {
