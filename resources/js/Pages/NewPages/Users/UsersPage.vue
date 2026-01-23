@@ -8,7 +8,7 @@
     :formModalEditSubtitle="t('users.editingUser')" :createButtonLabel="t('users.newUser')"
   >
     <template #header-actions>
-      <FiltersButton data-cy="filters-button" :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
+      <FiltersButton data-cy="filters-button" :categories="userFilterCategories" v-model:modelValue="filters" :searchInput="search" @update:searchInput="(val) => { search = val; page = 1 }" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
     </template>
     <template #pre-body-content>
       <StatCard class="col-span-12 md:col-span-3" title="Usuários Ativos" delta-sufix=" usuários inativos" :value="usersStats.ativos" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />

@@ -176,7 +176,7 @@ const computedCategories = computed(() => {
   return hasResumo ? baseCats.value : [resumo, ...baseCats.value]
 })
 
-const updateSearch = useDebounceFn((val: string) => { emit('update:searchInput', val) }, 800)
+const updateSearch = useDebounceFn((val: string) => { emit('update:searchInput', val) }, 400)
 
 const active = ref('resumo')
 const q = ref('')
@@ -189,8 +189,9 @@ const isMultiple = computed(() => currentCategory.value?.selection === 'multiple
 const options = computed(() => currentCategory.value?.options || [])
 const filteredOptions = computed(() => {
   const opts = options.value
-  if (!currentCategory.value?.searchable || !q.value) return opts
-  const s = q.value.toLowerCase()
+  const search = q.value || ''
+  if (!search) return opts
+  const s = search.toLowerCase()
   return opts.filter(o => (o.label||'').toLowerCase().includes(s))
 })
 

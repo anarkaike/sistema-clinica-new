@@ -60,6 +60,7 @@ import { useModal } from '@composables/useModal'
 import CreateUpdateButton from '@buttons/CreateUpdateButton.vue'
 import GlobalButton from '@buttons/GlobalButton.vue'
 import ModalHeaderActionsDropdown from '@buttons/ModalHeaderActionsDropdown.vue'
+import FieldInput from '@/components/forms/FieldInput.vue'
 
 const { density: mobileView, toggle } = useLayoutDensity('ui:dashboardLayoutDensity', 'normal')
 
@@ -167,7 +168,17 @@ defineExpose({
 })
 
 const searchInput = ref(props.search)
-const updateSearch = useDebounceFn((val: string) => { emit('update:search', val); emit('update:page', 1) }, 800)
+const updateSearch = useDebounceFn((val: string) => { 
+  emit('update:search', val)
+  emit('update:page', 1) 
+}, 500)
+
+watch(() => props.search, (val) => {
+  if (val !== searchInput.value) {
+    searchInput.value = val
+  }
+})
+
 watch(searchInput, (val) => { updateSearch(val) })
 watch(() => props.page, () => { updateSearch.cancel() })
 watch(() => props.filters, () => { updateSearch.cancel() }, { deep: true })
