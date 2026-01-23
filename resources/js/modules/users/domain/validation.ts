@@ -46,20 +46,24 @@ export const UserSchema = z.object({
 
 const UserOptionalFields = z.object({
   phone: z.string().nullable().optional(),
-  full_name: z.string().nullable().optional(),
+  full_name: z.string({ required_error: 'Nome é obrigatório', invalid_type_error: 'Nome é obrigatório' }).min(1, 'Nome é obrigatório'),
   cpf: z.string().nullable().optional(),
   birth_date: z.string().nullable().optional(),
   avatar_url: z.string().nullable().optional(),
   is_active: z.boolean().optional(),
   status: z.string().optional().nullable(),
-  role: z.union([z.string(), z.number()], { required_error: 'Perfil é obrigatório' })
+  role: z.union([z.string(), z.number()], {
+    required_error: 'Perfil é obrigatório',
+    invalid_type_error: 'Perfil é obrigatório'
+  }).or(z.null().refine(() => false, { message: 'Perfil é obrigatório' }))
 })
 
 // Schema para validação frontend (antes de remover password_confirmation)
 export const CreateUserInputFrontend = z.object({
-  business_id: z.number({ required_error: 'Empresa é obrigatória' }),
-  name: z.string({ required_error: 'Nome é obrigatório' }).min(1, 'Nome é obrigatório'),
-  email: z.string({ required_error: 'E-mail é obrigatório' }).email('E-mail inválido'),
+  business_id: z.number({ required_error: 'Empresa é obrigatória', invalid_type_error: 'Empresa é obrigatória' }),
+  // name é derivado do full_name, então validamos full_name acima e deixamos name opcional ou validado implicitamente
+  name: z.string().optional(),
+  email: z.string({ required_error: 'E-mail é obrigatório', invalid_type_error: 'E-mail é obrigatório' }).email('E-mail inválido'),
   ...passwordRules
 }).merge(UserOptionalFields).superRefine(passwordMatchRefinement)
 
