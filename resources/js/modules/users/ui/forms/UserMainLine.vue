@@ -1,6 +1,6 @@
 <template>
   <div class="text-xs/4 flex justify-between items-center pr-2" v-bind="$attrs">
-    <div :key="localForm.name" class="relative top-[3px] md:top-0">
+    <div :key="localForm.name" class="relative top-[2px]">
       <template v-if="localForm.name">
         <span v-html="safeUserRegistrationText"></span>
       </template>
