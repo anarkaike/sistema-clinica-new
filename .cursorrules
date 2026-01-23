@@ -1,6 +1,6 @@
 # AI Instructions - Sistema Clínica
 # Gerado automaticamente pelo AI-DOC Kernel v2.0
-# Data: 2026-01-23T04:02:30.234Z
+# Data: 2026-01-23T04:10:38.081Z
 # Variante: CORE
 # ⚠️ NÃO EDITE MANUALMENTE - Use 'ai-doc build' para regenerar
 

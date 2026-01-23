@@ -4,7 +4,7 @@
     :title="t('users.title')" :subtitle="t('users.subtitle')" :title-page="t('users.titlePage')" :subtitle-page="t('users.subtitlePage')" :pages="pages"
     :lastSyncLabel="lastSyncLabel" :lastSyncText="t('common.lastSync')" :syncing="syncing" :onSyncNow="onSyncNow" :searchPlaceholder="t('users.searchPlaceholder')"
     v-model:search="search" v-model:page="page" v-model:pageSize="pageSize" v-model:filters="filters" v-model:editingEntity="editingEntity"
-    :formComponent="UserForm" :formModalTitle="t('users.newUser')" :formModalSubtitle="t('components.modals.quickRegister')" :formModalEditTitle="t('users.editUser')"
+    :formComponent="UserFormRaw" :formModalTitle="t('users.newUser')" :formModalSubtitle="t('components.modals.quickRegister')" :formModalEditTitle="t('users.editUser')"
     :formModalEditSubtitle="t('users.editingUser')" :createButtonLabel="t('users.newUser')"
   >
     <template #header-actions>
@@ -30,7 +30,7 @@ import EntityIndexPage                    from '@components/pages/EntityIndexPag
 import FiltersButton                      from '@components/ui/buttons/FiltersButton'
 import StatCard                           from '@components/ui/StatCard.vue'
 import ListUsers                          from '@modules/users/ui/ListUsers.vue'
-import { ref }                            from 'vue'
+import { ref, markRaw }                       from 'vue'
 import { useI18n }                        from 'vue-i18n'
 import { useAuthStore }                   from '@stores/auth'
 import { pinia }                          from '@/stores'
@@ -52,6 +52,7 @@ const syncing                             = ref(false)
 const store                               = useUsersCatalog(pinia)
 const businessIdRef                       = computed(() => Number(auth?.user?.business_id || 0))
 const userFilterCategories                = useUserFilters({ businessId: businessIdRef })
+const UserFormRaw                         = markRaw(UserForm)
 const {
   businessId,
   search,

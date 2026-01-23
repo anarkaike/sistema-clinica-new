@@ -31,6 +31,8 @@ import {
     RefreshCcw,
     ArrowDown,
     ArrowUp,
+    ArrowUpRight,
+    ArrowDownRight,
     Clipboard,
     ClipboardCopy,
     Droplet,
