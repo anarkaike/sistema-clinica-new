@@ -16,10 +16,10 @@
 
       <!-- Content Section -->
       <div class="flex-1 pt-0.5">
-        <h3 class="text-sm font-semibold leading-5 text-gray-900">
+        <h3 class="text-md font-semibold leading-5 text-black"> 
           {{ message }}
         </h3>
-        <div v-if="description" class="mt-1 text-sm leading-5 text-gray-500">
+        <div v-if="description" class="mt-1 text-xs leading-5 text-gray-700">
           <component :is="description" v-if="isVNode(description)" />
           <span v-else>{{ description }}</span>
         </div>
@@ -75,10 +75,10 @@ const iconComponent = computed(() => {
 
 const containerClasses = computed(() => {
   switch (props.type) {
-    case 'success': return 'bg-gradient-to-br from-emerald-200/80 via-emerald-100/60 to-white/40 border-white'
-    case 'error': return 'bg-gradient-to-br from-rose-300/80 via-rose-200/60 to-white/40 border-white'
-    case 'warning': return 'bg-gradient-to-br from-amber-200/80 via-amber-100/60 to-white/40 border-white'
-    case 'info': return 'bg-gradient-to-br from-blue-200/80 via-blue-100/60 to-white/40 border-white'
+    case 'success': return 'bg-gradient-to-br from-green-200/100 via-green-100/60 to-green-100/40 border-white'
+    case 'error': return 'bg-gradient-to-br from-red-300/100 via-red-200/60 to-red-100/40 border-white'
+    case 'warning': return 'bg-gradient-to-br from-amber-200/100 via-amber-100/60 to-amber-100/40 border-white'
+    case 'info': return 'bg-gradient-to-br from-blue-200/100 via-blue-100/60 to-blue-100/40 border-white'
     default: return 'bg-white/60 border-white'
   }
 })
