@@ -19,11 +19,21 @@
             :error="getFieldError('full_name').value"
             required
           />
+
+          <!-- Fake inputs to trick browser autocomplete (hidden but visible to browser) -->
+          <div style="opacity: 0; position: absolute; top: 0; left: 0; height: 0; width: 0; z-index: -1; overflow: hidden;">
+            <input type="text" name="fake_email_prevent_autofill" autocomplete="username" tabindex="-1">
+            <input type="password" name="fake_password_prevent_autofill" autocomplete="new-password" tabindex="-1">
+          </div>
+
           <FormField id="email" data-cy="user-form-email" type="email"
             :label="t('entities.user.email.label')" v-model:value="localForm.email"
             :placeholder="t('entities.user.email.placeholder')"
             theme="light"
-            autocomplete="new-password"
+            name="user_email_unique_id"
+            autocomplete="off"
+            :readonly="isEmailReadonly"
+            @focus="isEmailReadonly = false"
             :error="getFieldError('email').value"
             required
           />
@@ -97,7 +107,10 @@
             v-model:value="localForm.password"
             :placeholder="t('entities.user.password.placeholder')"
             theme="light"
+            name="user_password_unique_id"
             autocomplete="new-password"
+            :readonly="isPasswordReadonly"
+            @focusin="isPasswordReadonly = false"
             :error="getFieldError('password').value"
             required
           />
@@ -194,11 +207,15 @@ import { useEditingEntity } from '@composables/useEditingEntity'
 import { getUserById } from '@/modules/users/data/api'
 import type { User } from '@/modules/users/domain/model'
 import { Modal } from 'ant-design-vue'
+import { useModal } from '@composables/useModal'
 
 const { t } = useI18n()
 const { editingEntity, setEditingEntity } = useEditingEntity()
+const { setModalTitle, setModalSubtitle } = useModal()
 
 const formId = (id: string) => `user-form-${id}`
+const isEmailReadonly = ref(true)
+const isPasswordReadonly = ref(true)
 
 // Helper debounce function
 function debounce<T extends (...args: any[]) => any>(fn: T, delay: number) {
@@ -266,6 +283,8 @@ const checkEmail = async (email: string) => {
               // Define a entidade de edição, o que acionará o watch no useUserForm
               // e mudará o estado do formulário para edição
               setEditingEntity(user)
+              setModalTitle(t('entities.user.edit_title', 'Editar Usuário'))
+              setModalSubtitle(t('entities.user.edit_subtitle', 'Alterar dados cadastrais'))
             } catch (error) {
               console.error('Failed to load user for editing', error)
               Modal.error({

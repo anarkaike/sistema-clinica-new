@@ -83,5 +83,7 @@ export function useModal() {
     modalHeaderActions: readonly(modalHeaderActions),
     openModal,
     closeModal,
+    setModalTitle: (title: string) => { modalTitle.value = title },
+    setModalSubtitle: (subtitle: string) => { modalSubtitle.value = subtitle },
   }
 }
