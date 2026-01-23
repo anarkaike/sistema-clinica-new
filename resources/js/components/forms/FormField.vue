@@ -310,14 +310,9 @@ const inputProps = computed(() => {
   box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
 }
 
-/* Mensagem de erro - mais visível */
 :deep(.ant-form-item-explain-error) {
-  color: #ff4d4f !important;
-  font-size: 0.875rem !important;
-  font-weight: 600 !important;
-  margin-top: 0.25rem !important;
-  padding: 0.25rem 0.5rem !important;
-  background-color: rgba(255, 77, 79, 0.1) !important;
-  border-radius: 4px !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  margin-top: 4px;
 }
 </style>
