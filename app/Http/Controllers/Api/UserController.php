@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Requests\SyncUsersRequest;
 use App\Http\Requests\UserRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\UserService;
 use App\Http\Controllers\Concerns\SyncableController;
@@ -21,6 +22,8 @@ class UserController extends ResourceController
     }
 
     protected $model = User::class;
+
+    protected $resource = UserResource::class;
 
     protected $request = UserRequest::class;
 
@@ -40,27 +43,31 @@ class UserController extends ResourceController
 
         if ($businessId) {
             $query->forBusiness($businessId);
+            
+            // Eager load memberships para o business atual com role e businessUnit
+            $query->with(['memberships' => function ($q) use ($businessId) {
+                $q->where('business_id', $businessId)
+                  ->whereNull('deleted_at')
+                  ->with(['role', 'businessUnit']);
+            }]);
         }
 
         // Filtra usuários admin-saas: usuários não admin-saas não veem outros admin-saas
         $user = $request->user();
-        $isAdminSaas = false;
-
-        if ($user && $businessId) {
-            // Verifica se o usuário tem algum membership com role slug = 'admin-saas' para este business
-            $isAdminSaas = $user->memberships()
-                ->where('business_id', $businessId)
-                ->whereNull('deleted_at')
-                ->whereHas('role', function ($q) {
-                    $q->where('slug', 'admin-saas')
-                      ->orWhere('is_admin_saas', true);
-                })
-                ->exists();
-        }
+        $isAdminSaas = $this->resolveIsAdminSaas($user, $businessId);
 
         // Se o usuário não for admin-saas, filtra usuários que têm role admin-saas
         if (! $isAdminSaas && $businessId) {
-            $query = $this->userService->buildUserQuery($businessId, $isAdminSaas);
+             $query->whereDoesntHave('memberships', function ($membership) use ($businessId) {
+                $membership->where('business_id', $businessId)
+                    ->whereNull('deleted_at')
+                    ->whereHas('role', function ($roleQuery) {
+                        $roleQuery->where(function ($roleFilters) {
+                            $roleFilters->where('slug', 'admin-saas')
+                                ->orWhere('is_admin_saas', true);
+                        });
+                    });
+            });
         }
 
         // Filtro por role_id ou role_slug
@@ -91,6 +98,81 @@ class UserController extends ResourceController
         return $query->search($term);
     }
 
+    protected function resolveIsAdminSaas($user, $businessId)
+    {
+        if (! $user || ! $businessId) {
+            return false;
+        }
+
+        return $user->memberships()
+            ->where('business_id', $businessId)
+            ->whereNull('deleted_at')
+            ->whereHas('role', function ($q) {
+                $q->where('slug', 'admin-saas')
+                    ->orWhere('is_admin_saas', true);
+            })
+            ->exists();
+    }
+
+    public function index(\Orion\Http\Requests\Request $request)
+    {
+        $response = parent::index($request);
+
+        // Converte ResourceCollection para JsonResponse se necessário
+        if ($response instanceof \Illuminate\Http\Resources\Json\JsonResource) {
+            $response = $response->response($request);
+        }
+
+        $data = [];
+        if (method_exists($response, 'getData')) {
+            $data = $response->getData(true);
+        } elseif (method_exists($response, 'toArray')) {
+            $data = $response->toArray(); // Fallback para Collection
+        } else {
+             $data = json_decode(json_encode($response), true);
+        }
+
+        $ctx = \App\Services\TenantContext::fromRequest($request);
+        $businessId = $ctx->businessId();
+
+        if ($businessId) {
+            $user = $request->user();
+            $isAdminSaas = $this->resolveIsAdminSaas($user, $businessId);
+
+            // Query base para counts (ignorando filtros de paginação atuais)
+            $query = $this->userService->buildUserQuery($businessId, $isAdminSaas);
+
+            // Contar status usando is_active como base principal (frontend fallback)
+            $activeCount = (clone $query)->where('is_active', true)->count();
+            $inactiveCount = (clone $query)->where('is_active', false)->count();
+
+            // Contar status específicos via membership
+            $blockedCount = (clone $query)->whereHas('memberships', function ($q) use ($businessId) {
+                $q->where('business_id', $businessId)->where('status', 'blocked');
+            })->count();
+
+            $suspendedCount = (clone $query)->whereHas('memberships', function ($q) use ($businessId) {
+                $q->where('business_id', $businessId)->where('status', 'suspended');
+            })->count();
+
+            // Injetar no meta
+            if (! isset($data['meta'])) {
+                $data['meta'] = [];
+            }
+
+            $data['meta']['counts'] = [
+                'status' => [
+                    'active' => $activeCount,
+                    'inactive' => $inactiveCount,
+                    'blocked' => $blockedCount,
+                    'suspended' => $suspendedCount,
+                ],
+            ];
+        }
+
+        return response()->json($data);
+    }
+
     public function sync(SyncUsersRequest $request)
     {
         $validated = $request->validated();
@@ -104,7 +186,20 @@ class UserController extends ResourceController
 
     public function filterableBy(): array
     {
-        return ['id', 'name', 'email', 'phone', 'full_name', 'created_at', 'updated_at', 'memberships.business_id', 'memberships.role_id', 'memberships.role.slug'];
+        return [
+            'id', 
+            'name', 
+            'email', 
+            'phone', 
+            'full_name', 
+            'created_at', 
+            'updated_at', 
+            'is_active',
+            'memberships.business_id', 
+            'memberships.role_id', 
+            'memberships.role.slug',
+            'memberships.status'
+        ];
     }
 
     public function sortableBy(): array

@@ -17,10 +17,10 @@
       <CreateUpdateButton :label="t('users.newUser')" icon="Plus" @click="onCreateUser" />
     </template>
     <template #pre-body-content>
-      <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
+      <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="mergedFilterCounts" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
-      <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" />
+      <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @update:meta="listMeta = $event" />
     </template>
   </EntityIndexPage>
 </template>
@@ -49,7 +49,22 @@ import { router } from '@inertiajs/vue3'
 const onCreateUser = () => { router.visit('/users/create') }
 const userStatusOptions = useUserStatusOptions('value')
 const userFilterCategories = computed(() => ([
-  { key:'status', label: t('users.filters.status'), icon:'BadgeCheck', type:'options', selection:'multiple', options: userStatusOptions.data?.value || [] },
+  { 
+    key:'status', 
+    field:'status',
+    label: t('users.filters.status'), 
+    icon:'BadgeCheck', 
+    type:'options', 
+    selection:'multiple', 
+    options: userStatusOptions.data?.value || [],
+    // Usa membership.status com fallback para is_active
+    valueMapper: (user: any) => {
+      if (user?.membership?.status) return user.membership.status
+      if (user?.is_active === true) return 'active'
+      if (user?.is_active === false) return 'inactive'
+      return 'active'
+    }
+  },
   { key:'perfil', field:'role', label: t('users.filters.profile'), icon:'Users', type:'options', selection:'multiple', searchable:true, searchPlaceholder: t('users.filters.searchProfiles'), options:[
     { value:'admin', label: t('users.filters.admin') },
     { value:'operador', label: t('users.filters.operator') },
@@ -64,12 +79,16 @@ const syncing = ref(false)
 const auth = useAuthStore(pinia)
 const businessId = computed(() => auth.businessId)
 const store = useUsersCatalog(pinia)
+
+// Meta vindo do ListUsers (com total filtrado)
+const listMeta = ref({ total: 0, per_page: 5, total_pages: 1, counts: {} })
+
 const {
   search,
   page,
   pageSize,
   filters,
-  pages,
+  pages: pagesFromServer,
   lastSyncLabel,
   onSyncNow,
   filterCounts
@@ -83,5 +102,28 @@ const {
   keyToString,
   businessIdRef: businessId
 })
+
+const mergedFilterCounts = computed(() => {
+  const server = listMeta.value?.counts || {}
+  const local = filterCounts.value || {}
+  
+  if (Object.keys(server).length > 0) {
+    // Faz merge. Server tem prioridade para chaves que existem nele.
+    // Ex: server = { status: { active: 10 } }
+    // local = { status: { active: 0 } }
+    
+    // Mescla recursiva simples ou spread.
+    // Como os filtros são categorias chave-valor, spread top-level funciona.
+    return {
+      ...local,
+      ...server
+    }
+  }
+  
+  return local
+})
+
+// Usa pages do meta filtrado se disponível, senão usa do servidor
+const pages = computed(() => listMeta.value?.total_pages || pagesFromServer.value)
 
 </script>

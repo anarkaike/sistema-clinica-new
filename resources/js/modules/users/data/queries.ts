@@ -4,7 +4,7 @@ import { useUsersCatalog } from '../catalog/users.store'
 import type { User } from '../domain/model'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { useMutation } from '@tanstack/vue-query'
-import { CreateUserInputFrontend, UpdateUserInputFrontend } from '../domain/validation'
+import { CreateUserInput, UpdateUserInput } from '../domain/validation'
 import { ZodError } from 'zod'
 
 const q = createEntityQueries<User>({
@@ -46,7 +46,7 @@ export function useCreateUser() {
     mutationFn: async (payload: any) => {
       // Validar payload com Zod antes de enviar
       try {
-        CreateUserInputFrontend.parse(payload)
+        CreateUserInput.parse(payload)
       } catch (error) {
         if (error instanceof ZodError) {
           // Lançar erro Zod para ser capturado pelo onError
@@ -71,7 +71,7 @@ export function useUpdateUser() {
     mutationFn: async ({ id, payload }: { id: number; payload: any }) => {
       // Validar payload com Zod antes de enviar
       try {
-        UpdateUserInputFrontend.parse(payload)
+        UpdateUserInput.parse(payload)
       } catch (error) {
         if (error instanceof ZodError) {
           // Lançar erro Zod para ser capturado pelo onError

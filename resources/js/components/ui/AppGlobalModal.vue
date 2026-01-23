@@ -38,6 +38,8 @@
           :is="button.component"
           v-bind="{
             ...button.props,
+            loading: button.props?.type === 'submit' ? isSaving : button.props?.loading,
+            disabled: (button.props?.type === 'submit' ? isSaving : button.props?.disabled) || button.props?.disabled,
             onClick: button.props?.type === 'submit' 
               ? () => {
                   handleSave()
@@ -98,10 +100,16 @@ const isChangelogModal = computed(() => {
 })
 
 const componentInstance = ref<any>(null)
+const isSaving = ref(false)
 
-const handleSave = () => {
+const handleSave = async () => {
   if (componentInstance.value && typeof componentInstance.value.submit === 'function') {
-    componentInstance.value.submit()
+    isSaving.value = true
+    try {
+      await componentInstance.value.submit()
+    } finally {
+      isSaving.value = false
+    }
   } else {
     logger.warn('The modal content component does not expose a "submit" method.')
   }

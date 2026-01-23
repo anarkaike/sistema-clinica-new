@@ -1,4 +1,5 @@
 import { notification } from 'ant-design-vue'
+import { h } from 'vue'
 import type { FieldError } from './useFormErrors'
 
 /**
@@ -23,25 +24,24 @@ export function useValidationNotification() {
 
         const { title = 'Erro de Validação', duration = 0, persistent = true } = options || {}
 
-        // Formatar mensagens de erro com campo e motivo
-        const errorMessages = errors
-            .map(({ field, message }) => {
-                // Traduzir nome do campo para algo mais amigável
-                const fieldLabel = getFieldLabel(field)
-                return `${fieldLabel}: ${message}`
-            })
-            .join('\n')
+        // Construir descrição usando VNodes para suportar formatação (negrito)
+        const description = h('div', {}, errors.map(({ field, message }) => {
+            const fieldLabel = getFieldLabel(field)
+            return h('div', { key: field, style: { marginBottom: '4px' } }, [
+                h('strong', {}, `${fieldLabel}: `),
+                message
+            ])
+        }))
 
         notification.error({
             message: title,
-            description: errorMessages,
+            description: description as any, // Cast necessário pois tipos do ant-design podem não estar atualizados
             duration: persistent ? duration : 4.5,
             placement: 'topRight',
             style: {
                 width: '450px',
                 backgroundColor: '#fff1f0',
                 border: '2px solid #ff4d4f',
-                whiteSpace: 'pre-line',
             },
         })
     }

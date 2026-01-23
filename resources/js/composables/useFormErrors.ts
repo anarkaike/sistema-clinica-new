@@ -74,7 +74,10 @@ export function useFormErrors(): FormErrorsState {
     }
 
     const fromApiError = (error: any): void => {
-        // Formato Laravel de erros de validação: { errors: { field: ['message'] } }
+        if (error?.issues && Array.isArray(error.issues)) {
+            fromZodError(error as any)
+            return
+        }
         if (error?.response?.data?.errors) {
             const apiErrors = error.response.data.errors
             const fieldErrors: FieldError[] = []
@@ -87,10 +90,9 @@ export function useFormErrors(): FormErrorsState {
             })
 
             setErrors(fieldErrors)
+            return
         }
-        // Formato genérico: { message: 'error' }
-        else if (error?.response?.data?.message) {
-            // Se não tiver campo específico, armazenar como erro geral
+        if (error?.response?.data?.message) {
             setError('_general', error.response.data.message)
         }
     }
