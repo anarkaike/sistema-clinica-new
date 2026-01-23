@@ -46,13 +46,18 @@ export const UserSchema = z.object({
 
 const UserOptionalFields = z.object({
   phone: z.string().nullable().optional(),
-  full_name: z.string().min(1),
+  full_name: z.string({ required_error: 'Nome completo obrigatório', invalid_type_error: 'Nome completo obrigatório' }).min(1, 'Nome completo obrigatório'),
   cpf: z.string().nullable().optional(),
   birth_date: z.string().nullable().optional(),
   avatar_url: z.string().nullable().optional(),
   is_active: z.boolean().optional(),
   status: z.string().optional().nullable(),
   role: z.union([z.string(), z.number()])
+    .nullable()
+    .optional()
+    .refine((val) => val !== undefined && val !== null && val !== '', {
+      message: 'Perfil obrigatório'
+    })
 })
 
 // Schema para validação frontend (antes de remover password_confirmation)
