@@ -18,7 +18,7 @@
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg" data-cy="users-list-wrapper">
-        <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @edit-click="handleEditUser" @delete-click="handleDeleteUser" />
+        <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @edit-click="handleEditUser" @delete-click="handleDeleteUser" @update:meta="listMeta = $event" />
       </div>
     </template>
   </EntityIndexPage>
@@ -60,7 +60,7 @@ const {
   filters,
   editingEntity,
   records,
-  pages,
+  pages: pagesFromServer,
   lastSyncLabel,
   onSyncNow,
   filterCounts
@@ -73,6 +73,9 @@ const {
   filterCategories: userFilterCategories,
   keyToString
 })
+
+const listMeta = ref({ total: 0, per_page: 10, total_pages: 1 })
+const pages = computed(() => listMeta.value?.total_pages || pagesFromServer.value)
 
 // 📊 Estatísticas Dinâmicas dos Usuários
 const usersStats = computed(() => {
