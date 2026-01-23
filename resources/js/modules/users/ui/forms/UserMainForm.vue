@@ -23,6 +23,7 @@
             :label="t('entities.user.email.label')" v-model:value="localForm.email"
             :placeholder="t('entities.user.email.placeholder')"
             theme="light"
+            autocomplete="off"
             :error="getFieldError('email').value"
             required
           />
