@@ -7,7 +7,7 @@
     :class="[wrapperClass, inputClass]"
     :style="inputStyle"
     @input="handleInput"
-    :maxlength="20"
+    :maxlength="19"
   />
 </template>
 
