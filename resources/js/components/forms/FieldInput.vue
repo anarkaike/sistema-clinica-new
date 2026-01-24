@@ -61,6 +61,17 @@
     :mask="phoneMask"
     v-bind="attrs"
   />
+  <FieldInputDate
+    v-else-if="type==='date-pt-br'"
+    v-model:value="model"
+    :id="id"
+    :placeholder="placeholder"
+    :disabled="disabled"
+    :theme="theme"
+    :input-class="inputClass"
+    :min-width="minWidth"
+    v-bind="attrs"
+  />
   <FieldTextEditor
     v-else-if="type==='richtext'"
     v-model:value="model"
@@ -119,6 +130,7 @@ import FieldInputCpf from './FieldInputCpf.vue'
 import FieldInputCnpj from './FieldInputCnpj.vue'
 import FieldInputCpfCnpj from './FieldInputCpfCnpj.vue'
 import FieldInputPhone from './FieldInputPhone.vue'
+import FieldInputDate from './FieldInputDate.vue'
 import FieldTextEditor from './FieldTextEditor.vue'
 import FieldToggle from './FieldToggle.vue'
 const attrs = useAttrs()

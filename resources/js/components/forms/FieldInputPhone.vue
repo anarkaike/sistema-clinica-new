@@ -7,7 +7,8 @@
     :class="[wrapperClass, inputClass]"
     :style="inputStyle"
     @input="handleInput"
-    :maxlength="19"
+    @keypress="handleKeypress"
+    :maxlength="20"
   />
 </template>
 
@@ -121,6 +122,13 @@ const handleInput = (e) => {
   emit('change', unformatted);
 
   setTimeout(() => { isUserTyping.value = false }, 0);
+}
+
+const handleKeypress = (e) => {
+  const charCode = (e.which) ? e.which : e.keyCode
+  if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+    e.preventDefault()
+  }
 }
 
 const wrapperClass = computed(() => {
