@@ -32,8 +32,8 @@
             theme="light"
             name="user_email_unique_id"
             autocomplete="off"
-            :readonly="isEmailReadonly"
-            @focus="isEmailReadonly = false"
+            :readonly="isEmailReadonly || !!localForm.id"
+            @focus="!localForm.id && (isEmailReadonly = false)"
             :error="getFieldError('email').value"
             required
           />
@@ -48,7 +48,7 @@
             v-model:value="localForm.phone"
             type="phone"
             :phoneMask="'br_full'"
-            :placeholder="t('entities.user.phone.placeholder')"
+            placeholder="+55 (11) 97687-1674"
             theme="light"
             :error="getFieldError('phone').value"
           />
