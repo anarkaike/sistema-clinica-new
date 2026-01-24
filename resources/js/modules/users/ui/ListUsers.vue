@@ -13,7 +13,7 @@
     @dashboard-click="dashboardClick"
   >
     <template #item="{ item: u }">
-      <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.name" :subtitle="formatSubtitle(u)" />
+      <ListEntityItem :initials="u.initials || (u.name?.slice(0,2)?.toUpperCase())" :title="u.full_name || u.name" :subtitle="formatSubtitle(u)" />
     </template>
     <template #item-actions-prefix="{ item: u }">
       <span 
