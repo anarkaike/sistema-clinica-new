@@ -45,6 +45,9 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       form.value = {
         ...user,
         id: Number(user?.id ?? 0),
+        // Extract role and status from membership if available (prioritize membership data for editing)
+        role: user.membership?.role_id ?? user.membership?.role?.id ?? user.role,
+        status: user.membership?.status ?? user.status ?? 'active',
         // Force reset passwords on edit
         password: '',
         password_confirmation: '',
