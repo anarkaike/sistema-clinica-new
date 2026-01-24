@@ -1,58 +1,73 @@
 <template>
-  <DropdownButton
-    :label="label"
-    :icon="icon"
-    :variant="variant"
-    :buttons="printButtons"
-    class="ctn-print-dropdown-button"
-  />
+  <div>
+    <DropdownButton
+      :label="label"
+      :icon="icon"
+      :variant="variant"
+      :buttons="printButtons"
+      class="ctn-print-dropdown-button"
+    />
+    <ExportPreviewModal 
+      v-model:open="showPreview" 
+      :entityKey="entityKey" 
+      :businessId="businessId"
+      :entityData="editingEntity"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
 import { logger } from '@/utils/logger'
 import DropdownButton from './DropdownButton.vue'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useAuthStore } from '@stores/auth'
+import { useEditingEntity } from '@composables/useEditingEntity'
+import ExportPreviewModal from '@components/export/ExportPreviewModal.vue'
+import { useExport } from '@composables/useExport'
 
 const { t } = useI18n()
+const authStore = useAuthStore()
+const { editingEntity } = useEditingEntity()
+const { downloadExport } = useExport()
 
 const props = defineProps({
   label: { type: String, default: '' },
   icon: { type: String, default: 'Printer' },
   variant: { type: String, default: 'secondary' },
+  entityKey: { type: String, default: 'user' }
 })
+
+const showPreview = ref(false)
+const businessId = computed(() => authStore.user?.business_id || 0)
 
 const printButtons = computed(() => [
   {
-    label: 'Pré-Visualizar',
+    label: t('common.preview', 'Pré-Visualizar'),
     icon: 'Eye',
     onClick: () => {
-      logger.log('Botão Imprimir A4 clicado!')
-      // Lógica de impressão A4 aqui
+      showPreview.value = true
     }
   },
   {
-    label: 'Imprimir A4',
+    label: t('common.export.pdf_a4', 'Imprimir A4'),
     icon: 'Printer',
     onClick: () => {
-      logger.log('Botão Imprimir A4 clicado!')
-      // Lógica de impressão A4 aqui
+      downloadExport(props.entityKey, 'pdf_a4', businessId.value, editingEntity.value)
     }
   },
   {
-    label: 'Imprimir Ticket',
+    label: t('common.export.pdf_ticket', 'Imprimir Ticket'),
     icon: 'Printer',
     onClick: () => {
-      logger.log('Botão Imprimir Ticket clicado!')
-      // Lógica de impressão de Ticket aqui
+      downloadExport(props.entityKey, 'pdf_ticket', businessId.value, editingEntity.value)
     }
   },
   {
-    label: 'Baixar Imagem',
+    label: t('common.export.image', 'Baixar Imagem'),
     icon: 'Download',
     onClick: () => {
-      logger.log('Botão Baixar Imagem clicado!')
-      // Lógica de baixar imagem aqui
+      downloadExport(props.entityKey, 'image_png', businessId.value, editingEntity.value)
     }
   }
 ])

@@ -12,13 +12,21 @@ use Illuminate\Support\Facades\View;
 
 final class HtmlEmailAdapter implements ExportAdapterInterface
 {
+    public function __construct(
+        private readonly TemplateResolver $templateResolver
+    ) {}
+
     public function render(ExportRequest $req): ExportResult
     {
         App::setLocale($req->locale);
-        $view = app(TemplateResolver::class)->resolve($req);
+        $view = $this->templateResolver->resolve($req);
         $html = View::make($view, ['params' => $req->params, 'businessId' => $req->businessId])->render();
         $filename = "{$req->key}-email.html";
-        return new ExportResult('text/html; charset=utf-8', $filename, $html, ['target' => $req->target->value]);
+        return new ExportResult(
+            mime: 'text/html; charset=utf-8', 
+            filename: $filename, 
+            contents: $html, 
+            meta: ['target' => $req->target->value]
+        );
     }
 }
-
