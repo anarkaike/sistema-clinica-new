@@ -94,10 +94,11 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       normalized.is_active = normalized.status === 'active'
     }
     
-    // Extrai o primeiro nome para o campo name se estiver vazio
-    if (typeof normalized.full_name === 'string' && (!normalized.name || normalized.name.trim().length === 0)) {
+    // Extrai o primeiro nome para o campo name (usado para exibição curta/iniciais)
+    // Sempre atualiza se tiver full_name, pois o name não é editável no form
+    if (typeof normalized.full_name === 'string' && normalized.full_name.trim().length > 0) {
       const trimmed = normalized.full_name.trim()
-      normalized.name = trimmed ? trimmed.split(/\s+/)[0] : ''
+      normalized.name = trimmed.split(/\s+/)[0]
     }
     
     if (normalized.phone === '') normalized.phone = null
