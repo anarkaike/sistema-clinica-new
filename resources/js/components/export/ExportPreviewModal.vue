@@ -71,10 +71,10 @@ const fetchPreview = async () => {
       params: props.entityData
     })
     
-    previewHtml.value = atob(response.data.contents)
+    previewHtml.value = decodeURIComponent(escape(window.atob(response.data.contents)))
   } catch (e) {
     error.value = 'Failed to load preview'
-    console.error(e)
+    console.error('Preview fetch error:', e)
   } finally {
     loading.value = false
   }
