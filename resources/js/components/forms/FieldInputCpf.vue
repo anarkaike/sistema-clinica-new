@@ -7,6 +7,7 @@
     :style="inputStyle"
     @input="handleInput"
     @blur="handleBlur"
+    @keypress="handleKeypress"
     maxlength="14"
   />
 </template>
@@ -80,6 +81,14 @@ function formatCpf(value: string): string {
 function unformatCpf(value: string): string {
   if (!value) return ''
   return value.replace(/\D/g, '')
+}
+
+// Bloqueia entrada de caracteres não numéricos
+const handleKeypress = (e: KeyboardEvent) => {
+  const charCode = (e.which) ? e.which : e.keyCode
+  if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+    e.preventDefault()
+  }
 }
 
 // Manipula input do usuário (formata automaticamente)
