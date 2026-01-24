@@ -173,6 +173,8 @@ Route::middleware(['api'])->group(function () {
 
 // scaffolded resources
 Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(function () {
+    Route::post('exports/entity', [\App\Http\Controllers\Api\ExportController::class, 'entity']);
+    Route::post('exports/business', [\App\Http\Controllers\Api\ExportController::class, 'business']);
     // Server-Sent Events Routes
     Route::get('sse/stream', [\App\Http\Controllers\Api\SseController::class, 'stream']);
     Route::get('sse/dashboard/{businessId}', [\App\Http\Controllers\Api\SseController::class, 'dashboard']);

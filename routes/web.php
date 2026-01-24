@@ -194,6 +194,7 @@ Route::get('/sales/create', fn () => Inertia::render('Sales/Create'))->middlewar
 Route::get('/transactions', fn () => Inertia::render('Transactions/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 
 Route::get('/appointments', fn () => Inertia::render('Appointments/Index'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
+Route::get('/agendamentos', fn () => Inertia::render('NewPages/Appointments/AppointmentsPage'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/appointments/create', fn () => Inertia::render('Appointments/Create'))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 Route::get('/appointments/{id}/edit', fn ($id) => Inertia::render('Appointments/Edit', ['id' => $id]))->middleware(\App\Http\Middleware\EnsureAuthenticated::class);
 

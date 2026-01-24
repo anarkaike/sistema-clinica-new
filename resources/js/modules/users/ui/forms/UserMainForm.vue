@@ -213,6 +213,18 @@ const { t } = useI18n()
 const { editingEntity, setEditingEntity } = useEditingEntity()
 const { setModalTitle, setModalSubtitle } = useModal()
 
+const props = defineProps<{
+  modelValue: User
+  theme?: 'light' | 'dark'
+}>()
+
+const emit = defineEmits(['update:modelValue'])
+
+const localForm = computed({
+  get: () => props.modelValue,
+  set: (value) => emit('update:modelValue', value),
+})
+
 const formId = (id: string) => `user-form-${id}`
 const isEmailReadonly = ref(true)
 const isPasswordReadonly = ref(true)
@@ -243,31 +255,30 @@ const formErrors = inject<FormErrorsState>('formErrors', {
 
 const validateField = inject('validateField', (field: string, value: any) => {})
 
+// Debounced validators to prevent UI flickering and green/red clash during typing
+const dValidateFullName = debounce((val) => validateField('full_name', val), 500)
+const dValidateEmail = debounce((val) => validateField('email', val), 500)
+const dValidateRole = debounce((val) => validateField('role', val), 500)
+const dValidateCpf = debounce((val) => validateField('cpf', val), 500)
+const dValidatePhone = debounce((val) => validateField('phone', val), 500)
+const dValidateBirthDate = debounce((val) => validateField('birth_date', val), 500)
+const dValidatePassword = debounce((val) => validateField('password', val), 500)
+const dValidatePasswordConf = debounce((val) => validateField('password_confirmation', val), 500)
+const dValidateStatus = debounce((val) => validateField('status', val), 500)
+
 // Real-time validation watchers
-watch(() => localForm.value.full_name, (val) => validateField('full_name', val))
-watch(() => localForm.value.email, (val) => validateField('email', val))
-watch(() => localForm.value.role, (val) => validateField('role', val))
-watch(() => localForm.value.cpf, (val) => validateField('cpf', val))
-watch(() => localForm.value.phone, (val) => validateField('phone', val))
-watch(() => localForm.value.birth_date, (val) => validateField('birth_date', val))
-watch(() => localForm.value.password, (val) => validateField('password', val))
-watch(() => localForm.value.password_confirmation, (val) => validateField('password_confirmation', val))
-watch(() => localForm.value.status, (val) => validateField('status', val))
+watch(() => localForm.value.full_name, dValidateFullName)
+watch(() => localForm.value.email, dValidateEmail)
+watch(() => localForm.value.role, dValidateRole)
+watch(() => localForm.value.cpf, dValidateCpf)
+watch(() => localForm.value.phone, dValidatePhone)
+watch(() => localForm.value.birth_date, dValidateBirthDate)
+watch(() => localForm.value.password, dValidatePassword)
+watch(() => localForm.value.password_confirmation, dValidatePasswordConf)
+watch(() => localForm.value.status, dValidateStatus)
 
 // Computed para obter erros de cada campo
 const getFieldError = (field: string) => computed(() => formErrors.getError(field))
-
-const props = defineProps<{
-  modelValue: User
-  theme?: 'light' | 'dark'
-}>()
-
-const emit = defineEmits(['update:modelValue'])
-
-const localForm = computed({
-  get: () => props.modelValue,
-  set: (value) => emit('update:modelValue', value),
-})
 
 // --- Email Check Logic ---
 const checkEmail = async (email: string) => {
@@ -396,9 +407,9 @@ const roleOptions = computed(() => {
     return queryRows
       .filter((role: any) => {
         // Filtra roles admin-saas se o usuário não for admin-saas
-        // Verifica explicitamente por 1, true ou '1'
-        const isRoleAdminSaas = role?.is_admin_saas === true || role?.is_admin_saas === 1 || role?.is_admin_saas === '1'
-        if (!isAdminSaas && isRoleAdminSaas) {
+        // Verifica explicitamente por 1, true ou '1' ou pelo slug
+        const isRoleAdminSaas = role?.is_admin_saas === true || role?.is_admin_saas === 1 || role?.is_admin_saas === '1' || role?.slug === 'admin-saas'
+        if (!isAdminSaas.value && isRoleAdminSaas) {
           return false
         }
         return role?.slug && role?.role_name

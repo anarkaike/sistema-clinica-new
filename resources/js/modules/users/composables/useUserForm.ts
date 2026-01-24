@@ -134,6 +134,40 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     }
   }
 
+  // Define the order of fields as they appear in the UI
+  const fieldOrder = [
+    'full_name',
+    'email',
+    'phone',
+    'cpf',
+    'role',
+    'status',
+    'birth_date',
+    'password',
+    'password_confirmation'
+  ]
+
+  const sortErrors = (errors: any[]) => {
+    return [...errors].sort((a, b) => {
+      const indexA = fieldOrder.indexOf(a.field)
+      const indexB = fieldOrder.indexOf(b.field)
+      
+      // If both fields are in the order list, compare indices
+      if (indexA !== -1 && indexB !== -1) {
+        return indexA - indexB
+      }
+      
+      // If only A is in the list, it comes first
+      if (indexA !== -1) return -1
+      
+      // If only B is in the list, it comes first
+      if (indexB !== -1) return 1
+      
+      // If neither is in the list, keep original order
+      return 0
+    })
+  }
+
   const submit = async () => {
     formErrors.clearAll()
     const normalized = normalizeForm()
@@ -149,9 +183,9 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       console.error('Validation/Submission Error:', error) // Debug log
       if (error?.issues) {
         formErrors.fromZodError(error)
-        const allErrors = formErrors.getAllErrors()
+        const allErrors = sortErrors(formErrors.getAllErrors())
         validationNotification.showValidationErrors(allErrors, {
-          title: 'Erro de Validação',
+          title: 'Revise o Formulário',
           persistent: true
         })
         return
@@ -201,7 +235,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     } catch (error: any) {
       // API Error Handling
       formErrors.fromApiError(error)
-      const allErrors = formErrors.getAllErrors()
+      const allErrors = sortErrors(formErrors.getAllErrors())
       
       if (allErrors.length > 0) {
         const title = editingEntity.value 

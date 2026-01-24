@@ -24,8 +24,8 @@ export function useFilteredRoles() {
     return roles
       .filter((role: Role) => {
         // Filtra roles admin-saas se o usuário não for admin-saas
-        // Verifica explicitamente por 1, true ou '1'
-        const isRoleAdminSaas = role.is_admin_saas === true || String(role.is_admin_saas) === '1'
+        // Verifica explicitamente por 1, true ou '1' ou pelo slug
+        const isRoleAdminSaas = role.is_admin_saas === true || String(role.is_admin_saas) === '1' || role.slug === 'admin-saas'
         if (!isAdminSaas && isRoleAdminSaas) {
           return false
         }

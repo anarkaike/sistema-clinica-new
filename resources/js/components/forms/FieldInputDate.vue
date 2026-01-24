@@ -100,7 +100,15 @@ const handleKeypress = (e: KeyboardEvent) => {
 const handleInput = (e: Event) => {
   isUserTyping.value = true
   const target = e.target as HTMLInputElement
-  let v = target.value.replace(/\D/g, '')
+  
+  // Force removal of non-digits immediately
+  const inputVal = target.value
+  let v = inputVal.replace(/\D/g, '')
+  
+  // If value had non-digits, force update immediately to visual input
+  if (inputVal !== v) {
+     target.value = v
+  }
   
   if (v.length > 8) v = v.slice(0, 8)
   
