@@ -16,10 +16,11 @@ const props = defineProps({
 })
 const emit = defineEmits(['close'])
 
-const { form, formErrors, submit, editingEntity } = useUserForm(emit)
+const { form, formErrors, submit, editingEntity, validateField } = useUserForm(emit)
 
 // Prover formErrors para componentes filhos
 provide('formErrors', formErrors)
+provide('validateField', validateField)
 
 const activeFormTab: Ref<string[]> = ref(['main'])
 

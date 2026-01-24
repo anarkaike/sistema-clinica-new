@@ -9,6 +9,7 @@ import { pinia } from '@/stores'
 import { useFormErrors } from '@/composables/useFormErrors'
 import { useValidationNotification } from '@/composables/useValidationNotification'
 import { useEditingEntity } from '@/composables/useEditingEntity'
+import { successT } from '@/components/ui/notify-i18n'
 
 export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
   const { t } = useI18n()
@@ -110,6 +111,29 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     return normalized
   }
 
+  const validateField = (field: string, value: any) => {
+    try {
+      const schema = editingEntity.value ? UpdateUserInputFrontend : CreateUserInputFrontend
+      // Use pick to validate only the specific field
+      // @ts-ignore - Zod pick with dynamic key
+      const fieldSchema = schema.pick({ [field]: true })
+      const result = fieldSchema.safeParse({ [field]: value })
+
+      if (result.success) {
+        formErrors.clearError(field)
+      } else {
+        const formatted = result.error.format()
+        // @ts-ignore
+        if (formatted[field] && formatted[field]._errors && formatted[field]._errors.length > 0) {
+          // @ts-ignore
+          formErrors.setError(field, formatted[field]._errors[0])
+        }
+      }
+    } catch (e) {
+      // Ignore errors for fields not in schema
+    }
+  }
+
   const submit = async () => {
     formErrors.clearAll()
     const normalized = normalizeForm()
@@ -169,6 +193,8 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         await createMutation.mutateAsync(payload)
       }
       
+      successT('components.notifications.saved', 'components.notifications.savedDesc')
+
       emit('close')
       clearEditingEntity()
       
@@ -195,6 +221,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     formErrors,
     submit,
     resetForm,
+    validateField,
     editingEntity // expose for usage in template
   }
 }

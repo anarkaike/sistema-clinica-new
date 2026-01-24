@@ -241,6 +241,19 @@ const formErrors = inject<FormErrorsState>('formErrors', {
   getErrorSummary: () => ''
 })
 
+const validateField = inject('validateField', (field: string, value: any) => {})
+
+// Real-time validation watchers
+watch(() => localForm.value.full_name, (val) => validateField('full_name', val))
+watch(() => localForm.value.email, (val) => validateField('email', val))
+watch(() => localForm.value.role, (val) => validateField('role', val))
+watch(() => localForm.value.cpf, (val) => validateField('cpf', val))
+watch(() => localForm.value.phone, (val) => validateField('phone', val))
+watch(() => localForm.value.birth_date, (val) => validateField('birth_date', val))
+watch(() => localForm.value.password, (val) => validateField('password', val))
+watch(() => localForm.value.password_confirmation, (val) => validateField('password_confirmation', val))
+watch(() => localForm.value.status, (val) => validateField('status', val))
+
 // Computed para obter erros de cada campo
 const getFieldError = (field: string) => computed(() => formErrors.getError(field))
 

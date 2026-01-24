@@ -1,28 +1,40 @@
 <template>
-  <a-input
-    :id="id"
-    :value="formattedValue"
-    :placeholder="placeholder"
-    :disabled="disabled"
-    :class="[wrapperClass, inputClass]"
-    :style="inputStyle"
-    @input="handleInput"
-    @blur="handleBlur"
-    @keypress="handleKeypress"
-    :maxlength="10"
-  />
+  <a-popover trigger="click" v-model:open="isOpen" placement="bottomLeft">
+    <template #content>
+      <div style="width: 300px">
+        <a-calendar :fullscreen="false" :value="calendarValue" @change="onCalendarChange" />
+      </div>
+    </template>
+    <a-input
+      :id="id"
+      :value="formattedValue"
+      :placeholder="placeholder"
+      :disabled="disabled"
+      :class="[wrapperClass, inputClass]"
+      :style="inputStyle"
+      @input="handleInput"
+      @blur="handleBlur"
+      @keypress="handleKeypress"
+      :maxlength="10"
+    >
+      <template #suffix>
+        <Icon name="Calendar" class="w-4 h-4 text-neutral-400" />
+      </template>
+    </a-input>
+  </a-popover>
 </template>
 
 <script setup lang="ts">
 import { computed, watch, ref } from 'vue'
-import dayjs from 'dayjs'
+import dayjs, { Dayjs } from 'dayjs'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
+import Icon from '../ui/Icon.vue'
 
 dayjs.extend(customParseFormat)
 
 const props = defineProps({
   value: { type: String, default: null },
-  placeholder: { type: String, default: 'DD/MM/AAAA' },
+  placeholder: { type: String, default: '00/00/0000' },
   disabled: { type: Boolean, default: false },
   theme: { type: String, default: 'light' },
   inputClass: { type: String, default: '' },
@@ -34,6 +46,8 @@ const emit = defineEmits(['update:value', 'change'])
 
 const formattedValue = ref('')
 const isUserTyping = ref(false)
+const isOpen = ref(false)
+const calendarValue = ref<Dayjs>(dayjs())
 
 const wrapperClass = computed(() => {
   const base = '!rounded-xl'
@@ -46,6 +60,7 @@ const inputStyle = computed(() => {
   return { minWidth: mw }
 })
 
+// Sync from prop to internal state
 watch(() => props.value, (newValue) => {
   if (isUserTyping.value) return
   
@@ -54,16 +69,26 @@ watch(() => props.value, (newValue) => {
     return
   }
   
-  // Assume newValue is YYYY-MM-DD
   const d = dayjs(newValue, 'YYYY-MM-DD', true)
   if (d.isValid()) {
     formattedValue.value = d.format('DD/MM/YYYY')
+    calendarValue.value = d
   } else {
-    // If it matches DD/MM/YYYY, use it?
-    // Safer to just clear if invalid ISO date
     formattedValue.value = ''
   }
 }, { immediate: true })
+
+// Sync from calendar selection
+const onCalendarChange = (date: Dayjs) => {
+  if (date && date.isValid()) {
+    calendarValue.value = date
+    const iso = date.format('YYYY-MM-DD')
+    formattedValue.value = date.format('DD/MM/YYYY')
+    emit('update:value', iso)
+    emit('change', iso)
+    isOpen.value = false
+  }
+}
 
 const handleKeypress = (e: KeyboardEvent) => {
   const charCode = (e.which) ? e.which : e.keyCode
@@ -91,10 +116,10 @@ const handleInput = (e: Event) => {
     const d = dayjs(v, 'DD/MM/YYYY', true)
     if (d.isValid()) {
       const iso = d.format('YYYY-MM-DD')
+      calendarValue.value = d
       emit('update:value', iso)
       emit('change', iso)
     } else {
-      // Invalid date logic
       emit('update:value', null)
       emit('change', null)
     }
