@@ -34,11 +34,24 @@ final class ExportController extends Controller
         );
 
         $result = app(ExportService::class)->handle($req);
+
+        if ($request->boolean('download') || !empty($validated['options']['download'])) {
+            if ($result->url) {
+                return redirect()->away($result->url);
+            }
+
+            $content = base64_decode($result->contents);
+            return response()->streamDownload(function () use ($content) {
+                echo $content;
+            }, $result->filename, ['Content-Type' => $result->mime]);
+        }
+
         return response()->json([
             'mime' => $result->mime,
             'filename' => $result->filename,
             'contents' => $result->contents,
             'meta' => $result->meta,
+            'url' => $result->url ?? null,
         ], Response::HTTP_OK);
     }
 
@@ -64,10 +77,23 @@ final class ExportController extends Controller
         );
 
         $result = app(ExportService::class)->handle($req);
+
+        if ($request->boolean('download') || !empty($validated['options']['download'])) {
+            if ($result->url) {
+                return redirect()->away($result->url);
+            }
+
+            $content = base64_decode($result->contents);
+            return response()->streamDownload(function () use ($content) {
+                echo $content;
+            }, $result->filename, ['Content-Type' => $result->mime]);
+        }
+
         return response()->json([
             'mime' => $result->mime,
             'filename' => $result->filename,
             'contents' => $result->contents,
+            'url' => $result->url,
             'meta' => $result->meta,
         ], Response::HTTP_OK);
     }
