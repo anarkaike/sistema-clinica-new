@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-01-24T02:41:40.683Z",
+    "updated_at": "2026-01-24T11:45:25.666Z",
     "mcp_active": false,
     "endpoint": null,
     "blocked": "Token inválido ou expirado. Rode \"ai-doc clickup auth\"."
