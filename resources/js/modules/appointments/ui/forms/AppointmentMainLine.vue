@@ -3,13 +3,16 @@ import { computed } from 'vue'
 import type { Appointment } from '@modules/appointments/domain/model'
 
 interface Props {
-  appointment: Appointment
+  appointment?: Appointment
+  modelValue?: Appointment
   showStatus?: boolean
 }
 
 const props = withDefaults(defineProps<Props>(), {
   showStatus: true,
 })
+
+const appointment = computed(() => props.modelValue || props.appointment || {} as Appointment)
 
 function formatDateTime(dateString: string): string {
   const date = new Date(dateString)
@@ -23,17 +26,17 @@ function formatDateTime(dateString: string): string {
 }
 
 const formattedStartTime = computed(() => {
-  return props.appointment.start_time ? formatDateTime(props.appointment.start_time) : '-'
+  return appointment.value.start_time ? formatDateTime(appointment.value.start_time) : '-'
 })
 
 const formattedEndTime = computed(() => {
-  return props.appointment.end_time ? formatDateTime(props.appointment.end_time) : '-'
+  return appointment.value.end_time ? formatDateTime(appointment.value.end_time) : '-'
 })
 
 const duration = computed(() => {
-  if (!props.appointment.start_time || !props.appointment.end_time) return '-'
-  const start = new Date(props.appointment.start_time)
-  const end = new Date(props.appointment.end_time)
+  if (!appointment.value.start_time || !appointment.value.end_time) return '-'
+  const start = new Date(appointment.value.start_time)
+  const end = new Date(appointment.value.end_time)
   const diff = (end.getTime() - start.getTime()) / 1000 / 60
   if (diff < 60) return `${Math.round(diff)} min`
   const hours = Math.floor(diff / 60)

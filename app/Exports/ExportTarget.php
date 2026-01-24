@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Exports;
+
+enum ExportTarget: string
+{
+    case PDF_A4 = 'pdf_a4';
+    case PDF_TICKET = 'pdf_ticket';
+    case HTML_EMAIL = 'html_email';
+    case MARKDOWN_WHATSAPP = 'markdown_whatsapp';
+    case IMAGE_PNG = 'image_png';
+}
+

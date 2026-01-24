@@ -1,0 +1,15 @@
+{
+  "prompts": {
+    "5287cb26d8f4b3a05c41a8de7e813e33": {
+      "prompt": "## 🎯 OBJETIVO\nList all detected Laravel entities and their status using laravel-boost.",
+      "timestamp": 1769274414567,
+      "fileSnapshots": {}
+    },
+    "67845d41ad9d3f78097533807f5748ab": {
+      "prompt": "## 🎯 OBJETIVO\nAnalyze project structure using laravel-boost MCP. Check for missing layers in entities and list recommendations.",
+      "timestamp": 1769274465817,
+      "fileSnapshots": {}
+    }
+  },
+  "files": {}
+}

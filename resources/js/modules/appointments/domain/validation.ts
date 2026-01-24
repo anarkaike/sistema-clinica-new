@@ -16,7 +16,10 @@ export const AppointmentSchema = z.object({
   source: z.string().optional().nullable(),
   notes_private: z.string().optional().nullable(),
   notes_public: z.string().optional().nullable(),
-  updated_at: z.string().optional().nullable()
+  updated_at: z.string().optional().nullable(),
+  user_patient: z.any().optional().nullable(),
+  user: z.any().optional().nullable(),
+  service: z.any().optional().nullable()
 })
 
 export const CreateAppointmentInput = z.object({

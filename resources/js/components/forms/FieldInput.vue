@@ -196,7 +196,18 @@ const handlePaste = (e) => {
 const inputClass = computed(() => {
    const base = '!rounded-xl'
    const light = props.theme !== 'dark' ? 'field-input-light !bg-white' : ''
-   return [base, light].filter(Boolean).join(' ')
+   
+   // Success state: has value AND no error
+   const error = attrs.error
+   const hasError = !!error
+   const val = local.value
+   // Check if value is "filled" (not null, undefined, empty string)
+   const hasValue = val !== null && val !== undefined && val !== '' && 
+                    (typeof val !== 'object' || (Array.isArray(val) ? val.length > 0 : Object.keys(val).length > 0))
+   
+   const successClass = (hasValue && !hasError) ? '!border-green-500 !hover:border-green-500 !focus:border-green-500' : ''
+
+   return [base, light, successClass].filter(Boolean).join(' ')
  })
 
  const iconClass = computed(() => {
@@ -363,5 +374,14 @@ const compProps = computed(() => {
 /* Date picker inputs */
 .field-input-light .ant-picker-input > input {
   color: #1f2937 !important;
+}
+
+/* Ajuste fino para borda de erro ser apenas 1px conforme solicitado */
+.ant-input-status-error:not(.ant-input-disabled):not(.ant-input-borderless).ant-input,
+.ant-input-status-error:not(.ant-input-disabled):not(.ant-input-borderless).ant-input:hover,
+.ant-input-affix-wrapper-status-error:not(.ant-input-affix-wrapper-disabled):not(.ant-input-affix-wrapper-borderless).ant-input-affix-wrapper,
+.ant-input-affix-wrapper-status-error:not(.ant-input-affix-wrapper-disabled):not(.ant-input-affix-wrapper-borderless).ant-input-affix-wrapper:hover {
+    border-width: 1px !important;
+    box-shadow: none !important;
 }
 </style>

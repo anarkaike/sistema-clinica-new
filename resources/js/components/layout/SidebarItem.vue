@@ -192,6 +192,27 @@ function isActive(href) {
   if (!href) return false
   const current = normalizePath(window.location.pathname)
   const target = normalizePath(href)
+  
+  if (props.item?.activeMatches && Array.isArray(props.item.activeMatches)) {
+    // Check if any pattern matches the current path
+    // Patterns can be strings (exact or prefix if simplified) or regex strings
+    const match = props.item.activeMatches.some(pattern => {
+      // Treat as simple prefix if it doesn't look like regex? 
+      // Or just use includes/startsWith?
+      // Let's assume patterns are regex strings or exact paths.
+      // If starts with /, treat as path prefix match?
+      if (pattern.startsWith('/')) {
+        return current === pattern || current.startsWith(pattern)
+      }
+      try {
+        return new RegExp(pattern).test(current)
+      } catch {
+        return false
+      }
+    })
+    if (match) return true
+  }
+  
   return current === target
 }
 

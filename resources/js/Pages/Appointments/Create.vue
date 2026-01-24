@@ -95,7 +95,7 @@ async function onSubmit() {
   try {
     await mutation.mutateAsync({ ...form })
     success.value = t('appointments.created')
-    router.visit('/appointments')
+    router.visit('/agendamentos')
   } catch {
     error.value = t('appointments.saveFailed')
   } finally {
