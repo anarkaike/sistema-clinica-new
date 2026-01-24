@@ -13,6 +13,18 @@ export function useExport() {
         responseType: 'blob'
       })
   
+      if (response.headers['content-type']?.includes('application/json')) {
+          const text = await response.data.text()
+          try {
+              const json = JSON.parse(text)
+              console.error('Export API Error:', json)
+              // Could show a notification here
+          } catch (e) {
+              console.error('Export API Error (Raw):', text)
+          }
+          return
+      }
+
       const blob = new Blob([response.data], { type: response.headers['content-type'] })
       const link = document.createElement('a')
       link.href = window.URL.createObjectURL(blob)

@@ -44,7 +44,7 @@
 
         <div class="row">
             <span class="label">{{ __('common.status') }}:</span>
-            <span class="value">{{ $params['active'] ? __('common.active') : __('common.inactive') }}</span>
+            <span class="value">{{ ($params['active'] ?? false) ? __('common.active') : __('common.inactive') }}</span>
         </div>
     </div>
 
