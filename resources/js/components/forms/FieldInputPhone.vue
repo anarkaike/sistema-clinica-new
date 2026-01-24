@@ -7,7 +7,7 @@
     :class="[wrapperClass, inputClass]"
     :style="inputStyle"
     @input="handleInput"
-    :maxlength="18"
+    :maxlength="20"
   />
 </template>
 
@@ -17,7 +17,7 @@ import { computed, watch, ref } from 'vue'
 const props = defineProps({
   value: { type: String, default: '' },
   placeholder: { type: String, default: '' },
-disabled: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
   theme: { type: String, default: 'light' },
   inputClass: { type: String, default: '' },
   minWidth: { type: [String, Number], default: undefined },
@@ -53,38 +53,44 @@ const masks = {
       // 2 dígitos: +55
       if (v.length === 2) return `+${v}`;
 
-      // 3 dígitos: +55 1
-      if (v.length === 3) return `+${v.slice(0, 2)} ${v.slice(2)}`;
+      // 3 dígitos: +55 (1
+      if (v.length === 3) return `+${v.slice(0, 2)} (${v.slice(2)}`;
 
-      // 4 dígitos: +55 11
-      if (v.length === 4) return `+${v.slice(0, 2)} ${v.slice(2)}`;
+      // 4 dígitos: +55 (11
+      if (v.length === 4) return `+${v.slice(0, 2)} (${v.slice(2)}`;
 
-      // 5 dígitos: +55 11 9
-      if (v.length === 5) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
+      // 5 dígitos: +55 (11) 9
+      if (v.length === 5) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4)}`;
 
-      // 6 dígitos: +55 11 97
-      if (v.length === 6) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
+      // 6 dígitos: +55 (11) 97
+      if (v.length === 6) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4)}`;
 
-      // 7 dígitos: +55 11 976
-      if (v.length === 7) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
+      // 7 dígitos: +55 (11) 976
+      if (v.length === 7) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4)}`;
 
-      // 8 dígitos: +55 11 9768
-      if (v.length === 8) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
+      // 8 dígitos: +55 (11) 9768
+      if (v.length === 8) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4)}`;
 
-      // 9 dígitos: +55 11 9768-7
-      if (v.length === 9) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4, 8)}-${v.slice(8)}`;
+      // 9 dígitos: +55 (11) 9768-7
+      if (v.length === 9) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 8)}-${v.slice(8)}`;
 
-      // 10 dígitos: 55 1197-6871 (SEM DDI)
-      if (v.length === 10) return `${v.slice(0, 2)} ${v.slice(2, 6)}-${v.slice(6)}`;
+      // 10 dígitos: 55 (11) 9768-71 (Incompleto/Sem DDI explicito no inicio, mas assumindo formatacao)
+      // Se tiver 10 digitos, pode ser sem DDI: 11 9768-7167.
+      // Mas o br_full assume que começa com DDI (55).
+      // Se o usuário digitar 5511... ele vai formatar.
+      
+      // 10 dígitos: +55 (11) 9768-71
+      if (v.length === 10) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 8)}-${v.slice(8)}`;
 
-      // 11 dígitos: 55 11976-8716 (SEM DDI)
-      if (v.length === 11) return `${v.slice(0, 2)} ${v.slice(2, 7)}-${v.slice(7)}`;
+      // 11 dígitos: +55 (11) 9768-716
+      if (v.length === 11) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 8)}-${v.slice(8)}`;
 
-      // 12 dígitos: +55 11 9768-7167 (COM DDI)
-      if (v.length === 12) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4, 8)}-${v.slice(8)}`;
+      // 12 dígitos: +55 (11) 9768-7167 (Fixo com DDI ou Movel antigo)
+      // Formato fixo: +55 (11) 3333-4444
+      if (v.length === 12) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 8)}-${v.slice(8)}`;
 
-      // 13 dígitos: +55 11 97687-1674 (COM DDI)
-      if (v.length === 13) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4, 9)}-${v.slice(9)}`;
+      // 13 dígitos: +55 (11) 97687-1674 (Movel com DDI)
+      if (v.length === 13) return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 9)}-${v.slice(9)}`;
 
       return v;
     },
