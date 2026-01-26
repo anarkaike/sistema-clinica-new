@@ -7,7 +7,7 @@
     :class="[wrapperClass, inputClass]"
     :style="inputStyle"
     @input="handleInput"
-    :maxlength="19"
+    :maxlength="20"
   />
 </template>
 
@@ -17,7 +17,7 @@ import { computed, watch, ref } from 'vue'
 const props = defineProps({
   value: { type: String, default: '' },
   placeholder: { type: String, default: '' },
-disabled: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
   theme: { type: String, default: 'light' },
   inputClass: { type: String, default: '' },
   minWidth: { type: [String, Number], default: undefined },
@@ -44,6 +44,7 @@ const masks = {
   br_full: {
     apply: (v) => {
       v = (v || '').toString().replace(/\D/g, '').slice(0, 13);
+      if (!v) return '';
 
       if (v.length === 0) return '';
 
@@ -58,11 +59,16 @@ const masks = {
         if (v.length <= 8) {
           return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4)}`;
         }
-        return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 8)}-${v.slice(8)}`;
+        return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 9)}-${v.slice(9)}`;
       }
 
-      // 13 digits: +55 (11) 97687-1674 (Mobile)
-      return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 9)}-${v.slice(9)}`;
+      // 13 digits (Full mobile): +55 (11) 97687-7167
+      if (v.length === 13) {
+        return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 9)}-${v.slice(9)}`;
+      }
+      
+      // Default fallback
+      return `+${v}`;
     },
     unapply: (v) => (v || '').toString().replace(/\D/g, '')
   }
@@ -91,6 +97,13 @@ const handleInput = (e) => {
   emit('change', unformatted);
 
   setTimeout(() => { isUserTyping.value = false }, 0);
+}
+
+const handleKeypress = (e) => {
+  const charCode = (e.which) ? e.which : e.keyCode
+  if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+    e.preventDefault()
+  }
 }
 
 const wrapperClass = computed(() => {

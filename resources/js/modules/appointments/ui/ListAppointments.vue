@@ -34,9 +34,15 @@ const props = defineProps({
   filters: { type: Object, default: () => ({}) }
 })
 
+const emit = defineEmits(['edit-click'])
+
 const expanded = ref({})
 
 function formatTitle(a) {
+  const patientName = a.user_patient?.name || a.user_patient?.full_name
+  if (patientName) {
+    return patientName
+  }
   if (!a.start_time) {
     return 'Agendamento'
   }
@@ -52,18 +58,41 @@ function formatTitle(a) {
 
 function formatSubtitle(a) {
   const parts = []
+  
+  // Service Name
+  if (a.service?.name) {
+    parts.push(a.service.name)
+  }
+
+  // Date/Time
   if (a.start_time && a.end_time) {
     const start = new Date(a.start_time)
     const end = new Date(a.end_time)
-    parts.push(`${start.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} - ${end.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`)
+    
+    const dateStr = start.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
+    const timeStr = `${start.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} - ${end.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
+    
+    parts.push(`${dateStr} • ${timeStr}`)
   }
+
+  // Professional
+  if (a.user?.name) {
+    parts.push(`Prof: ${a.user.name}`)
+  }
+
   if (a.notes_public) {
     parts.push(String(a.notes_public))
   }
+  
   return parts.join(' • ') || 'Sem observações'
 }
 
 function getInitials(a) {
+  const patientName = a.user_patient?.name || a.user_patient?.full_name
+  if (patientName) {
+    return patientName.slice(0, 2).toUpperCase()
+  }
+
   if (a.start_time) {
     const date = new Date(a.start_time)
     return String(date.getHours()).padStart(2, '0') + String(date.getMinutes()).padStart(2, '0')
@@ -71,7 +100,13 @@ function getInitials(a) {
   return 'AG'
 }
 
-const params = computed(() => ({ search: props.search, page: props.page, per_page: props.per_page, filters: props.filters }))
+const params = computed(() => ({ 
+  search: props.search, 
+  page: props.page, 
+  per_page: props.per_page, 
+  filters: props.filters,
+  include: 'userPatient,user,service'
+}))
 const query = useListAppointments(props.businessId, params)
 const store = useAppointmentsCatalog(pinia)
 const { records } = storeToRefs(store)
@@ -87,7 +122,11 @@ const { items } = useFilteredPagedList(records, {
 watch([() => props.businessId, params], () => { try { query.refetch?.() } catch {} }, { immediate: true })
 
 function onEdit(id) {
-  router.visit(`/appointments/${id}/edit`)
+  // Encontra o objeto completo do agendamento
+  const appointment = items.value.find(a => a.id === id)
+  if (appointment) {
+    emit('edit-click', appointment)
+  }
 }
 </script>
 

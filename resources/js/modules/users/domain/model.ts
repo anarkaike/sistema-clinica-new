@@ -35,7 +35,7 @@ export interface User {
   avatar_url?: string | null
   is_active?: boolean
   status?: string | null
-  role?: string | null
+  role?: string | number | null
   initials?: string | null
   updated_at?: string | null
   // Membership data para o business atual (via relacionamento memberships)

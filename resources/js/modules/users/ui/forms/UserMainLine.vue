@@ -1,7 +1,7 @@
 <template>
   <div class="text-xs/4 flex justify-between items-center pr-2" v-bind="$attrs">
     <div :key="localForm.name" class="relative top-[2px]">
-      <template v-if="localForm.name">
+      <template v-if="localForm.name || localForm.full_name">
         <span v-html="safeUserRegistrationText"></span>
       </template>
       <template v-else>
@@ -105,7 +105,12 @@ const roleLabel = computed(() => {
 })
 
 // Sanitiza a tradução interpolada para prevenir XSS
-const safeUserRegistrationText = computed(() => 
-  safe(computed(() => t('users.registeredNewUser', { name: localForm.value.name })))
-)
+const safeUserRegistrationText = safe(computed(() => {
+  const displayName = localForm.value.full_name || localForm.value.name
+  if (localForm.value.id) {
+    return t('users.editingUser', { name: displayName }, `Editando: ${displayName}`)
+  }
+  return t('users.registeredNewUser', { name: displayName })
+}))
+
 </script>

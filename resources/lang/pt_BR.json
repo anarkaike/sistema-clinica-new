@@ -56,6 +56,9 @@
     "Toggle navigation": "Alternar navegação",
     "Too Many Requests": "Muitas solicitações",
     "Unauthorized": "Não autorizado",
+    "users.editingUser": "Editando: :name",
+    "users.newUser": "Novo Usuário",
+    "users.registeredNewUser": "Novo Usuário: :name",
     "Verify Email Address": "Verifique o endereço de e-mail",
     "Whoops!": "Ops!",
     "You are receiving this email because we received a password reset request for your account.": "Você está recebendo este e-mail porque foi solicitada a redefinição da senha da sua conta."

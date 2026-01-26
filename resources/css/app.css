@@ -28,6 +28,23 @@
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
 }
 
+/* Ensure all buttons have pointer cursor */
+button, 
+[type='button'], 
+[type='reset'], 
+[type='submit'],
+[role="button"] {
+    cursor: pointer !important;
+}
+
+button:disabled,
+[type='button']:disabled,
+[type='reset']:disabled,
+[type='submit']:disabled,
+[role="button"][aria-disabled="true"] {
+    cursor: not-allowed !important;
+}
+
 *:focus, *:focus-visible {
     outline: none !important;
     box-shadow: none !important;

@@ -29,7 +29,8 @@ export function createEntityApi(options: {
   }
 
   async function getById(business_id: number, id: number) {
-    const data = await getJSON(`${basePath}/${id}`)
+    const raw = await getJSON(`${basePath}/${id}`)
+    const data = (raw && typeof raw === 'object' && 'data' in raw) ? (raw as any).data : raw
     return data ? normalizeById(data, business_id) : null
   }
 

@@ -62,6 +62,7 @@
           :onlyNumbers="onlyNumbers"
           :phoneMask="phoneMask"
           :class="inputWidthClass"
+          :error="error"
         />
       </template>
     </div>
