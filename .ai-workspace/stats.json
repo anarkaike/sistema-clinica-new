@@ -3,114 +3,6 @@
   "sessions": 0,
   "autoEvolutionLog": [
     {
-      "timestamp": "2026-01-24T02:43:13.539Z",
-      "heuristics": {
-        "total": 15,
-        "byType": {
-          "navigation": 12,
-          "documentation": 0,
-          "prompts": 3,
-          "analysis": 0
-        }
-      },
-      "signals": {
-        "totalRules": 0,
-        "drifted": [],
-        "lowScore": [],
-        "missingHistory": []
-      }
-    },
-    {
-      "timestamp": "2026-01-24T02:43:23.732Z",
-      "heuristics": {
-        "total": 15,
-        "byType": {
-          "navigation": 12,
-          "documentation": 0,
-          "prompts": 3,
-          "analysis": 0
-        }
-      },
-      "signals": {
-        "totalRules": 0,
-        "drifted": [],
-        "lowScore": [],
-        "missingHistory": []
-      }
-    },
-    {
-      "timestamp": "2026-01-24T03:43:13.650Z",
-      "heuristics": {
-        "total": 15,
-        "byType": {
-          "navigation": 12,
-          "documentation": 0,
-          "prompts": 3,
-          "analysis": 0
-        }
-      },
-      "signals": {
-        "totalRules": 0,
-        "drifted": [],
-        "lowScore": [],
-        "missingHistory": []
-      }
-    },
-    {
-      "timestamp": "2026-01-24T04:43:13.637Z",
-      "heuristics": {
-        "total": 15,
-        "byType": {
-          "navigation": 12,
-          "documentation": 0,
-          "prompts": 3,
-          "analysis": 0
-        }
-      },
-      "signals": {
-        "totalRules": 0,
-        "drifted": [],
-        "lowScore": [],
-        "missingHistory": []
-      }
-    },
-    {
-      "timestamp": "2026-01-24T05:43:13.591Z",
-      "heuristics": {
-        "total": 15,
-        "byType": {
-          "navigation": 12,
-          "documentation": 0,
-          "prompts": 3,
-          "analysis": 0
-        }
-      },
-      "signals": {
-        "totalRules": 0,
-        "drifted": [],
-        "lowScore": [],
-        "missingHistory": []
-      }
-    },
-    {
-      "timestamp": "2026-01-24T06:43:13.628Z",
-      "heuristics": {
-        "total": 15,
-        "byType": {
-          "navigation": 12,
-          "documentation": 0,
-          "prompts": 3,
-          "analysis": 0
-        }
-      },
-      "signals": {
-        "totalRules": 0,
-        "drifted": [],
-        "lowScore": [],
-        "missingHistory": []
-      }
-    },
-    {
       "timestamp": "2026-01-24T07:43:13.675Z",
       "heuristics": {
         "total": 15,
@@ -541,8 +433,116 @@
         "lowScore": [],
         "missingHistory": []
       }
+    },
+    {
+      "timestamp": "2026-01-26T18:52:33.115Z",
+      "heuristics": {
+        "total": 15,
+        "byType": {
+          "navigation": 12,
+          "documentation": 0,
+          "prompts": 3,
+          "analysis": 0
+        }
+      },
+      "signals": {
+        "totalRules": 0,
+        "drifted": [],
+        "lowScore": [],
+        "missingHistory": []
+      }
+    },
+    {
+      "timestamp": "2026-01-26T19:21:37.905Z",
+      "heuristics": {
+        "total": 15,
+        "byType": {
+          "navigation": 12,
+          "documentation": 0,
+          "prompts": 3,
+          "analysis": 0
+        }
+      },
+      "signals": {
+        "totalRules": 0,
+        "drifted": [],
+        "lowScore": [],
+        "missingHistory": []
+      }
+    },
+    {
+      "timestamp": "2026-01-26T19:52:33.144Z",
+      "heuristics": {
+        "total": 15,
+        "byType": {
+          "navigation": 12,
+          "documentation": 0,
+          "prompts": 3,
+          "analysis": 0
+        }
+      },
+      "signals": {
+        "totalRules": 0,
+        "drifted": [],
+        "lowScore": [],
+        "missingHistory": []
+      }
+    },
+    {
+      "timestamp": "2026-01-26T20:52:33.126Z",
+      "heuristics": {
+        "total": 15,
+        "byType": {
+          "navigation": 12,
+          "documentation": 0,
+          "prompts": 3,
+          "analysis": 0
+        }
+      },
+      "signals": {
+        "totalRules": 0,
+        "drifted": [],
+        "lowScore": [],
+        "missingHistory": []
+      }
+    },
+    {
+      "timestamp": "2026-01-26T21:52:33.323Z",
+      "heuristics": {
+        "total": 15,
+        "byType": {
+          "navigation": 12,
+          "documentation": 0,
+          "prompts": 3,
+          "analysis": 0
+        }
+      },
+      "signals": {
+        "totalRules": 0,
+        "drifted": [],
+        "lowScore": [],
+        "missingHistory": []
+      }
+    },
+    {
+      "timestamp": "2026-01-26T22:14:57.020Z",
+      "heuristics": {
+        "total": 15,
+        "byType": {
+          "navigation": 12,
+          "documentation": 0,
+          "prompts": 3,
+          "analysis": 0
+        }
+      },
+      "signals": {
+        "totalRules": 0,
+        "drifted": [],
+        "lowScore": [],
+        "missingHistory": []
+      }
     }
   ],
-  "lastUpdated": "2026-01-26T18:17:24.063Z",
-  "lastRitual": "2026-01-26T18:17:24.445Z"
+  "lastUpdated": "2026-01-26T22:14:57.020Z",
+  "lastRitual": "2026-01-26T22:14:57.462Z"
 }

@@ -6,7 +6,7 @@
     @keydown.esc="closeAll" 
     ref="rootRef"
   >
-    <a-popover v-if="hasPopover || confirm" v-model:open="open" placement="bottomRight" trigger="click">
+    <a-popover v-if="hasPopover || confirm" v-model:open="open" placement="bottomRight" trigger="click" :getPopupContainer="getPopupContainer">
       <template #content>
         <div v-if="hasPopover">
           <slot name="popover" />

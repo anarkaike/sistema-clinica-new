@@ -192,7 +192,11 @@ type Category = { key: string; label?: string; title?: string; icon?: string; ty
 const props = defineProps<{ categories: Category[]; modelValue: Record<string, any>; searchInput: string; searchPlaceholder?: string; counts?: Record<string, any> }>()
 const emit = defineEmits(['update:modelValue','clear','update:searchInput'])
 
-const baseCats = computed<Category[]>(() => (props.categories || []).filter(Boolean))
+const baseCats = computed<Category[]>(() => {
+  const src: any = (props as any).categories
+  const arr = Array.isArray(src) ? src : (Array.isArray(src?.value) ? src.value : [])
+  return (arr || []).filter(Boolean)
+})
 const computedCategories = computed(() => {
   const hasResumo = baseCats.value.some(c => c.key === 'resumo')
   const resumo = { key:'resumo', label: t('filters.summary'), icon:'Filter', type:'summary', title: t('filters.summary') } as any

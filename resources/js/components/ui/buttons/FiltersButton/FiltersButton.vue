@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading" stickyPopover>
+  <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading">
     <template #popover>
       <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" :searchInput="searchInput" :searchPlaceholder="searchPlaceholder" :counts="counts" @update:modelValue="onUpdate" @clear="onClear" @update:searchInput="onUpdateSearch" />
     </template>
@@ -9,12 +9,12 @@
 <script setup>
 import GlobalButton from '../GlobalButton.vue'
 import FiltersPanel from './FiltersPanel.vue'
-import { onMounted, watch, computed } from 'vue'
+import { onMounted, watch, computed, unref } from 'vue'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 const props = defineProps({
   label: { type: String, default: '' },
-  categories: { type: Array, default: () => [] },
+  categories: { type: [Array, Object], default: () => [] },
   modelValue: { type: Object, default: () => ({}) },
   persistInUrl: { type: Boolean, default: false },
   paramPrefix: { type: String, default: 'filter' },
@@ -71,13 +71,14 @@ onMounted(() => { if (props.persistInUrl) readFiltersFromUrl() })
 watch(() => props.modelValue, (v) => { if (props.persistInUrl) updateUrlFromFilters(v) }, { deep: true })
 
 const enrichedCategories = computed(() => {
-  const maybe = props.categories as any
-  const c = Array.isArray(maybe) ? maybe : (Array.isArray(maybe?.value) ? maybe.value : [])
+  const raw = unref(props.categories)
+  const c = Array.isArray(raw) ? raw : []
   const counts = props.counts || {}
   return c.map(cat => {
-    if (cat?.type !== 'options') return cat
+    if (!cat) return null
+    if (cat.type !== 'options') return cat
     const opts = Array.isArray(cat.options) ? cat.options.map(o => ({ ...o, count: counts?.[cat.key]?.[o.value] ?? o.count })) : []
     return { ...cat, options: opts }
-  })
+  }).filter(Boolean)
 })
 </script>
