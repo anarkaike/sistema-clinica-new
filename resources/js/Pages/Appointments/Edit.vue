@@ -123,7 +123,7 @@ async function onSubmit() {
   try {
     await mutation.mutateAsync({ id, payload: { ...form } })
     success.value = t('appointments.updated')
-    router.visit('/appointments')
+    router.visit('/agendamentos')
   } catch {
     error.value = t('appointments.saveFailed')
   } finally {
@@ -132,7 +132,7 @@ async function onSubmit() {
 }
 
 function goBack() {
-  router.visit('/appointments')
+  router.visit('/agendamentos')
 }
 </script>
 

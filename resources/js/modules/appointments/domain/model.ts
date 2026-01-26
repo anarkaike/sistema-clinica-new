@@ -1,3 +1,7 @@
+import { Patient } from '@modules/patients/domain/model'
+import { User } from '@modules/auth/domain/model'
+import { Service } from '@modules/services/domain/model'
+
 export interface Appointment {
   id: number
   business_id: number
@@ -17,5 +21,10 @@ export interface Appointment {
   created_at?: string | null
   updated_at?: string | null
   deleted_at?: string | null
+  
+  // Relations
+  user_patient?: Patient | null
+  user?: User | null
+  service?: Service | null
 }
 

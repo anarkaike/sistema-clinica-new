@@ -7,12 +7,19 @@ import { useListRoles } from '@modules/roles/data/queries'
 import { useRolesCatalog } from '@modules/roles/catalog/roles.store'
 import { pinia } from '@/stores'
 import { storeToRefs } from 'pinia'
+import { useAuthStore } from '@stores/auth'
 import { logger } from '@/utils/logger'
 
 export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<FilterCategory[]> {
   const { t } = useI18n()
   const userStatusOptions = useUserStatusOptions('value')
   const factory = new FilterCategoryFactory(computed(() => props.businessId.value ?? 0))
+  const auth = useAuthStore(pinia)
+
+  const isAdminSaas = computed(() => {
+    const userRole = auth.user?.role || auth.membership?.role || null
+    return userRole === 'admin-saas'
+  })
 
   const statusFilter = factory.createLookupFilter({
     key: 'status',
@@ -41,14 +48,27 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
   const { records: rolesRecords } = storeToRefs(rolesStore)
 
   const roleOptions = computed(() => {
+    // Filter function consistent with useFilteredRoles
+    const filterFn = (role: any) => {
+        // Filtra roles admin-saas se o usuário não for admin-saas
+        // Verifica explicitamente por 1, true ou '1' ou pelo slug
+        const isRoleAdminSaas = role.is_admin_saas === true || String(role.is_admin_saas) === '1' || role.slug === 'admin-saas'
+        if (!isAdminSaas.value && isRoleAdminSaas) {
+          return false
+        }
+        return role.slug && role.role_name
+    }
+
     // Try to get from store first
     const catalogRoles = Array.from(rolesRecords.value.values())
     if (catalogRoles.length > 0) {
-      return catalogRoles.map((role: any) => ({
-        value: role.slug,
-        label: role.role_name,
-        id: role.id || role.role_id,
-      }))
+      return catalogRoles
+        .filter(filterFn)
+        .map((role: any) => ({
+          value: role.slug,
+          label: role.role_name,
+          id: role.id || role.role_id,
+        }))
     }
 
     // Fallback to query data
@@ -57,11 +77,13 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
     const queryRows = queryData?.rows || []
 
     if (Array.isArray(queryRows) && queryRows.length > 0) {
-      return queryRows.map((role: any) => ({
-        value: role.slug,
-        label: role.role_name,
-        id: role.id || role.role_id,
-      }))
+      return queryRows
+        .filter(filterFn)
+        .map((role: any) => ({
+          value: role.slug,
+          label: role.role_name,
+          id: role.id || role.role_id,
+        }))
     }
 
     return []

@@ -87,6 +87,7 @@ Route::post('v1/auth/register-user', [\App\Http\Controllers\Auth\UserRegistratio
 Route::middleware(['api'])->group(function () {
     // Alias públicos de sync (sem autenticação) para testes e bootstrap
     Route::get('users/sync', [\App\Http\Controllers\Api\UserController::class, 'sync']);
+    Route::post('users/check-email', [\App\Http\Controllers\Api\UserController::class, 'checkEmail']);
     Route::get('services/sync', [\App\Http\Controllers\Api\ServiceController::class, 'sync']);
     Route::get('api-keys/sync', [\App\Http\Controllers\Api\ApiKeyController::class, 'sync']);
 
@@ -172,6 +173,8 @@ Route::middleware(['api'])->group(function () {
 
 // scaffolded resources
 Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(function () {
+    Route::post('exports/entity', [\App\Http\Controllers\Api\ExportController::class, 'entity']);
+    Route::post('exports/business', [\App\Http\Controllers\Api\ExportController::class, 'business']);
     // Server-Sent Events Routes
     Route::get('sse/stream', [\App\Http\Controllers\Api\SseController::class, 'stream']);
     Route::get('sse/dashboard/{businessId}', [\App\Http\Controllers\Api\SseController::class, 'dashboard']);

@@ -1,68 +1,86 @@
 <template>
-  <DropdownButton
-    :label="label"
-    :icon="icon"
-    :variant="variant"
-    :buttons="printButtons"
-    class="ctn-print-dropdown-button"
-  />
+  <div>
+    <DropdownButton
+      :label="label"
+      :icon="icon"
+      :variant="variant"
+      :buttons="printButtons"
+      class="ctn-print-dropdown-button"
+    />
+    <ExportPreviewModal 
+      v-model:open="showPreview" 
+      :entityKey="entityKey" 
+      :businessId="businessId"
+      :entityData="editingEntity"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
 import { logger } from '@/utils/logger'
 import DropdownButton from './DropdownButton.vue'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import html2canvas from 'html2canvas'
-import { useStackedModal } from '@/composables/useStackedModal'
-import UserPreviewModal from '@/components/ui/UserPreviewModal.vue'
+
+import { useAuthStore } from '@stores/auth'
 import { useEditingEntity } from '@/composables/useEditingEntity'
+import ExportPreviewModal from '@/components/export/ExportPreviewModal.vue'
+import { useExport } from '@/composables/useExport'
+
+// Keeps HEAD's useful imports if needed, but master seems to have refactored heavily.
+// Checking if we need useStackedModal from HEAD... it was used for UserPreviewModal
+// which seems to have been replaced/complemented by ExportPreviewModal.
+// We will keep useStackedModal just in case, but prefer master's structure.
+import { useStackedModal } from '@/composables/useStackedModal'
+import html2canvas from 'html2canvas'
+// UserPreviewModal seems less generic than ExportPreviewModal, so we trust Master's direction here,
+// but we keep the import if logic demands it, though we will likely use showPreview from master.
 
 const { t } = useI18n()
-const { openModal } = useStackedModal()
+const authStore = useAuthStore()
 const { editingEntity } = useEditingEntity()
+const { downloadExport } = useExport()
+const { openModal } = useStackedModal()
 
 const props = defineProps({
   label: { type: String, default: '' },
   icon: { type: String, default: 'Printer' },
   variant: { type: String, default: 'secondary' },
+  entityKey: { type: String, default: 'user' }
 })
+
+const showPreview = ref(false)
+const businessId = computed(() => authStore.user?.business_id || 0)
 
 const printButtons = computed(() => [
   {
-    label: 'Pré-Visualizar',
+    label: t('common.preview', 'Pré-Visualizar'),
     icon: 'Eye',
     onClick: () => {
+      // Merging: Prefer master's showPreview boolean, but keep logging if useful
       logger.log('Pré-visualizar impressão!')
-      // Implementar pré-visualização
-      handlePrintPreview()
+      showPreview.value = true
     }
   },
   {
-    label: 'Imprimir A4',
+    label: t('common.export.pdf_a4', 'Imprimir A4'),
     icon: 'Printer',
     onClick: () => {
-      logger.log('Imprimir A4!')
-      // Implementar impressão A4
-      handlePrintA4()
+      downloadExport(props.entityKey, 'pdf_a4', businessId.value, editingEntity.value)
     }
   },
   {
-    label: 'Imprimir Ticket',
+    label: t('common.export.pdf_ticket', 'Imprimir Ticket'),
     icon: 'Printer',
     onClick: () => {
-      logger.log('Imprimir Ticket!')
-      // Implementar impressão de Ticket
-      handlePrintTicket()
+      downloadExport(props.entityKey, 'pdf_ticket', businessId.value, editingEntity.value)
     }
   },
   {
-    label: 'Baixar Imagem',
+    label: t('common.export.image', 'Baixar Imagem'),
     icon: 'Download',
     onClick: () => {
-      logger.log('Baixar Imagem!')
-      // Implementar download de imagem
-      handleDownloadImage()
+      downloadExport(props.entityKey, 'image_png', businessId.value, editingEntity.value)
     }
   }
 ])

@@ -36,7 +36,7 @@ class UserRequest extends Request
             'password' => 'required|string|max:255|min:8',
             'cpf' => 'nullable|string|max:14|regex:/^\d{11}$/|unique:users,cpf',
             'auth_user_id' => 'nullable|uuid|unique:users,auth_user_id',
-            'email' => 'required|string|max:255|email|unique:users,email',
+            'email' => 'required|string|max:255|email',
             'is_active' => 'nullable|boolean',
         ];
     }
@@ -44,9 +44,9 @@ class UserRequest extends Request
     public function updateRules(): array
     {
         return [
-            'cpf' => [Rule::unique('users', 'cpf')->ignore($this->route('user'))],
+            'cpf' => ['nullable', 'string', 'max:14', 'regex:/^\d{11}$/', Rule::unique('users', 'cpf')->ignore($this->route('user'))],
             'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')->ignore($this->route('user'))],
-            'email' => [Rule::unique('users', 'email')->ignore($this->route('user'))],
+            'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($this->route('user'))],
         ];
     }
 }

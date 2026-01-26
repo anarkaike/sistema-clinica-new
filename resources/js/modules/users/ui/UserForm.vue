@@ -1,5 +1,5 @@
 <template>
-  <a-form class="ctn-user-form space-y-3" :form="form">
+  <a-form class="ctn-user-form space-y-3" :form="form" autocomplete="off">
     <Collapse v-model:activeKey="activeFormTab" :panels="panels" v-model="form" />
   </a-form>
 </template>
@@ -16,10 +16,11 @@ const props = defineProps({
 })
 const emit = defineEmits(['close'])
 
-const { form, formErrors, submit, editingEntity } = useUserForm(emit)
+const { form, formErrors, submit, editingEntity, validateField } = useUserForm(emit)
 
 // Prover formErrors para componentes filhos
 provide('formErrors', formErrors)
+provide('validateField', validateField)
 
 const activeFormTab: Ref<string[]> = ref(['main'])
 

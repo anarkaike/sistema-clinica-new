@@ -19,11 +19,21 @@
             :error="getFieldError('full_name').value"
             required
           />
+
+          <!-- Fake inputs to trick browser autocomplete (hidden but visible to browser) -->
+          <div style="opacity: 0; position: absolute; top: 0; left: 0; height: 0; width: 0; z-index: -1; overflow: hidden;">
+            <input type="text" name="fake_email_prevent_autofill" autocomplete="username" tabindex="-1">
+            <input type="password" name="fake_password_prevent_autofill" autocomplete="new-password" tabindex="-1">
+          </div>
+
           <FormField id="email" data-cy="user-form-email" type="email"
             :label="t('entities.user.email.label')" v-model:value="localForm.email"
             :placeholder="t('entities.user.email.placeholder')"
             theme="light"
+            name="user_email_unique_id"
             autocomplete="off"
+            :readonly="isEmailReadonly || !!localForm.id"
+            @focus="!localForm.id && (isEmailReadonly = false)"
             :error="getFieldError('email').value"
             required
           />
@@ -38,7 +48,7 @@
             v-model:value="localForm.phone"
             type="phone"
             :phoneMask="'br_full'"
-            :placeholder="t('entities.user.phone.placeholder')"
+            placeholder="+55 (11) 97687-1674"
             theme="light"
             :error="getFieldError('phone').value"
           />
@@ -48,7 +58,7 @@
             :label="t('entities.user.cpf.label')"
             type="cpf"
             v-model:value="localForm.cpf"
-            :placeholder="t('entities.user.cpf.placeholder')"
+            placeholder="000.000.000-00"
             theme="light"
             :error="getFieldError('cpf').value"
             required
@@ -84,7 +94,7 @@
             id="birth_date"
             data-cy="user-form-birth-date"
             :label="t('entities.user.birthDate.label')"
-            type="date"
+            type="date-pt-br"
             v-model:value="localForm.birth_date"
             theme="light"
             :error="getFieldError('birth_date').value"
@@ -98,7 +108,10 @@
             v-model:value="localForm.password"
             :placeholder="t('entities.user.password.placeholder')"
             theme="light"
+            name="user_password_unique_id"
             autocomplete="new-password"
+            :readonly="isPasswordReadonly"
+            @focusin="isPasswordReadonly = false"
             :error="getFieldError('password').value"
             required
           />
@@ -192,12 +205,39 @@ import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@stores/auth'
 import { useEditingEntity } from '@composables/useEditingEntity'
+import { getUserById } from '@/modules/users/data/api'
 import type { User } from '@/modules/users/domain/model'
+import { Modal } from 'ant-design-vue'
+import { useModal } from '@composables/useModal'
 
 const { t } = useI18n()
-const { editingEntity } = useEditingEntity()
+const { editingEntity, setEditingEntity } = useEditingEntity()
+const { setModalTitle, setModalSubtitle } = useModal()
+
+const props = defineProps<{
+  modelValue: User
+  theme?: 'light' | 'dark'
+}>()
+
+const emit = defineEmits(['update:modelValue'])
+
+const localForm = computed({
+  get: () => props.modelValue,
+  set: (value) => emit('update:modelValue', value),
+})
 
 const formId = (id: string) => `user-form-${id}`
+const isEmailReadonly = ref(true)
+const isPasswordReadonly = ref(true)
+
+// Helper debounce function
+function debounce<T extends (...args: any[]) => any>(fn: T, delay: number) {
+  let timeoutId: ReturnType<typeof setTimeout>
+  return (...args: Parameters<T>) => {
+    clearTimeout(timeoutId)
+    timeoutId = setTimeout(() => fn(...args), delay)
+  }
+}
 
 // Injetar formErrors do componente pai
 const formErrors = inject<FormErrorsState>('formErrors', {
@@ -214,20 +254,98 @@ const formErrors = inject<FormErrorsState>('formErrors', {
   getErrorSummary: () => ''
 })
 
+const validateField = inject('validateField', (field: string, value: any) => {})
+
+// Debounced validators to prevent UI flickering and green/red clash during typing
+const dValidateFullName = debounce((val) => validateField('full_name', val), 500)
+const dValidateEmail = debounce((val) => validateField('email', val), 500)
+const dValidateRole = debounce((val) => validateField('role', val), 500)
+const dValidateCpf = debounce((val) => validateField('cpf', val), 500)
+const dValidatePhone = debounce((val) => validateField('phone', val), 500)
+const dValidateBirthDate = debounce((val) => validateField('birth_date', val), 500)
+const dValidatePassword = debounce((val) => validateField('password', val), 500)
+const dValidatePasswordConf = debounce((val) => validateField('password_confirmation', val), 500)
+const dValidateStatus = debounce((val) => validateField('status', val), 500)
+
+// Real-time validation watchers
+watch(() => localForm.value.full_name, dValidateFullName)
+watch(() => localForm.value.email, dValidateEmail)
+watch(() => localForm.value.role, dValidateRole)
+watch(() => localForm.value.cpf, dValidateCpf)
+watch(() => localForm.value.phone, dValidatePhone)
+watch(() => localForm.value.birth_date, dValidateBirthDate)
+watch(() => localForm.value.password, dValidatePassword)
+watch(() => localForm.value.password_confirmation, dValidatePasswordConf)
+watch(() => localForm.value.status, dValidateStatus)
+
 // Computed para obter erros de cada campo
 const getFieldError = (field: string) => computed(() => formErrors.getError(field))
 
-const props = defineProps<{
-  modelValue: User
-  theme?: 'light' | 'dark'
-}>()
+// --- Email Check Logic ---
+const checkEmail = async (email: string) => {
+  if (!email || !email.includes('@')) return
 
-const emit = defineEmits(['update:modelValue'])
+  // Skip if editing existing entity
+  if (editingEntity.value) return
 
-const localForm = computed({
-  get: () => props.modelValue,
-  set: (value) => emit('update:modelValue', value),
+  try {
+    const { data } = await (window as any).axios.post('/api/users/check-email', { email })
+
+    if (data.status === 'conflict') {
+      // User exists in tenant
+      if (data.can_view) {
+        Modal.confirm({
+          title: t('entities.user.email_conflict.title', 'Usuário já existe'),
+          content: t('entities.user.email_conflict.content_view', 'Este email já está cadastrado neste tenant. Deseja carregar os dados deste usuário?'),
+          okText: t('common.actions.load', 'Carregar'),
+          cancelText: t('common.actions.cancel', 'Cancelar'),
+          onOk: async () => {
+            try {
+              // Carrega os dados do usuário usando o padrão de catálogo/API
+              // Como users não têm business_id direto na tabela users, passamos o businessId atual para contexto
+              const user = await getUserById(businessId.value || 0, data.user_id)
+              
+              // Define a entidade de edição, o que acionará o watch no useUserForm
+              // e mudará o estado do formulário para edição
+              setEditingEntity(user)
+              setModalTitle(t('entities.user.edit_title', 'Editar Usuário'))
+              setModalSubtitle(t('entities.user.edit_subtitle', 'Alterar dados cadastrais'))
+            } catch (error) {
+              console.error('Failed to load user for editing', error)
+              Modal.error({
+                title: t('common.error'),
+                content: t('errors.load_user_failed', 'Falha ao carregar dados do usuário.')
+              })
+            }
+          }
+        })
+      } else {
+        Modal.warning({
+          title: t('entities.user.email_conflict.title', 'Usuário já existe'),
+          content: t('entities.user.email_conflict.content_no_view', 'Este email já está em uso por outro usuário neste tenant e você não tem permissão para visualizá-lo. Por favor, utilize outro email.'),
+          okText: t('common.actions.ok', 'OK'),
+        })
+        formErrors.setError('email', t('validation.unique', { attribute: 'email' }))
+      }
+    } else {
+       // Status available (globally or completely new)
+       // Clear error if it was set by this check
+       const currentError = formErrors.getError('email')
+       if (currentError === t('validation.unique', { attribute: 'email' })) {
+          formErrors.clearError('email')
+       }
+    }
+  } catch (error) {
+    console.error('Error checking email', error)
+  }
+}
+
+const debouncedCheckEmail = debounce(checkEmail, 500)
+
+watch(() => localForm.value.email, (newEmail) => {
+  debouncedCheckEmail(newEmail)
 })
+// -------------------------
 
 // Obtém businessId para buscar roles
 // ⚠️ NOTA: business_id vem do auth.user (injetado pelo middleware para contexto de sessão)
@@ -290,9 +408,9 @@ const roleOptions = computed(() => {
     return queryRows
       .filter((role: any) => {
         // Filtra roles admin-saas se o usuário não for admin-saas
-        // Verifica explicitamente por 1, true ou '1'
-        const isRoleAdminSaas = role?.is_admin_saas === true || role?.is_admin_saas === 1 || role?.is_admin_saas === '1'
-        if (!isAdminSaas && isRoleAdminSaas) {
+        // Verifica explicitamente por 1, true ou '1' ou pelo slug
+        const isRoleAdminSaas = role?.is_admin_saas === true || role?.is_admin_saas === 1 || role?.is_admin_saas === '1' || role?.slug === 'admin-saas'
+        if (!isAdminSaas.value && isRoleAdminSaas) {
           return false
         }
         return role?.slug && role?.role_name
