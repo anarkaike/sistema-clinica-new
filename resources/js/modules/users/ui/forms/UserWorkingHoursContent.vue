@@ -1,0 +1,313 @@
+<template>
+  <div class="working-hours-manager space-y-4">
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
+        {{ $t('users.workingHours.enableLabel', 'Habilitar Horários de Trabalho') }}
+      </span>
+      <FieldInput v-model:value="enabled" type="switch" />
+    </div>
+
+    <div v-show="!enabled" class="text-sm text-gray-500 dark:text-gray-400 italic p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg border border-gray-200 dark:border-gray-700">
+      {{ $t('users.workingHours.disabledMessage', 'Os horários de trabalho estão desabilitados. Ative o toggle acima para configurar.') }}
+    </div>
+
+    <div v-show="enabled" class="space-y-2">
+      <div
+        v-for="day in daysOfWeek"
+        :key="day.value"
+        class="px-2 py-1 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800/30 flex items-center"
+      >
+        <!-- Primeira linha: Switch + Nome do dia (Label no topo via props) -->
+        <FieldInput
+          v-model:value="day.active"
+          type="switch"
+          :label="day.label"
+          label-position="top"
+          size="small"
+          class="mr-5"
+          @change="toggleDay(day)"
+        />
+
+        <!-- Intervalos ou texto de folga -->
+        <div v-if="day.active" class="inline-flex items-center gap-0 flex-wrap max-w-[calc(100%-120px)]">
+          <div
+            v-for="(interval, index) in day.intervals"
+            :key="index"
+            class="inline-flex items-center gap-1 mr-2"
+          >
+            <FieldInput
+              v-model:value="interval.start"
+              type="time"
+              format="HH:mm"
+              :placeholder="$t('common.startTime', 'Início')"
+              class="time-picker-half"
+              :minute-step="15"
+              size="small"
+            />
+            <span class="text-gray-400">-</span>
+            <FieldInput
+              v-model:value="interval.end"
+              type="time"
+              format="HH:mm"
+              :placeholder="$t('common.endTime', 'Fim')"
+              class="time-picker-half"
+              :minute-step="15"
+              size="small"
+            />
+            
+            <GlobalButton
+              v-if="day.intervals.length > 1"
+              onlyicon
+              icon="Trash2"
+              color="red"
+              appearance="ghost"
+              size="xs"
+              class="-mt-1"
+              :tooltip="$t('common.remove', 'Remover')"
+              @click="removeInterval(day, index)"
+            />
+
+            <GlobalButton
+              v-if="index === day.intervals.length - 1"
+              onlyicon
+              icon="Plus"
+              color="green"
+              appearance="ghost"
+              size="xs"
+              class="-mt-1"
+              :tooltip="$t('users.workingHours.addInterval', 'Adicionar intervalo')"
+              @click="addInterval(day)"
+            />
+          </div>
+        </div>
+
+        <div v-else class="text-sm text-gray-400 italic ml-4">
+          {{ $t('users.workingHours.dayOff', 'Dia de folga') }}
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, watch, computed, onMounted, nextTick } from 'vue'
+import FieldInput from '@/components/forms/FieldInput.vue'
+import GlobalButton from '@/components/ui/buttons/GlobalButton.vue'
+import dayjs, { Dayjs } from 'dayjs'
+import { useI18n } from 'vue-i18n'
+import type { WorkSchedule } from '../../data/useWorkSchedules'
+
+const { t } = useI18n()
+
+interface TimeInterval {
+  start: Dayjs | null
+  end: Dayjs | null
+}
+
+interface DaySchedule {
+  value: number
+  label: string
+  active: boolean
+  intervals: TimeInterval[]
+}
+
+const props = defineProps({
+  modelValue: { type: Array as () => WorkSchedule[], default: () => [] },
+  userId: { type: Number, required: true }
+})
+
+const emit = defineEmits<{
+  'update:modelValue': [value: WorkSchedule[]]
+}>()
+
+const enabled = ref(true)
+
+const daysOfWeek = ref<DaySchedule[]>([
+  { value: 1, label: t('common.days.monday', 'Segunda'), active: true, intervals: [
+    { start: dayjs('09:00', 'HH:mm'), end: dayjs('12:00', 'HH:mm') },
+    { start: dayjs('13:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') }
+  ] },
+  { value: 2, label: t('common.days.tuesday', 'Terça'), active: true, intervals: [
+    { start: dayjs('09:00', 'HH:mm'), end: dayjs('12:00', 'HH:mm') },
+    { start: dayjs('13:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') }
+  ] },
+  { value: 3, label: t('common.days.wednesday', 'Quarta'), active: true, intervals: [
+    { start: dayjs('09:00', 'HH:mm'), end: dayjs('12:00', 'HH:mm') },
+    { start: dayjs('13:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') }
+  ] },
+  { value: 4, label: t('common.days.thursday', 'Quinta'), active: true, intervals: [
+    { start: dayjs('09:00', 'HH:mm'), end: dayjs('12:00', 'HH:mm') },
+    { start: dayjs('13:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') }
+  ] },
+  { value: 5, label: t('common.days.friday', 'Sexta'), active: true, intervals: [
+    { start: dayjs('09:00', 'HH:mm'), end: dayjs('12:00', 'HH:mm') },
+    { start: dayjs('13:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') }
+  ] },
+  { value: 6, label: t('common.days.saturday', 'Sábado'), active: false, intervals: [] },
+  { value: 7, label: t('common.days.sunday', 'Domingo'), active: false, intervals: [] }
+])
+
+const toggleDay = (day: DaySchedule) => {
+  if (day.active && day.intervals.length === 0) {
+    day.intervals.push({ start: dayjs('09:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') })
+  }
+}
+
+const addInterval = (day: DaySchedule) => {
+  // Adiciona intervalo vazio ou com hora padrão
+  const lastInterval = day.intervals[day.intervals.length - 1]
+  if (lastInterval && lastInterval.end) {
+    // Começa uma hora após o último intervalo terminar
+    const newStart = lastInterval.end.add(1, 'hour')
+    const newEnd = newStart.add(1, 'hour')
+    day.intervals.push({ start: newStart, end: newEnd })
+  } else {
+    day.intervals.push({ start: null, end: null })
+  }
+}
+
+const removeInterval = (day: DaySchedule, index: number) => {
+  day.intervals.splice(index, 1)
+}
+
+const isInternalUpdate = ref(false)
+
+const toApiFormat = computed(() => {
+  if (!enabled.value) return []
+
+  const schedules: WorkSchedule[] = []
+  let periodCounter = 1
+
+  for (const day of daysOfWeek.value) {
+    if (!day.active) continue
+
+    for (const interval of day.intervals) {
+      // Mantém o registro mesmo que parcial ou vazio para preservar o slot na UI
+      // O backend deve ignorar registros onde ambos são nulos ou conforme lógica de negócio
+      schedules.push({
+        user_id: props.userId,
+        day_of_week: day.value,
+        period_type: `period_${periodCounter++}`,
+        start_time: interval.start?.isValid() ? interval.start.format('HH:mm') : null,
+        end_time: interval.end?.isValid() ? interval.end.format('HH:mm') : null
+      })
+    }
+  }
+
+  return schedules
+})
+
+// Converter dados da API para formato interno
+const loadFromApi = (schedules: WorkSchedule[]) => {
+  if (!schedules) return
+
+  // Resetar todos os dias
+  daysOfWeek.value.forEach(day => {
+    day.active = false
+    day.intervals = []
+  })
+
+  if (schedules.length === 0) {
+    enabled.value = true
+    return
+  }
+
+  enabled.value = true
+
+  // Agrupar por dia da semana
+  const byDay = new Map<number, TimeInterval[]>()
+  
+  schedules.forEach(schedule => {
+    if (!byDay.has(schedule.day_of_week)) {
+      byDay.set(schedule.day_of_week, [])
+    }
+    
+    byDay.get(schedule.day_of_week)!.push({
+      start: schedule.start_time ? dayjs(schedule.start_time, 'HH:mm') : null,
+      end: schedule.end_time ? dayjs(schedule.end_time, 'HH:mm') : null
+    })
+  })
+
+  // Aplicar aos dias
+  byDay.forEach((intervals, dayOfWeek) => {
+    const day = daysOfWeek.value.find(d => d.value === dayOfWeek)
+    if (day) {
+      day.active = true
+      day.intervals = intervals
+    }
+  })
+}
+
+// Inicializar com dados do prop
+onMounted(() => {
+  if (props.modelValue && props.modelValue.length > 0) {
+    loadFromApi(props.modelValue)
+  }
+})
+
+// Emitir mudanças para o parent
+watch(toApiFormat, (newVal) => {
+  isInternalUpdate.value = true
+  emit('update:modelValue', newVal)
+  // Reset flag after microtask to allow subsequent prop updates if they are external
+  nextTick(() => {
+    isInternalUpdate.value = false
+  })
+}, { deep: true })
+
+// Watch no prop para atualizar quando vier de fora
+watch(() => props.modelValue, (newVal) => {
+  if (isInternalUpdate.value) return
+  
+  if (newVal) {
+    loadFromApi(newVal)
+  }
+}, { deep: true })
+</script>
+
+<style scoped>
+/* Time picker ultra-compacto para HH:mm */
+.time-picker-half :deep(.ant-picker) {
+  width: 56px !important;
+  min-width: 56px !important;
+  padding: 0 4px 0 6px !important; /* Padding equilibrado: mais na esquerda para o texto, menos na direita para o ícone */
+}
+
+/* Centralizar verticalmente o ícone e colá-lo mais à borda direita */
+.time-picker-half :deep(.ant-picker-suffix) {
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  margin-right: -2px !important;
+}
+
+/* Botão de limpar (X) na mesma posição do relógio */
+.time-picker-half :deep(.ant-picker-clear) {
+  background: white !important;
+  z-index: 2 !important;
+  right: 1px !important; /* Movido de 4px para 1px para colar na direita */
+  margin-right: 0 !important;
+  opacity: 0;
+  transition: opacity 0.2s;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Mostrar X apenas no hover e garantir que o relógio suma por baixo */
+.time-picker-half :deep(.ant-picker:hover .ant-picker-clear) {
+  opacity: 1;
+}
+
+.time-picker-half :deep(.ant-picker-suffix .anticon) {
+  font-size: 10px !important; /* Ícone um pouco menor para caber melhor */
+}
+
+.time-picker-half :deep(input) {
+  text-align: left !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  padding: 0 !important;
+  letter-spacing: -0.5px !important; /* Aperta um pouco o texto do horário */
+}
+</style>

@@ -20,7 +20,7 @@
       <FiltersButton :categories="userFilterCategories" v-model:modelValue="filters" :persistInUrl="true" paramPrefix="uf" :counts="mergedFilterCounts" />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
-      <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @update:meta="listMeta = $event" />
+      <UserList :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @update:meta="listMeta = $event" />
     </template>
   </EntityIndexPage>
 </template>
@@ -29,7 +29,7 @@
 import EntityIndexPage from '@components/pages/EntityIndexPage.vue'
 import CreateUpdateButton from '@components/ui/buttons/CreateUpdateButton.vue'
 import FiltersButton from '@components/ui/buttons/FiltersButton'
-import ListUsers from '@modules/users/ui/ListUsers.vue'
+import UserList from '@modules/users/ui/UserList.vue'
 
 import { ref, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'

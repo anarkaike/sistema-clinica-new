@@ -6,8 +6,10 @@
 
 <script lang="ts" setup>
 import { ref, Ref, provide } from 'vue'
-import UserMainForm from './forms/UserMainForm.vue'
+import UserMainContent from './forms/UserMainContent.vue'
 import UserMainLine from './forms/UserMainLine.vue'
+import UserWorkingHoursLine from './forms/UserWorkingHoursLine.vue'
+import UserWorkingHoursContent from './forms/UserWorkingHoursContent.vue'
 import Collapse from '@/components/ui/Collapse.vue'
 import { useUserForm } from '../composables/useUserForm'
 
@@ -27,7 +29,11 @@ const activeFormTab: Ref<string[]> = ref(['main'])
 const panels = {
   main: {
     header: UserMainLine,
-    content: UserMainForm,
+    content: UserMainContent,
+  },
+  workingHours: {
+    header: UserWorkingHoursLine,
+    content: UserWorkingHoursContent,
   },
 }
 

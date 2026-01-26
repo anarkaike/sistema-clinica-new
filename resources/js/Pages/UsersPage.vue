@@ -18,7 +18,7 @@
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg" data-cy="users-list-wrapper">
-        <ListUsers :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @edit-click="handleEditUser" @delete-click="handleDeleteUser" />
+        <UserList :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @edit-click="handleEditUser" @delete-click="handleDeleteUser" />
       </div>
     </template>
   </EntityIndexPage>
@@ -29,7 +29,7 @@ import { logger } from '@/utils/logger'
 import EntityIndexPage                    from '@components/pages/EntityIndexPage.vue'
 import FiltersButton                      from '@components/ui/buttons/FiltersButton'
 import StatCard                           from '@components/ui/StatCard.vue'
-import ListUsers                          from '@modules/users/ui/ListUsers.vue'
+import UserList                          from '@modules/users/ui/UserList.vue'
 import { ref }                            from 'vue'
 import { useI18n }                        from 'vue-i18n'
 import { useAuthStore }                   from '@stores/auth'

@@ -25,7 +25,7 @@
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
-        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :class="['!rounded-[10px] font-semibold inline-flex items-center', sizeClass, appearanceClass, disabledClass, onlyicon ? '!p-0 !m-0 !gap-0 !shadow-none !border-none !bg-transparent justify-center' : 'gap-2', attrs.class]"
         :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
         @click="onClick"
@@ -50,7 +50,7 @@
       <a-button v-else
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
-        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :class="['!rounded-[10px] font-semibold inline-flex items-center', sizeClass, appearanceClass, disabledClass, onlyicon ? '!p-0 !m-0 !gap-0 !shadow-none !border-none !bg-transparent justify-center' : 'gap-2', attrs.class]"
         :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
         @click="onClick"
@@ -76,7 +76,7 @@
       <a-button
         v-bind="buttonAttrs"
         :disabled="disabled || loading"
-        :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+        :class="['!rounded-[10px] font-semibold inline-flex items-center', sizeClass, appearanceClass, disabledClass, onlyicon ? '!p-0 !m-0 !gap-0 !shadow-none !border-none !bg-transparent justify-center' : 'gap-2', attrs.class]"
         :style="mergeStyle(computedButtonStyle, attrs.style)"
         size="middle"
         @click="onClick"
@@ -98,7 +98,7 @@
     <a-button v-else
       v-bind="buttonAttrs"
       :disabled="disabled || loading"
-      :class="['py-2 !rounded-[10px] font-semibold inline-flex items-center gap-2', sizeClass, appearanceClass, disabledClass, onlyicon ? 'px-2 !gap-0 justify-center' : '', attrs.class]"
+      :class="['!rounded-[10px] font-semibold inline-flex items-center', sizeClass, appearanceClass, disabledClass, onlyicon ? '!p-0 !m-0 !gap-0 !shadow-none !border-none !bg-transparent justify-center' : 'gap-2', attrs.class]"
       :style="mergeStyle(computedButtonStyle, attrs.style)"
       size="middle"
       @click="onClick"
@@ -177,7 +177,7 @@ function confirmAction(){ emit('confirm'); closeAll() }
 
 const hasCaret = computed(() => (props.caret ?? true) && (props.popover || props.confirm))
 
-const sizeClass = computed(() => ({ sm: 'h-8 px-3 text-xs sm:text-sm', md: 'h-9 px-3 text-sm sm:text-base', lg: 'h-10 px-4 text-base sm:text-lg' }[props.size]))
+const sizeClass = computed(() => ({ xs: '!h-5 !w-5 !p-0 !min-w-[20px] text-[10px]', sm: 'h-8 px-3 text-xs sm:text-sm', md: 'h-9 px-3 text-sm sm:text-base', lg: 'h-10 px-4 text-base sm:text-lg' }[props.size]))
 
 const colorMap = {
   neutral: { solid: 'bg-neutral-600 text-white', outline: 'bg-transparent border border-neutral-300 text-neutral-700', soft: 'bg-neutral-100 border border-neutral-500 text-neutral-700', ghost: 'bg-transparent text-neutral-700 !border-0 shadow-none' },
@@ -935,11 +935,11 @@ const computedButtonStyle = computed(() => {
   }
   if (props.appearance === 'ghost'){
     const base = isDark.value
-      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#9ca3af' : styles.text)) }
-      : { color: styles.text }
+      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#9ca3af' : styles.text)), background: 'transparent', boxShadow: 'none' }
+      : { color: styles.text, background: 'transparent', boxShadow: 'none' }
     if (hovering.value) return isDark.value
-      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#e5e7eb' : styles.hover)), background: `linear-gradient(135deg, ${applyFor(styles,'ghost','start', '#1e293b')} 0%, ${applyFor(styles,'ghost','end', styles.hover)} 100%)` }
-      : { color: styles.hover, backgroundImage: `linear-gradient(135deg, #ffffff 0%, ${styles.base} 100%)` }
+      ? { color: applyFor(styles,'ghost','text', (key === 'black' ? '#e5e7eb' : styles.hover)), background: 'rgba(0,0,0,0.05)', boxShadow: 'none' }
+      : { color: styles.hover, background: 'rgba(0,0,0,0.03)', boxShadow: 'none' }
     return base
   }
   if (props.appearance === 'solid'){
