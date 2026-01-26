@@ -15,9 +15,14 @@
         </a-select>
       </span>
     </div>
+
+    <!-- Central Info (Sync) -->
+    <div class="flex items-center justify-center">
+       <slot name="extra" />
+    </div>
+
     <div class="flex items-center gap-3 flex-col md:flex-row">
       <Pagination data-cy="pagination-control" v-model:page="localPage" :pages="pages" :pageSize="localPageSize" :persistInUrl="true" />
-      <slot name="extra" />
     </div>
   </div>
 </template>

@@ -2669,43 +2669,7 @@ const deDE: MessageSchema = {
       }
     }
   },
-  validation: {
-    minChars: 'Mindestens {count} Zeichen',
-    maxChars: 'Höchstens {count} Zeichen',
-    required: 'Pflichtfeld',
-    required_fields: 'Bitte füllen Sie die Pflichtfelder aus',
-    invalid: 'Ungültiger Wert',
-    requiredField: '{field} ist erforderlich',
-    invalidType: 'Ungültiger Typ',
-    invalidString: 'Ungültiger Text',
-    invalidNumber: 'Ungültige Nummer',
-    email: 'Ungültige E-Mail',
-    url: 'Ungültige URL',
-    minItems: 'Wählen Sie mindestens {count} Elemente aus',
-    maxItems: 'Wählen Sie höchstens {count} Elemente aus',
-    tooSmall: 'Wert zu klein',
-    tooBig: 'Wert zu groß'
-  },
-  pagination: {
-    page: 'Seite',
-    of: 'von',
-    prev: 'Vorherige',
-    itemsPerPage: 'Einträge pro Seite',
-    next: 'Nächste'
-  },
-  filters: {
-    title: 'Filter',
-    searchPlaceholder: 'Suchen...',
-    period: 'Zeitraum',
-    aesthetic: 'Ästhetik',
-    dermatology: 'Dermatologie',
-    clearAll: 'Filter löschen',
-    clear: 'Löschen',
-    noneActive: 'Kein Filter aktiv',
-    selectCategoryHint: 'Wählen Sie eine Kategorie aus, um zu beginnen',
-    summary: 'Zusammenfassung',
-    select: 'Wählen'
-  },
+
   avatar: {
     profile: 'Profil',
     settings: 'Einstellungen',

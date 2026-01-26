@@ -145,8 +145,6 @@ import {
     RefreshCw,
     FileDown,
     Minus,
-    ArrowUpRight,
-    ArrowDownRight,
     Send,
     XOctagon,
     Book,

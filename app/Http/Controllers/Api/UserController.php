@@ -172,11 +172,16 @@ class UserController extends ResourceController
             $query->forBusiness($businessId);
             
             // Eager load memberships para o business atual com role e businessUnit
-            $query->with(['memberships' => function ($q) use ($businessId) {
-                $q->where('business_id', $businessId)
-                  ->whereNull('deleted_at')
-                  ->with(['role', 'businessUnit']);
-            }]);
+            $query->with([
+                'memberships' => function ($q) use ($businessId) {
+                    $q->where('business_id', $businessId)
+                      ->whereNull('deleted_at')
+                      ->with(['role', 'businessUnit']);
+                },
+                'userWorkSchedules' => function ($q) use ($businessId) {
+                    $q->where('business_id', $businessId);
+                }
+            ]);
         }
 
         // Filtra usuários admin-saas: usuários não admin-saas não veem outros admin-saas

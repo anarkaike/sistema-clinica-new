@@ -42,7 +42,20 @@ class UserWorkScheduleController extends Controller
         ]);
 
         $user = $request->user();
-        $businessId = $user->business_id;
+        
+        $ctx = \App\Services\TenantContext::fromRequest($request);
+        $businessId = $ctx->businessId();
+        
+        // Fallback or validation if businessId is missing
+        if (!$businessId) {
+             // Try to get from user if context is empty (legacy fallback)
+             $businessId = $user->business_id;
+        }
+        
+        if (!$businessId) {
+            abort(400, 'Business ID is required context for this action.');
+        }
+
         $businessUnitId = $user->membershipForBusiness($businessId)?->business_unit_id;
 
         DB::transaction(function () use ($userId, $businessId, $businessUnitId, $validated, $user) {

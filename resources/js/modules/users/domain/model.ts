@@ -41,4 +41,5 @@ export interface User {
   // Membership data para o business atual (via relacionamento memberships)
   membership?: Membership | null
   // ⚠️ NOTA: users NÃO têm business_id diretamente - use membership.business_id
+  work_schedules?: any[]
 }

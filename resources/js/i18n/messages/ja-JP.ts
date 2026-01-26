@@ -2669,43 +2669,7 @@ const jaJP: MessageSchema = {
       }
     }
   },
-  validation: {
-    minChars: '最低 {count} 文字以上',
-    maxChars: '最大 {count} 文字以下',
-    required: '必須フィールド',
-    required_fields: '必須フィールドを入力してください',
-    invalid: '無効な値',
-    requiredField: '{field} は必須です',
-    invalidType: '無効なタイプ',
-    invalidString: '無効な文字列',
-    invalidNumber: '無効な数値',
-    email: '無効なメール形式',
-    url: '無効なURL形式',
-    minItems: '少なくとも {count} 個のアイテムを選択してください',
-    maxItems: '最大 {count} 個までのアイテムを選択してください',
-    tooSmall: '値が小さすぎます',
-    tooBig: '値が大きすぎます'
-  },
-  pagination: {
-    page: 'ページ',
-    of: '/',
-    prev: '前へ',
-    itemsPerPage: '1ページあたりの表示数',
-    next: '次へ'
-  },
-  filters: {
-    title: 'フィルター',
-    searchPlaceholder: '検索...',
-    period: '期間',
-    aesthetic: '美容',
-    dermatology: '皮膚科',
-    clearAll: 'すべてのフィルターをクリア',
-    clear: 'クリア',
-    noneActive: 'アクティブなフィルターはありません',
-    selectCategoryHint: 'カテゴリを選択して開始してください',
-    summary: '概要',
-    select: '選択'
-  },
+
   avatar: {
     profile: 'プロフィール',
     settings: '設定',
