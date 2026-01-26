@@ -109,14 +109,7 @@ const roleLabel = computed(() => {
   return role?.label || (role as any)?.role_name || null
 })
 
-// Sanitiza a tradução interpolada para prevenir XSS
-const safeUserRegistrationText = safe(computed(() => {
-  const displayName = localForm.value.full_name || localForm.value.name
-  if (localForm.value.id) {
-    return t('users.editingUser', { name: displayName }, `Editando: ${displayName}`)
-  }
-  return t('users.registeredNewUser', { name: displayName })
-}))
+
 
 // Detecta se está em modo de edição (tem ID)
 const isEditMode = computed(() => {

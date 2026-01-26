@@ -13,7 +13,7 @@
           class="flex-1 -mt-1 mb-1"
         />
         <SecondaryButton
-          v-if="activeSummary.length > 0"
+          v-if="activeSummaryGroups.length > 0"
           :label="t('filters.clearAll')"
           icon="X"
           appearance="ghost"
@@ -231,12 +231,7 @@ function isActive(opt){
   return isMultiple.value ? Array.isArray(cur) && cur.includes(opt.value) : cur === opt.value
 }
 
-function removeFilter(key){
-  const next = { ...state.value }
-  delete next[key]
-  state.value = next
-  emit('update:modelValue', state.value)
-}
+
 function clearAll(){
   const next: any = {}
   computedCategories.value.forEach(c => {
@@ -451,8 +446,7 @@ function removeItem(groupKey, item) {
   }
 }
 
-// Compatibilidade para templates que usam removeFilter
-const removeFilter = removeCategory
+
 
 function categoryActiveCount(cat){
   const v = state.value[cat.key]
@@ -472,14 +466,7 @@ function categoryActiveCount(cat){
   return 0
 }
 
-const addHour = () => {
-        state.value = { ...state.value, [groupKey]: next }
-        emit('update:modelValue', state.value)
-     }
-  } else {
-     removeCategory(groupKey)
-  }
-}
+
 
 // Compatibilidade para templates que usam removeFilter
 const removeFilter = removeCategory
