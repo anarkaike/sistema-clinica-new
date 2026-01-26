@@ -140,7 +140,7 @@ const deDE: MessageSchema = {
       },
       phone: {
         label: 'Telefon',
-        placeholder: '(00) 00000-0000'
+        placeholder: '+00 (00) 00000-0000'
       },
       fullName: {
         label: 'Vollständiger Name',
@@ -937,7 +937,7 @@ const deDE: MessageSchema = {
       notesPrivate: 'Private Notizen'
     },
     placeholders: {
-      emergencyContactPhone: '000 0000-0000',
+      emergencyContactPhone: '+00 (00) 00000-0000',
       addressNumber: '123',
       addressZipCode: '00000-000',
       selectUser: 'Benutzer auswählen',

@@ -140,7 +140,7 @@ const enUS: MessageSchema = {
       },
       phone: {
         label: 'Phone',
-        placeholder: '(00) 00000-0000'
+        placeholder: '+00 (00) 00000-0000'
       },
       fullName: {
         label: 'Full Name',
@@ -929,7 +929,7 @@ const enUS: MessageSchema = {
       notesPrivate: 'Private Notes'
     },
     placeholders: {
-      emergencyContactPhone: '(00) 00000-0000',
+      emergencyContactPhone: '+00 (00) 00000-0000',
       addressNumber: '123',
       addressZipCode: '00000-000',
       selectUser: 'Select a user',

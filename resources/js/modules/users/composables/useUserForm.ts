@@ -42,9 +42,26 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
 
   const resetForm = (user: any | null) => {
     if (user) {
+      // Tentar obter dados do membership primeiro (estrutura correta da API)
+      const membership = user.membership || {}
+      
+      // Normalizar role para ID
+      let roleValue = membership.role_id || user.role_id || user.role
+      if (typeof roleValue === 'object' && roleValue !== null) {
+        roleValue = roleValue.id || roleValue.role_id
+      }
+
+      // Normalizar status
+      let statusValue = membership.status || user.status
+      if (typeof statusValue === 'object' && statusValue !== null) {
+        statusValue = statusValue.value || statusValue.id
+      }
+
       form.value = {
         ...user,
         id: Number(user?.id ?? 0),
+        role: roleValue,
+        status: statusValue,
         // Force reset passwords on edit
         password: '',
         password_confirmation: '',

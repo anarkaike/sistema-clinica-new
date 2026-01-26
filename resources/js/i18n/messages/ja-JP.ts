@@ -140,7 +140,7 @@ const jaJP: MessageSchema = {
       },
       phone: {
         label: '電話',
-        placeholder: '(00) 00000-0000'
+        placeholder: '+00 (00) 00000-0000'
       },
       fullName: {
         label: 'フルネーム',
@@ -670,7 +670,7 @@ const jaJP: MessageSchema = {
       notesPrivate: 'スタッフ向け備考'
     },
     placeholders: {
-      emergencyContactPhone: '00-0000-0000',
+      emergencyContactPhone: '+00 (00) 00000-0000',
       addressNumber: '123',
       addressZipCode: '000-0000',
       selectUser: 'ユーザーを選択',

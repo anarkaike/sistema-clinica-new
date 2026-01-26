@@ -171,7 +171,7 @@ const ptBR: MessageSchema = {
       },
       phone: {
         label: 'Telefone',
-        placeholder: '(00) 00000-0000'
+        placeholder: '+00 (00) 00000-0000'
       },
       fullName: {
         label: 'Nome Completo',
@@ -1026,7 +1026,7 @@ const ptBR: MessageSchema = {
       origin: 'Ex: Indicação, Site, etc.',
       selectOrigin: 'Selecione a origem',
       emergencyContactName: 'Nome do contato',
-      emergencyContactPhone: '(00) 00000-0000',
+      emergencyContactPhone: '+00 (00) 00000-0000',
       addressStreet: 'Rua, Avenida, etc.',
       addressNumber: '123',
       addressComplement: 'Apto, Bloco, etc.',

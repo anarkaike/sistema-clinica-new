@@ -9,6 +9,7 @@
     :footer-style="isDrawer ? { textAlign: 'right' } : undefined"
     :root-class-name="isDrawer ? rootClassName : undefined"
     :wrap-class-name="!isDrawer ? rootClassName : undefined"
+    :z-index="zIndex"
     @close="onCancel"
     @cancel="onCancel"
     @ok="onOk"
@@ -67,6 +68,7 @@ const props = defineProps({
   icon: { type: String, default: '' },
   closable: { type: Boolean, default: true },
   maskClosable: { type: Boolean, default: true },
+  zIndex: { type: Number, default: 1000 },
 })
 const emit = defineEmits(['update:open','ok','cancel'])
 

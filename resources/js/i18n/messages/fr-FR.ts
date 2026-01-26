@@ -147,7 +147,7 @@ const frFR: MessageSchema = {
       },
       phone: {
         label: 'Téléphone',
-        placeholder: '(00) 00000-0000'
+        placeholder: '+00 (00) 00000-0000'
       },
       fullName: {
         label: 'Nom Complet',
@@ -763,7 +763,7 @@ const frFR: MessageSchema = {
       notesPrivate: 'Observações Privadas'
     },
     placeholders: {
-      emergencyContactPhone: '(00) 00000-0000',
+      emergencyContactPhone: '+00 (00) 00000-0000',
       addressNumber: '123',
       addressZipCode: '00000-000',
       selectUser: 'Selecione um usuário',

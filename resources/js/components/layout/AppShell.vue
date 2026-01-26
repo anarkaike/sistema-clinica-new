@@ -50,6 +50,7 @@
       </FooterBar>
 
       <AppGlobalModal />
+      <StackedModalManager />
     </div>
   </div>
 </div>
@@ -66,6 +67,7 @@ import { useI18n } from 'vue-i18n'
 import PageHeader from '../layout/PageHeader.vue'
 import FooterBar from '@components/layout/FooterBar.vue'
 import AppGlobalModal from '@/components/ui/AppGlobalModal.vue'
+import StackedModalManager from '@/components/ui/StackedModalManager.vue'
 import { useChangelog } from '@composables/useChangelog'
 import BusinessInfoBar from '@/modules/auth/components/BusinessInfoBar.vue'
 import { getActivePinia } from 'pinia'

@@ -93,12 +93,27 @@ const resolveStatus = (u) => {
   const options = userStatusOptions.data?.value || []
   const found = options.find(o => String(o.value) === String(statusKey))
   
-  if (found) return found
+  if (found) {
+    // Se encontrou no lookup mas sem cor (ou cor default), força cores padrão para status conhecidos
+    if (!found.color || found.color === '#6b7280') {
+      const val = String(found.value).toLowerCase()
+      if (['active', 'ativo', 'published'].includes(val)) return { ...found, color: '#22c55e' } // green-500
+      if (['inactive', 'inativo', 'suspended'].includes(val)) return { ...found, color: '#ef4444' } // red-500
+      if (['pending', 'pendente'].includes(val)) return { ...found, color: '#f59e0b' } // amber-500
+    }
+    return found
+  }
   
   // Fallback se não encontrar no lookup (ex: status antigo ou não mapeado)
+  const defaultColors = {
+    active: '#22c55e', // green-500
+    inactive: '#ef4444', // red-500
+    pending: '#f59e0b' // amber-500
+  }
+  
   return { 
-    label: statusKey, 
-    color: '#6b7280', // gray-500
+    label: statusKey === 'active' ? t('common.active') : (statusKey === 'inactive' ? t('common.inactive') : statusKey), 
+    color: defaultColors[statusKey] || '#6b7280', // gray-500
     value: statusKey
   }
 }
