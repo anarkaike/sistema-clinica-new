@@ -37,6 +37,7 @@ export interface User {
   status?: string | null
   role?: string | number | null
   initials?: string | null
+  created_at?: string | null
   updated_at?: string | null
   // Membership data para o business atual (via relacionamento memberships)
   membership?: Membership | null

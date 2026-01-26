@@ -206,6 +206,7 @@ const toApiFormat = computed(() => {
 const loadFromApi = (schedules: WorkSchedule[]) => {
   console.log('UserWorkingHours: loadFromApi called', schedules)
   if (!schedules) return
+  isInternalUpdate.value = true
 
   // Resetar todos os dias
   daysOfWeek.value.forEach(day => {
@@ -214,7 +215,7 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
   })
 
   if (schedules.length === 0) {
-    enabled.value = true
+    enabled.value = false
     return
   }
 
@@ -249,6 +250,10 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
       day.intervals = intervals
     }
   })
+  
+  nextTick(() => {
+    isInternalUpdate.value = false
+  })
 }
 
 onMounted(() => {
@@ -262,7 +267,7 @@ onMounted(() => {
 
 // Emitir mudanças para o parent
 watch(toApiFormat, (newSchedules) => {
-  if (isInternalUpdate.value) return // Evitar loop se estamos carregando
+  if (isInternalUpdate.value) return
 
   isInternalUpdate.value = true
   console.log('UserWorkingHours: Floating changes up', newSchedules)

@@ -41,6 +41,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     status: 'active',
     role: null,
     membership: null,
+    work_schedules: [],
   })
 
   const resetForm = (user: any | null) => {
@@ -73,6 +74,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         // Force reset passwords on edit
         password: '',
         password_confirmation: '',
+        work_schedules: user.work_schedules || [],
       } as User
     } else {
       form.value = {
@@ -91,6 +93,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         status: 'active',
         role: null,
         membership: null,
+        work_schedules: [],
       } as User
     }
     formErrors.clearAll()

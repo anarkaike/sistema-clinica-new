@@ -1,7 +1,7 @@
 <template>
   <div 
-    class="inline-block" 
-    :class="[attrs.class, props.onlyicon?'global-button-only-icon':'']" 
+    class="inline-block relative" 
+    :class="[attrs.class, props.onlyicon?'global-button-only-icon':'']"  
     :style="attrs.style" 
     @keydown.esc="closeAll" 
     ref="rootRef"
@@ -116,6 +116,9 @@
       <Icon v-if="iconPosition==='right' && loading" name="Loader" :class="[iconClass,'animate-spin']" />
       <Icon v-else-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
     </a-button>
+    <span v-if="badge" class="absolute -top-2 -right-2 min-w-[20px] h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white shadow-sm z-10 pointer-events-none px-1 leading-none">
+      {{ badge }}
+    </span>
   </div>
 </template>
 
@@ -133,6 +136,7 @@ const buttonAttrs = computed(() => {
 })
 
 const props = defineProps({
+  badge: { type: [Number, String], default: null },
   label: { type: String, default: '' },
   icon: { type: String, default: null },
   iconPosition: { type: String, default: 'left' },

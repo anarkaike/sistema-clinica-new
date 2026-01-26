@@ -1,4 +1,5 @@
 import type { User } from '../domain/model'
+import dayjs from 'dayjs'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { logger } from '@/utils/logger'
@@ -115,7 +116,22 @@ export function userMatchesFilters(user: User, filters: Record<string, any>): bo
     }
   }
 
-  // Outros filtros podem ser adicionados aqui (criado_em, hora_acesso, etc)
+  const periodFilter = Array.isArray(filters.created_at) && filters.created_at.length === 2
+    ? filters.created_at
+    : (Array.isArray(filters.criado_em) && filters.criado_em.length === 2 ? filters.criado_em : null)
+  if (periodFilter) {
+    const [start, end] = periodFilter
+    const raw = user?.created_at
+    if (!raw || !start || !end) return false
+    const d = dayjs(String(raw).slice(0, 10))
+    if (!d.isValid()) return false
+    const s = dayjs(start, 'YYYY-MM-DD', true)
+    const e = dayjs(end, 'YYYY-MM-DD', true)
+    if (!s.isValid() || !e.isValid()) return false
+    const inStart = d.isSame(s, 'day') || d.isAfter(s, 'day')
+    const inEnd = d.isSame(e, 'day') || d.isBefore(e, 'day')
+    if (!inStart || !inEnd) return false
+  }
 
   return true
 }
