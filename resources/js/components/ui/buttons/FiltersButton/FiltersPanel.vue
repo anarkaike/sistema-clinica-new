@@ -41,21 +41,33 @@
       <div class="bg-neutral-100/60"></div>
       <div class="p-3 overflow-y-auto">
         <div v-if="active==='resumo'" class="space-y-2">
-          <div v-if="activeSummary.length===0" class="h-full flex items-center justify-center text-center text-sm text-neutral-500">
+          <div v-if="activeSummaryGroups.length===0" class="h-full flex items-center justify-center text-center text-sm text-neutral-500">
             <div>
               <Icon name="Filter" class="w-8 h-8 mx-auto text-neutral-300" />
               <div class="mt-2 font-medium">{{ t('filters.noneActive') }}</div>
               <div class="text-xs">{{ t('filters.selectCategoryHint') }}</div>
             </div>
           </div>
-          <div v-else class="flex flex-wrap gap-2">
-            <button v-for="it in activeSummary" :key="it.key"
-                    class="h-7 px-2 rounded-lg bg-neutral-100 border border-neutral-200 text-sm flex items-center gap-2"
-                    @click="removeFilter(it.key)">
-              <Icon :name="it.icon || 'Tag'" class="w-4 h-4" />
-              <span>{{ it.label }}</span>
-              <Icon name="X" class="w-3.5 h-3.5" />
-            </button>
+          <div v-else class="space-y-3">
+            <div v-for="group in activeSummaryGroups" :key="group.key" class="border border-neutral-200 rounded-lg p-3 bg-white">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2 text-sm font-semibold text-neutral-700">
+                  <Icon :name="group.icon || 'Filter'" class="w-4 h-4 text-neutral-500" />
+                  <span>{{ group.label }}</span>
+                </div>
+                <button @click="removeCategory(group.key)" class="text-neutral-400 hover:text-red-500 transition-colors" :title="t('filters.clearCategory')">
+                  <Icon name="X" class="w-4 h-4" />
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button v-for="item in group.items" :key="item.id"
+                        class="h-7 px-2 rounded-lg bg-neutral-100 border border-neutral-200 text-sm flex items-center gap-2 hover:bg-red-50 hover:border-red-200 hover:text-red-600 transition-colors group/item"
+                        @click="removeItem(group.key, item)">
+                  <span>{{ item.label }}</span>
+                  <Icon name="X" class="w-3.5 h-3.5 text-neutral-400 group-hover/item:text-red-500" />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
         <div v-else>
@@ -360,32 +372,87 @@ function clearTimeRange(){
 }
 function applyTimeRange(){ emit('update:modelValue', state.value) }
 
-const activeSummary = computed(() => {
-  const res = []
+const activeSummaryGroups = computed(() => {
+  const res: any[] = []
   computedCategories.value.forEach(c => {
-    if (c.key==='resumo') return
+    if (c.key === 'resumo') return
     const v = state.value[c.key]
-    if (v===undefined || v===null || (Array.isArray(v) && v.length===0) || (typeof v==='object' && !Array.isArray(v) && !v.start && !v.end)) return
-    let label = ''
-    if (c.type==='options'){
-      const opts = c.options || []
-      if (Array.isArray(v)) label = v.map(x => (opts.find(o => o.value===x)?.label || x)).join(', ')
-      else label = opts.find(o => o.value===v)?.label || v
-    } else if (c.type==='date'){
-      label = v
-    } else if (c.type==='time'){
-      label = v
-    } else if (c.type==='period'){
-      label = Array.isArray(v) ? v.join(' - ') : ''
-    } else if (c.type==='time_range'){
-      const s = Array.isArray(v) ? v[0] : v?.start
-      const e = Array.isArray(v) ? v[1] : v?.end
-      label = [s||'--:--', e||'--:--'].join(' - ')
+    if (v === undefined || v === null || (Array.isArray(v) && v.length === 0) || (typeof v === 'object' && !Array.isArray(v) && !v.start && !v.end)) return
+
+    const group = {
+      key: c.key,
+      label: c.title || c.label,
+      icon: c.icon,
+      type: c.type,
+      items: [] as any[]
     }
-    res.push({ key: c.key, label, icon: c.icon, type: c.type })
+
+    if (c.type === 'options') {
+      const opts = c.options || []
+      if (Array.isArray(v)) {
+        group.items = v.map(val => ({
+          id: val,
+          value: val,
+          label: opts.find(o => o.value === val)?.label || val
+        }))
+      } else {
+        group.items = [{
+          id: v,
+          value: v,
+          label: opts.find(o => o.value === v)?.label || v
+        }]
+      }
+    } else {
+      let label = ''
+      if (c.type === 'date') label = v
+      else if (c.type === 'time') label = v
+      else if (c.type === 'period') label = Array.isArray(v) ? v.join(' - ') : ''
+      else if (c.type === 'time_range') {
+        const s = Array.isArray(v) ? v[0] : v?.start
+        const e = Array.isArray(v) ? v[1] : v?.end
+        label = [s || '--:--', e || '--:--'].join(' - ')
+      } else if (c.type === 'hours') {
+         if (Array.isArray(v)) {
+            group.items = v.map(h => ({ id: h, value: h, label: h }))
+            res.push(group)
+            return
+         }
+      }
+
+      if (c.type !== 'hours') {
+         group.items.push({ id: 'single', value: v, label })
+      }
+    }
+    res.push(group)
   })
   return res
 })
+
+function removeCategory(key){
+  const next = { ...state.value }
+  delete next[key]
+  state.value = next
+  emit('update:modelValue', state.value)
+}
+
+function removeItem(groupKey, item) {
+  const c = computedCategories.value.find(cat => cat.key === groupKey)
+  if (!c) return
+
+  if ((c.type === 'options' && c.selection === 'multiple') || c.type === 'hours') {
+     const v = state.value[groupKey]
+     if (Array.isArray(v)) {
+        const next = v.filter(x => x !== item.value)
+        state.value = { ...state.value, [groupKey]: next }
+        emit('update:modelValue', state.value)
+     }
+  } else {
+     removeCategory(groupKey)
+  }
+}
+
+// Compatibilidade para templates que usam removeFilter
+const removeFilter = removeCategory
 
 function categoryActiveCount(cat){
   const v = state.value[cat.key]
@@ -404,6 +471,18 @@ function categoryActiveCount(cat){
   if (cat.type==='hours') return Array.isArray(v) ? v.length : 0
   return 0
 }
+
+const addHour = () => {
+        state.value = { ...state.value, [groupKey]: next }
+        emit('update:modelValue', state.value)
+     }
+  } else {
+     removeCategory(groupKey)
+  }
+}
+
+// Compatibilidade para templates que usam removeFilter
+const removeFilter = removeCategory
 
 const addHour = () => {
   const k = currentCategory.value?.key

@@ -264,6 +264,11 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Orion::resource('transactions', \App\Http\Controllers\Api\TransactionController::class);
     Orion::resource('user-patients', \App\Http\Controllers\Api\UserPatientController::class);
     Orion::resource('user-professionals', \App\Http\Controllers\Api\UserProfessionalController::class);
+    
+    // Rotas customizadas para horários de trabalho (antes do Orion resource)
+    Route::get('users/{userId}/work-schedules', [\App\Http\Controllers\UserWorkScheduleController::class, 'index']);
+    Route::post('users/{userId}/work-schedules', [\App\Http\Controllers\UserWorkScheduleController::class, 'store']);
+    
     Orion::resource('user-work-schedules', \App\Http\Controllers\Api\UserWorkScheduleController::class);
 });
 

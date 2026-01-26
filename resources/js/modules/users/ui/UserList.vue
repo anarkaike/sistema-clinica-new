@@ -30,7 +30,7 @@
       <!-- Slot de ações extras (vazio) -->
     </template>
     <template #item-expanded="{ item: u }">
-      <UserExpandedCard :user="u" />
+      <UserListExpandedCard :user="u" />
     </template>
   </ListCard>
 </template>
@@ -39,7 +39,7 @@
 import { logger } from '@/utils/logger'
 import ListCard                         from '@components/lists/ListCard.vue'
 import ListEntityItem                   from '@components/lists/ListEntityItem.vue'
-import UserExpandedCard                 from './UserExpandedCard.vue'
+import UserListExpanded                 from './UserListExpanded.vue'
 import { ref, computed }                from 'vue'
 import { useListUsers }                 from '../data/queries'
 import { useUsersCatalog }              from '../catalog/users.store'

@@ -1,17 +1,18 @@
 <template>
   <div class="text-xs/4 flex justify-between items-center pr-2" v-bind="$attrs">
-    <div :key="localForm.name" class="relative top-[2px]">
-      <template v-if="localForm.name || localForm.full_name">
-        <span v-html="safeUserRegistrationText"></span>
+    <div :key="localForm.name" class="relative top-[2px] flex items-center gap-2">
+      <!-- Nome do usuário ou "Novo Usuário" -->
+      <template v-if="isEditMode">
+        <span class="font-medium">{{ displayName }}</span>
       </template>
       <template v-else>
-        {{ t('users.newUser') }}
+        <span>{{ t('users.newUser', 'Novo Usuário') }}</span>
       </template>
-      <span class="text-[10px] relative -top-[0.5px]" :class="`${localForm.is_active !== false ? '!text-green-500' : '!text-red-500'}`">
-        <span class=" relative top-[0.3px] ml-1 relative">
-          <CheckCircleOutlined v-if="localForm.is_active !== false" class="!text-green-500 w-[10px] h-[10px]" />
-          <PauseCircleOutlined v-else class="!text-red-500 w-[10px] h-[10px]" />
-        </span>
+      
+      <!-- Status com ícone -->
+      <span class="text-[10px] flex items-center gap-1" :class="`${localForm.is_active !== false ? '!text-green-500' : '!text-red-500'}`">
+        <CheckCircleOutlined v-if="localForm.is_active !== false" class="!text-green-500 w-[10px] h-[10px]" />
+        <PauseCircleOutlined v-else class="!text-red-500 w-[10px] h-[10px]" />
         {{ localForm.is_active !== false ? t('common.active') : t('common.inactive') }}
       </span>
     </div>
@@ -21,8 +22,12 @@
       {{ roleLabel || t('entities.user.role.placeholder') }}
     </a-tag>
 
-    <div class="flex gap-3 !hidden md:!block">
-      <div class="-mb-1 -mt-[5px] -mr-[10px]">
+    <div class="flex items-center gap-3 !hidden md:!block">
+      <div class="-mb-1 -mt-[5px] -mr-[10px] flex items-center gap-2">
+        <AntBadgeWrap v-if="errorCount > 0" :count="errorCount" :offset="[0, 2]">
+          <span class="mr-2"></span>
+        </AntBadgeWrap>
+        
         <a-tooltip :title="t('users.tooltips.email')">
           <a-tag class="!text-[10px]">
             <MailOutlined class=" relative scale-150 !-ml-[2px] -my-[5px] mr-1 !text-slate-500" />
@@ -42,19 +47,19 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
+import { computed, inject, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { User } from '@modules/users/domain/model'
 import { CheckCircleOutlined, PauseCircleOutlined, UserOutlined, MailOutlined, PhoneOutlined } from '@ant-design/icons-vue'
 import { useRoleOptions } from '@modules/roles/data/options'
-import { useSanitize } from '@composables/useSanitize'
 import { useListRoles } from '@modules/roles/data/queries'
 import { useAuthStore } from '@stores/auth'
 import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
+import type { FormErrorsState } from '@/composables/useFormErrors'
+import AntBadgeWrap from '@/components/ui/AntBadgeWrap.vue'
 
 const { t } = useI18n()
-const { safe } = useSanitize()
 
 const props = defineProps<{
   modelValue: User
@@ -113,4 +118,24 @@ const safeUserRegistrationText = safe(computed(() => {
   return t('users.registeredNewUser', { name: displayName })
 }))
 
+// Detecta se está em modo de edição (tem ID)
+const isEditMode = computed(() => {
+  return !!localForm.value.id
+})
+
+// Nome para exibir (prioriza full_name, depois name)
+const displayName = computed(() => {
+  return localForm.value.full_name || localForm.value.name || localForm.value.email || t('users.unnamed', 'Usuário sem nome')
+})
+
+// Injetar formErrors (com fallback seguro)
+const formErrors = inject<any>('formErrors', null)
+
+// Contagem de erros da aba principal
+const errorCount = computed(() => {
+  if (!formErrors) return 0
+  const mainFields = ['full_name', 'email', 'phone', 'cpf', 'role', 'status', 'birth_date', 'password', 'password_confirmation']
+  const allErrors = typeof formErrors.getAllErrors === 'function' ? formErrors.getAllErrors() : []
+  return allErrors.filter((e: any) => mainFields.includes(e.field)).length
+})
 </script>
