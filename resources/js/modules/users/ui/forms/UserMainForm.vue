@@ -46,11 +46,12 @@
             id="cpf"
             data-cy="user-form-cpf"
             :label="t('entities.user.cpf.label')"
-            type="cpfcnpj"
+            type="cpf"
             v-model:value="localForm.cpf"
             :placeholder="t('entities.user.cpf.placeholder')"
             theme="light"
             :error="getFieldError('cpf').value"
+            required
           />
           <FormField
             id="role"

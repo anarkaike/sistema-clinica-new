@@ -7,7 +7,7 @@
     :class="[wrapperClass, inputClass]"
     :style="inputStyle"
     @input="handleInput"
-    :maxlength="18"
+    :maxlength="19"
   />
 </template>
 
@@ -47,46 +47,22 @@ const masks = {
 
       if (v.length === 0) return '';
 
-      // 1 dígito: +5
-      if (v.length === 1) return `+${v}`;
+      // 1-2 digits: +55
+      if (v.length <= 2) return `+${v}`;
 
-      // 2 dígitos: +55
-      if (v.length === 2) return `+${v}`;
+      // 3-4 digits: +55 (11
+      if (v.length <= 4) return `+${v.slice(0, 2)} (${v.slice(2)}`;
 
-      // 3 dígitos: +55 1
-      if (v.length === 3) return `+${v.slice(0, 2)} ${v.slice(2)}`;
+      // 5-12 digits: +55 (11) 9768-7167 (Landline or partial mobile)
+      if (v.length < 13) {
+        if (v.length <= 8) {
+          return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4)}`;
+        }
+        return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 8)}-${v.slice(8)}`;
+      }
 
-      // 4 dígitos: +55 11
-      if (v.length === 4) return `+${v.slice(0, 2)} ${v.slice(2)}`;
-
-      // 5 dígitos: +55 11 9
-      if (v.length === 5) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
-
-      // 6 dígitos: +55 11 97
-      if (v.length === 6) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
-
-      // 7 dígitos: +55 11 976
-      if (v.length === 7) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
-
-      // 8 dígitos: +55 11 9768
-      if (v.length === 8) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4)}`;
-
-      // 9 dígitos: +55 11 9768-7
-      if (v.length === 9) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4, 8)}-${v.slice(8)}`;
-
-      // 10 dígitos: 55 1197-6871 (SEM DDI)
-      if (v.length === 10) return `${v.slice(0, 2)} ${v.slice(2, 6)}-${v.slice(6)}`;
-
-      // 11 dígitos: 55 11976-8716 (SEM DDI)
-      if (v.length === 11) return `${v.slice(0, 2)} ${v.slice(2, 7)}-${v.slice(7)}`;
-
-      // 12 dígitos: +55 11 9768-7167 (COM DDI)
-      if (v.length === 12) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4, 8)}-${v.slice(8)}`;
-
-      // 13 dígitos: +55 11 97687-1674 (COM DDI)
-      if (v.length === 13) return `+${v.slice(0, 2)} ${v.slice(2, 4)} ${v.slice(4, 9)}-${v.slice(9)}`;
-
-      return v;
+      // 13 digits: +55 (11) 97687-1674 (Mobile)
+      return `+${v.slice(0, 2)} (${v.slice(2, 4)}) ${v.slice(4, 9)}-${v.slice(9)}`;
     },
     unapply: (v) => (v || '').toString().replace(/\D/g, '')
   }
