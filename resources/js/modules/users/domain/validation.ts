@@ -39,6 +39,7 @@ export const UserSchema = z.object({
   status: z.string().optional().nullable(),
   role: z.string().optional().nullable(),
   initials: z.string().optional().nullable(),
+  created_at: z.string().optional().nullable(),
   updated_at: z.string().optional().nullable(),
   // Membership data para o business atual (via relacionamento memberships)
   membership: MembershipSchema,
