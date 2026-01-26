@@ -2669,43 +2669,7 @@ const enUS: MessageSchema = {
     viewFull: 'View full',
     viewCompact: 'View compact'
   },
-  validation: {
-    minChars: 'Minimum of {count} characters',
-    maxChars: 'Maximum of {count} characters',
-    required: 'Required field',
-    required_fields: 'Fill in the required fields',
-    invalid: 'Invalid value',
-    requiredField: '{field} is required',
-    invalidType: 'Invalid type',
-    invalidString: 'Invalid text',
-    invalidNumber: 'Invalid number',
-    email: 'Invalid e-mail',
-    url: 'Invalid URL',
-    minItems: 'Select at least {count} items',
-    maxItems: 'Select at most {count} items',
-    tooSmall: 'Value too small',
-    tooBig: 'Value too large'
-  },
-  pagination: {
-    page: 'Page',
-    of: 'of',
-    prev: 'Previous',
-    itemsPerPage: 'Items per page',
-    next: 'Next'
-  },
-  filters: {
-    title: 'Filters',
-    searchPlaceholder: 'Search...',
-    period: 'Period',
-    aesthetic: 'Aesthetic',
-    dermatology: 'Dermatology',
-    clearAll: 'Clear filters',
-    clear: 'Clear',
-    noneActive: 'No active filters',
-    selectCategoryHint: 'Select a category on the side to start',
-    summary: 'Resumo',
-    select: 'Selecionar'
-  },
+
   avatar: {
     profile: 'Profile',
     settings: 'Settings',

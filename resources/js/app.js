@@ -76,8 +76,10 @@ if (typeof window !== 'undefined') {
 // Configuração simplificada do Day.js
 import dayjs from 'dayjs';
 import 'dayjs/locale/pt-br';
+import customParseFormat from 'dayjs/plugin/customParseFormat';
 
 // Configuração básica do Day.js
+dayjs.extend(customParseFormat);
 dayjs.locale('pt-br');
 
 // Torna o Day.js disponível globalmente

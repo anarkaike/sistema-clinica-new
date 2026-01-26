@@ -1,0 +1,17 @@
+
+> type-check
+> vue-tsc --noEmit
+
+resources/js/components/ui/buttons/PrintDropdownButton.vue(13,8): error TS2322: Type 'string | number' is not assignable to type 'number'.
+  Type 'string' is not assignable to type 'number'.
+resources/js/components/ui/buttons/PrintDropdownButton.vue(58,49): error TS2345: Argument of type 'string | number' is not assignable to parameter of type 'number'.
+  Type 'string' is not assignable to type 'number'.
+resources/js/components/ui/buttons/PrintDropdownButton.vue(65,53): error TS2345: Argument of type 'string | number' is not assignable to parameter of type 'number'.
+  Type 'string' is not assignable to type 'number'.
+resources/js/components/ui/buttons/PrintDropdownButton.vue(72,52): error TS2345: Argument of type 'string | number' is not assignable to parameter of type 'number'.
+  Type 'string' is not assignable to type 'number'.
+resources/js/i18n/messages/de-DE.ts(2672,3): error TS1117: An object literal cannot have multiple properties with the same name.
+resources/js/i18n/messages/fr-FR.ts(2671,3): error TS1117: An object literal cannot have multiple properties with the same name.
+resources/js/i18n/messages/it-IT.ts(2735,3): error TS1117: An object literal cannot have multiple properties with the same name.
+resources/js/i18n/messages/ja-JP.ts(2672,3): error TS1117: An object literal cannot have multiple properties with the same name.
+resources/js/i18n/messages/zh-CN.ts(2664,3): error TS1117: An object literal cannot have multiple properties with the same name.

@@ -160,6 +160,11 @@ const open = ref(false)
 const uid = Math.random().toString(36).slice(2) + Date.now()
 const hasPopover = computed(() => props.popover)
 const rootRef = ref(null)
+
+function getPopupContainer(trigger) {
+  return props.stickyPopover ? trigger.parentNode : document.body
+}
+
 function onClick(e){
   if (props.confirm || hasPopover.value) { open.value = !open.value; if (open.value) broadcastOpen(); return }
   emit('click', e)

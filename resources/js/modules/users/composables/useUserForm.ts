@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { User } from '../domain/model'
 import { CreateUserInputFrontend, UpdateUserInputFrontend } from '../domain/validation'
 import { useCreateUser, useUpdateUser } from '../data/queries'
+import { useSaveWorkSchedules } from '../data/useWorkSchedules'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
 import { useFormErrors } from '@/composables/useFormErrors'
@@ -19,6 +20,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
 
   const createMutation = useCreateUser()
   const updateMutation = useUpdateUser()
+  const saveWorkSchedules = useSaveWorkSchedules()
 
   const formErrors = useFormErrors()
   const validationNotification = useValidationNotification()
@@ -58,6 +60,11 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         statusValue = statusValue.value || statusValue.id
       }
 
+      // Fallback: se status estiver vazio ou não mapeado, inferir pelo is_active
+      if (!statusValue && typeof user.is_active === 'boolean') {
+        statusValue = user.is_active ? 'active' : 'inactive'
+      }
+
       form.value = {
         ...user,
         id: Number(user?.id ?? 0),
@@ -91,7 +98,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
 
   watch(editingEntity, (user) => {
     resetForm(user)
-  }, { immediate: true, deep: true })
+  }, { immediate: true })
 
   // Sync is_active when status changes
   watch(() => form.value.status, (newStatus) => {
@@ -235,10 +242,25 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     }
 
     try {
+      let savedUserId = editingEntity.value ? Number(editingEntity.value.id) : 0
+
+      // Separate work schedules from main payload
+      const workSchedules = payload.work_schedules
+      delete payload.work_schedules
+
       if (editingEntity.value) {
-        await updateMutation.mutateAsync({ id: Number(editingEntity.value.id), payload })
+        await updateMutation.mutateAsync({ id: savedUserId, payload })
       } else {
-        await createMutation.mutateAsync(payload)
+        const newUser = await createMutation.mutateAsync(payload)
+        savedUserId = newUser.id
+      }
+
+      // Save work schedules if present
+      if (Array.isArray(workSchedules) && savedUserId) {
+        await saveWorkSchedules.mutateAsync({
+          userId: savedUserId,
+          schedules: workSchedules
+        })
       }
 
       successT('components.notifications.saved', 'components.notifications.savedDesc')

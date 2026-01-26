@@ -1,16 +1,16 @@
 <template>
-  <div class="max-w-[760px] w-full min-w-[460px]" data-cy="filters-panel">
-    <div class="flex items-center justify-between px-1 py-1 border-b border-neutral-200 gap-5">
-      <div class="text-sm font-semibold">
+  <div class="w-[80vw] mx-auto md:w-full md:mx-0 md:min-w-[600px] md:max-w-[1000px]" data-cy="filters-panel">
+    <div class="flex items-center justify-between px-1 py-1 border-b border-neutral-200 gap-2 md:gap-5">
+      <div class="text-sm font-semibold whitespace-nowrap hidden md:block">
         {{ currentCategory?.title || currentCategory?.label || t('filters.title') }}
       </div>
-      <div class="flex gap-4 items-center">
+      <div class="flex gap-2 md:gap-4 items-center flex-1 md:flex-none">
         <FieldInput
           :value="searchInput"
             @update:value="updateSearch"
           iconLeft="Search"
           :placeholder="(searchPlaceholder && searchPlaceholder.length) ? searchPlaceholder : t('common.searchPlaceholder')"
-          class="flex-1 -mt-1 mb-1"
+          class="flex-1 -mt-1 mb-1 min-w-0"
         />
         <SecondaryButton
           v-if="activeSummaryGroups.length > 0"
@@ -18,28 +18,34 @@
           icon="X"
           appearance="ghost"
           @click="clearAll"
-          class="-mt-1 mb-1 -mr-1"
+          class="-mt-1 mb-1 -mr-1 whitespace-nowrap"
         />
       </div>
     </div>
-    <div class="grid grid-cols-[160px_1px_1fr] h-[360px]">
-      <div class="p-0 pt-2 pr-2">
-        <div class="space-y-1">
+    <div class="flex flex-col md:grid md:grid-cols-[160px_1px_1fr] h-[500px] max-h-[70vh] md:max-h-none md:h-[360px]">
+      <div class="p-2 md:p-0 md:pt-2 md:pr-2 border-b md:border-b-0 border-neutral-100 shrink-0">
+        <div class="flex md:block gap-2 md:space-y-1 overflow-x-auto pb-1 md:pb-0">
           <button
             v-for="cat in computedCategories" :key="cat.key" @click="active=cat.key"
-            :class="['w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm', active===cat.key ? 'bg-blue-600 !text-white' : 'hover:bg-neutral-100']"
+            :class="['flex-shrink-0 md:w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors', active===cat.key ? 'bg-blue-600 !text-white' : 'bg-neutral-50 md:bg-transparent hover:bg-neutral-100 text-neutral-600']"
           >
             <div class="flex items-center gap-2">
               <Icon :name="cat.icon || 'Filter'" class="w-4 h-4" />
               <span>{{ cat.label }}</span>
             </div>
-            <span v-if="categoryActiveCount(cat)>0" class="min-w-[22px] h-6 px-2 rounded-full text-xs font-semibold flex items-center justify-center mr-2"
+            
+            <!-- Badge para outras categorias -->
+            <span v-if="cat.key !== 'resumo' && categoryActiveCount(cat)>0" class="min-w-[22px] h-6 px-2 rounded-full text-xs font-semibold flex items-center justify-center mr-2"
                   :class="active===cat.key ? 'bg-white text-blue-700' : 'bg-neutral-200 text-neutral-700'">{{ categoryActiveCount(cat) }}</span>
+            
+            <!-- Badge para Resumo (Total) -->
+            <span v-if="cat.key === 'resumo' && totalActiveCount > 0" class="min-w-[22px] h-6 px-2 rounded-full text-xs font-semibold flex items-center justify-center mr-2"
+                  :class="active===cat.key ? 'bg-white text-blue-700' : 'bg-neutral-200 text-neutral-700'">{{ totalActiveCount }}</span>
           </button>
         </div>
       </div>
-      <div class="bg-neutral-100/60"></div>
-      <div class="p-3 overflow-y-auto">
+      <div class="hidden md:block bg-neutral-100/60"></div>
+      <div class="p-3 overflow-y-auto flex-1">
         <div v-if="active==='resumo'" class="space-y-2">
           <div v-if="activeSummaryGroups.length===0" class="h-full flex items-center justify-center text-center text-sm text-neutral-500">
             <div>
@@ -120,9 +126,14 @@
               <div class="space-y-3">
                 <a-range-picker class="w-full" v-model:value="periodValue" format="DD/MM/YYYY" valueFormat="YYYY-MM-DD" :allowClear="false" @change="onPeriodChange" />
                 <div class="grid grid-cols-2 gap-1">
-                  <button v-for="p in visiblePresets" :key="p.key" @click="applyPeriodPreset(p)" :class="['w-full flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer', presetClasses(p)]">
-                    <span class="text-xs">{{ p.label }}</span>
-                    <span class="text-[10px] opacity-70">{{ p.hint }}</span>
+                  <button v-for="p in visiblePresets" :key="p.key" @click="applyPeriodPreset(p)" :class="['w-full flex items-center justify-between px-3 py-1.5 rounded-lg cursor-pointer transition-colors', isPresetActive(p) ? 'bg-blue-600 !text-white' : 'hover:bg-neutral-100']">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs">{{ p.label }}</span>
+                      <span v-if="getPresetCount(p.key) !== undefined" :class="['h-4 px-1.5 rounded-full text-[10px] font-semibold flex items-center justify-center', isPresetActive(p) ? 'bg-white text-blue-600' : 'bg-neutral-200 text-neutral-600']">
+                        {{ getPresetCount(p.key) }}
+                      </span>
+                    </div>
+                    <span :class="['text-[10px]', isPresetActive(p) ? 'opacity-90' : 'opacity-70']">{{ p.hint }}</span>
                   </button>
                 </div>
                 <div class="flex justify-end">
@@ -146,7 +157,7 @@
             </template>
             <template v-else-if="currentCategory?.type==='time_range'">
               <div class="space-y-3">
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                   <a-time-picker class="w-full" :value="startBind" format="HH:mm" :allowClear="false" @change="onStartTimeChange" />
                   <a-time-picker class="w-full" :value="endBind" format="HH:mm" :allowClear="false" @change="onEndTimeChange" />
                 </div>
@@ -178,7 +189,7 @@ const { t } = useI18n()
 type Option = { value: string; label?: string; icon?: string; count?: number }
 type PredefinedPeriod = { key: string; label: string; hint: string; startDate: string; endDate: string }
 type Category = { key: string; label?: string; title?: string; icon?: string; type: 'options'|'date'|'time'|'period'|'hours'|'time_range'; selection?: 'single'|'multiple'; searchable?: boolean; searchPlaceholder?: string; options?: Option[]; predefinedPeriods?: PredefinedPeriod[] }
-const props = defineProps<{ categories: Category[]; modelValue: Record<string, any>; searchInput: string; searchPlaceholder?: string }>()
+const props = defineProps<{ categories: Category[]; modelValue: Record<string, any>; searchInput: string; searchPlaceholder?: string; counts?: Record<string, any> }>()
 const emit = defineEmits(['update:modelValue','clear','update:searchInput'])
 
 const baseCats = computed<Category[]>(() => (props.categories || []).filter(Boolean))
@@ -256,7 +267,7 @@ const hasActiveCurrent = computed(() => {
   if (typeof v==='object' && v) return !!(v.start || v.end)
   return !!v
 })
-function clearCurrent(){ removeFilter(currentCategory.value?.key || '') }
+function clearCurrent(){ removeCategory(currentCategory.value?.key || '') }
 
 const dateValue = ref('')
 watch(() => state.value[currentCategory.value?.key || ''], v => { if (currentCategory.value?.type==='date') dateValue.value = v || '' })
@@ -293,10 +304,10 @@ function onPeriodChange(dates){
 }
 function clearPeriod(){ state.value = { ...state.value, [currentCategory.value?.key]: [] }; emit('update:modelValue', state.value) }
 
-const visiblePresets = computed(() => {
-  // Se a categoria tem períodos pré-definidos, usa eles
-  if (currentCategory.value?.predefinedPeriods && currentCategory.value.predefinedPeriods.length > 0) {
-    return currentCategory.value.predefinedPeriods.map((p) => ({
+function getPresetsForCategory(c) {
+  if (!c) return []
+  if (c.predefinedPeriods && c.predefinedPeriods.length > 0) {
+    return c.predefinedPeriods.map((p) => ({
       key: p.key,
       label: p.label,
       hint: p.hint,
@@ -314,7 +325,9 @@ const visiblePresets = computed(() => {
     { key:'mes', label:t('period.thisMonth'), hint:t('period.firstLast'), range:[dayjs().startOf('month'), dayjs().endOf('month')] }
   ]
   return isSunday ? presets.filter(p => p.key!=='semana') : presets
-})
+}
+
+const visiblePresets = computed(() => getPresetsForCategory(currentCategory.value))
 function applyPeriodPreset(p){
   const k = currentCategory.value?.key
   if (!k) return
@@ -324,16 +337,20 @@ function applyPeriodPreset(p){
   state.value = { ...state.value, [k]: [start, end] }
   emit('update:modelValue', state.value)
 }
-function presetClasses(p){
+function isPresetActive(p) {
   const k = currentCategory.value?.key
   const v = state.value[k]
-  if (!Array.isArray(v) || v.length !== 2) return 'hover:bg-neutral-100'
+  if (!Array.isArray(v) || v.length !== 2) return false
 
   const startMatch = v[0] === p.range[0].format('YYYY-MM-DD')
   const endMatch = v[1] === p.range[1].format('YYYY-MM-DD')
-  const match = startMatch && endMatch
+  return startMatch && endMatch
+}
 
-  return match ? 'bg-white text-blue-700' : 'hover:bg-neutral-100'
+function getPresetCount(presetKey: string) {
+  const k = currentCategory.value?.key
+  if (!k || !props.counts) return undefined
+  return props.counts[k]?.[presetKey]
 }
 
 const startBind = computed(() => {
@@ -367,6 +384,20 @@ function clearTimeRange(){
 }
 function applyTimeRange(){ emit('update:modelValue', state.value) }
 
+function formatDateBr(dateStr: string) {
+  if (!dateStr) return ''
+  const d = dayjs(dateStr, 'YYYY-MM-DD', true)
+  if (d.isValid()) return d.format('DD/MM/YYYY')
+  const parsed = dayjs(dateStr)
+  return parsed.isValid() ? parsed.format('DD/MM/YYYY') : dateStr
+}
+
+function formatPeriodBr(value: any) {
+  if (!Array.isArray(value) || value.length !== 2) return ''
+  const [start, end] = value
+  return [formatDateBr(start), formatDateBr(end)].join(' - ')
+}
+
 const activeSummaryGroups = computed(() => {
   const res: any[] = []
   computedCategories.value.forEach(c => {
@@ -399,9 +430,18 @@ const activeSummaryGroups = computed(() => {
       }
     } else {
       let label = ''
-      if (c.type === 'date') label = v
+      if (c.type === 'date') label = formatDateBr(v)
       else if (c.type === 'time') label = v
-      else if (c.type === 'period') label = Array.isArray(v) ? v.join(' - ') : ''
+      else if (c.type === 'period') {
+         const presets = getPresetsForCategory(c)
+         const matched = presets.find(p => {
+            if (!Array.isArray(v) || v.length < 2) return false
+            const pStart = p.range[0].format('YYYY-MM-DD')
+            const pEnd = p.range[1].format('YYYY-MM-DD')
+            return v[0] === pStart && v[1] === pEnd
+         })
+         label = matched ? `${matched.label} - ${formatPeriodBr(v)}` : formatPeriodBr(v)
+      }
       else if (c.type === 'time_range') {
         const s = Array.isArray(v) ? v[0] : v?.start
         const e = Array.isArray(v) ? v[1] : v?.end
@@ -466,11 +506,19 @@ function categoryActiveCount(cat){
   return 0
 }
 
+const totalActiveCount = computed(() => {
+  return computedCategories.value.reduce((acc, cat) => {
+    if (cat.key === 'resumo') return acc
+    return acc + categoryActiveCount(cat)
+  }, 0)
+})
+
 
 
 // Compatibilidade para templates que usam removeFilter
-const removeFilter = removeCategory
 
+
+const removeFilter = removeCategory
 const addHour = () => {
   const k = currentCategory.value?.key
   if (!k) return

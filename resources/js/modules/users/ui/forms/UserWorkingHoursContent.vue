@@ -96,6 +96,7 @@ import GlobalButton from '@/components/ui/buttons/GlobalButton.vue'
 import dayjs, { Dayjs } from 'dayjs'
 import { useI18n } from 'vue-i18n'
 import type { WorkSchedule } from '../../data/useWorkSchedules'
+import { useWorkSchedulesQuery } from '../../data/useWorkSchedules'
 
 const { t } = useI18n()
 
@@ -112,15 +113,21 @@ interface DaySchedule {
 }
 
 const props = defineProps({
-  modelValue: { type: Array as () => WorkSchedule[], default: () => [] },
-  userId: { type: Number, required: true }
+  modelValue: { type: Object, default: () => ({}) }
 })
 
 const emit = defineEmits<{
-  'update:modelValue': [value: WorkSchedule[]]
+  'update:modelValue': [value: any]
 }>()
 
 const enabled = ref(true)
+
+const userId = computed(() => {
+  const id = Number(props.modelValue?.id ?? 0)
+  return isNaN(id) ? 0 : id
+})
+
+// ... (rest of the state)
 
 const daysOfWeek = ref<DaySchedule[]>([
   { value: 1, label: t('common.days.monday', 'Segunda'), active: true, intervals: [
@@ -154,10 +161,8 @@ const toggleDay = (day: DaySchedule) => {
 }
 
 const addInterval = (day: DaySchedule) => {
-  // Adiciona intervalo vazio ou com hora padrão
   const lastInterval = day.intervals[day.intervals.length - 1]
   if (lastInterval && lastInterval.end) {
-    // Começa uma hora após o último intervalo terminar
     const newStart = lastInterval.end.add(1, 'hour')
     const newEnd = newStart.add(1, 'hour')
     day.intervals.push({ start: newStart, end: newEnd })
@@ -182,15 +187,15 @@ const toApiFormat = computed(() => {
     if (!day.active) continue
 
     for (const interval of day.intervals) {
-      // Mantém o registro mesmo que parcial ou vazio para preservar o slot na UI
-      // O backend deve ignorar registros onde ambos são nulos ou conforme lógica de negócio
-      schedules.push({
-        user_id: props.userId,
-        day_of_week: day.value,
-        period_type: `period_${periodCounter++}`,
-        start_time: interval.start?.isValid() ? interval.start.format('HH:mm') : null,
-        end_time: interval.end?.isValid() ? interval.end.format('HH:mm') : null
-      })
+      if (interval.start?.isValid() && interval.end?.isValid()) {
+        schedules.push({
+          user_id: userId.value,
+          day_of_week: day.value,
+          period_type: `period_${periodCounter++}`,
+          start_time: interval.start.format('HH:mm'),
+          end_time: interval.end.format('HH:mm')
+        })
+      }
     }
   }
 
@@ -199,6 +204,7 @@ const toApiFormat = computed(() => {
 
 // Converter dados da API para formato interno
 const loadFromApi = (schedules: WorkSchedule[]) => {
+  console.log('UserWorkingHours: loadFromApi called', schedules)
   if (!schedules) return
 
   // Resetar todos os dias
@@ -222,9 +228,16 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
       byDay.set(schedule.day_of_week, [])
     }
     
+    // Log para verificar formato da hora
+    console.log(`UserWorkingHours: Parsing time for day ${schedule.day_of_week}`, { start: schedule.start_time, end: schedule.end_time })
+
+    // Tentar parser flexível primeiro
+    const start = schedule.start_time ? dayjs(schedule.start_time, 'HH:mm') : null
+    const end = schedule.end_time ? dayjs(schedule.end_time, 'HH:mm') : null
+
     byDay.get(schedule.day_of_week)!.push({
-      start: schedule.start_time ? dayjs(schedule.start_time, 'HH:mm') : null,
-      end: schedule.end_time ? dayjs(schedule.end_time, 'HH:mm') : null
+      start: start?.isValid() ? start : null,
+      end: end?.isValid() ? end : null
     })
   })
 
@@ -238,31 +251,55 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
   })
 }
 
-// Inicializar com dados do prop
 onMounted(() => {
-  if (props.modelValue && props.modelValue.length > 0) {
-    loadFromApi(props.modelValue)
+  console.log('UserWorkingHours: Mounted', props.modelValue)
+  // Check for work_schedules in the user object
+  const schedules = props.modelValue?.work_schedules || []
+  if (schedules.length > 0) {
+    loadFromApi(schedules)
   }
 })
 
 // Emitir mudanças para o parent
-watch(toApiFormat, (newVal) => {
+watch(toApiFormat, (newSchedules) => {
+  if (isInternalUpdate.value) return // Evitar loop se estamos carregando
+
   isInternalUpdate.value = true
-  emit('update:modelValue', newVal)
+  console.log('UserWorkingHours: Floating changes up', newSchedules)
+  
+  // Create a copy of the user object and update work_schedules
+  const updatedUser = { 
+    ...props.modelValue, 
+    work_schedules: newSchedules 
+  }
+  
+  emit('update:modelValue', updatedUser)
+  
   // Reset flag after microtask to allow subsequent prop updates if they are external
   nextTick(() => {
     isInternalUpdate.value = false
   })
 }, { deep: true })
 
-// Watch no prop para atualizar quando vier de fora
-watch(() => props.modelValue, (newVal) => {
+watch(() => props.modelValue, (newUser) => {
   if (isInternalUpdate.value) return
   
-  if (newVal) {
-    loadFromApi(newVal)
+  console.log('UserWorkingHours: Prop Changed', newUser?.work_schedules)
+  const schedules = newUser?.work_schedules || []
+  if (schedules) { // Remove check for length > 0 to allow clearing
+    loadFromApi(schedules)
   }
 }, { deep: true })
+
+const { data: schedulesData } = useWorkSchedulesQuery(userId)
+
+watch([userId, schedulesData], ([id, apiSchedules]) => {
+  if (!id) return
+  const hasPropSchedules = Array.isArray(props.modelValue?.work_schedules) && props.modelValue.work_schedules.length > 0
+  if (!hasPropSchedules && Array.isArray(apiSchedules) && apiSchedules.length >= 0) {
+    loadFromApi(apiSchedules as WorkSchedule[])
+  }
+}, { immediate: true })
 </script>
 
 <style scoped>

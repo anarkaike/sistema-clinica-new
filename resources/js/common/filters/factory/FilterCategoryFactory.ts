@@ -187,7 +187,8 @@ export class FilterCategoryFactory {
       title: config.title,
       icon: config.icon || 'Calendar',
       type: 'period',
-      predefinedPeriods: periods.length > 0 ? periods : undefined
+      predefinedPeriods: periods.length > 0 ? periods : undefined,
+      field: config.key
     }
   }
 
@@ -235,4 +236,3 @@ export class FilterCategoryFactory {
     }
   }
 }
-

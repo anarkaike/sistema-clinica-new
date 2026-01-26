@@ -505,11 +505,11 @@ const frFR: MessageSchema = {
         second: 'Segundo',
         am: 'AM',
         pm: 'PM',
-        rangePlaceholder: ["Hora inicial","Hora final"]
+        rangePlaceholder: ["Hora inicial", "Hora final"]
       },
-      shortWeekDays: ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],
-      shortMonths: ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"],
-      rangePlaceholder: ["Data inicial","Data final"]
+      shortWeekDays: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+      shortMonths: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+      rangePlaceholder: ["Data inicial", "Data final"]
     },
     thisWeek: 'Esta Semana',
     today: 'Hoje',
@@ -664,8 +664,8 @@ const frFR: MessageSchema = {
       sunday: '[MISSING]'
     },
     lastSync: 'Letzte Synchronisation',
-    monthsShort: ["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
-    weekdaysShort: ["So","Mo","Di","Mi","Do","Fr","Sa"],
+    monthsShort: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+    weekdaysShort: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
     error: 'Error',
     yes: 'Yes',
     no: 'No',
@@ -2660,7 +2660,7 @@ const frFR: MessageSchema = {
     tooSmall: 'Valor muito pequeno',
     tooBig: 'Valor muito grande'
   },
-  weekdaysShort: ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],
+  weekdaysShort: ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
   Ui: {
     SearchBar: {
       heading: {
@@ -2668,36 +2668,7 @@ const frFR: MessageSchema = {
       }
     }
   },
-  validation: {
-    minChars: 'Mínimo de {count} caracteres',
-    maxChars: 'Máximo de {count} caracteres',
-    required: 'Campo obrigatório',
-    required_fields: 'Preencha os campos obrigatórios',
-    invalid: 'Valor inválido',
-    requiredField: '{field} é obrigatório',
-    invalidType: 'Tipo inválido',
-    invalidString: 'Texto inválido',
-    invalidNumber: 'Número inválido',
-    email: 'E-mail inválido',
-    url: 'URL inválida',
-    minItems: 'Selecione pelo menos {count} itens',
-    maxItems: 'Selecione no máximo {count} itens',
-    tooSmall: 'Valor muito pequeno',
-    tooBig: 'Valor muito grande'
-  },
-  filters: {
-    title: 'Filtros',
-    searchPlaceholder: 'Buscar...',
-    period: 'Período',
-    aesthetic: 'Estética',
-    dermatology: 'Dermatologia',
-    clearAll: 'Limpar filtros',
-    clear: 'Limpar',
-    noneActive: 'Nenhum filtro ativo',
-    selectCategoryHint: 'Selecione uma categoria ao lado para começar',
-    summary: 'Resumo',
-    select: 'Selecionar'
-  },
+
   avatar: {
     profile: 'Perfil',
     settings: 'Configurações',

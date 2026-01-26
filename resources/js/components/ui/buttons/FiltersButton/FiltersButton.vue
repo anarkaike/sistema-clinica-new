@@ -1,7 +1,7 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading">
+  <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading" stickyPopover>
     <template #popover>
-      <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" :searchInput="searchInput" :searchPlaceholder="searchPlaceholder" @update:modelValue="onUpdate" @clear="onClear" @update:searchInput="onUpdateSearch" />
+      <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" :searchInput="searchInput" :searchPlaceholder="searchPlaceholder" :counts="counts" @update:modelValue="onUpdate" @clear="onClear" @update:searchInput="onUpdateSearch" />
     </template>
   </GlobalButton>
 </template>
@@ -71,7 +71,8 @@ onMounted(() => { if (props.persistInUrl) readFiltersFromUrl() })
 watch(() => props.modelValue, (v) => { if (props.persistInUrl) updateUrlFromFilters(v) }, { deep: true })
 
 const enrichedCategories = computed(() => {
-  const c = Array.isArray(props.categories) ? props.categories : []
+  const maybe = props.categories as any
+  const c = Array.isArray(maybe) ? maybe : (Array.isArray(maybe?.value) ? maybe.value : [])
   const counts = props.counts || {}
   return c.map(cat => {
     if (cat?.type !== 'options') return cat

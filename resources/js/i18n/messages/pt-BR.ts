@@ -131,15 +131,7 @@ const ptBR: MessageSchema = {
       saleValue: 'Valor da venda'
     }
   },
-  appointments: {
-    title: 'Agendamentos',
-    subtitle: 'Gerencie seus agendamentos',
-    createTitle: 'Novo Agendamento',
-    createSubtitle: 'Cadastrar um novo agendamento',
-    editTitle: 'Editar Agendamento',
-    editSubtitle: 'Atualizar dados do agendamento',
-    searchPlaceholder: 'Buscar agendamentos...',
-  },
+
   entities: {
     business: {
       name: {
@@ -254,9 +246,9 @@ const ptBR: MessageSchema = {
     finance: 'Financeiro',
     reports: 'Relatórios',
     patientExperience: 'Experiência do Paciente',
-      agenda: 'Agenda',
-      appointments: 'Agendamentos',
-      orders: 'Comandas',
+    agenda: 'Agenda',
+    appointments: 'Agendamentos',
+    orders: 'Comandas',
     patients: 'Pacientes',
     docs: 'Documentos',
     settings: 'Configurações',

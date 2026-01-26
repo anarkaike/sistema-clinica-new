@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/vue-query'
-import { http } from '@/utils/http'
+import { http } from '@/services/http'
 import type { Ref } from 'vue'
 import { computed } from 'vue'
 
@@ -21,7 +21,7 @@ export const useWorkSchedulesQuery = (userId: Ref<number> | number) => {
             const id = typeof userId === 'number' ? userId : userId.value
             if (!id) return []
 
-            const response = await http.get(`/users/${id}/work-schedules`)
+            const response = await http.get(`/v1/users/${id}/work-schedules`)
             return response.data as WorkSchedule[]
         },
         enabled: computed(() => {
@@ -36,7 +36,7 @@ export const useSaveWorkSchedules = () => {
 
     return useMutation({
         mutationFn: async ({ userId, schedules }: { userId: number; schedules: WorkSchedule[] }) => {
-            const response = await http.post(`/users/${userId}/work-schedules`, { schedules })
+            const response = await http.post(`/v1/users/${userId}/work-schedules`, { schedules })
             return response.data
         },
         onSuccess: (_, variables) => {
