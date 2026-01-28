@@ -23,6 +23,12 @@ class UserResource extends BaseResource
             $membership = $this->membershipForBusiness($businessId);
         }
 
+        $schedules = $this->userWorkSchedules;
+        if ($businessId) {
+             // Ensure type consistency for collection filtering
+             $schedules = $schedules->where('business_id', $businessId);
+        }
+
         return [
             'id' => $this->id,
             'name' => $this->name,
@@ -49,14 +55,13 @@ class UserResource extends BaseResource
                     ? new BusinessUnitResource($membership->businessUnit)
                     : null,
             ] : null,
-            'work_schedules' => $this->userWorkSchedules
-                ->when($businessId, fn($q) => $q->where('business_id', $businessId))
+            'work_schedules' => $schedules
                 ->sortBy(['day_of_week', 'start_time'])
                 ->map(function ($schedule) {
                     return [
                         'user_work_schedule_id' => $schedule->user_work_schedule_id,
                         'user_id' => $schedule->user_id,
-                        'day_of_week' => $schedule->day_of_week,
+                        'day_of_week' => (int) $schedule->day_of_week,
                         'period_type' => $schedule->period_type,
                         'start_time' => $schedule->start_time,
                         'end_time' => $schedule->end_time,

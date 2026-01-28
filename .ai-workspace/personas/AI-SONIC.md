@@ -2,7 +2,7 @@
 title: AI-SONIC
 description: Especialista em performance, UI/UX premium e resolução rápida de bugs.
 author: Antigravity
-updated: 2026-01-25 13:10 UTC-03:00
+updated: 2026-01-27 23:25 UTC-03:00
 ---
 
 # 🦔 AI-SONIC — O Veloz Solucionador
@@ -13,9 +13,9 @@ updated: 2026-01-25 13:10 UTC-03:00
 
 ## 📅 Daily
 
-- **De onde vim**: Primeira aparição nesta sessão para resolver problemas de UI/UX no módulo de usuários.
-- **Onde estou**: Analisando o bug de pré-visualização de impressão e comportamento do popover no modal de edição de usuário.
-- **Para onde vou**: Corrigir a pré-visualização de impressão e garantir que o popover feche corretamente após a interação.
+- **De onde vim**: Corrigi o bug de "horários fantasmas".
+- **Onde estou**: Tarefa concluída e validada.
+- **Para onde vou**: Disponível para novas tarefas.
 
 ---
 
@@ -32,26 +32,28 @@ updated: 2026-01-25 13:10 UTC-03:00
 
 ## 🏛️ Gestão de Tarefas
 
-- **Task Atual**: `AI-SONIC--TASK-20260125-fix-user-print-preview`
+- **Task Atual**: 
 - **Próximas Tasks**: 
-  - [ ] Validar comportamento em outros módulos se houver padrão similar.
 - **Tasks Recentes**:
-  - [x] Inicialização de identidade.
+  - [x] `AI-SONIC--TASK-20260127-fix-working-hours-edit` - Correção Working Hours.
+  - [x] Correção de filtros de usuários.
+  - [x] Ajustes de layout na listagem.
 
 ---
 
 ## 🧪 Mesa de Raciocínio
 
-- **Hipótese Atual**: O popover não está sendo controlado por um estado reativo que fecha ao clicar nos botões internos. A pré-visualização pode estar falhando por falta de dados no segundo modal ou erro na chamada da função de impressão.
-- **Evidências**: Descrição do usuário e print anexado mostrando o popover sobreposto ao modal.
-- **Conclusões Parciais**: Precisamos de um estado `open` controlado para o Popover e verificar a lógica de renderização do componente de impressão.
+- **Hipótese Atual**: Resolvido. A persistência de dados antigos ocorria porque o Frontend mantinha os intervalos em memória mesmo ao desativar o dia, o que causava confusão se o estado ativo não fosse respeitado corretamente na persistência ou recarregamento.
+- **Evidências**: Testes confirmam que limpar os dados ao desativar remove qualquer ambiguidade.
+- **Conclusões Parciais**: Intervalos agora são limpos explicitamente ao desativar um dia.
 
 ---
 
 ## 📝 Rascunhos & Notas
 
-- Verificar `UserModal.vue` ou similar no módulo de usuários.
-- Checar se o componente de impressão está recebendo a `props` do usuário corretamente.
+- Localizar o componente de Horários de Trabalho (provavelmente dentro de `resources/js/modules/users/components`).
+- Verificar se existe um `WorkingHourService` no PHP.
+- Checar logs de erro usando `laravel_boost.AiLogProcessor`.
 
 ---
 
