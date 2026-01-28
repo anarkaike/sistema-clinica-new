@@ -94,9 +94,12 @@ import { ref, watch, computed, onMounted, nextTick } from 'vue'
 import FieldInput from '@/components/forms/FieldInput.vue'
 import GlobalButton from '@/components/ui/buttons/GlobalButton.vue'
 import dayjs, { Dayjs } from 'dayjs'
+import customParseFormat from 'dayjs/plugin/customParseFormat'
 import { useI18n } from 'vue-i18n'
 import type { WorkSchedule } from '../../data/useWorkSchedules'
 import { useWorkSchedulesQuery } from '../../data/useWorkSchedules'
+
+dayjs.extend(customParseFormat)
 
 const { t } = useI18n()
 
@@ -177,6 +180,23 @@ const removeInterval = (day: DaySchedule, index: number) => {
 
 const isInternalUpdate = ref(false)
 
+const parseTime = (value: any) => {
+  if (!value) return null
+  if (dayjs.isDayjs(value)) return value
+  if (typeof value === 'string') {
+    const parsed = dayjs(value, ['HH:mm', 'HH:mm:ss'], true)
+    if (parsed.isValid()) return parsed
+    const fallback = dayjs(value)
+    return fallback.isValid() ? fallback : null
+  }
+  return null
+}
+
+const formatTime = (value: any) => {
+  const parsed = parseTime(value)
+  return parsed?.isValid() ? parsed.format('HH:mm') : null
+}
+
 const toApiFormat = computed(() => {
   if (!enabled.value) return []
 
@@ -187,13 +207,15 @@ const toApiFormat = computed(() => {
     if (!day.active) continue
 
     for (const interval of day.intervals) {
-      if (interval.start?.isValid() && interval.end?.isValid()) {
+      const start = formatTime(interval.start)
+      const end = formatTime(interval.end)
+      if (start && end) {
         schedules.push({
           user_id: userId.value,
           day_of_week: day.value,
           period_type: `period_${periodCounter++}`,
-          start_time: interval.start.format('HH:mm'),
-          end_time: interval.end.format('HH:mm')
+          start_time: start,
+          end_time: end
         })
       }
     }
@@ -204,7 +226,6 @@ const toApiFormat = computed(() => {
 
 // Converter dados da API para formato interno
 const loadFromApi = (schedules: WorkSchedule[]) => {
-  console.log('UserWorkingHours: loadFromApi called', schedules)
   if (!schedules) return
   isInternalUpdate.value = true
 
@@ -228,13 +249,9 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
     if (!byDay.has(schedule.day_of_week)) {
       byDay.set(schedule.day_of_week, [])
     }
-    
-    // Log para verificar formato da hora
-    console.log(`UserWorkingHours: Parsing time for day ${schedule.day_of_week}`, { start: schedule.start_time, end: schedule.end_time })
 
-    // Tentar parser flexível primeiro
-    const start = schedule.start_time ? dayjs(schedule.start_time, 'HH:mm') : null
-    const end = schedule.end_time ? dayjs(schedule.end_time, 'HH:mm') : null
+    const start = parseTime(schedule.start_time)
+    const end = parseTime(schedule.end_time)
 
     byDay.get(schedule.day_of_week)!.push({
       start: start?.isValid() ? start : null,
@@ -257,7 +274,6 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
 }
 
 onMounted(() => {
-  console.log('UserWorkingHours: Mounted', props.modelValue)
   // Check for work_schedules in the user object
   const schedules = props.modelValue?.work_schedules || []
   if (schedules.length > 0) {
@@ -270,7 +286,6 @@ watch(toApiFormat, (newSchedules) => {
   if (isInternalUpdate.value) return
 
   isInternalUpdate.value = true
-  console.log('UserWorkingHours: Floating changes up', newSchedules)
   
   // Create a copy of the user object and update work_schedules
   const updatedUser = { 
@@ -289,7 +304,6 @@ watch(toApiFormat, (newSchedules) => {
 watch(() => props.modelValue, (newUser) => {
   if (isInternalUpdate.value) return
   
-  console.log('UserWorkingHours: Prop Changed', newUser?.work_schedules)
   const schedules = newUser?.work_schedules || []
   if (schedules) { // Remove check for length > 0 to allow clearing
     loadFromApi(schedules)

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="hidden md:block space-x-2">
+    <div class="hidden md:flex items-center gap-2">
       <PrintDropdownButton appearance="ghost" :entityKey="entityKey" />
       <SendDropdownButton appearance="ghost" />
     </div>

@@ -1,5 +1,5 @@
 <template>
-  <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading">
+  <GlobalButton v-bind="$attrs" :label="resolvedLabel" icon="Filter" color="neutral" appearance="soft" popover caret :loading="loading" :badge="activeCount > 0 ? activeCount : null" @badge-click="onClear">
     <template #popover>
       <FiltersPanel :categories="enrichedCategories" :modelValue="modelValue" :searchInput="searchInput" :searchPlaceholder="searchPlaceholder" :counts="counts" @update:modelValue="onUpdate" @clear="onClear" @update:searchInput="onUpdateSearch" />
     </template>
@@ -26,10 +26,46 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:modelValue','clear','update:searchInput'])
 function onUpdate(v){ emit('update:modelValue', v) }
-function onClear(){ emit('clear') }
+function onClear(){
+  emit('update:searchInput', '')
+  const next = {}
+  const cats = unref(props.categories)
+  const arr = Array.isArray(cats) ? cats : []
+  arr.forEach(c => {
+    if (!c || c.key === 'resumo') return
+    if (c.type === 'options') next[c.key] = (c.selection === 'multiple') ? [] : ''
+    else if (c.type === 'date') next[c.key] = ''
+    else if (c.type === 'time') next[c.key] = ''
+    else if (c.type === 'period') next[c.key] = []
+    else if (c.type === 'time_range') next[c.key] = { start:'', end:'' }
+    else if (c.type === 'hours') next[c.key] = []
+    else next[c.key] = ''
+  })
+  emit('update:modelValue', next)
+  emit('clear')
+}
 function onUpdateSearch(v){ emit('update:searchInput', v) }
 
 const resolvedLabel = computed(() => props.label || t('filters.title'))
+
+const activeCount = computed(() => {
+  const v = props.modelValue || {}
+  let count = 0
+  Object.values(v).forEach(val => {
+    if (val === undefined || val === null || val === '') return
+    if (Array.isArray(val)) {
+      if (val.length > 0) count++
+    } else if (typeof val === 'object') {
+       if (val.start || val.end) count++
+    } else {
+       count++
+    }
+  })
+  if (props.searchInput && typeof props.searchInput === 'string' && props.searchInput.trim().length > 0) {
+    count++
+  }
+  return count
+})
 
 function updateUrlFromFilters(v){
   try {
