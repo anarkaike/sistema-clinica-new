@@ -15,18 +15,20 @@ export interface WorkSchedule {
 }
 
 export const useWorkSchedulesQuery = (userId: Ref<number> | number) => {
+    const resolvedId = computed(() => {
+        return typeof userId === 'number' ? userId : userId.value
+    })
     return useQuery({
-        queryKey: ['userWorkSchedules', userId],
+        queryKey: computed(() => ['userWorkSchedules', resolvedId.value]),
         queryFn: async () => {
-            const id = typeof userId === 'number' ? userId : userId.value
+            const id = resolvedId.value
             if (!id) return []
 
             const response = await http.get(`/v1/users/${id}/work-schedules`)
             return response.data as WorkSchedule[]
         },
         enabled: computed(() => {
-            const id = typeof userId === 'number' ? userId : userId.value
-            return !!id
+            return !!resolvedId.value
         })
     })
 }

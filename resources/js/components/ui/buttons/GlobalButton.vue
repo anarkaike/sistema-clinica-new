@@ -116,8 +116,15 @@
       <Icon v-if="iconPosition==='right' && loading" name="Loader" :class="[iconClass,'animate-spin']" />
       <Icon v-else-if="icon && iconPosition==='right'" :name="icon" :class="iconClass" />
     </a-button>
-    <span v-if="badge" class="absolute -top-2 -right-2 min-w-[20px] h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center border-2 border-white shadow-sm z-10 pointer-events-none px-1 leading-none">
-      {{ badge }}
+    <span 
+      v-if="badge" 
+      class="absolute -top-3 -right-3 min-w-[28px] h-7 rounded-full bg-red-600 text-white text-sm font-bold flex items-center justify-center border-2 border-white shadow-sm z-10 cursor-pointer px-1 leading-none transition-transform hover:scale-110"
+      @mouseenter="isBadgeHovered = true"
+      @mouseleave="isBadgeHovered = false"
+      @click="onBadgeClick"
+    >
+      <Icon v-if="isBadgeHovered" name="X" class="w-3 h-3" />
+      <span v-else>{{ badge }}</span>
     </span>
   </div>
 </template>
@@ -134,6 +141,8 @@ const buttonAttrs = computed(() => {
   const mapped = { ...rest, htmlType }
   return mapped
 })
+
+const isBadgeHovered = ref(false)
 
 const props = defineProps({
   badge: { type: [Number, String], default: null },
@@ -157,7 +166,7 @@ const props = defineProps({
   tooltipPlacement: { type: String, default: 'top' },
   darkFactors: { type: Object, default: null },
 })
-const emit = defineEmits(['click','confirm'])
+const emit = defineEmits(['click','confirm','badge-click'])
 const { t } = useI18n()
 
 const open = ref(false)
@@ -173,6 +182,12 @@ function onClick(e){
   if (props.confirm || hasPopover.value) { open.value = !open.value; if (open.value) broadcastOpen(); return }
   emit('click', e)
 }
+
+function onBadgeClick(e) {
+  e.stopPropagation()
+  emit('badge-click')
+}
+
 function closeAll(){
   open.value = false
   nextTick(() => {

@@ -260,6 +260,7 @@ function clearAll(){
   })
   state.value = next
   emit('update:modelValue', state.value)
+  emit('update:searchInput', '')
   emit('clear')
 }
 
@@ -404,6 +405,21 @@ function formatPeriodBr(value: any) {
 
 const activeSummaryGroups = computed(() => {
   const res: any[] = []
+  
+  if (props.searchInput && props.searchInput.trim().length > 0) {
+    res.push({
+      key: 'search',
+      label: t('common.search', 'Busca'),
+      icon: 'Search',
+      type: 'search',
+      items: [{
+        id: 'search_term',
+        value: props.searchInput,
+        label: `"${props.searchInput}"`
+      }]
+    })
+  }
+
   computedCategories.value.forEach(c => {
     if (c.key === 'resumo') return
     const v = state.value[c.key]
@@ -468,6 +484,10 @@ const activeSummaryGroups = computed(() => {
 })
 
 function removeCategory(key){
+  if (key === 'search') {
+    emit('update:searchInput', '')
+    return
+  }
   const next = { ...state.value }
   delete next[key]
   state.value = next
@@ -475,6 +495,10 @@ function removeCategory(key){
 }
 
 function removeItem(groupKey, item) {
+  if (groupKey === 'search') {
+    emit('update:searchInput', '')
+    return
+  }
   const c = computedCategories.value.find(cat => cat.key === groupKey)
   if (!c) return
 
@@ -511,10 +535,14 @@ function categoryActiveCount(cat){
 }
 
 const totalActiveCount = computed(() => {
-  return computedCategories.value.reduce((acc, cat) => {
+  let count = computedCategories.value.reduce((acc, cat) => {
     if (cat.key === 'resumo') return acc
     return acc + categoryActiveCount(cat)
   }, 0)
+  if (props.searchInput && props.searchInput.trim().length > 0) {
+    count++
+  }
+  return count
 })
 
 

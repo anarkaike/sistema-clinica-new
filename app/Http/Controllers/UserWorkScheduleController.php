@@ -17,9 +17,17 @@ class UserWorkScheduleController extends Controller
     public function index(Request $request, int $userId): JsonResponse
     {
         $user = $request->user();
-        
+        $ctx = \App\Services\TenantContext::fromRequest($request);
+        $businessId = $ctx->businessId();
+        if (! $businessId) {
+            $businessId = $user->business_id;
+        }
+        if (! $businessId) {
+            abort(400, 'Business ID is required context for this action.');
+        }
+
         $schedules = UserWorkSchedule::where('user_id', $userId)
-            ->where('business_id', $user->business_id)
+            ->where('business_id', $businessId)
             ->orderBy('day_of_week')
             ->orderBy('start_time')
             ->get();
@@ -34,7 +42,7 @@ class UserWorkScheduleController extends Controller
     public function store(Request $request, int $userId): JsonResponse
     {
         $validated = $request->validate([
-            'schedules' => 'required|array',
+            'schedules' => 'present|array',
             'schedules.*.day_of_week' => 'required|integer|between:1,7',
             'schedules.*.period_type' => 'required|string|max:20',
             'schedules.*.start_time' => 'required|date_format:H:i',

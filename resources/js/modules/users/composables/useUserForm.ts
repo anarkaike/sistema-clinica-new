@@ -1,4 +1,5 @@
 import { ref, watch, Ref } from 'vue'
+import dayjs from 'dayjs'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { User } from '../domain/model'
@@ -135,6 +136,39 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     return normalized
   }
 
+  const normalizeTimeValue = (value: any) => {
+    if (!value) return null
+    if (typeof value === 'string') {
+      const parsed = dayjs(value, ['HH:mm', 'HH:mm:ss'], true)
+      if (parsed.isValid()) return parsed.format('HH:mm')
+      const fallback = dayjs(value)
+      return fallback.isValid() ? fallback.format('HH:mm') : null
+    }
+    if (typeof value === 'object' && typeof value.format === 'function') {
+      const formatted = value.format('HH:mm')
+      return formatted || null
+    }
+    return null
+  }
+
+  const normalizeWorkSchedules = (input: any) => {
+    if (!Array.isArray(input)) return []
+    return input.map((item) => {
+      const dayOfWeek = Number(item?.day_of_week ?? item?.dayOfWeek ?? item?.day)
+      const periodType = item?.period_type ?? item?.periodType
+      const startTime = normalizeTimeValue(item?.start_time ?? item?.startTime ?? item?.start)
+      const endTime = normalizeTimeValue(item?.end_time ?? item?.endTime ?? item?.end)
+      if (!dayOfWeek || !periodType || !startTime || !endTime) return null
+      return {
+        user_id: Number(item?.user_id ?? 0),
+        day_of_week: dayOfWeek,
+        period_type: String(periodType).slice(0, 20),
+        start_time: startTime,
+        end_time: endTime
+      }
+    }).filter(Boolean) as any[]
+  }
+
   const validateField = (field: string, value: any) => {
     try {
       const schema = editingEntity.value ? UpdateUserInputFrontend : CreateUserInputFrontend
@@ -248,7 +282,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       let savedUserId = editingEntity.value ? Number(editingEntity.value.id) : 0
 
       // Separate work schedules from main payload
-      const workSchedules = payload.work_schedules
+      const workSchedules = normalizeWorkSchedules(payload.work_schedules)
       delete payload.work_schedules
 
       if (editingEntity.value) {
