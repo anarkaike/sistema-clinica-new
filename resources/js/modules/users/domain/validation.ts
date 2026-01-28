@@ -23,6 +23,15 @@ export const MembershipSchema = z.object({
   }).optional().nullable(),
 }).optional().nullable()
 
+export const WorkScheduleSchema = z.object({
+  user_work_schedule_id: z.number().optional(),
+  user_id: z.number().optional(),
+  day_of_week: z.number(),
+  period_type: z.string(),
+  start_time: z.string(),
+  end_time: z.string(),
+})
+
 export const UserSchema = z.object({
   id: z.number(),
   // ⚠️ NOTA: users NÃO têm business_id diretamente - use membership.business_id
@@ -43,6 +52,7 @@ export const UserSchema = z.object({
   updated_at: z.string().optional().nullable(),
   // Membership data para o business atual (via relacionamento memberships)
   membership: MembershipSchema,
+  work_schedules: z.array(WorkScheduleSchema).optional().nullable(),
 })
 
 const UserOptionalFields = z.object({

@@ -124,15 +124,19 @@ const emit = defineEmits<{
 }>()
 
 const enabled = ref(true)
+const initialized = ref(false)
 
 const userId = computed(() => {
   const id = Number(props.modelValue?.id ?? 0)
   return isNaN(id) ? 0 : id
 })
 
+
+
+
 // ... (rest of the state)
 
-const daysOfWeek = ref<DaySchedule[]>([
+const getDefaultDays = (): DaySchedule[] => [
   { value: 1, label: t('common.days.monday', 'Segunda'), active: true, intervals: [
     { start: dayjs('09:00', 'HH:mm'), end: dayjs('12:00', 'HH:mm') },
     { start: dayjs('13:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') }
@@ -155,11 +159,15 @@ const daysOfWeek = ref<DaySchedule[]>([
   ] },
   { value: 6, label: t('common.days.saturday', 'Sábado'), active: false, intervals: [] },
   { value: 7, label: t('common.days.sunday', 'Domingo'), active: false, intervals: [] }
-])
+]
+
+const daysOfWeek = ref<DaySchedule[]>(getDefaultDays())
 
 const toggleDay = (day: DaySchedule) => {
   if (day.active && day.intervals.length === 0) {
     day.intervals.push({ start: dayjs('09:00', 'HH:mm'), end: dayjs('18:00', 'HH:mm') })
+  } else if (!day.active) {
+    day.intervals = []
   }
 }
 
@@ -179,6 +187,17 @@ const removeInterval = (day: DaySchedule, index: number) => {
 }
 
 const isInternalUpdate = ref(false)
+
+watch(enabled, (val) => {
+  if (isInternalUpdate.value) return
+  
+  if (val) {
+    const hasActive = daysOfWeek.value.some(d => d.active && d.intervals.length > 0)
+    if (!hasActive) {
+      daysOfWeek.value = getDefaultDays()
+    }
+  }
+})
 
 const parseTime = (value: any) => {
   if (!value) return null
@@ -225,11 +244,11 @@ const toApiFormat = computed(() => {
 })
 
 // Converter dados da API para formato interno
-const loadFromApi = (schedules: WorkSchedule[]) => {
+const loadFromApi = (schedules: WorkSchedule[], markInitialized = false) => {
+  // console.log('UserWorkingHoursContent: loadFromApi called', JSON.parse(JSON.stringify(schedules)))
   if (!schedules) return
   isInternalUpdate.value = true
 
-  // Resetar todos os dias
   daysOfWeek.value.forEach(day => {
     day.active = false
     day.intervals = []
@@ -237,6 +256,12 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
 
   if (schedules.length === 0) {
     enabled.value = false
+    nextTick(() => { 
+      isInternalUpdate.value = false
+      if (markInitialized) {
+        initialized.value = true
+      }
+    })
     return
   }
 
@@ -246,14 +271,15 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
   const byDay = new Map<number, TimeInterval[]>()
   
   schedules.forEach(schedule => {
-    if (!byDay.has(schedule.day_of_week)) {
-      byDay.set(schedule.day_of_week, [])
+    const dayOfWeek = Number(schedule.day_of_week) // Ensure number
+    if (!byDay.has(dayOfWeek)) {
+      byDay.set(dayOfWeek, [])
     }
 
     const start = parseTime(schedule.start_time)
     const end = parseTime(schedule.end_time)
 
-    byDay.get(schedule.day_of_week)!.push({
+    byDay.get(dayOfWeek)!.push({
       start: start?.isValid() ? start : null,
       end: end?.isValid() ? end : null
     })
@@ -261,7 +287,7 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
 
   // Aplicar aos dias
   byDay.forEach((intervals, dayOfWeek) => {
-    const day = daysOfWeek.value.find(d => d.value === dayOfWeek)
+    const day = daysOfWeek.value.find(d => d.value === Number(dayOfWeek))
     if (day) {
       day.active = true
       day.intervals = intervals
@@ -270,15 +296,19 @@ const loadFromApi = (schedules: WorkSchedule[]) => {
   
   nextTick(() => {
     isInternalUpdate.value = false
+    if (markInitialized) {
+      initialized.value = true
+    }
   })
 }
 
 onMounted(() => {
-  // Check for work_schedules in the user object
-  const schedules = props.modelValue?.work_schedules || []
-  if (schedules.length > 0) {
-    loadFromApi(schedules)
+  if (userId.value > 0) {
+    loadFromApi([], false)
+    return
   }
+  const schedules = props.modelValue?.work_schedules || []
+  loadFromApi(schedules)
 })
 
 // Emitir mudanças para o parent
@@ -303,21 +333,48 @@ watch(toApiFormat, (newSchedules) => {
 
 watch(() => props.modelValue, (newUser) => {
   if (isInternalUpdate.value) return
-  
+  if (initialized.value) return
+  if (userId.value > 0) return
+
   const schedules = newUser?.work_schedules || []
-  if (schedules) { // Remove check for length > 0 to allow clearing
-    loadFromApi(schedules)
+  if (!Array.isArray(schedules)) return
+  if (!userId.value) return
+
+  const filtered = schedules.filter((schedule: any) => {
+    const scheduleUserId = Number(schedule?.user_id ?? userId.value)
+    return scheduleUserId === userId.value
+  })
+
+  if (filtered.length > 0) {
+    loadFromApi(filtered)
   }
 }, { deep: true })
 
+
+
 const { data: schedulesData } = useWorkSchedulesQuery(userId)
 
-watch([userId, schedulesData], ([id, apiSchedules]) => {
-  if (!id) return
-  const hasPropSchedules = Array.isArray(props.modelValue?.work_schedules) && props.modelValue.work_schedules.length > 0
-  if (!hasPropSchedules && Array.isArray(apiSchedules) && apiSchedules.length >= 0) {
-    loadFromApi(apiSchedules as WorkSchedule[])
+watch([userId, schedulesData], ([id, apiSchedules], [oldId]) => {
+  if (id !== oldId) {
+    initialized.value = false
+    if (!id) {
+      loadFromApi([], false)
+      return
+    }
   }
+
+  if (!id) return
+
+  if (initialized.value) return
+
+  if (!Array.isArray(apiSchedules)) return
+
+  const normalizedSchedules = apiSchedules.filter((schedule: any) => {
+    const scheduleUserId = Number(schedule?.user_id ?? id)
+    return scheduleUserId === id
+  })
+
+  loadFromApi(normalizedSchedules as WorkSchedule[], true)
 }, { immediate: true })
 </script>
 
