@@ -27,13 +27,24 @@ class UserRequest extends Request
             'updated_by' => 'nullable|integer',
             'auth_user_id' => 'nullable|uuid',
             'deleted_by' => 'nullable|integer',
+            
+            // Nested Resources: Work Schedules
+            'work_schedules' => 'nullable|array',
+            'work_schedules.*.user_work_schedule_id' => 'nullable|integer',
+            'work_schedules.*.day_of_week' => 'required|integer|min:0|max:6',
+            'work_schedules.*.period_type' => 'required|string|max:20',
+            'work_schedules.*.start_time' => 'required|date_format:H:i',
+            'work_schedules.*.end_time' => 'required|date_format:H:i|after:work_schedules.*.start_time',
+            'work_schedules.*.business_id' => 'nullable|integer',
+            'work_schedules.*.business_unit_id' => 'nullable|integer',
         ];
     }
 
     public function storeRules(): array
     {
         return [
-            'password' => 'required|string|max:255|min:8',
+            'password' => 'required|string|max:255|min:8|confirmed',
+            'password_confirmation' => 'required|string|max:255|min:8',
             'cpf' => 'nullable|string|max:14|regex:/^\d{11}$/|unique:users,cpf',
             'auth_user_id' => 'nullable|uuid|unique:users,auth_user_id',
             'email' => 'required|string|max:255|email',

@@ -13,30 +13,33 @@ describe('User Validation Rules', () => {
       expect(result.success).toBe(false)
       if (!result.success) {
         const errors = result.error.flatten().fieldErrors
-        expect(errors.password).toContain('Senha é obrigatória')
-        expect(errors.password_confirmation).toContain('Confirmação de senha é obrigatória')
+        expect(errors.password).toContain('Senha obrigatória')
+        expect(errors.password_confirmation).toContain('Confirmação de senha obrigatória')
       }
     })
 
     it('should fail if passwords do not match', () => {
       const result = CreateUserInputFrontend.safeParse({
         name: 'Test User',
+        full_name: 'Test User Full',
         email: 'test@example.com',
         business_id: 1,
         password: 'password123',
         password_confirmation: 'password456',
-        role: 1 // assuming role is required now
+        role: 1
       })
       expect(result.success).toBe(false)
       if (!result.success) {
         const errors = result.error.flatten().fieldErrors
-        expect(errors.password_confirmation).toContain('As senhas não coincidem')
+        expect(errors.password_confirmation).toBeDefined()
+        expect(errors.password_confirmation?.[0]).toContain('As senhas não coincidem')
       }
     })
 
     it('should pass if passwords match', () => {
       const result = CreateUserInputFrontend.safeParse({
         name: 'Test User',
+        full_name: 'Test User Full',
         email: 'test@example.com',
         business_id: 1,
         password: 'password123',
@@ -84,6 +87,7 @@ describe('User Validation Rules', () => {
     it('should allow empty passwords (not updating)', () => {
       const result = UpdateUserInputFrontend.safeParse({
         name: 'Test User',
+        full_name: 'Test User Full',
         email: 'test@example.com',
         business_id: 1,
         role: 1
@@ -92,24 +96,26 @@ describe('User Validation Rules', () => {
     })
 
     it('should fail if only password is provided', () => {
-       // If password is provided, password_confirmation is NOT strictly required by schema definition 
-       // unless refined?
-       // Let's check logic:
-       // .superRefine((data, ctx) => { if (data.password || data.password_confirmation) { passwordMatchRefinement(data, ctx) } })
-       
-       const result = UpdateUserInputFrontend.safeParse({
-         name: 'Test User',
-         email: 'test@example.com',
-         business_id: 1,
-         password: 'password123',
-         role: 1
-       })
-       // Mismatch because confirmation is undefined
-       expect(result.success).toBe(false)
-       if (!result.success) {
-         const errors = result.error.flatten().fieldErrors
-         expect(errors.password_confirmation).toContain('As senhas não coincidem')
-       }
+      // If password is provided, password_confirmation is NOT strictly required by schema definition 
+      // unless refined?
+      // Let's check logic:
+      // .superRefine((data, ctx) => { if (data.password || data.password_confirmation) { passwordMatchRefinement(data, ctx) } })
+
+      const result = UpdateUserInputFrontend.safeParse({
+        name: 'Test User',
+        full_name: 'Test User Full',
+        email: 'test@example.com',
+        business_id: 1,
+        password: 'password123',
+        role: 1
+      })
+      // Mismatch because confirmation is undefined
+      expect(result.success).toBe(false)
+      if (!result.success) {
+        const errors = result.error.flatten().fieldErrors
+        expect(errors.password_confirmation).toBeDefined()
+        expect(errors.password_confirmation?.[0]).toContain('As senhas não coincidem')
+      }
     })
   })
 })

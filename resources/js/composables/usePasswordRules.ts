@@ -9,7 +9,7 @@ export const passwordMatchRefinement = (data: { password?: string | null; passwo
   if ((!!data.password || !!data.password_confirmation) && data.password !== data.password_confirmation) {
     ctx.addIssue({
       code: z.ZodIssueCode.custom,
-      message: 'validation.passwordsMismatch',
+      message: 'As senhas não coincidem',
       path: ['password_confirmation'],
     })
   }

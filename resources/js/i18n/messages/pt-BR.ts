@@ -209,7 +209,9 @@ const ptBR: MessageSchema = {
       role: {
         label: 'Perfil',
         placeholder: 'Selecione o perfil'
-      }
+      },
+      silent_attach_info: 'Usuário já cadastrado na plataforma. Será vinculado à sua clínica com as credenciais existentes.',
+      silent_attach_credentials_info: 'Usuário já possui acesso. As credenciais atuais serão mantidas.'
     }
   },
   auth: {

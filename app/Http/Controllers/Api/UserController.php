@@ -123,6 +123,28 @@ class UserController extends ResourceController
 
             // Silent Attach: Criar membership para o usuário existente
             $roleId = $request->input('role_id') ?? $request->input('role');
+            
+            // Atualizar dados opcionais do usuário global se fornecidos (Item 2: Silent Attach com update)
+            // Apenas campos não-críticos (evita alterar senha/email)
+            $updateData = [];
+            $optionalFields = ['full_name', 'cpf', 'phone', 'birth_date', 'avatar_url'];
+            
+            foreach ($optionalFields as $field) {
+                // Atualiza se o campo foi enviado e não é nulo/vazio
+                if ($request->has($field)) {
+                    $val = $request->input($field);
+                    // Opcional: só atualizar se não estiver vazio ou se quisermos permitir limpar?
+                    // Assumindo que queremos enriquecer o cadastro:
+                    if (!empty($val)) {
+                        $updateData[$field] = $val;
+                    }
+                }
+            }
+            
+            if (!empty($updateData)) {
+                $existingUser->update($updateData);
+            }
+
             // Se vier slug, precisa resolver (assumindo que o frontend manda id ou o service resolve)
             // Vamos usar o UserService ou lógica manual aqui.
             // O UserRequest pode ter passado dados de user profile (nome, phone), 
@@ -152,6 +174,31 @@ class UserController extends ResourceController
         // O comportamento padrão do Orion para `store` é `performStore`.
         
         return parent::store($request);
+    }
+
+    /**
+     * Hook executado após salvar (criar ou atualizar) um usuário.
+     * Processa nested resources como work_schedules.
+     * 
+     * @param \Orion\Http\Requests\Request $request
+     * @param \Illuminate\Database\Eloquent\Model $entity
+     * @return void
+     */
+    protected function afterSave(\Orion\Http\Requests\Request $request, $entity): void
+    {
+        parent::afterSave($request, $entity);
+
+        // Process work_schedules if present (Nested Resources Pattern)
+        if ($request->has('work_schedules') && is_array($request->input('work_schedules'))) {
+            $ctx = \App\Services\TenantContext::fromRequest($request);
+            $businessId = $ctx->businessId();
+
+            $this->userService->syncWorkSchedules(
+                $entity->id,
+                $request->input('work_schedules'),
+                $businessId
+            );
+        }
     }
 
     public function searchableBy(): array

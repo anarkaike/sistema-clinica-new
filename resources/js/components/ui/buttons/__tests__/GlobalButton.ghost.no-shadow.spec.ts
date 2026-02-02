@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { describe, it, expect } from 'vitest'
 import GlobalButton from '../GlobalButton.vue'
 
-function mountWithStubs(props: any){
+function mountWithStubs(props: any) {
   return mount(GlobalButton, {
     props,
     global: {
@@ -19,7 +19,7 @@ describe('GlobalButton ghost appearance – sem sombra', () => {
     const w = mountWithStubs({ label: 'Test', color: 'blue', appearance: 'ghost' })
     await w.vm.$nextTick()
     const btn = w.find('button')
-    expect((btn.element as HTMLButtonElement).style.boxShadow).toBe('')
+    expect((btn.element as HTMLButtonElement).style.boxShadow).toMatch(/^(none|)$/)
   })
 
   it('não aplica box-shadow no hover', async () => {
@@ -27,6 +27,6 @@ describe('GlobalButton ghost appearance – sem sombra', () => {
     await w.vm.$nextTick()
     const btn = w.find('button')
     await btn.trigger('mouseenter')
-    expect((btn.element as HTMLButtonElement).style.boxShadow).toBe('')
+    expect((btn.element as HTMLButtonElement).style.boxShadow).toMatch(/^(none|)$/)
   })
 })

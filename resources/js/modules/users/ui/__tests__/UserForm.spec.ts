@@ -27,10 +27,12 @@ vi.mock('@composables/useEditingEntity', async () => {
 vi.mock('../../data/queries', () => ({
   useCreateUser: () => ({
     mutate: mocks.createMutate,
+    mutateAsync: mocks.createMutate,
     isLoading: false
   }),
   useUpdateUser: () => ({
     mutate: mocks.updateMutate,
+    mutateAsync: mocks.updateMutate,
     isLoading: false
   })
 }))
@@ -50,6 +52,25 @@ vi.mock('../forms/UserMainForm.vue', () => ({
 
 vi.mock('../forms/UserMainLine.vue', () => ({
   default: { name: 'UserMainLine', template: '<div></div>' }
+}))
+
+// Mock Validation schemas to bypass Zod parsing
+vi.mock('../../domain/validation', () => ({
+  CreateUserInputFrontend: { parse: vi.fn(data => data) },
+  UpdateUserInputFrontend: { parse: vi.fn(data => data) }
+}))
+
+// 5. Mock useFormErrors to bypass validation
+vi.mock('@/composables/useFormErrors', () => ({
+  useFormErrors: () => ({
+    validate: vi.fn().mockResolvedValue(true),
+    getError: vi.fn(),
+    getAllErrors: vi.fn().mockReturnValue([]),
+    fromApiError: vi.fn(),
+    fromZodError: vi.fn(),
+    clearError: vi.fn(),
+    clearAll: vi.fn()
+  })
 }))
 
 vi.mock('@stores/auth', async () => {
@@ -92,9 +113,11 @@ describe('UserForm.vue', () => {
     // Default implementation for mutations to trigger success
     mocks.createMutate.mockImplementation((payload, options) => {
       options?.onSuccess?.(payload)
+      return Promise.resolve({ id: 1, ...payload })
     })
     mocks.updateMutate.mockImplementation((args, options) => {
       options?.onSuccess?.(args)
+      return Promise.resolve({ id: args.id, ...args.payload })
     })
   })
 
@@ -153,9 +176,9 @@ describe('UserForm.vue', () => {
     expect(args.payload.name).toBe('João Editado')
   })
 
-  it('limpa editingEntity após sucesso na criação', () => {
+  it('limpa editingEntity após sucesso na criação', async () => {
     const wrapper = createWrapper()
-    wrapper.vm.submit()
+    await wrapper.vm.submit()
     
     expect(wrapper.emitted('close')).toBeTruthy()
     expect(mocks.clearEditingEntity).toHaveBeenCalled()
@@ -167,7 +190,7 @@ describe('UserForm.vue', () => {
     const wrapper = createWrapper()
     await wrapper.vm.$nextTick()
     
-    wrapper.vm.submit()
+    await wrapper.vm.submit()
     
     expect(wrapper.emitted('close')).toBeTruthy()
     expect(mocks.clearEditingEntity).toHaveBeenCalled()

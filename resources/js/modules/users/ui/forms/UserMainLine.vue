@@ -17,7 +17,7 @@
       </span>
     </div>
 
-    <a-tag class="!text-[10px] !hidden md:!block" v-if="localForm.role">
+    <a-tag class="!text-[10px] !hidden md:!block" v-if="localForm.role_id">
       <UserOutlined class=" relative scale-150 !-ml-[2px] -my-[5px] mr-1 !text-slate-500" />
       {{ roleLabel || t('entities.user.role.placeholder') }}
     </a-tag>
@@ -85,25 +85,25 @@ const rolesQuery = useListRoles(businessId.value || 1, rolesParams)
 const { options: roleOptionsCatalog } = useRoleOptions()
 
 const roleLabel = computed(() => {
-  if (!localForm.value.role) return null
+  if (!localForm.value.role_id) return null
   
   // Tenta buscar do catálogo (useRoleOptions)
   const opts = roleOptionsCatalog.value
-  let role = Array.isArray(opts) ? opts.find((r: any) => r.value === localForm.value.role || r.id === localForm.value.role) : null
+  let role = Array.isArray(opts) ? opts.find((r: any) => r.value === localForm.value.role_id || r.id === localForm.value.role_id) : null
   
   // Se não encontrar, tenta buscar da query (useListRoles)
   if (!role) {
     const queryData = rolesQuery.data?.value
     const queryRows = queryData?.rows || []
     if (Array.isArray(queryRows)) {
-      role = queryRows.find((r: any) => r.slug === localForm.value.role || r.id === localForm.value.role || r.role_id === localForm.value.role)
+      role = queryRows.find((r: any) => r.id === localForm.value.role_id || r.role_id === localForm.value.role_id)
     }
   }
   
   // Se for objeto role direto no form (às vezes acontece)
-  if (!role && typeof localForm.value.role === 'object') {
+  if (!role && typeof localForm.value.role_id === 'object') {
     // @ts-ignore
-    return localForm.value.role.role_name || localForm.value.role.label
+    return localForm.value.role_id.role_name || localForm.value.role_id.label
   }
 
   return role?.label || (role as any)?.role_name || null
@@ -127,7 +127,7 @@ const formErrors = inject<any>('formErrors', null)
 // Contagem de erros da aba principal
 const errorCount = computed(() => {
   if (!formErrors) return 0
-  const mainFields = ['full_name', 'email', 'phone', 'cpf', 'role', 'status', 'birth_date', 'password', 'password_confirmation']
+  const mainFields = ['full_name', 'email', 'phone', 'cpf', 'role_id', 'status', 'birth_date', 'password', 'password_confirmation']
   const allErrors = typeof formErrors.getAllErrors === 'function' ? formErrors.getAllErrors() : []
   return allErrors.filter((e: any) => mainFields.includes(e.field)).length
 })

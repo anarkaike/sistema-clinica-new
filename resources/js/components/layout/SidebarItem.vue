@@ -108,7 +108,7 @@
 
       <div
         v-show="open && (collapsed || isExpanding)"
-        class="mt-1 flex flex-col items-start gap-1 pl-2"
+        class="mt-1 flex flex-col items-start gap-1 pl-2 !mb-2"
       >
         <template v-if="collapsed">
           <a-tooltip v-for="child in item.children" :key="child.key" :title="child.label" placement="right">
