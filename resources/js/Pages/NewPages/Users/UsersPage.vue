@@ -1,36 +1,53 @@
 <template>
   <EntityIndexPage
-    data-cy="users-page" ref="entityIndexPageRef"
+    data-cy="users-page" ref="entityIndexPageRef" :formModalEditSubtitle="t('users.editingUser')" :createButtonLabel="t('users.newUser')"
     :title="t('users.title')" :subtitle="t('users.subtitle')" :title-page="t('users.titlePage')" :subtitle-page="t('users.subtitlePage')" :pages="pages"
     :lastSyncLabel="lastSyncLabel" :lastSyncText="t('common.lastSync')" :syncing="syncing" :onSyncNow="onSyncNow" :searchPlaceholder="t('users.searchPlaceholder')"
     v-model:search="search" v-model:page="page" v-model:pageSize="pageSize" v-model:filters="filters" v-model:editingEntity="editingEntity"
     :formComponent="UserFormRaw" :formModalTitle="t('users.newUser')" :formModalSubtitle="t('components.modals.quickRegister')" :formModalEditTitle="t('users.editUser')"
-    :formModalEditSubtitle="t('users.editingUser')" :createButtonLabel="t('users.newUser')"
   >
     <template #header-actions>
-      <FiltersButton data-cy="filters-button" :categories="userFilterCategories" v-model:modelValue="filters" :searchInput="search" @update:searchInput="(val) => { search = val; page = 1 }" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" />
+      <FiltersButton 
+        data-cy="filters-button" :categories="userFilterCategories" v-model:modelValue="filters" :searchInput="search" 
+        @update:searchInput="(val) => { search = val; page = 1 }" :persistInUrl="true" paramPrefix="uf" :counts="filterCounts" 
+      />
     </template>
     <template #pre-body-content>
-      <StatCard class="col-span-12 md:col-span-3" title="Usuários Ativos" delta-sufix=" usuários inativos" :value="usersStats.ativos" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Usuários Inativos" delta-sufix=" usuários inativos" :value="usersStats.inativos" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Profissionais" delta-sufix=" usuários inativos" :value="usersStats.profissionais" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard class="col-span-12 md:col-span-3" title="Recepcionistas" delta-sufix=" usuários inativos" :value="usersStats.recepcionistas" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard 
+        class="col-span-12 md:col-span-3" :title="`${usersStats.ativos} usuários ativos`" delta-sufix=" usuários inativos" 
+        :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" :value="usersStats.inativos" 
+      />
+      <StatCard 
+        class="col-span-12 md:col-span-3" title="Usuários Inativos" delta-sufix=" usuários inativos" 
+        :value="usersStats.inativos" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" 
+      />
+      <StatCard 
+        class="col-span-12 md:col-span-3" title="Profissionais" delta-sufix=" usuários inativos" 
+        :value="usersStats.profissionais" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" 
+      />
+      <StatCard 
+        class="col-span-12 md:col-span-3" title="Recepcionistas" delta-sufix=" usuários inativos" 
+        :value="usersStats.recepcionistas" :delta="0" icon="CircleDollarSign" variant="sky" variantStyle="soft" 
+      />
     </template>
     <template #default="{ search, searchLive, page, per_page, filters }">
       <div class="card-lg" data-cy="users-list-wrapper">
-        <UserList :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" :filters="filters" @edit-click="handleEditUser" @delete-click="handleDeleteUser" @update:meta="listMeta = $event" />
+        <UserList 
+          :businessId="businessId" :search="search" :searchLive="searchLive" :page="page" :per_page="per_page" 
+          :filters="filters" @edit-click="handleEditUser" @delete-click="handleDeleteUser" @update:meta="listMeta = $event" 
+        />
       </div>
     </template>
   </EntityIndexPage>
 </template>
 
 <script setup lang="ts">
-import { logger } from '@/utils/logger'
+import { logger }                         from '@/utils/logger'
 import EntityIndexPage                    from '@components/pages/EntityIndexPage.vue'
 import FiltersButton                      from '@components/ui/buttons/FiltersButton'
 import StatCard                           from '@components/ui/StatCard.vue'
 import UserList                           from '@modules/users/ui/UserList.vue'
-import { ref, markRaw }                       from 'vue'
+import { ref, markRaw }                   from 'vue'
 import { useI18n }                        from 'vue-i18n'
 import { useAuthStore }                   from '@stores/auth'
 import { pinia }                          from '@/stores'
@@ -42,7 +59,7 @@ import UserForm                           from '@modules/users/ui/UserForm.vue'
 import type { User }                      from '@modules/users/domain/model'
 import { useUserFilters }                 from '@/modules/users/composables/useUserFilters'
 import { useRemoveUser }                  from '@modules/users/data/queries'
-import { computed }                        from 'vue'
+import { computed }                       from 'vue'
 import { useEntityPage }                  from '@common/lists/useEntityPage'
 
 const { t }                               = useI18n()

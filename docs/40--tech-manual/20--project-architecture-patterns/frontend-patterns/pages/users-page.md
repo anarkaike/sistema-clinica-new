@@ -264,7 +264,7 @@ Visualização rápida de informações extras sem abrir modal ou sair da tela.
 
 2.  **Visualização**: A linha expande revelando o componente de detalhes.
     -   *Checklist*:
-        -   Verificar se o componente `UserExpandedCard` (placeholder ou real) é renderizado.
+        -   Verificar se o componente `UserListExpanded` (placeholder ou real) é renderizado.
         -   Garantir que não quebra o layout das outras linhas.
         -   Verificar se dados sensíveis não são expostos indevidamente.
 
@@ -275,7 +275,7 @@ Visualização rápida de informações extras sem abrir modal ou sair da tela.
 
 **Estado Atual**:
 -   O mecanismo de expansão (`ListCard` + `expandedMap`) já existe e funciona.
--   O conteúdo interno é renderizado por `UserExpandedCard.vue`.
+-   O conteúdo interno é renderizado por `UserListExpanded.vue`.
 
 **Cenários de Teste (Test Cases)**:
 
@@ -295,8 +295,8 @@ graph TD
     Page[UsersPage.vue] --> Layout[EntityIndexPage]
     Page --> Metrics[StatCard Group]
     Page --> Filters[FiltersButton]
-    Layout --> List[ListUsers]
-    List --> Expanded[UserExpandedCard]
+    Layout --> List[UserList]
+    List --> Expanded[UserListExpanded]
     Layout --> Form[UserForm]
     Form --> MainForm[UserMainForm]
     
@@ -353,10 +353,10 @@ Esta página já possui um esquema sólido, mas o esforço atual de cobertura (`
 | Área | Status atual | Lacunas críticas | Referência de teste |
 | --- | --- | --- | --- |
 | **UserRegistration flow** | Testes backend parciais | Bug no backend que tenta escrever `business_id` direto no `users` (veja análise detalhada em `AI-NARUTO--TASK-20251228-analise-cobertura-testes-usuarios.md`). | Criar spec de integração (`UsersRegistration.spec.ts`) cobrindo multi-tenancy e validação 422. |
-| **CRUD (Create/Update/Delete/Show)** | Alguns casos | Falta testes de atualização parcial, exclusões e filtros com memberships. | `tests/playwright/users/users-crud.spec.ts` (em progresso) + novos vitest suits para `UserForm` e `ListUsers`. |
-| **Filtros persistentes e paginadores** | Cobertura existente em UI | Ainda há edge cases com múltiplos filtros (Status+Role+Dates) e reset de filtros via URL. | Expandir `ListUsers.spec.ts` para cobrir badge numérico, filtros combinados e reset. |
+| **CRUD (Create/Update/Delete/Show)** | Alguns casos | Falta testes de atualização parcial, exclusões e filtros com memberships. | `tests/playwright/users/users-crud.spec.ts` (em progresso) + novos vitest suits para `UserForm` e `UserList`. |
+| **Filtros persistentes e paginadores** | Cobertura existente em UI | Ainda há edge cases com múltiplos filtros (Status+Role+Dates) e reset de filtros via URL. | Expandir `UserList.spec.ts` para cobrir badge numérico, filtros combinados e reset. |
 | **Sincronização offline** | Monitores manuais | `syncDelta` não possui testes automatizados que validem conflito remoto vs dados locais. | Criar testes unitários para `users.store.ts` simulando delta conflitante/rollback. |
-| **Expansão de linha + UserExpandedCard** | Conteúdo pronto | O card exibe dados básicos mas falta validação e testes de segurança de campos sensíveis (ex: email interno, memberships). | Adicionar `UserExpandedCard.spec.ts` garantindo campos permitidos e animação de colapso. |
+| **Expansão de linha + UserListExpanded** | Conteúdo pronto | O card exibe dados básicos mas falta validação e testes de segurança de campos sensíveis (ex: email interno, memberships). | Adicionar `UserListExpanded.spec.ts` garantindo campos permitidos e animação de colapso. |
 
 ## 🚧 Bugs e Implementações Pendentes
 

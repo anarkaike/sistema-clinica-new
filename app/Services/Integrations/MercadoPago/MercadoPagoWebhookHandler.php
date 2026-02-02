@@ -124,12 +124,49 @@ class MercadoPagoWebhookHandler
                 ['preapproval_id' => $subscriptionId]
             );
 
+            // 1. Tentar obter business_id existente
+            $businessId = $subscription->business_id;
+
+            // 2. Se não tem, tentar extrair do payload
+            if (! $businessId) {
+                $businessId = $this->extractBusinessId($payload);
+            }
+
+            // 3. Se ainda não tem, buscar na API
+            if (! $businessId) {
+                try {
+                    $service = MercadoPagoService::global();
+                    $preapproval = $service->getPreapproval($subscriptionId);
+
+                    // Tentar extrair de external_reference da API
+                    if (! empty($preapproval->external_reference)) {
+                        if (preg_match('/business_(\d+)/', $preapproval->external_reference, $matches)) {
+                            $businessId = (int) $matches[1];
+                        }
+                    }
+
+                    // Tentar metadata se existir
+                    if (! $businessId && isset($preapproval->metadata)) {
+                        $metadata = $preapproval->metadata;
+                        if (is_object($metadata) && isset($metadata->business_id)) {
+                            $businessId = (int) $metadata->business_id;
+                        } elseif (is_array($metadata) && isset($metadata['business_id'])) {
+                            $businessId = (int) $metadata['business_id'];
+                        }
+                    }
+                } catch (\Exception $e) {
+                    Log::warning('[MercadoPagoWebhookHandler] Failed to fetch preapproval details', [
+                        'error' => $e->getMessage()
+                    ]);
+                }
+            }
+
             // Extrair dados do webhook
             $data = $payload->raw['data'] ?? [];
             
             // Atualizar dados da assinatura
             $subscription->fill([
-                'business_id' => $this->extractBusinessId($payload),
+                'business_id' => $businessId,
                 'status' => $data['status'] ?? 'pending',
                 'reason' => $data['reason'] ?? null,
                 'plan_id' => $data['preapproval_plan_id'] ?? null,

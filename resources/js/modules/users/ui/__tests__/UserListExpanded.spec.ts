@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
-import UserExpandedCard from '../UserExpandedCard.vue'
+import UserListExpanded from '../UserListExpanded.vue'
 
-describe('UserExpandedCard', () => {
+describe('UserListExpanded', () => {
   const i18n = createI18n({
     legacy: false,
     locale: 'pt-BR',
@@ -19,7 +19,7 @@ describe('UserExpandedCard', () => {
   })
 
   const createWrapper = (props = {}) => {
-    return mount(UserExpandedCard, {
+    return mount(UserListExpanded, {
       global: {
         plugins: [i18n]
       },

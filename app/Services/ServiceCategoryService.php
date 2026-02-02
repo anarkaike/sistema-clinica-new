@@ -54,9 +54,23 @@ class ServiceCategoryService
         unset($data['name']);
 
         // Processar upload de imagem se fornecido
-        if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
-            $this->uploadService->deletePath($model->image);
-            $data['image'] = $this->handleImageUpload($data['image'], $model->business_id ?? 0);
+        if (array_key_exists('image', $data)) {
+            if ($data['image'] instanceof \Illuminate\Http\UploadedFile) {
+                if ($model->image) {
+                    try {
+                        $this->uploadService->deletePath($model->image);
+                    } catch (\Exception $e) {
+                        // Ignore deletion errors to ensure update continues
+                    }
+                }
+                $data['image'] = $this->handleImageUpload($data['image'], $model->business_id ?? 0);
+            } elseif (is_null($data['image']) && $model->image) {
+                try {
+                    $this->uploadService->deletePath($model->image);
+                } catch (\Exception $e) {
+                    // Ignore deletion errors
+                }
+            }
         }
 
         $this->repository->update($model->service_categorie_id, $data);

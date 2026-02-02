@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import { createI18n } from 'vue-i18n'
 import { createTestingPinia } from '@pinia/testing'
 import { useListUsers } from '../data/queries'
-import ListUsers from '../ListUsers.vue'
+import UserList from '../UserList.vue'
 import { useUsersCatalog } from '@modules/users/catalog/users.store'
 import { computed, unref } from 'vue'
 
@@ -30,7 +30,7 @@ vi.mock('@common/lists/useFilteredPagedList', async () => {
   }
 })
 
-describe('ListUsers', () => {
+describe('UserList', () => {
   const createWrapper = (props = {}) => {
     const i18n = createI18n({
       legacy: false,
@@ -56,7 +56,7 @@ describe('ListUsers', () => {
       }
     })
 
-    return mount(ListUsers, {
+    return mount(UserList, {
       global: {
         plugins: [createTestingPinia({ createSpy: vi.fn, stubActions: false }), i18n]
       },
@@ -152,7 +152,7 @@ describe('ListUsers', () => {
     expect(wrapper.emitted('delete-click')[0]).toEqual([user])
   })
 
-  it('renderiza o slot expandido com UserExpandedCard', async () => {
+  it('renderiza o slot expandido com UserListExpanded', async () => {
     const wrapper = createWrapper()
     const store = useUsersCatalog()
     const user = mockUser(1)
@@ -165,11 +165,11 @@ describe('ListUsers', () => {
     expect(btn.exists()).toBe(true)
     await btn.trigger('click')
 
-    // Verifica se o UserExpandedCard foi renderizado
-    expect(wrapper.findComponent({ name: 'UserExpandedCard' }).exists()).toBe(true)
+    // Verifica se o UserListExpanded foi renderizado
+    expect(wrapper.findComponent({ name: 'UserListExpanded' }).exists()).toBe(true)
 
     // Verifica se as props estão corretas
-    expect(wrapper.findComponent({ name: 'UserExpandedCard' }).props('user')).toEqual(user)
+    expect(wrapper.findComponent({ name: 'UserListExpanded' }).props('user')).toEqual(user)
   })
 
   it('filtra usuários com base na busca', async () => {

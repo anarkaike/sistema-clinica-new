@@ -72,6 +72,34 @@ class MercadoPagoService
         }
     }
 
+    public function getPreapproval(string $id): object
+    {
+        if (! $this->client->isConfigured()) {
+            throw new MercadoPagoException('Mercado Pago client is not configured');
+        }
+
+        $client = new PreApprovalClient();
+
+        try {
+            $preapproval = $client->get($id);
+
+            return $preapproval;
+
+        } catch (MPApiException $e) {
+            Log::error('[MercadoPagoService] Get preapproval failed', [
+                'id' => $id,
+                'status_code' => $e->getApiResponse()->getStatusCode(),
+                'content' => $e->getApiResponse()->getContent(),
+            ]);
+
+            throw new MercadoPagoException(
+                'Get preapproval failed: '.$e->getMessage(),
+                $e->getApiResponse()->getStatusCode(),
+                $e
+            );
+        }
+    }
+
     public function createPayment(PaymentRequestData $data): PaymentResponseData
     {
         if (! $this->client->isConfigured()) {

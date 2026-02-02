@@ -92,7 +92,7 @@ export function useUserFilters(props: { businessId: Ref<number | null> }): Ref<F
   // Create the filter inside a computed to ensure it updates when options change
   const roleFilter = computed(() => {
     const options = roleOptions.value
-    logger.log('[useUserFilters] roleOptions updated:', options.length)
+    // logger.log('[useUserFilters] roleOptions updated:', options.length)
 
     return factory.create({
       key: 'perfil',
