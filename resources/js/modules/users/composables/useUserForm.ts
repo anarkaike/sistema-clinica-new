@@ -40,7 +40,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     avatar_url: null,
     is_active: true,
     status: 'active',
-    role: null,
+    role_id: null,
     membership: null,
     work_schedules: [],
   })
@@ -50,8 +50,8 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       // Tentar obter dados do membership primeiro (estrutura correta da API)
       const membership = user.membership || {}
 
-      // Normalizar role para ID
-      let roleValue = membership.role_id || user.role_id || user.role
+      // Normalizar role_id para ID
+      let roleValue = membership.role_id || user.role_id
       if (typeof roleValue === 'object' && roleValue !== null) {
         roleValue = roleValue.id || roleValue.role_id
       }
@@ -70,7 +70,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       form.value = {
         ...user,
         id: Number(user?.id ?? 0),
-        role: roleValue,
+        role_id: roleValue,
         status: statusValue,
         // Force reset passwords on edit
         password: '',
@@ -92,7 +92,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         avatar_url: null,
         is_active: true,
         status: 'active',
-        role: null,
+        role_id: null,
         membership: null,
         work_schedules: [],
       } as User
@@ -198,7 +198,7 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     'email',
     'phone',
     'cpf',
-    'role',
+    'role_id',
     'status',
     'birth_date',
     'password',
@@ -270,20 +270,26 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       payload.phone = digitsOnly.length ? digitsOnly : null
     }
 
-    // Remove password confirmation
-    delete payload.password_confirmation
-
-    // Remove empty password if editing
+    // Remove empty password if editing (and confirmation too)
     if (editingEntity.value && !payload.password) {
       delete payload.password
+      delete payload.password_confirmation
     }
 
     try {
-      let savedUserId = editingEntity.value ? Number(editingEntity.value.id) : 0
+      let savedUserId = 0
+      
+      if (editingEntity.value) {
+        // editingEntity is an object (User), so we need to access its ID
+        // If it was just an ID, Number() would work, but here it's safer to check
+        const entity = editingEntity.value as any
+        savedUserId = Number(entity.id || entity)
+      }
 
-      // Separate work schedules from main payload
-      const workSchedules = normalizeWorkSchedules(payload.work_schedules)
-      delete payload.work_schedules
+      // Normalize work schedules before sending (Nested Resources Pattern)
+      if (payload.work_schedules) {
+        payload.work_schedules = normalizeWorkSchedules(payload.work_schedules)
+      }
 
       if (editingEntity.value) {
         await updateMutation.mutateAsync({ id: savedUserId, payload })
@@ -292,13 +298,8 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         savedUserId = newUser.id
       }
 
-      // Save work schedules if present
-      if (Array.isArray(workSchedules) && savedUserId) {
-        await saveWorkSchedules.mutateAsync({
-          userId: savedUserId,
-          schedules: workSchedules
-        })
-      }
+      // Work schedules are now processed automatically by the backend (Nested Resources Pattern)
+      // No need for separate API call
 
       successT('components.notifications.saved', 'components.notifications.savedDesc')
 

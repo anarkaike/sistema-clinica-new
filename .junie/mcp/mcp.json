@@ -1,7 +1,7 @@
 {
     "mcpServers": {
         "laravel-boost": {
-            "command": "/Applications/MAMP/bin/php/php8.2.0/bin/php",
+            "command": "/opt/homebrew/Cellar/php@8.4/8.4.16_1/bin/php",
             "args": [
                 "/Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new/artisan",
                 "boost:mcp"

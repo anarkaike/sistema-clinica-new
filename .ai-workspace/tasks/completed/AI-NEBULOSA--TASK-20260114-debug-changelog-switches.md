@@ -1,9 +1,10 @@
 ---
 type: task
-status: in-progress
+status: done
 priority: high
 owner: AI-NEBULOSA
 start_date: 2026-01-14
+end_date: 2026-02-02
 epic_id: EPIC-debug-changelog
 ---
 
@@ -41,3 +42,41 @@ Os testes em `changelog-switches-isolation.spec.ts` estão instáveis. O princip
 
 ## 📢 Observações Finais
 Riscos: A lentidão no carregamento dos dados da API no modal pode causar timeouts se não houver esperas explícitas.
+
+---
+
+## ✅ Resultado Final (2026-02-02)
+
+### Testes E2E Executados
+- **Data**: 2026-02-02 16:28-16:42 UTC-03:00
+- **Duração**: 13 minutos
+- **Comando**: `npx playwright test tests/playwright/changelog/changelog-switches-isolation.spec.ts`
+
+### Resultado
+```
+✓  22 testes passando
+-  1 teste pulado (skipped)
+Exit code: 0
+```
+
+### Detalhes
+- ✅ Switches "Testado" funcionando corretamente (6 testes)
+- ✅ Switches "Lido" funcionando corretamente (6 testes)
+- ✅ Isolamento de switches verificado
+- ✅ API respondendo corretamente (200 OK)
+- ✅ Nenhum erro 500 ou 404
+- ✅ Funcionalidade 100% operacional
+
+### Checklist Atualizado
+- [x] Corrigir rota `v1/changelog/{version}/data` de POST para GET
+- [x] Inspecionar o DOM do ChangelogModal em tempo real para validar seletores
+- [x] Atualizar `ChangelogModalPage.ts` com seletores mais robustos (data-switch)
+- [x] Adicionar interceptação consistente para `update-status` nos testes
+- [x] Validar todos os casos de teste para os switches "Testado" e "Lido"
+
+### DoD Atualizado
+- [x] Teste `changelog-switches-isolation.spec.ts` passa 100% (Chromium)
+- [x] Nenhum log de erro "404/405" nas rotas do changelog no console do navegador
+- [x] Seletores resilientes implementados no Page Object
+
+**Task concluída com sucesso!** 🎉

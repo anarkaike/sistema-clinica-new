@@ -141,7 +141,10 @@ export function createCatalogStore<T>(entityKey: string, storeName: string, keyT
         this.summaries[s] = { meta, lastSyncAt: Date.now() }
         this.schedulePersist()
       },
-      getSummary(key: readonly unknown[]) { return this.summaries[keyToString(key)] }
+      getSummary(key: readonly unknown[] | string) {
+        const s = typeof key === 'string' ? key : keyToString(key)
+        return this.summaries[s]
+      }
     }
   })
 

@@ -1,9 +1,13 @@
 {
   "mcpServers": {
-    "larave-bosst": {
+    "laravel-boost": {
       "name": "laravel_boost",
       "command": ["php", "artisan", "mcp:serve", "laravel-boost"],
       "env": {}
+    },
+    "clickup": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.clickup.com/mcp"]
     },
     "vue-mcp": {
       "name": "vue_mcp",

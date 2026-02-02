@@ -35,7 +35,7 @@ export interface User {
   avatar_url?: string | null
   is_active?: boolean
   status?: string | null
-  role?: string | number | null
+  role_id?: number | null
   initials?: string | null
   created_at?: string | null
   updated_at?: string | null

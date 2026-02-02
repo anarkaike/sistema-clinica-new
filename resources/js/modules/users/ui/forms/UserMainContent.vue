@@ -64,14 +64,14 @@
             required
           />
           <FormField
-            id="role"
+            id="role_id"
             data-cy="user-form-role"
             :label="t('entities.user.role.label')"
             type="select"
-            v-model:value="localForm.role"
+            v-model:value="localForm.role_id"
             :options="roleOptions"
             :placeholder="t('entities.user.role.placeholder')"
-            :error="getFieldError('role').value"
+            :error="getFieldError('role_id').value"
             :searchable="false"
             required
           />
@@ -99,57 +99,67 @@
             theme="light"
             :error="getFieldError('birth_date').value"
           />
-          <FormField
-            v-if="!editingEntity"
-            id="password"
-            data-cy="user-form-password"
-            :label="t('entities.user.password.label')"
-            type="password"
-            v-model:value="localForm.password"
-            :placeholder="t('entities.user.password.placeholder')"
-            theme="light"
-            name="user_password_unique_id"
-            autocomplete="new-password"
-            :readonly="isPasswordReadonly"
-            @focusin="isPasswordReadonly = false"
-            :error="getFieldError('password').value"
-            required
-          />
-          <FormField
-            v-else
-            id="password"
-            data-cy="user-form-password"
-            :label="t('entities.user.password.label')"
-            type="password"
-            v-model:value="localForm.password"
-            :placeholder="t('entities.user.passwordChange.placeholder')"
-            theme="light"
-            autocomplete="new-password"
-          />
-          <FormField
-            v-if="!editingEntity"
-            id="password_confirmation"
-            data-cy="user-form-password-confirmation"
-            :label="t('entities.user.passwordConfirmation.label')"
-            type="password"
-            v-model:value="localForm.password_confirmation"
-            :placeholder="t('entities.user.passwordConfirmation.placeholder')"
-            theme="light"
-            autocomplete="new-password"
-            :error="getFieldError('password_confirmation').value"
-            required
-          />
-          <FormField
-            v-else
-            id="password_confirmation"
-            data-cy="user-form-password-confirmation"
-            :label="t('entities.user.passwordConfirmation.label')"
-            type="password"
-            v-model:value="localForm.password_confirmation"
-            :placeholder="t('entities.user.passwordConfirmation.placeholder')"
-            theme="light"
-            autocomplete="new-password"
-          />
+          
+          <template v-if="isSilentAttachCandidate">
+            <div class="col-span-2 flex items-center p-2 bg-blue-50 border border-blue-100 rounded text-blue-600 text-sm">
+              <span class="mr-2">ℹ️</span>
+              {{ t('entities.user.silent_attach_credentials_info', 'Usuário já possui acesso. As credenciais atuais serão mantidas.') }}
+            </div>
+          </template>
+          
+          <template v-else>
+            <FormField
+              v-if="!editingEntity"
+              id="password"
+              data-cy="user-form-password"
+              :label="t('entities.user.password.label')"
+              type="password"
+              v-model:value="localForm.password"
+              :placeholder="t('entities.user.password.placeholder')"
+              theme="light"
+              name="user_password_unique_id"
+              autocomplete="new-password"
+              :readonly="isPasswordReadonly"
+              @focusin="isPasswordReadonly = false"
+              :error="getFieldError('password').value"
+              required
+            />
+            <FormField
+              v-else
+              id="password"
+              data-cy="user-form-password"
+              :label="t('entities.user.password.label')"
+              type="password"
+              v-model:value="localForm.password"
+              :placeholder="t('entities.user.passwordChange.placeholder')"
+              theme="light"
+              autocomplete="new-password"
+            />
+            <FormField
+              v-if="!editingEntity"
+              id="password_confirmation"
+              data-cy="user-form-password-confirmation"
+              :label="t('entities.user.passwordConfirmation.label')"
+              type="password"
+              v-model:value="localForm.password_confirmation"
+              :placeholder="t('entities.user.passwordConfirmation.placeholder')"
+              theme="light"
+              autocomplete="new-password"
+              :error="getFieldError('password_confirmation').value"
+              required
+            />
+            <FormField
+              v-else
+              id="password_confirmation"
+              data-cy="user-form-password-confirmation"
+              :label="t('entities.user.passwordConfirmation.label')"
+              type="password"
+              v-model:value="localForm.password_confirmation"
+              :placeholder="t('entities.user.passwordConfirmation.placeholder')"
+              theme="light"
+              autocomplete="new-password"
+            />
+          </template>
         </div>
       </div>
     </div>
@@ -205,9 +215,9 @@ import { storeToRefs } from 'pinia'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@stores/auth'
 import { useEditingEntity } from '@composables/useEditingEntity'
-import { getUserById } from '@/modules/users/data/api'
+import { getUserById, checkEmail as apiCheckEmail } from '@/modules/users/data/api'
 import type { User } from '@/modules/users/domain/model'
-import { Modal } from 'ant-design-vue'
+import { Modal, message } from 'ant-design-vue'
 import { useModal } from '@composables/useModal'
 
 const { t } = useI18n()
@@ -229,6 +239,7 @@ const localForm = computed({
 const formId = (id: string) => `user-form-${id}`
 const isEmailReadonly = ref(true)
 const isPasswordReadonly = ref(true)
+const isSilentAttachCandidate = ref(false)
 
 // Helper debounce function
 function debounce<T extends (...args: any[]) => any>(fn: T, delay: number) {
@@ -259,7 +270,7 @@ const validateField = inject('validateField', (field: string, value: any) => {})
 // Debounced validators to prevent UI flickering and green/red clash during typing
 const dValidateFullName = debounce((val) => validateField('full_name', val), 500)
 const dValidateEmail = debounce((val) => validateField('email', val), 500)
-const dValidateRole = debounce((val) => validateField('role', val), 500)
+const dValidateRole = debounce((val) => validateField('role_id', val), 500)
 const dValidateCpf = debounce((val) => validateField('cpf', val), 500)
 const dValidatePhone = debounce((val) => validateField('phone', val), 500)
 const dValidateBirthDate = debounce((val) => validateField('birth_date', val), 500)
@@ -270,7 +281,7 @@ const dValidateStatus = debounce((val) => validateField('status', val), 500)
 // Real-time validation watchers
 watch(() => localForm.value.full_name, dValidateFullName)
 watch(() => localForm.value.email, dValidateEmail)
-watch(() => localForm.value.role, dValidateRole)
+watch(() => localForm.value.role_id, dValidateRole)
 watch(() => localForm.value.cpf, dValidateCpf)
 watch(() => localForm.value.phone, dValidatePhone)
 watch(() => localForm.value.birth_date, dValidateBirthDate)
@@ -289,10 +300,11 @@ const checkEmail = async (email: string) => {
   if (editingEntity.value) return
 
   try {
-    const { data } = await (window as any).axios.post('/api/users/check-email', { email })
+    const data = await apiCheckEmail(email)
 
     if (data.status === 'conflict') {
       // User exists in tenant
+      isSilentAttachCandidate.value = false
       if (data.can_view) {
         Modal.confirm({
           title: t('entities.user.email_conflict.title', 'Usuário já existe'),
@@ -327,12 +339,34 @@ const checkEmail = async (email: string) => {
         })
         formErrors.setError('email', t('validation.unique', { attribute: 'email' }))
       }
+    } else if (data.exists && data.status === 'available') {
+       // Silent Attach Candidate: User exists globally but not in this tenant
+       isSilentAttachCandidate.value = true
+       message.info(t('entities.user.silent_attach_info', 'Usuário já cadastrado na plataforma. Será vinculado à sua clínica com as credenciais existentes.'))
+       
+       // Fill dummy password to bypass frontend validation (backend ignores it for existing users)
+       localForm.value.password = 'SilentAttach123!'
+       localForm.value.password_confirmation = 'SilentAttach123!'
+       
+       // Clear any email errors
+       const currentError = formErrors.getError('email')
+       if (currentError === t('validation.unique', { attribute: 'email' })) {
+          formErrors.clearError('email')
+       }
     } else {
        // Status available (globally or completely new)
+       isSilentAttachCandidate.value = false
+       
        // Clear error if it was set by this check
        const currentError = formErrors.getError('email')
        if (currentError === t('validation.unique', { attribute: 'email' })) {
           formErrors.clearError('email')
+       }
+       
+       // Clear dummy passwords if they were set
+       if (localForm.value.password === 'SilentAttach123!') {
+         localForm.value.password = ''
+         localForm.value.password_confirmation = ''
        }
     }
   } catch (error) {

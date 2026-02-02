@@ -52,4 +52,59 @@ class UserService
 
         return $query;
     }
+
+    /**
+     * Sync work schedules for a user (Nested Resources Pattern)
+     * 
+     * @param int $userId
+     * @param array $schedules Array of work schedules from request
+     * @param int|null $businessId Optional business context
+     * @return void
+     */
+    public function syncWorkSchedules(int $userId, array $schedules, ?int $businessId = null): void
+    {
+        $user = User::findOrFail($userId);
+        
+        // Get existing schedules for this user (and business if provided)
+        $existingQuery = $user->workSchedules();
+        if ($businessId) {
+            $existingQuery->where('business_id', $businessId);
+        }
+        $existing = $existingQuery->get();
+        
+        // Track IDs to keep
+        $keepIds = [];
+        
+        foreach ($schedules as $scheduleData) {
+            // Normalize data
+            $normalized = [
+                'user_id' => $userId,
+                'business_id' => $businessId ?? $scheduleData['business_id'] ?? null,
+                'business_unit_id' => $scheduleData['business_unit_id'] ?? null,
+                'day_of_week' => (int) $scheduleData['day_of_week'],
+                'period_type' => substr($scheduleData['period_type'], 0, 20),
+                'start_time' => $scheduleData['start_time'],
+                'end_time' => $scheduleData['end_time'],
+            ];
+            
+            // Update or create
+            if (isset($scheduleData['user_work_schedule_id']) && $scheduleData['user_work_schedule_id']) {
+                $schedule = $existing->firstWhere('user_work_schedule_id', $scheduleData['user_work_schedule_id']);
+                if ($schedule) {
+                    $schedule->update($normalized);
+                    $keepIds[] = $schedule->user_work_schedule_id;
+                }
+            } else {
+                $created = $user->workSchedules()->create($normalized);
+                $keepIds[] = $created->user_work_schedule_id;
+            }
+        }
+        
+        // Delete schedules not in the new list (cascade delete)
+        $existingQuery = $user->workSchedules();
+        if ($businessId) {
+            $existingQuery->where('business_id', $businessId);
+        }
+        $existingQuery->whereNotIn('user_work_schedule_id', $keepIds)->delete();
+    }
 }
