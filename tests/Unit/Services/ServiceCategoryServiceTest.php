@@ -9,6 +9,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use App\Services\ServiceCategoryService;
+use App\Services\UploadService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +25,8 @@ class ServiceCategoryServiceTest extends TestCase
 
     protected ServiceCategoryRepositoryInterface $repository;
 
+    protected UploadService $uploadService;
+
     protected ServiceCategoryService $service;
 
     protected function setUp(): void
@@ -33,7 +36,8 @@ class ServiceCategoryServiceTest extends TestCase
         Storage::fake('s3');
         $this->repository = Mockery::mock(ServiceCategoryRepositoryInterface::class);
         $this->repository->shouldReceive('query')->andReturn(ServiceCategory::query())->byDefault();
-        $this->service = new ServiceCategoryService($this->repository);
+        $this->uploadService = Mockery::mock(\App\Services\UploadService::class);
+        $this->service = new ServiceCategoryService($this->repository, $this->uploadService);
     }
 
     protected function tearDown(): void
@@ -94,7 +98,13 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
+            'image' => 'service-categories/path/to/image.jpg'
         ]);
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andReturn(['path' => 'service-categories/path/to/image.jpg']);
+
         $this->repository->shouldReceive('create')
             ->once()
             ->with(Mockery::on(function ($arg) {
@@ -105,7 +115,7 @@ class ServiceCategoryServiceTest extends TestCase
         $result = $this->service->createWithTranslation($data);
 
         $this->assertInstanceOf(ServiceCategory::class, $result);
-        Storage::disk('s3')->assertExists($model->image ?? '');
+        $this->assertEquals('service-categories/path/to/image.jpg', $model->image);
     }
 
     public function test_create_stores_image_on_s3(): void
@@ -122,14 +132,18 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
+            'image' => 'service-categories/path/to/image.png'
         ]);
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andReturn(['path' => 'service-categories/path/to/image.png']);
+
         $this->repository->shouldReceive('create')
             ->once()
             ->andReturn($model);
 
         $this->service->createWithTranslation($data);
-
-        Storage::disk('s3')->assertExists($model->image ?? '');
     }
 
     public function test_update_with_translation_updates_name(): void
@@ -162,18 +176,24 @@ class ServiceCategoryServiceTest extends TestCase
             'business_id' => $business->business_id,
             'image' => $oldPath,
         ]);
-        Storage::disk('s3')->put($oldPath, 'fake content');
-
+        
         $newFile = UploadedFile::fake()->image('new.jpg', 100, 100);
         $data = ['image' => $newFile];
+
+        $this->uploadService->shouldReceive('deletePath')
+            ->once()
+            ->with($oldPath)
+            ->andReturn(true);
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andReturn(['path' => 'new-path.jpg']);
 
         $this->repository->shouldReceive('update')
             ->once()
             ->andReturn(true);
 
         $this->service->updateWithTranslation($category, $data);
-
-        Storage::disk('s3')->assertMissing($oldPath);
     }
 
     public function test_update_handles_image_upload_error(): void
@@ -186,13 +206,17 @@ class ServiceCategoryServiceTest extends TestCase
         $file = UploadedFile::fake()->image('test.jpg', 100, 100);
         $data = ['image' => $file];
 
-        $this->repository->shouldReceive('update')
+        $this->uploadService->shouldReceive('uploadToDirectory')
             ->once()
-            ->andReturn(true);
+            ->andThrow(new \RuntimeException('Upload failed'));
 
-        $result = $this->service->updateWithTranslation($category, $data);
+        $this->repository->shouldReceive('update')
+            ->never();
 
-        $this->assertInstanceOf(ServiceCategory::class, $result);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('Upload failed');
+
+        $this->service->updateWithTranslation($category, $data);
     }
 
     public function test_get_categories_with_services_returns_translated_names(): void
@@ -261,14 +285,22 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
+            'image' => 'service-categories/generated/path.jpg'
         ]);
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->with(
+                $file, 
+                Mockery::pattern('#service-categories/\d+/\d{4}/\d{2}/\d{2}#'),
+                Mockery::pattern('#\d+_.*\.jpg#')
+            )
+            ->andReturn(['path' => 'service-categories/generated/path.jpg']);
+
         $this->repository->shouldReceive('create')
             ->once()
             ->with(Mockery::on(function ($arg) {
-                return isset($arg['image']) &&
-                    is_string($arg['image']) &&
-                    str_contains($arg['image'], 'service-categories') &&
-                    str_contains($arg['image'], '.jpg');
+                return isset($arg['image']) && $arg['image'] === 'service-categories/generated/path.jpg';
             }))
             ->andReturn($model);
 
@@ -446,16 +478,22 @@ class ServiceCategoryServiceTest extends TestCase
             'image' => $oldPath,
         ]);
 
-        // Não criar o arquivo no storage fake para simular erro ao deletar
-        // O código ignora erros ao deletar, então não deve lançar exceção
         $newFile = UploadedFile::fake()->image('new.jpg', 100, 100);
         $data = ['image' => $newFile];
+
+        $this->uploadService->shouldReceive('deletePath')
+            ->once()
+            ->with($oldPath)
+            ->andThrow(new \Exception('Delete failed'));
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andReturn(['path' => 'new-path.jpg']);
 
         $this->repository->shouldReceive('update')
             ->once()
             ->andReturn(true);
 
-        // Não deve lançar exceção mesmo com erro ao deletar (try/catch interno)
         $result = $this->service->updateWithTranslation($category, $data);
 
         $this->assertInstanceOf(ServiceCategory::class, $result);
@@ -471,6 +509,13 @@ class ServiceCategoryServiceTest extends TestCase
 
         $newFile = UploadedFile::fake()->image('new.jpg', 100, 100);
         $data = ['image' => $newFile];
+
+        $this->uploadService->shouldReceive('deletePath')
+            ->never();
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andReturn(['path' => 'new-path.jpg']);
 
         $this->repository->shouldReceive('update')
             ->once()
@@ -641,7 +686,13 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
+            'image' => 'service-categories/large/image.jpg'
         ]);
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andReturn(['path' => 'service-categories/large/image.jpg']);
+
         $this->repository->shouldReceive('create')
             ->once()
             ->andReturn($model);
@@ -649,10 +700,7 @@ class ServiceCategoryServiceTest extends TestCase
         $result = $this->service->createWithTranslation($data);
 
         $this->assertInstanceOf(ServiceCategory::class, $result);
-        // Verificar que o arquivo foi salvo
-        if ($result->image) {
-            $this->assertTrue(Storage::disk('s3')->exists($result->image));
-        }
+        $this->assertEquals('service-categories/large/image.jpg', $model->image);
     }
 
     public function test_create_handles_upload_with_invalid_file_type(): void
@@ -670,7 +718,13 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
+            'image' => 'service-categories/docs/document.pdf'
         ]);
+
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andReturn(['path' => 'service-categories/docs/document.pdf']);
+
         $this->repository->shouldReceive('create')
             ->once()
             ->andReturn($model);
@@ -738,13 +792,18 @@ class ServiceCategoryServiceTest extends TestCase
     {
         $business = $this->createBusiness();
         $oldPath = 'service-categories/1/2024/01/01/old.jpg';
-        Storage::disk('s3')->put($oldPath, 'fake content');
         $category = ServiceCategory::factory()->create([
             'business_id' => $business->business_id,
             'image' => $oldPath,
         ]);
 
         $data = ['image' => null];
+
+        $this->uploadService->shouldReceive('deletePath')
+            ->once()
+            ->with($oldPath)
+            ->andReturn(true);
+
         $this->repository->shouldReceive('update')
             ->once()
             ->with(Mockery::any(), Mockery::any())
@@ -790,10 +849,10 @@ class ServiceCategoryServiceTest extends TestCase
         $file = UploadedFile::fake()->image('test.jpg', 100, 100);
         $data = ['image' => $file];
 
-        // Simular falha no storage
-        Storage::shouldReceive('disk')
-            ->with('s3')
-            ->andThrow(new \RuntimeException('S3 connection failed'));
+        // Simular falha no upload service
+        $this->uploadService->shouldReceive('uploadToDirectory')
+            ->once()
+            ->andThrow(new \RuntimeException('Upload service failed'));
 
         $this->repository->shouldReceive('update')
             ->never(); // Não deve chamar update se upload falhar

@@ -11,7 +11,7 @@
       </template>
       <div class="flex-1 flex items-center cursor-pointer hidden md:flex">
         <slot name="header-left">
-          <Icon :name="titleIcon" class="w-10 h-10 mr-3 text-slate-300" />
+          <Icon v-if="titleIcon" :name="titleIcon" class="w-10 h-10 mr-3 text-slate-300" />
           <div class="!space-y-0 w-full text-slate-500">
             {{ title }}
             <div class="!text-[12px] text-neutral-500 dark:text-neutral-500">{{ subtitle }}</div>

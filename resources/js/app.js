@@ -85,7 +85,7 @@ dayjs.locale('pt-br');
 // Torna o Day.js disponível globalmente
 window.dayjs = dayjs;
 
-console.log('Day.js configurado com sucesso!');
+// console.log('Day.js configurado com sucesso!');
 
 // Agora importamos o Ant Design Vue e suas dependências
 import Antd, { ConfigProvider } from 'ant-design-vue';
@@ -147,7 +147,7 @@ createInertiaApp({
                 const initialDayjsLocale = localeMap[localeStore.current.value] || 'en';
                 try {
                     dayjs.locale(initialDayjsLocale);
-                    console.log(`Day.js locale atualizado para: ${initialDayjsLocale}`);
+                    // console.log(`Day.js locale atualizado para: ${initialDayjsLocale}`);
                 } catch (err) {
                     console.warn(`Falha ao definir o locale do Day.js para: ${initialDayjsLocale}`, err);
                     dayjs.locale('en');

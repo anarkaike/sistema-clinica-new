@@ -76,6 +76,7 @@ import {
 
     // Calendar & Time
     Calendar,
+    CalendarCheck,
     Clock,
     Timer,
 
@@ -227,6 +228,7 @@ export const icons = {
 
     // Calendar & Time
     Calendar,
+    CalendarCheck,
     Clock,
     Timer,
 

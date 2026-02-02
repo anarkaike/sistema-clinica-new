@@ -53,7 +53,7 @@ import {
 } from 'lucide-vue-next'
 
 onMounted(() => {
-  console.log('[ToastNotification] Mounted with message:', props.message)
+  // console.log('[ToastNotification] Mounted with message:', props.message)
 })
 
 const props = defineProps<{

@@ -14,7 +14,7 @@
         role="menuitem"
         tabindex="0"
       >
-        <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+        <Icon v-if="item.icon" :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
         <span v-if="isActive(item?.href)" aria-hidden :class="indicatorClass" :style="indicatorStyle"></span>
       </Link>
@@ -33,7 +33,7 @@
       role="menuitem"
       tabindex="0"
     >
-      <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+      <Icon v-if="item.icon" :name="item.icon" class="w-5 h-5 shrink-0" />
       <span v-if="!collapsed && !animating" class="text-sm">{{ item.label }}</span>
       <span v-if="isActive(item?.href)" aria-hidden :class="indicatorClass" :style="indicatorStyle"></span>
     </Link>
@@ -57,7 +57,7 @@
           :aria-label="item.label"
           :aria-expanded="open"
         >
-          <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+          <Icon v-if="item.icon" :name="item.icon" class="w-5 h-5 shrink-0" />
           <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
           <Icon v-if="!collapsed && !animating && !hasActiveChild" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
         </button>
@@ -75,7 +75,7 @@
         :aria-label="item.label"
         :aria-expanded="open"
       >
-        <Icon :name="item.icon" class="w-5 h-5 shrink-0" />
+        <Icon v-if="item.icon" :name="item.icon" class="w-5 h-5 shrink-0" />
         <span v-if="!collapsed && !animating" class="flex-1 text-left text-sm">{{ item.label }}</span>
         <Icon v-if="!collapsed && !animating && !hasActiveChild" name="ChevronDown" class="w-4 h-4 ml-auto" :class="open ? 'rotate-180' : ''" />
       </button>

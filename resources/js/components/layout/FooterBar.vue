@@ -94,7 +94,7 @@
           @click="goAction(action)"
           :aria-label="action.label"
         >
-          <Icon :name="action.icon" class="w-4 h-4" />
+          <Icon v-if="action.icon" :name="action.icon" class="w-4 h-4" />
         </button>
       </div>
       <div v-if="hasActionsContent" class="md:hidden">
