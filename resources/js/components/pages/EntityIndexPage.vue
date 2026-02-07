@@ -148,6 +148,7 @@ const openFormModal = (entity: any = null) => {
           appearance: 'solid',
           type: 'submit',
           onClick: () => {
+            console.log('[DEBUG] EntityIndexPage save button onClick bound to AppGlobalModal handleSave');
             // A lógica de salvar será tratada pelo handleSave no AppGlobalModal.vue
             // que chama o submit do componente do formulário.
           }

@@ -3,24 +3,6 @@
   "sessions": 0,
   "autoEvolutionLog": [
     {
-      "timestamp": "2026-01-26T22:52:33.300Z",
-      "heuristics": {
-        "total": 15,
-        "byType": {
-          "navigation": 12,
-          "documentation": 0,
-          "prompts": 3,
-          "analysis": 0
-        }
-      },
-      "signals": {
-        "totalRules": 0,
-        "drifted": [],
-        "lowScore": [],
-        "missingHistory": []
-      }
-    },
-    {
       "timestamp": "2026-01-26T22:52:35.470Z",
       "heuristics": {
         "total": 15,
@@ -541,8 +523,26 @@
         "lowScore": [],
         "missingHistory": []
       }
+    },
+    {
+      "timestamp": "2026-02-02T23:28:28.343Z",
+      "heuristics": {
+        "total": 15,
+        "byType": {
+          "navigation": 12,
+          "documentation": 0,
+          "prompts": 3,
+          "analysis": 0
+        }
+      },
+      "signals": {
+        "totalRules": 0,
+        "drifted": [],
+        "lowScore": [],
+        "missingHistory": []
+      }
     }
   ],
-  "lastUpdated": "2026-02-02T19:49:29.281Z",
+  "lastUpdated": "2026-02-02T23:28:28.343Z",
   "lastRitual": "2026-02-02T19:49:31.626Z"
 }

@@ -26,6 +26,52 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
   const formErrors = useFormErrors()
   const validationNotification = useValidationNotification()
 
+  // Função para scroll automático ao primeiro erro
+  const scrollToFirstError = () => {
+    // Pequeno delay para garantir que os elementos de erro foram renderizados
+    setTimeout(() => {
+      // Busca por elementos com erro (vários seletores possíveis)
+      const errorSelectors = [
+        '[data-invalid="true"]',
+        '.is-invalid',
+        '.has-error',
+        '.field-error',
+        '[aria-invalid="true"]'
+      ]
+
+      let firstErrorElement: Element | null = null
+
+      // Tenta cada seletor até encontrar um elemento
+      for (const selector of errorSelectors) {
+        firstErrorElement = document.querySelector(selector)
+        if (firstErrorElement) break
+      }
+
+      // Se não encontrar por seletores, busca por mensagens de erro
+      if (!firstErrorElement) {
+        const errorMessages = document.querySelectorAll('.error-message, .text-red-500, .text-danger')
+        if (errorMessages.length > 0) {
+          firstErrorElement = errorMessages[0]
+        }
+      }
+
+      // Se encontrou um elemento com erro, faz scroll
+      if (firstErrorElement) {
+        firstErrorElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+          inline: 'nearest'
+        })
+
+        // Opcional: foco no elemento se for um input
+        const inputElement = firstErrorElement as HTMLElement
+        if (inputElement && typeof inputElement.focus === 'function') {
+          inputElement.focus()
+        }
+      }
+    }, 100) // 100ms de delay
+  }
+
   const form = ref<User>({
     id: 0,
     business_id: businessId.value || 0,
@@ -130,8 +176,10 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     if (normalized.phone === '') normalized.phone = null
     if (normalized.cpf === '') normalized.cpf = null
 
-    // Ensure password_confirmation is at least empty string if undefined (for validation)
-    if (normalized.password_confirmation === undefined) normalized.password_confirmation = ''
+    // Only send password_confirmation if password is provided
+    if (!normalized.password) {
+      delete normalized.password_confirmation
+    }
 
     return normalized
   }
@@ -274,16 +322,28 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
     if (editingEntity.value && !payload.password) {
       delete payload.password
       delete payload.password_confirmation
+    } else if (!editingEntity.value) {
+      // Ensure password_confirmation matches password for creation if missing in payload
+      // (This serves as a safeguard for backend validation)
+      if (payload.password && !payload.password_confirmation) {
+        payload.password_confirmation = payload.password
+      }
     }
 
     try {
       let savedUserId = 0
-      
+
       if (editingEntity.value) {
-        // editingEntity is an object (User), so we need to access its ID
-        // If it was just an ID, Number() would work, but here it's safer to check
         const entity = editingEntity.value as any
-        savedUserId = Number(entity.id || entity)
+        // Handle object with id, or direct number/string id
+        const idValue = (typeof entity === 'object' && entity !== null) ? (entity.id || entity) : entity
+        savedUserId = Number(idValue)
+
+        if (isNaN(savedUserId)) {
+          console.error('Invalid User ID for update:', editingEntity.value)
+          // Fallback: try to find id in form
+          savedUserId = Number(form.value.id)
+        }
       }
 
       // Normalize work schedules before sending (Nested Resources Pattern)
@@ -291,12 +351,27 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
         payload.work_schedules = normalizeWorkSchedules(payload.work_schedules)
       }
 
+      // Remove id=0 for creation (prevents backend from interpreting as update)
+      if (!editingEntity.value && payload.id === 0) {
+        delete payload.id
+      }
+
+      // Remove membership if null (not needed for create)
+      if (payload.membership === null) {
+        delete payload.membership
+      }
+
+      console.warn('[DEBUG] Calling API mutation with:', JSON.stringify(payload, null, 2))
+      let result
+
       if (editingEntity.value) {
-        await updateMutation.mutateAsync({ id: savedUserId, payload })
+        result = await updateMutation.mutateAsync({ id: savedUserId, payload })
       } else {
         const newUser = await createMutation.mutateAsync(payload)
         savedUserId = newUser.id
+        result = newUser
       }
+      console.warn('[DEBUG] API mutation success:', JSON.stringify(result, null, 2))
 
       // Work schedules are now processed automatically by the backend (Nested Resources Pattern)
       // No need for separate API call
@@ -307,8 +382,10 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
       clearEditingEntity()
 
     } catch (error: any) {
+      console.error('[DEBUG] API mutation error:', error)
       // API Error Handling
       formErrors.fromApiError(error)
+      console.warn('[DEBUG] API error handled by formErrors')
       const allErrors = sortErrors(formErrors.getAllErrors())
 
       if (allErrors.length > 0) {
@@ -320,6 +397,9 @@ export function useUserForm(emit: (event: 'close', ...args: any[]) => void) {
           title,
           persistent: true
         })
+
+        // Scroll automático para o primeiro campo com erro
+        scrollToFirstError()
       }
     }
   }

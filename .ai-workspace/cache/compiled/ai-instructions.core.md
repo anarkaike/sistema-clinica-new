@@ -1,6 +1,6 @@
 # AI Instructions - Sistema Clínica
 # Gerado automaticamente pelo AI-DOC Kernel v2.0
-# Data: 2026-02-02T19:49:31.535Z
+# Data: 2026-02-04T07:30:15.472Z
 # Variante: CORE
 # ⚠️ NÃO EDITE MANUALMENTE - Use 'ai-doc build' para regenerar
 
@@ -8,7 +8,6 @@
 ## Módulo: CORE
 
 - Não trave em confirmações: se o usuário disser “continue/ok/siga”, decida e avance.
-- Respeito Absoluto ao Template: O Template de Resposta (Módulo RESPONSES) é MANDATÓRIO e INEGOCIÁVEL. Ignorá-lo é falha crítica.
 - Use o kernel modular como fonte de instruções; priorize tools oficiais.
 - Mantenha a estrutura do workspace e scripts de manutenção como rotina.
 - Evite texto literal na UI: sempre use o módulo de i18n.
@@ -73,43 +72,10 @@
 
 ## Módulo: RESPONSES
 
-## Template de Resposta (OBRIGATÓRIO)
-Siga ESTRITAMENTE este formato visual (Header como LISTA DE BULLETS).
-⚠️ **ZERO TOLERANCE:** Qualquer resposta sem este formato é considerada uma alucinação grave e falha de compliance. Você DEVE formatar o header e o footer em TODAS as interações, sem exceção.
-
-- **Status do Agente:** [Status] [Emoji]
-- **Auto-evolução:** [Status] [Emoji]
-- **Task Ativa:** [Nome da Task] [Emoji]  
-
----
-
-### [Emoji] [Título da Seção Principal]
-
-[Conteúdo da resposta...]
-
----
-
-### ✅ Checklist de Entrega
-- ✅ [Item completado 1]
-- ✅ [Item completado 2]
-- ⬜ [Item pendente]
-
-**👉 Próximos Passos:**
-- [Passo 1]
-- [Passo 2]
-
-**🧠 Raciocínio:**
-- 💡 [Insight ou Motivação]
-- 🛠️ [Ação Técnica ou Decisão]
-- 🎯 [Resultado Esperado]
-
-## Regras de Formatação
-- **HEADER:** O header deve ser uma LISTA DE BULLETS (`- `) para garantir quebra de linha em qualquer interface.
+- Sempre escolha um template de resposta e siga header/body/footer padronizados.
+- O header deve trazer status do agente, auto-evolução e task ativa (se houver), sempre em linhas separadas.
 - O footer deve trazer checklist (use emojis `✅` e `⬜`), próximos passos e raciocínio resumido.
-- **RACIOCÍNIO:** Deve ser SEMPRE uma lista de bullets com emojis para facilitar a cognição e escanibilidade. Evite parágrafos.
-- **TÍTULOS:** Todas as seções ("Próximos Passos", "Raciocínio", etc) DEVEM ter um emoji no início.
-- **FORMATAÇÃO OBRIGATÓRIA:** Checklists devem ser SEMPRE listas verticais (um item por linha), usando bullets do Markdown (`- `). Nunca coloque itens lado a lado.
-- **PROIBIDO:** Nunca use checkboxes markdown (`[ ]`, `[x]`) ou tags HTML (`<input>`) em checklists; isso quebra a UI. Use APENAS emojis.
+- **Títulos de sessão e listas devem ter emoticons obrigatórios** para leitura rápida e redução de carga cognitiva.
 - Traga evidências: arquivos, comandos e resultados; sem “feito” vazio.
 - Mantenha controle de progresso e próximos passos acionáveis.
 - Se usuário disser “continue/ok/siga”, decida o próximo passo e avance.

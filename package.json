@@ -68,7 +68,7 @@
     "ai:docs:migrate": "echo 'Deprecated in context-sync' # node .ai-doc/kernel/scripts/docs/migrate-paths.js",
     "ai:status": "npx ai-doc status",
     "ai:build": "npx ai-doc build",
-    "ai:sync": "npx ai-doc sync",
+    "ai:sync": "npx ai-doc build",
     "ai:identity:list": "npx ai-doc identity list",
     "ai:identity:create": "npx ai-doc identity create",
     "ai:module:list": "npx ai-doc module list",
@@ -79,7 +79,8 @@
     "ai:coffee-post": "echo 'TODO: Migrate coffee' # node ~/.ai-doc/kernel/modules/core/scripts/social/post.js",
     "ai:list-ids": "npx ai-doc identity list",
     "ai:bootstrap": "npx ai-doc init",
-    "ai:update-rules": "npx ai-doc build"
+    "ai:update-rules": "npx ai-doc build",
+    "ai:kernel": "npx ai-doc kernel"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
@@ -111,6 +112,7 @@
     "vue-tsc": "^2.1.6"
   },
   "dependencies": {
+    "@ai-agent-ide-context-sync/root": "file:../../ai-agent-ide-context-sync",
     "@ant-design/icons-vue": "^7.0.1",
     "@fullcalendar/core": "^6.1.20",
     "@fullcalendar/daygrid": "^6.1.19",

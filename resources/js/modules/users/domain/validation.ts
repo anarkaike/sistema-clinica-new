@@ -135,7 +135,8 @@ export const CreateUserInput = z.object({
   business_id: z.number(),
   name: z.string().min(1),
   email: z.string().email(),
-  password: z.string().min(8)
+  password: z.string().min(8),
+  password_confirmation: z.string().min(8).optional()
 }).merge(UserOptionalFields)
 
 // Schema para validação frontend (antes de remover password_confirmation)
