@@ -68,25 +68,29 @@ class SecurityHeaders
      */
     private function getContentSecurityPolicy(): string
     {
+        // Define origens de desenvolvimento para Vite (suporta porta padrão 5173 e fallback 5174)
+        $devOrigins = config('app.env') !== 'production' ? " http://localhost:5173 http://localhost:5174" : "";
+        $devConnect = config('app.env') !== 'production' ? " http://localhost:5173 http://localhost:5174 ws://localhost:5173 ws://localhost:5174" : "";
+
         $directives = [
             // Fallback padrão: apenas recursos do mesmo domínio
             "default-src 'self'",
 
             // Scripts: permite inline e eval (necessário para Vue.js em dev)
             // TODO: Remover 'unsafe-inline' e 'unsafe-eval' em produção usando nonces
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval'" . $devOrigins,
 
             // Estilos: permite inline (necessário para Tailwind e componentes)
-            "style-src 'self' 'unsafe-inline'" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
+            "style-src 'self' 'unsafe-inline'" . $devOrigins,
 
             // Imagens: permite data URIs e HTTPS externo
-            "img-src 'self' data: https:" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
+            "img-src 'self' data: https:" . $devOrigins,
 
             // Fontes: permite data URIs
-            "font-src 'self' data:" . (config('app.env') !== 'production' ? " http://localhost:5173" : ""),
+            "font-src 'self' data:" . $devOrigins,
 
-            // Conexões (AJAX, WebSocket): permite localhost:5173 para Vite HMR
-            "connect-src 'self'" . (config('app.env') !== 'production' ? " http://localhost:5173 ws://localhost:5173" : ""),
+            // Conexões (AJAX, WebSocket): permite localhost:5173/5174 para Vite HMR
+            "connect-src 'self'" . $devConnect,
 
             // Frames: apenas mesmo domínio
             "frame-src 'self'",

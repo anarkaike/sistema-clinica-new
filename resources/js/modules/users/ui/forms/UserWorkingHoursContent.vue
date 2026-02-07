@@ -34,6 +34,7 @@
             v-for="(interval, index) in day.intervals"
             :key="index"
             class="inline-flex items-center gap-1 mr-2"
+            :data-cy-schedule-id="interval.id"
           >
             <FieldInput
               v-model:value="interval.start"
@@ -104,6 +105,7 @@ dayjs.extend(customParseFormat)
 const { t } = useI18n()
 
 interface TimeInterval {
+  id?: number // ID para persistência (user_work_schedule_id)
   start: Dayjs | null
   end: Dayjs | null
 }
@@ -229,13 +231,25 @@ const toApiFormat = computed(() => {
       const start = formatTime(interval.start)
       const end = formatTime(interval.end)
       if (start && end) {
-        schedules.push({
+        // Convert Sunday (7) to Backend format (0) if needed
+        // Frontend: 1=Mon, ..., 7=Sun
+        // Backend: 0=Sun, 1=Mon, ..., 6=Sat
+        const backendDayOfWeek = day.value === 7 ? 0 : day.value
+
+        const schedule: WorkSchedule = {
           user_id: userId.value,
-          day_of_week: day.value,
+          day_of_week: backendDayOfWeek,
           period_type: `period_${periodCounter++}`,
           start_time: start,
           end_time: end
-        })
+        }
+        
+        // Preserva o ID se existir para evitar recriação desnecessária
+        if (interval.id) {
+            schedule.user_work_schedule_id = interval.id
+        }
+
+        schedules.push(schedule)
       }
     }
   }
@@ -271,7 +285,13 @@ const loadFromApi = (schedules: WorkSchedule[], markInitialized = false) => {
   const byDay = new Map<number, TimeInterval[]>()
   
   schedules.forEach(schedule => {
-    const dayOfWeek = Number(schedule.day_of_week) // Ensure number
+    let dayOfWeek = Number(schedule.day_of_week) // Ensure number
+    
+    // Convert Backend Sunday (0) to Frontend Sunday (7)
+    if (dayOfWeek === 0) {
+      dayOfWeek = 7
+    }
+
     if (!byDay.has(dayOfWeek)) {
       byDay.set(dayOfWeek, [])
     }
@@ -280,6 +300,7 @@ const loadFromApi = (schedules: WorkSchedule[], markInitialized = false) => {
     const end = parseTime(schedule.end_time)
 
     byDay.get(dayOfWeek)!.push({
+      id: schedule.user_work_schedule_id, // Captura o ID vindo da API
       start: start?.isValid() ? start : null,
       end: end?.isValid() ? end : null
     })
@@ -303,13 +324,22 @@ const loadFromApi = (schedules: WorkSchedule[], markInitialized = false) => {
 }
 
 onMounted(() => {
-  if (userId.value > 0) {
-    loadFromApi([], false)
-    return
-  }
   const schedules = props.modelValue?.work_schedules || []
-  loadFromApi(schedules)
+  loadFromApi(schedules, true)
 })
+
+watch(() => props.modelValue?.work_schedules, (newSchedules) => {
+  if (isInternalUpdate.value) return
+  
+  // Check if data is actually different to avoid unnecessary re-renders
+  // This helps when parent component re-renders but data is the same
+  const current = JSON.stringify(toApiFormat.value)
+  const incoming = JSON.stringify(newSchedules || [])
+  
+  if (current !== incoming) {
+    loadFromApi(newSchedules || [])
+  }
+}, { deep: true })
 
 // Emitir mudanças para o parent
 watch(toApiFormat, (newSchedules) => {

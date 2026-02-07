@@ -6,6 +6,7 @@ use App\Http\Requests\SyncUsersRequest;
 use App\Http\Requests\UserRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Models\Role;
 use App\Services\UserService;
 use App\Http\Controllers\Concerns\SyncableController;
 use Illuminate\Database\Eloquent\Builder;
@@ -174,6 +175,43 @@ class UserController extends ResourceController
         // O comportamento padrão do Orion para `store` é `performStore`.
         
         return parent::store($request);
+    }
+
+    /**
+     * Override performStore to ensure membership is created immediately after user creation.
+     * This prevents 404 errors when global scopes filter by business_id before membership exists.
+     */
+    protected function performStore(\Orion\Http\Requests\Request $request, \Illuminate\Database\Eloquent\Model $entity, array $attributes): void
+    {
+        // 1. Save User (standard Orion logic)
+        parent::performStore($request, $entity, $attributes);
+
+        // 2. Create Membership explicitly
+        $ctx = \App\Services\TenantContext::fromRequest($request);
+        $businessId = $ctx->businessId();
+        
+        // Ensure we have a business context
+        if ($businessId) {
+             // Check if membership already exists (redundant for new user but safe)
+             if (!$entity->memberships()->where('business_id', $businessId)->exists()) {
+                 
+                 $roleId = $request->input('role_id');
+                 
+                 // Resolve role_slug if provided and role_id missing
+                 if (!$roleId && $request->has('role_slug')) {
+                     $role = Role::where('slug', $request->input('role_slug'))->first();
+                     $roleId = $role?->getKey();
+                 }
+
+                 if ($roleId) {
+                    $entity->memberships()->create([
+                        'business_id' => $businessId,
+                        'role_id' => $roleId,
+                        'status' => $request->input('status', 'active'),
+                    ]);
+                 }
+             }
+        }
     }
 
     /**

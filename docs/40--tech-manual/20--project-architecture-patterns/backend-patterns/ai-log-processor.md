@@ -56,7 +56,7 @@ php artisan ai:logs \
 | --- | --- | --- |
 | `levels` | string/array | Filtra por níveis (`error`, `warning`, `info`, `debug`...). |
 | `message_contains` | string | Trecho (case-insensitive) que precisa constar na mensagem. |
-| `start_time`, `end_time` | string | ISO8601 ou `YYYY-MM-DD HH:MM:SS`. Erros retornam HTTP 422. |
+| `start_time`, `end_time` | string | ISO8601 ou `2026-02-03 09:30:00`. Erros retornam HTTP 422. |
 | `limit` | inteiro | Número máx. de linhas consideradas por fonte (default 500). |
 
 ## 🔐 Segurança

@@ -90,6 +90,15 @@ class User extends Authenticatable implements Auditable
         return $this->hasMany(\App\Models\UserWorkSchedule::class, 'user_id', 'id');
     }
 
+    /**
+     * Alias for userWorkSchedules to support API payloads with key 'work_schedules'
+     * preventing 'undefined method' errors in Orion/automatic syncing.
+     */
+    public function workSchedules()
+    {
+        return $this->userWorkSchedules();
+    }
+
     public function professionalServices()
     {
         return $this->hasMany(\App\Models\ProfessionalService::class, 'user_id', 'id');

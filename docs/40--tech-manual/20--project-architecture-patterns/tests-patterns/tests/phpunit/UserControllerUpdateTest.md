@@ -35,7 +35,7 @@ Valida o comportamento do endpoint de atualização de usuário (`PATCH /api/v1/
   - `full_name`
   - `phone`
   - `cpf` (único por usuário, 11 dígitos)
-  - `birth_date` (formato YYYY-MM-DD)
+- `birth_date` (formato 1994-07-19)
   - `is_active` (boolean)
 
 ### Validações Específicas

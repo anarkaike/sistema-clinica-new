@@ -69,7 +69,7 @@ Valida o comportamento do endpoint de criação de usuários (`POST /api/v1/user
     - `full_name`: Nome completo
     - `phone`: Telefone
     - `cpf`: CPF (11 dígitos)
-    - `birth_date`: Data de nascimento (YYYY-MM-DD)
+- `birth_date`: Data de nascimento (ex.: 1994-07-19)
     - `is_active`: Status do usuário (boolean)
 
 ## Dependências
