@@ -11,6 +11,17 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - php - 8.4.16
 - inertiajs/inertia-laravel (INERTIA) - v2
 - laravel/framework (LARAVEL) - v12
+
+## 🤖 AI Ops & Skills
+> **IMPORTANT:** This project has a dedicated CLI for AI Agents.
+> Refer to [scripts/ops/AI_AGENTS.md](scripts/ops/AI_AGENTS.md) for full documentation.
+
+**Quick Commands:**
+- List Envs: `npm run ops env list -- --json`
+- Project Status: `npm run ops status`
+- Create Task: `npm run ops task create --title "Title" --type "feat"`
+- List Tasks: `npm run ops task list -- --json`
+
 - laravel/mcp (MCP) - v0
 - laravel/prompts (PROMPTS) - v0
 - laravel/sanctum (SANCTUM) - v4

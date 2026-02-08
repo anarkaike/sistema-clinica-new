@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌌 AI-NEXUS | Mapa Existencial</title>
+    <style>
+        :root {
+            --bg: #0d1117;
+            --sidebar-bg: #161b22;
+            --card-bg: #21262d;
+            --border: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --success: #238636;
+            --danger: #da3633;
+            --warning: #d29922;
+            --info: #3fb950;
+            --shield: #a371f7;
+            --hover: #21262d;
+        }
+        
+        body { 
+            background: var(--bg); 
+            color: var(--text-primary); 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            padding: 0; 
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--sidebar-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand h1 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        .brand span { font-size: 1.5rem; }
+        .brand-subtitle { font-size: 0.65rem; color: var(--text-secondary); letter-spacing: 1px; margin-left: 36px; text-transform: uppercase; }
+
+        /* Grid */
+        .agent-grid-area {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Agent Card */
+        .agent-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .agent-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            border-color: var(--accent);
+        }
+
+        .card-header {
+            padding: 15px;
+            background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .agent-identity { display: flex; gap: 12px; align-items: center; }
+        .agent-avatar { 
+            width: 40px; height: 40px; 
+            border-radius: 50%; 
+            background: rgba(255,255,255,0.05); 
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            border: 2px solid transparent;
+        }
+        .agent-avatar.running { border-color: var(--success); box-shadow: 0 0 10px rgba(35, 134, 54, 0.3); }
+        .agent-avatar.offline { border-color: var(--text-secondary); opacity: 0.7; }
+
+        .agent-info h3 { margin: 0; font-size: 1rem; color: var(--text-primary); }
+        .agent-info p { margin: 2px 0 0; font-size: 0.75rem; color: var(--accent); font-family: monospace; }
+
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-badge.running { background: rgba(35, 134, 54, 0.2); color: #7ee787; border: 1px solid rgba(35, 134, 54, 0.4); }
+        .status-badge.installed { background: rgba(139, 148, 158, 0.2); color: #8b949e; border: 1px solid rgba(139, 148, 158, 0.4); }
+
+        .card-body {
+            padding: 15px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .location-box {
+            background: rgba(0,0,0,0.2);
+            padding: 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            word-break: break-all;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-top: 8px;
+        }
+        .location-label { font-size: 0.7rem; text-transform: uppercase; font-weight: bold; margin-bottom: 4px; display: block; }
+
+        .footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            background: var(--sidebar-bg);
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 0.8rem;
+        }
+        .stat-item { display: flex; gap: 5px; align-items: center; }
+        .stat-value { font-weight: bold; color: var(--text-primary); }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1><span>🌌</span> AI-NEXUS</h1>
+            <div class="brand-subtitle">Mapa Existencial Local</div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span>Agentes:</span>
+                <span class="stat-value">13</span>
+            </div>
+            <div class="stat-item">
+                <span>Host:</span>
+                <span class="stat-value">MacBook-Air-de-Junio-2.local</span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="agent-grid-area">
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar installed">
+                        📦
+                    </div>
+                    <div class="agent-info">
+                        <h3>Ollama</h3>
+                        <p>local-llm</p>
+                    </div>
+                </div>
+                <div class="status-badge installed">
+                    installed
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.ollama</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar running">
+                        ⚡
+                    </div>
+                    <div class="agent-info">
+                        <h3>Cursor IDE</h3>
+                        <p>ide-agent</p>
+                    </div>
+                </div>
+                <div class="status-badge running">
+                    running
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.cursor</div><div class="location-box">/Users/junio/Library/Application Support/Cursor</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar running">
+                        ⚡
+                    </div>
+                    <div class="agent-info">
+                        <h3>Trae IDE</h3>
+                        <p>ide-agent</p>
+                    </div>
+                </div>
+                <div class="status-badge running">
+                    running
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.trae</div><div class="location-box">/Users/junio/Library/Application Support/Trae</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar running">
+                        ⚡
+                    </div>
+                    <div class="agent-info">
+                        <h3>Windsurf IDE</h3>
+                        <p>ide-agent</p>
+                    </div>
+                </div>
+                <div class="status-badge running">
+                    running
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.windsurf</div><div class="location-box">/Users/junio/Library/Application Support/Windsurf</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar running">
+                        ⚡
+                    </div>
+                    <div class="agent-info">
+                        <h3>OpenClaw</h3>
+                        <p>autonomous</p>
+                    </div>
+                </div>
+                <div class="status-badge running">
+                    running
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.openclaw</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar running">
+                        ⚡
+                    </div>
+                    <div class="agent-info">
+                        <h3>Claude Desktop</h3>
+                        <p>app</p>
+                    </div>
+                </div>
+                <div class="status-badge running">
+                    running
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/Library/Application Support/Claude</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar running">
+                        ⚡
+                    </div>
+                    <div class="agent-info">
+                        <h3>ChatGPT App</h3>
+                        <p>app</p>
+                    </div>
+                </div>
+                <div class="status-badge running">
+                    running
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/Library/Application Support/OpenAI</div><div class="location-box">/Users/junio/Library/Application Support/ChatGPT</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar installed">
+                        📦
+                    </div>
+                    <div class="agent-info">
+                        <h3>Gemini CLI</h3>
+                        <p>cli</p>
+                    </div>
+                </div>
+                <div class="status-badge installed">
+                    installed
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.gemini</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar installed">
+                        📦
+                    </div>
+                    <div class="agent-info">
+                        <h3>Codex</h3>
+                        <p>agent</p>
+                    </div>
+                </div>
+                <div class="status-badge installed">
+                    installed
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.codex</div><div class="location-box">/Users/junio/Library/Application Support/Codex</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar installed">
+                        📦
+                    </div>
+                    <div class="agent-info">
+                        <h3>Continue</h3>
+                        <p>plugin</p>
+                    </div>
+                </div>
+                <div class="status-badge installed">
+                    installed
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/.continue</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar installed">
+                        📦
+                    </div>
+                    <div class="agent-info">
+                        <h3>ComfyUI</h3>
+                        <p>gen-ai</p>
+                    </div>
+                </div>
+                <div class="status-badge installed">
+                    installed
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/Library/Application Support/ComfyUI</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar installed">
+                        📦
+                    </div>
+                    <div class="agent-info">
+                        <h3>Sonnet AI</h3>
+                        <p>agent</p>
+                    </div>
+                </div>
+                <div class="status-badge installed">
+                    installed
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/Library/Application Support/sonnetai</div>
+            </div>
+        </div>
+        
+        <div class="agent-card">
+            <div class="card-header">
+                <div class="agent-identity">
+                    <div class="agent-avatar installed">
+                        📦
+                    </div>
+                    <div class="agent-info">
+                        <h3>Clawd</h3>
+                        <p>agent</p>
+                    </div>
+                </div>
+                <div class="status-badge installed">
+                    installed
+                </div>
+            </div>
+            <div class="card-body">
+                <span class="location-label">📍 Instalação</span>
+                <div class="location-box">/Users/junio/clawd</div><div class="location-box">/Users/junio/clawd-main</div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div class="footer">
+        <p>Gerado pelo <strong>OPS CLI</strong> baseando-se no padrão visual do <em>ai-agent-ide-context-sync</em>.</p>
+        <p style="opacity: 0.5; margin-top: 5px;">Contexto: /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new</p>
+    </div>
+</body>
+</html>
+        

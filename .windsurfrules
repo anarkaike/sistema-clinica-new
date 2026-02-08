@@ -120,8 +120,7 @@ Oferecer um ponto único para diagnosticar o backend Laravel via ferramentas MCP
 4. **Propague o insight** criando análises em `.ai-workspace/analysis/findings/` ou tasks (`___tasks`). Cite o playbook utilizado.
 
 ## 🔗 Integrações
-- **___analysis**: Referencie este módulo quando um scanner depender de dados runtime (evite duplicação de instruções).
-- **___mcp**: Este módulo descreve a estratégia híbrida cache/live; use-o junto com estas instruções.
+- **___analysis**: Referencie este módulo quando um scanner depender de dados runtime (evite duplicação de instruções).\n- **___mcp**: Este módulo descreve a estratégia híbrida cache/live; use-o junto com estas instruções.
 - **Aplicação Laravel**: Endpoint `_boost` está protegido por token (ver `config/ai.php`).
 
 ## 📝 Boas Práticas
@@ -296,3 +295,14 @@ const double = computed(() => count.value * 2);
 ## 🧰 Estado global
 - Use a store já adotada no projeto (ex.: Pinia/Vuex) e mantenha módulos pequenos e tipados.
 <!-- AI-DOC:FULL_END -->
+
+---
+
+## 🤖 AI Ops & Skills
+> **IMPORTANT:** This project has a dedicated CLI for AI Agents.
+> Refer to [scripts/ops/AI_AGENTS.md](scripts/ops/AI_AGENTS.md) for full documentation.
+>
+> **Quick Commands:**
+> - List Envs: `npm run ops env list -- --json`
+> - Project Status: `npm run ops status`
+> - Create Task: `npm run ops task create ...`

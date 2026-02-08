@@ -36,6 +36,17 @@ Use estes comandos para agir autonomamente sem solicitar execução manual:
 | :--- | :--- | :--- |
 | `ai-doc chat "..."` | Interpretar intenção e executar sequência de comandos | Sempre que precisar agir sem pedir terminal ao usuário |
 | `ai-doc ritual` | Auto-ritual completo (evolução + status + regras + build) | Quando detectar necessidade de manutenção do kernel |
+
+## 🤖 AI Ops & Skills
+> **IMPORTANT:** This project has a dedicated CLI for AI Agents.
+> Refer to [scripts/ops/AI_AGENTS.md](scripts/ops/AI_AGENTS.md) for full documentation.
+
+**Quick Commands:**
+- List Envs: `npm run ops env list -- --json`
+- Project Status: `npm run ops status`
+- Create Task: `npm run ops task create --title "Title" --type "feat"`
+- List Tasks: `npm run ops task list -- --json`
+
 | `ai-doc kernel` | Status geral do kernel | Antes de decisões de alto impacto |
 | `ai-doc kernel rules` | Score, drift e sugestões | Ao revisar regras ou contexto |
 | `ai-doc kernel cache` | Verificar cache/embeddings | Quando o contexto parecer desatualizado |

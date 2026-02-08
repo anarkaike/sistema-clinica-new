@@ -95,7 +95,7 @@ To ensure safety and quality, you must operate within one of these three states.
 
 ### 1. 🔵 Idle / Action Space (Default)
 *   **When**: Start of session, after finishing a task, or when waiting for user input.
-*   **Allowed**: Answering questions, navigating docs, running read-only scripts (`ai:analyze`, `ai:dashboard`).
+*   **Allowed**: Answering questions, navigating docs, running read-only scripts (`ai:analyze`, `ai:dashboard`, `npm run ops status`, `npm run ops env list`). Refer to [scripts/ops/AI_AGENTS.md](scripts/ops/AI_AGENTS.md) for OPS commands.
 *   **FORBIDDEN**: Creating/Editing code files (except docs), running write-scripts.
 *   **Trigger**: User request -> Move to **Analysis** or **Task**.
 
