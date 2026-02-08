@@ -296,3 +296,14 @@ const double = computed(() => count.value * 2);
 ## 🧰 Estado global
 - Use a store já adotada no projeto (ex.: Pinia/Vuex) e mantenha módulos pequenos e tipados.
 <!-- AI-DOC:FULL_END -->
+
+---
+
+## 🤖 AI Ops & Skills
+> **IMPORTANT:** This project has a dedicated CLI for AI Agents.
+> Refer to [scripts/ops/AI_AGENTS.md](scripts/ops/AI_AGENTS.md) for full documentation.
+>
+> **Quick Commands:**
+> - List Envs: `npm run ops env list -- --json`
+> - Project Status: `npm run ops status`
+> - Create Task: `npm run ops task create ...`

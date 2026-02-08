@@ -80,7 +80,8 @@
     "ai:list-ids": "npx ai-doc identity list",
     "ai:bootstrap": "npx ai-doc init",
     "ai:update-rules": "npx ai-doc build",
-    "ai:kernel": "npx ai-doc kernel"
+    "ai:kernel": "npx ai-doc kernel",
+    "ops": "node scripts/ops/index.mjs"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
@@ -138,6 +139,7 @@
     "ai-agent-ide-context-sync": "^2.0.4",
     "ant-design-vue": "^4.2.6",
     "apexcharts": "^5.3.6",
+    "commander": "^14.0.3",
     "dayjs": "^1.11.19",
     "dompurify": "^3.3.1",
     "flowbite": "^4.0.1",
