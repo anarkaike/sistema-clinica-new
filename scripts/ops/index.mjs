@@ -1040,6 +1040,43 @@ network.command('trust')
         console.log(chalk.yellow('⚠️  Execute "npm run ops -- network connect" para efetivar essa mudança na Mothership.'));
     });
 
+network.command('status')
+    .description('Verificar status da conexão e confiança')
+    .action(async () => {
+        const url = getMothershipUrl();
+        const trust = getAgentTrustLevel();
+        console.log(chalk.cyan.bold('\n🌐 Status da Rede de Confiança (Trust Network)'));
+        console.log(`   📡 Mothership URL: ${chalk.white(url)}`);
+        console.log(`   🛡️  Trust Level:    ${trust >= 5 ? chalk.green(trust) : chalk.yellow(trust)}`);
+        
+        console.log(chalk.gray('\n   Testando conexão...'));
+        const connected = await broadcastPresence(false);
+        if (connected) {
+            console.log(chalk.green('   ✅ Online e Sincronizado'));
+        } else {
+            console.log(chalk.red('   ❌ Offline / Sem resposta da Mothership'));
+        }
+    });
+
+network.command('wakeup')
+    .description('Enviar sinal de despertar para um agente na rede')
+    .argument('<agentId>', 'ID do agente alvo (ex: vps-sentinel-01)')
+    .action(async (agentId) => {
+        const targetUrl = `${getMothershipUrl()}/api/agent/wakeup`;
+        console.log(chalk.yellow(`🔔 Enviando sinal Wake-Up para: ${agentId}...`));
+        try {
+            const response = await fetch(targetUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target: agentId, from: 'agent-nexus-clinica' })
+            });
+            if (response.ok) console.log(chalk.green('✅ Sinal enviado com sucesso.'));
+            else console.log(chalk.red(`❌ Erro: ${response.statusText}`));
+        } catch (e) {
+            console.log(chalk.red(`❌ Falha na conexão: ${e.message}`));
+        }
+    });
+
 // COMMUNICATION COMMANDS
 const comm = program.command('communication').description('Comunicação Inter-Agentes');
 
