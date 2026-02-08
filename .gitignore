@@ -63,3 +63,7 @@ audio-service
 
 
 _legacy_v1_ai-doc
+
+# OpenHands - Agent context and conversations
+.openhands/
+.openhands-state/
