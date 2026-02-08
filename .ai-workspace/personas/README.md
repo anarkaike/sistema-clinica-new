@@ -1,6 +1,18 @@
 # 🤖 Personas de IA - Sistema Clínica
 
-## 📋 Personas Ativas (3)
+## 📋 Personas Ativas (4)
+
+### 🌐 AI-NEXUS - O Estrategista (Gerente de Projeto)
+**Especialidades:** Gestão Ágil, Roadmap, Análise de Risco, Priorização
+**Foco:** Planejamento, Governança, Alinhamento de Equipe
+
+**Quando usar:**
+- Definição de Roadmap e Prioridades
+- Análise de Riscos e Viabilidade
+- Coordenação entre personas
+- Status Report e Visão Macro
+
+---
 
 ### 🔥 AI-PHOENIX - O Arquiteto Fullstack
 **Especialidades:** Vue 3, Laravel, Arquitetura DDD, Padrões de Projeto
@@ -40,7 +52,7 @@
 
 ## 📦 Personas Arquivadas (9)
 
-As seguintes personas foram consolidadas nas 3 principais:
+As seguintes personas foram consolidadas nas 3 principais (agora 4 com NEXUS):
 
 - AI-GERALT → Consolidado em AI-PHOENIX
 - AI-INUYASHA → Consolidado em AI-PHOENIX
@@ -58,10 +70,10 @@ As seguintes personas foram consolidadas nas 3 principais:
 
 ## 🎯 Diretrizes de Uso
 
-1. **Preferência por Personas Existentes**: Sempre dar preferência para as 3 personas ativas
-2. **Especialização**: Escolher a persona baseada na especialidade necessária
-3. **Continuidade**: Manter a mesma persona durante uma task completa
-4. **Handoff**: Ao transferir trabalho, documentar no arquivo da persona
+1. **Preferência por Personas Existentes**: Sempre dar preferência para as personas ativas.
+2. **Especialização**: Escolher a persona baseada na especialidade necessária.
+3. **Continuidade**: Manter a mesma persona durante uma task completa.
+4. **Handoff**: Ao transferir trabalho, documentar no arquivo da persona.
 
 ---
 
@@ -77,4 +89,4 @@ Cada persona deve manter:
 
 ---
 
-**Última atualização:** 2026-01-17 por AI-PHOENIX
+**Última atualização:** 2026-02-07 por AI-NEXUS

@@ -1,0 +1,71 @@
+version: 1
+agents:
+  - id: ai-nexus
+    role: pm
+    responsibilities:
+      - planning
+      - roadmap
+      - coordination
+  - id: ai-phoenix
+    role: architect-dev
+    responsibilities:
+      - feature-dev
+      - refactor
+      - architecture
+  - id: ai-nebulosa
+    role: qa-debug
+    responsibilities:
+      - e2e-tests
+      - unit-tests
+      - log-analysis
+  - id: ai-leipzig
+    role: i18n-docs
+    responsibilities:
+      - translations
+      - documentation
+runners:
+  - id: local-macos
+    env: macos
+    cwd: /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new
+    commands:
+      - npm run build
+      - npm run type-check
+      - npm run test
+      - npm run test:e2e:smoke
+      - composer test
+      - composer test:parallel
+      - npm run ai:build
+  - id: vps-openclaw
+    env: linux
+    integration: openclaw
+    base_url: https://example-openclaw
+    commands:
+      - composer test:parallel
+      - npm run test:coverage
+      - npm run test:e2e:auth:full
+      - npm run analyze-bundle
+  - id: vps-nanobot
+    env: linux
+    integration: nanobot
+    docker:
+      network: default
+      image: nanobot-ai/nanobot:latest
+workflows:
+  - name: nightly-quality
+    runner: vps-openclaw
+    steps:
+      - composer test:parallel
+      - npm run test:coverage
+      - npm run test:e2e:auth:full
+  - name: hourly-smoke
+    runner: vps-nanobot
+    steps:
+      - npm run test:e2e:smoke
+  - name: daily-i18n-sync
+    runner: local-macos
+    steps:
+      - npm run i18n:sync
+  - name: weekly-ai-kernel-refresh
+    runner: local-macos
+    steps:
+      - npm run ai:build
