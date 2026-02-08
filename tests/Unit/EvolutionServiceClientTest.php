@@ -14,9 +14,9 @@ class EvolutionServiceClientTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        if (! class_exists(\Spatie\LaravelData\Data::class)) {
-            $this->markTestSkipped('Spatie LaravelData não instalado');
-        }
+        // if (! class_exists(\Spatie\LaravelData\Data::class)) {
+        //     $this->markTestSkipped('Spatie LaravelData não instalado');
+        // }
         Config::set('evolution.base_url', 'https://evolution.local/api/');
         Config::set('evolution.default_token', 'TEST_TOKEN');
         Config::set('evolution.retry.times', 1);
