@@ -76,7 +76,9 @@
     "openhands:bot": "node scripts/openhands-bot.js",
     "openhands:webhook": "node scripts/telegram-webhook.js",
     "openhands:cron": "./scripts/openhands-cron.sh",
-    "openhands:setup": "chmod +x scripts/openhands-cron.sh && echo 'OpenHands setup complete!'"
+    "openhands:setup": "chmod +x scripts/openhands-cron.sh && echo 'OpenHands setup complete!'",
+    "openhands:setup:production": "./scripts/openhands-setup.sh",
+    "openhands:status": "bash scripts/openhands-status.sh"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
