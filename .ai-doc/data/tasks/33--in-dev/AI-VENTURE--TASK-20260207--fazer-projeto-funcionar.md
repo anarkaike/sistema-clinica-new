@@ -1,7 +1,7 @@
 ---
 title: Fazer o projeto funcionar
 owner: AI-VENTURE
-status: in_progress
+status: pending_triage
 created: 2026-02-07
 ---
 
@@ -13,3 +13,12 @@ Diagnosticar por que a aplicação não está pronta para rodar localmente e apl
 - [ ] Garantir `composer install` e `npm install` completos.
 - [ ] Validar scripts de build (Vite/Tailwind) e ajustar se necessário.
 - [ ] Rodar testes relevantes e corrigir falhas registradas.
+
+## 🔄 Sincronização ClickUp
+**ClickUp ID:** 868hdtyrd
+**Status ClickUp:** backlog
+**Última sincronização:** 2026-02-09T07:43:09.947Z
+**URL:** https://app.clickup.com/t/868hdtyrd
+
+---
+

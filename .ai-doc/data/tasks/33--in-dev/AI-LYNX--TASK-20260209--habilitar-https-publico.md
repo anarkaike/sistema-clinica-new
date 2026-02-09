@@ -1,6 +1,6 @@
 ---
 type: task
-status: in_progress
+status: pending_triage
 priority: medium
 owner: AI-LYNX (sistema-clinica-new)
 start_date: 2026-02-09
@@ -36,3 +36,12 @@ Habilitar HTTPS público (porta 443) para HMG/PROD, com redirects HTTP->HTTPS e 
 - HTTP redireciona para HTTPS.
 - Proxy em 80/443 sem conflitos.
 - Registro do padrão feito em docs/README.md ou guideline específico.
+
+## 🔄 Sincronização ClickUp
+**ClickUp ID:** 868hdtyr9
+**Status ClickUp:** backlog
+**Última sincronização:** 2026-02-09T07:43:09.949Z
+**URL:** https://app.clickup.com/t/868hdtyr9
+
+---
+

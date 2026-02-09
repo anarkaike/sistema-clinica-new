@@ -7,13 +7,58 @@
 
 const http = require('http');
 const url = require('url');
+const fs = require('fs');
+const path = require('path');
 
 const PORT = 3456;
 const HOST = '0.0.0.0'; // Aceita conexões de qualquer IP
+const PID_FILE = path.join(__dirname, '../.ai-workspace/mothership.pid');
 
 // Log simples com timestamp
 function log(message) {
     console.log(`[${new Date().toISOString()}] ${message}`);
+}
+
+// Verificar se já está rodando
+function checkIfRunning() {
+    try {
+        if (fs.existsSync(PID_FILE)) {
+            const pid = parseInt(fs.readFileSync(PID_FILE, 'utf8').trim());
+
+            // Verificar se processo ainda existe
+            try {
+                process.kill(pid, 0); // Não mata, só verifica
+                log(`🔄 Mothership já está rodando (PID: ${pid})`);
+                console.log(`✅ Para parar: npm run mothership:stop`);
+                process.exit(0);
+            } catch (e) {
+                // Processo não existe mais, limpar arquivo
+                fs.unlinkSync(PID_FILE);
+            }
+        }
+    } catch (e) {
+        // Arquivo não existe ou não pode ler, continuar
+    }
+}
+
+// Salvar PID atual
+function savePid() {
+    try {
+        fs.writeFileSync(PID_FILE, process.pid.toString());
+    } catch (e) {
+        log(`⚠️  Não foi possível salvar PID: ${e.message}`);
+    }
+}
+
+// Limpar PID ao sair
+function cleanup() {
+    try {
+        if (fs.existsSync(PID_FILE)) {
+            fs.unlinkSync(PID_FILE);
+        }
+    } catch (e) {
+        // Ignorar erros ao limpar
+    }
 }
 
 // Servidor HTTP mínimo
@@ -98,15 +143,20 @@ const server = http.createServer((req, res) => {
 });
 
 // Iniciar servidor
+checkIfRunning(); // Verificar se já está rodando
+
 server.listen(PORT, HOST, () => {
+    savePid(); // Salvar PID
     log(`🚀 Mothership Server iniciado em http://${HOST}:${PORT}`);
     log(`📡 Endpoint: /api/agent/register`);
     log(`❤️  Health check: /health`);
+    log(`📄 PID: ${process.pid}`);
 });
 
 // Graceful shutdown
 process.on('SIGTERM', () => {
     log('🛑 Recebido SIGTERM, encerrando servidor...');
+    cleanup();
     server.close(() => {
         log('✅ Servidor encerrado gracefully');
         process.exit(0);
@@ -115,6 +165,7 @@ process.on('SIGTERM', () => {
 
 process.on('SIGINT', () => {
     log('🛑 Recebido SIGINT, encerrando servidor...');
+    cleanup();
     server.close(() => {
         log('✅ Servidor encerrado gracefully');
         process.exit(0);

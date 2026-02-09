@@ -1,7 +1,7 @@
 ---
 title: "Implementar Dashboard OpenHands"
 owner: "AI-JAY"
-status: "pending"
+status: pending_triage
 created: "2026-02-09"
 ---
 
@@ -36,3 +36,12 @@ Desenvolver interface administrativa para:
 
 ## Notas
 Esta tarefa demonstrará o fluxo completo OpenHands em produção.
+
+## 🔄 Sincronização ClickUp
+**ClickUp ID:** 868hdtyr7
+**Status ClickUp:** backlog
+**Última sincronização:** 2026-02-09T07:43:09.950Z
+**URL:** https://app.clickup.com/t/868hdtyr7
+
+---
+

@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-02-09T07:43:09.951Z",
+  "local_to_clickup": [
+    {
+      "clickup_id": "868hdtyr6",
+      "local_id": "AI-CENTAUR--TASK-20260204-mcp-n8n-ides",
+      "updated_at": "2026-02-09T07:43:03.123Z"
+    },
+    {
+      "clickup_id": "868hdtyr7",
+      "local_id": "AI-JAY--TASK-20260209-openhands-dashboard",
+      "updated_at": "2026-02-09T07:43:04.036Z"
+    },
+    {
+      "clickup_id": "868hdtyr8",
+      "local_id": "AI-JAY--TASK-20260209-test-openhands",
+      "updated_at": "2026-02-09T07:43:04.976Z"
+    },
+    {
+      "clickup_id": "868hdtyr9",
+      "local_id": "AI-LYNX--TASK-20260209--habilitar-https-publico",
+      "updated_at": "2026-02-09T07:43:05.730Z"
+    },
+    {
+      "clickup_id": "868hdtyrb",
+      "local_id": "AI-ORION--TASK-20260208-vps-bootstrap-setup",
+      "updated_at": "2026-02-09T07:43:06.567Z"
+    },
+    {
+      "clickup_id": "868hdtyrc",
+      "local_id": "AI-PHOENIX--TASK-1770617779126-912a0b8e",
+      "updated_at": "2026-02-09T07:43:07.494Z"
+    },
+    {
+      "clickup_id": "868hdtyrd",
+      "local_id": "AI-VENTURE--TASK-20260207--fazer-projeto-funcionar",
+      "updated_at": "2026-02-09T07:43:08.192Z"
+    }
+  ],
+  "clickup_to_local": [
+    {
+      "local_id": "AI-VENTURE--TASK-20260207--fazer-projeto-funcionar",
+      "clickup_id": "868hdtyrd",
+      "updated_at": "2026-02-09T07:43:09.948Z"
+    },
+    {
+      "local_id": "AI-PHOENIX--TASK-1770617779126-912a0b8e",
+      "clickup_id": "868hdtyrc",
+      "updated_at": "2026-02-09T07:43:09.948Z"
+    },
+    {
+      "local_id": "AI-ORION--TASK-20260208-vps-bootstrap-setup",
+      "clickup_id": "868hdtyrb",
+      "updated_at": "2026-02-09T07:43:09.949Z"
+    },
+    {
+      "local_id": "AI-LYNX--TASK-20260209--habilitar-https-publico",
+      "clickup_id": "868hdtyr9",
+      "updated_at": "2026-02-09T07:43:09.949Z"
+    },
+    {
+      "local_id": "AI-JAY--TASK-20260209-openhands-dashboard",
+      "clickup_id": "868hdtyr7",
+      "updated_at": "2026-02-09T07:43:09.950Z"
+    },
+    {
+      "local_id": "AI-CENTAUR--TASK-20260204-mcp-n8n-ides",
+      "clickup_id": "868hdtyr6",
+      "updated_at": "2026-02-09T07:43:09.951Z"
+    }
+  ],
+  "total_processed": 13
+}
