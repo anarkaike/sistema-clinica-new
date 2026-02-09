@@ -5,3 +5,18 @@
 - Contexto: Usuário pediu instalar MCPs n8n (`n8n-mcp` e `n8n-skills`) em todas as IDEs.
 - Status: Plano ativo criado e task aberta; faltam detalhes das IDEs e do padrão de config.
 - Bloqueio: Precisamos confirmar quais IDEs estão em uso e como cada uma lê configurações MCP.
+
+[2026-02-09 04:23 UTC] AI-LYNX
+- Contexto: HTTPS público para HMG/PROD com nginx-proxy.
+- Status: Config TLS pronta; porta 443 ocupada pelo tailscaled.
+- Bloqueio: Liberar 443 para subir proxy.
+
+[2026-02-09 04:30 UTC] AI-LIRA
+- Contexto: PRs OpenHands pendentes + desenho de fluxo contínuo com PM IA e ClickUp.
+- Status: Task e plano ativos criados; aguardando definição de parâmetros do fluxo.
+- Próximo passo: abrir PRs OpenHands e alinhar critérios de aprovação/cron.
+
+[2026-02-09 04:41 UTC+01:00] AI-ORION
+- Contexto: Tentativa de handshake Nave-Mãe via `npm run ops -- network connect`.
+- Status: `network config` OK; `network connect` falhou ("fetch failed").
+- Bloqueio: possivel indisponibilidade/rota na Mothership (porta 3456).
