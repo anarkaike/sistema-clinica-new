@@ -1,24 +1,14 @@
 #!/usr/bin/env node
 
 /**
-<<<<<<< HEAD
  * OpenHands Task Automation Bot
  * Sistema completo de automação de tarefas com integração Telegram
  */
 
-const fs = require('fs').promises;
-const path = require('path');
-const { execSync } = require('child_process');
-require('dotenv').config();
-=======
- * OpenHands Bot - Versão Simplificada para Teste
- */
-
 require('dotenv').config();
 const fs = require('fs').promises;
 const path = require('path');
 const { execSync } = require('child_process');
->>>>>>> master
 
 class OpenHandsBot {
     constructor() {
@@ -26,7 +16,6 @@ class OpenHandsBot {
         this.tasksDir = path.join(this.projectRoot, '.ai-doc/data/tasks');
         this.telegramToken = process.env.TELEGRAM_BOT_TOKEN;
         this.telegramChatId = process.env.TELEGRAM_CHAT_ID;
-<<<<<<< HEAD
         this.githubToken = process.env.GITHUB_TOKEN;
         this.repoOwner = process.env.REPO_OWNER || 'anarkaike';
         this.repoName = process.env.REPO_NAME || 'sistema-clinica-new';
@@ -42,7 +31,6 @@ class OpenHandsBot {
 
             const tarefas = [];
 
-            // Buscar em ambas as pastas
             for (const dir of [backlogDir, getNewTaskDir]) {
                 try {
                     const files = await fs.readdir(dir);
@@ -61,56 +49,25 @@ class OpenHandsBot {
             return tarefas;
         } catch (error) {
             console.error('Erro ao buscar tarefas:', error);
-=======
-    }
-
-    async buscarTarefasDisponiveis() {
-        try {
-            const backlogDir = path.join(this.tasksDir, '55--backlog');
-            const files = await fs.readdir(backlogDir);
-            const tarefas = [];
-            
-            for (const file of files) {
-                if (file.endsWith('.md')) {
-                    const content = await fs.readFile(path.join(backlogDir, file), 'utf8');
-                    const task = this.parseTaskFile(file, content);
-                    if (task) tarefas.push(task);
-                }
-            }
-            
-            return tarefas;
-        } catch (error) {
-            console.log('Nenhuma tarefa encontrada ou erro:', error.message);
->>>>>>> master
             return [];
         }
     }
 
-<<<<<<< HEAD
     /**
      * Parse do arquivo de task
      */
-=======
->>>>>>> master
     parseTaskFile(filename, content) {
         try {
             const frontmatter = this.extractFrontmatter(content);
             const title = frontmatter.title || filename.replace('.md', '');
             const owner = frontmatter.owner || 'Sem dono';
-<<<<<<< HEAD
             const status = frontmatter.status || 'pending';
 
-=======
-            
->>>>>>> master
             return {
                 filename,
                 title,
                 owner,
-<<<<<<< HEAD
                 status,
-=======
->>>>>>> master
                 content,
                 frontmatter
             };
@@ -120,7 +77,6 @@ class OpenHandsBot {
         }
     }
 
-<<<<<<< HEAD
     /**
      * Extrai frontmatter do conteúdo
      */
@@ -131,22 +87,12 @@ class OpenHandsBot {
         const frontmatter = {};
         const lines = match[1].split('\n');
 
-=======
-    extractFrontmatter(content) {
-        const match = content.match(/^---\n([\s\S]*?)\n---/);
-        if (!match) return {};
-        
-        const frontmatter = {};
-        const lines = match[1].split('\n');
-        
->>>>>>> master
         for (const line of lines) {
             const [key, ...valueParts] = line.split(':');
             if (key && valueParts.length > 0) {
                 frontmatter[key.trim()] = valueParts.join(':').trim();
             }
         }
-<<<<<<< HEAD
 
         return frontmatter;
     }
@@ -156,29 +102,15 @@ class OpenHandsBot {
      */
     async enviarMensagemTelegram(mensagem) {
         if (!this.telegramToken || !this.telegramChatId) {
-            console.log('Telegram não configurado - Mensagem:', mensagem);
-            return;
-=======
-        
-        return frontmatter;
-    }
-
-    async enviarMensagemTelegram(mensagem) {
-        if (!this.telegramToken || !this.telegramChatId) {
             console.log('❌ Telegram não configurado');
             console.log('Tokens atuais:');
             console.log('TELEGRAM_BOT_TOKEN:', this.telegramToken ? '✅ Configurado' : '❌ Não configurado');
             console.log('TELEGRAM_CHAT_ID:', this.telegramChatId ? '✅ Configurado' : '❌ Não configurado');
             return false;
->>>>>>> master
         }
 
         try {
             const url = `https://api.telegram.org/bot${this.telegramToken}/sendMessage`;
-<<<<<<< HEAD
-=======
-            
->>>>>>> master
             const response = await fetch(url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -191,43 +123,27 @@ class OpenHandsBot {
 
             const result = await response.json();
             if (result.ok) {
-<<<<<<< HEAD
-                console.log('Mensagem enviada com sucesso ao Telegram');
-            } else {
-                console.error('Erro ao enviar mensagem:', result);
-            }
-        } catch (error) {
-            console.error('Erro ao enviar mensagem para Telegram:', error);
-        }
-    }
-
-    /**
-     * Formata mensagem de tarefa para Telegram
-     */
-=======
                 console.log('✅ Mensagem enviada com sucesso ao Telegram');
                 return true;
-            } else {
-                console.error('❌ Erro ao enviar mensagem:', result);
-                return false;
             }
+            console.error('❌ Erro ao enviar mensagem:', result);
+            return false;
         } catch (error) {
             console.error('❌ Erro ao enviar mensagem para Telegram:', error.message);
             return false;
         }
     }
 
->>>>>>> master
+    /**
+     * Formata mensagem de tarefa para Telegram
+     */
     formatarMensagemTarefa(task) {
         return `🤖 *OpenHands - Nova Tarefa Disponível*
 
 📋 *Título:* ${task.title}
 👤 *Owner:* ${task.owner}
 📁 *Arquivo:* ${task.filename}
-<<<<<<< HEAD
 📊 *Status:* ${task.status}
-=======
->>>>>>> master
 
 *Descrição:*
 ${this.extractDescription(task.content)}
@@ -236,7 +152,6 @@ ${this.extractDescription(task.content)}
 Posso começar a trabalhar nesta tarefa? Responda "sim" para aprovar.`;
     }
 
-<<<<<<< HEAD
     /**
      * Extrai descrição do conteúdo da task
      */
@@ -248,19 +163,11 @@ Posso começar a trabalhar nesta tarefa? Responda "sim" para aprovar.`;
         const lines = withoutFrontmatter.split('\n');
         const description = [];
 
-=======
-    extractDescription(content) {
-        const withoutFrontmatter = content.replace(/^---\n[\s\S]*?\n---\n/, '');
-        const lines = withoutFrontmatter.split('\n');
-        const description = [];
-        
->>>>>>> master
         for (const line of lines) {
             if (line.startsWith('##') || line.startsWith('---')) break;
             if (line.trim()) description.push(line.trim());
             if (description.length >= 5) break;
         }
-<<<<<<< HEAD
 
         return description.join('\n').substring(0, 300) + '...';
     }
@@ -458,21 +365,31 @@ A tarefa foi executada com sucesso e o PR está pronto para revisão!
             const tarefas = await this.buscarTarefasDisponiveis();
 
             if (tarefas.length === 0) {
-                console.log('Nenhuma tarefa disponível encontrada');
+                console.log('📋 Nenhuma tarefa disponível encontrada');
+                console.log('💡 Crie uma tarefa em .ai-doc/data/tasks/55--backlog/');
                 return;
             }
 
             // 2. Pegar primeira tarefa
             const task = tarefas[0];
-            console.log(`Tarefa encontrada: ${task.title}`);
+            console.log(`📋 Tarefa encontrada: "${task.title}"`);
 
             // 3. Enviar para aprovação
             const mensagem = this.formatarMensagemTarefa(task);
-            await this.enviarMensagemTelegram(mensagem);
+            console.log('📱 Enviando mensagem para Telegram...');
+            const enviada = await this.enviarMensagemTelegram(mensagem);
+
+            if (!enviada) {
+                console.log('❌ Falha ao enviar mensagem para Telegram');
+                return;
+            }
+
+            console.log('✅ Mensagem enviada! Aguardando aprovação no Telegram...');
+            console.log('💡 Responda "sim" no Telegram para aprovar a tarefa');
 
             // 4. Aguardar aprovação (simulação - em prod seria webhook)
             console.log('Aguardando aprovação do usuário...');
-            await new Promise(resolve => setTimeout(resolve, 5000)); // Simula espera
+            await new Promise(resolve => setTimeout(resolve, 5000));
 
             // 5. Mover para desenvolvimento
             const movida = await this.moverTarefaParaDesenvolvimento(task);
@@ -496,46 +413,8 @@ A tarefa foi executada com sucesso e o PR está pronto para revisão!
             await this.notificarConclusao(task, prUrl);
 
             console.log('✅ Fluxo OpenHands concluído com sucesso!');
-
-        } catch (error) {
-            console.error('Erro no fluxo principal:', error);
-=======
-        
-        return description.join('\n').substring(0, 300) + '...';
-    }
-
-    async executarFluxoCompleto() {
-        console.log('🚀 Iniciando fluxo OpenHands...');
-        
-        try {
-            // 1. Buscar tarefas disponíveis
-            const tarefas = await this.buscarTarefasDisponiveis();
-            
-            if (tarefas.length === 0) {
-                console.log('📋 Nenhuma tarefa disponível encontrada');
-                console.log('💡 Crie uma tarefa em .ai-doc/data/tasks/55--backlog/');
-                return;
-            }
-            
-            // 2. Pegar primeira tarefa
-            const task = tarefas[0];
-            console.log(`📋 Tarefa encontrada: "${task.title}"`);
-            
-            // 3. Enviar para aprovação
-            const mensagem = this.formatarMensagemTarefa(task);
-            console.log('📱 Enviando mensagem para Telegram...');
-            const enviada = await this.enviarMensagemTelegram(mensagem);
-            
-            if (enviada) {
-                console.log('✅ Mensagem enviada! Aguardando aprovação no Telegram...');
-                console.log('💡 Responda "sim" no Telegram para aprovar a tarefa');
-            } else {
-                console.log('❌ Falha ao enviar mensagem para Telegram');
-            }
-            
         } catch (error) {
             console.error('❌ Erro no fluxo principal:', error.message);
->>>>>>> master
         }
     }
 }
