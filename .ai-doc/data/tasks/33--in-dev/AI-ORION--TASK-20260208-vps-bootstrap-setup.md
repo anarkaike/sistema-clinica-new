@@ -39,3 +39,6 @@ Configurar setup completo multi-ambiente com Docker/Sail, SSL Let's Encrypt, e t
 2. Testar instalação de dependências
 3. Executar build e testes smoke
 4. Validar funcionamento da aplicação
+
+## Notas de Execução
+- 2026-02-09 04:41 UTC+01:00: Tentativa de conexão com Nave-Mãe e falha no handshake. `npm run ops -- network config` OK; `npm run ops -- network connect` falhou ("fetch failed").
