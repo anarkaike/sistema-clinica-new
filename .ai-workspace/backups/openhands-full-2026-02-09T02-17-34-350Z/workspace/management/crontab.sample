@@ -1,0 +1,9 @@
+# macOS (cron)
+0 1 * * * cd /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new && /usr/local/bin/composer test > .ai-workspace/management/cron-macos-composer-test.log 2>&1
+0 2 * * * cd /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new && /usr/local/bin/npm run test:e2e:smoke > .ai-workspace/management/cron-macos-e2e-smoke.log 2>&1
+0 3 * * 1 cd /Users/junio/Documents/PROJETOS/sistema-clinica/sistema-clinica-new && /usr/local/bin/npm run ai:build > .ai-workspace/management/cron-macos-ai-build.log 2>&1
+
+# VPS (cron)
+0 0 * * * cd /var/www/sistema-clinica && /usr/bin/composer test:parallel > /var/www/sistema-clinica/.ai-workspace/management/cron-vps-composer-parallel.log 2>&1
+0 1 * * * cd /var/www/sistema-clinica && /usr/bin/npm run test:coverage > /var/www/sistema-clinica/.ai-workspace/management/cron-vps-npm-coverage.log 2>&1
+0 2 * * * cd /var/www/sistema-clinica && /usr/bin/npm run test:e2e:auth:full > /var/www/sistema-clinica/.ai-workspace/management/cron-vps-e2e-auth.log 2>&1

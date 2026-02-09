@@ -1,0 +1,60 @@
+[
+  {
+    "timestamp": "2026-02-09T02:17:36.403Z",
+    "system": {
+      "uptime": "03:17:36 up 4 days, 19:03, 13 users,  load average: 2.34, 2.63, 2.73",
+      "loadAverage": [
+        "2.34",
+        "2.63",
+        "2.73"
+      ],
+      "timestamp": 1770603456481
+    },
+    "performance": {
+      "avgReadTime": 0.71,
+      "totalTime": 713.22,
+      "operationsPerSecond": 1408,
+      "memoryUsage": {
+        "rss": 56172544,
+        "heapTotal": 7180288,
+        "heapUsed": 4998528,
+        "external": 2213582,
+        "arrayBuffers": 464767
+      }
+    },
+    "tasks": {
+      "total": 6,
+      "byStatus": {
+        "55--backlog": 0,
+        "33--in-dev": 5,
+        "77--done": 1
+      },
+      "byOwner": {
+        "Unknown": 3,
+        "AI-JAY": 3
+      },
+      "avgProcessingTime": 2
+    },
+    "git": {
+      "totalCommits": 734,
+      "branches": 11,
+      "lastCommit": "Mon Feb 9 03:16:15 2026 +0100",
+      "status": 8
+    },
+    "processes": {
+      "openhands-bot": {
+        "status": "stopped"
+      },
+      "telegram-webhook": {
+        "status": "stopped"
+      }
+    },
+    "memory": {
+      "total": 7947,
+      "used": 7008,
+      "free": 209,
+      "available": 939,
+      "usagePercent": 88
+    }
+  }
+]

@@ -78,7 +78,11 @@
     "openhands:cron": "./scripts/openhands-cron.sh",
     "openhands:setup": "chmod +x scripts/openhands-cron.sh && echo 'OpenHands setup complete!'",
     "openhands:setup:production": "./scripts/openhands-setup.sh",
-    "openhands:status": "bash scripts/openhands-status.sh"
+    "openhands:status": "bash scripts/openhands-status.sh",
+    "openhands:health": "node scripts/openhands-health.js",
+    "openhands:task": "node scripts/openhands-task.js",
+    "openhands:performance": "node scripts/openhands-performance.js",
+    "openhands:backup": "node scripts/openhands-backup.js"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",

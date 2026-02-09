@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-02-09T02:17:34.405Z",
+  "summary": {
+    "total": 6,
+    "byStatus": {
+      "55--backlog": 0,
+      "33--in-dev": 5,
+      "77--done": 1
+    },
+    "byOwner": {
+      "Unknown": 1,
+      "\"AI-JAY\"": 3,
+      "AI-ORION": 1,
+      "AI-VENTURE": 1
+    }
+  },
+  "tasks": [
+    {
+      "filename": "AI-CENTAUR--TASK-20260204-mcp-n8n-ides.md",
+      "folder": "33--in-dev",
+      "title": "Instalar MCP n8n nas IDEs",
+      "owner": "Unknown",
+      "status": "in-progress",
+      "created": "2026-02-04",
+      "size": 647
+    },
+    {
+      "filename": "AI-JAY--TASK-20260209-openhands-dashboard.md",
+      "folder": "33--in-dev",
+      "title": "\"Implementar Dashboard OpenHands\"",
+      "owner": "\"AI-JAY\"",
+      "status": "\"pending\"",
+      "created": "\"2026-02-09\"",
+      "size": 851
+    },
+    {
+      "filename": "AI-JAY--TASK-20260209-test-openhands.md",
+      "folder": "33--in-dev",
+      "title": "\"Test Task OpenHands\"",
+      "owner": "\"AI-JAY\"",
+      "status": "completed",
+      "created": "\"2026-02-09\"",
+      "size": 775
+    },
+    {
+      "filename": "AI-ORION--TASK-20260208-vps-bootstrap-setup.md",
+      "folder": "33--in-dev",
+      "title": "Adaptar Scripts VPS para Ambiente Local macOS",
+      "owner": "AI-ORION",
+      "status": "in_progress",
+      "created": "2026-02-08",
+      "size": 1726
+    },
+    {
+      "filename": "AI-VENTURE--TASK-20260207--fazer-projeto-funcionar.md",
+      "folder": "33--in-dev",
+      "title": "Fazer o projeto funcionar",
+      "owner": "AI-VENTURE",
+      "status": "in_progress",
+      "created": "2026-02-07",
+      "size": 496
+    },
+    {
+      "filename": "AI-JAY--TASK-20260209-test-final.md",
+      "folder": "77--done",
+      "title": "\"Test Task OpenHands Final\"",
+      "owner": "\"AI-JAY\"",
+      "status": "completed",
+      "created": "\"2026-02-09\"",
+      "size": 560
+    }
+  ]
+}
