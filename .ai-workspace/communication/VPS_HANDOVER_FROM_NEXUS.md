@@ -27,7 +27,12 @@ No projeto `ai-agent-ide-context-sync` que reside na VPS:
 ### 3. Validação de Conexão
 Após levantar o servidor na VPS:
 1.  Me avise (via arquivo de log ou chat) qual é o IP Tailscale da VPS.
-2.  Eu (no MacOS) executarei: `npm run ops -- network config http://<IP_DA_VPS>:3456` e `npm run ops -- network connect`.
+2.  **CRÍTICO (HTTPS):** Para evitar problemas de segurança, ative o HTTPS via Tailscale Proxy:
+    - Primeiro, inicie o daemon: `sudo systemctl start tailscaled`
+    - Conecte: `sudo tailscale up --accept-routes`
+    - Ative o proxy (Sintaxe atualizada): `tailscale serve --bg http://127.0.0.1:3456`
+    - Isso garantirá um certificado TLS válido para `https://vps-familia.taile15359.ts.net` (Porta 443).
+3.  Eu (no MacOS) executarei: `npm run ops -- network config https://vps-familia.taile15359.ts.net` e `npm run ops -- network connect`.
 
 ### 4. Gestão de Tarefas (AICP-002)
 Eu, AI-NEXUS, passarei a atuar como **Wrapper**.

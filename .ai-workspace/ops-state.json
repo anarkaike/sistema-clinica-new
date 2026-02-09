@@ -6,6 +6,6 @@
       "path": "/Users/junio/Documents/PROJETOS/teste111"
     }
   },
-  "mothership_url": "http://localhost:3456",
+  "mothership_url": "http://vps-familia:3456",
   "agent_trust_level": 8
 }
