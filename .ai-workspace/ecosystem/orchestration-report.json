@@ -1,13 +1,7 @@
 {
-  "timestamp": "2026-02-09T06:16:50.247Z",
-  "total_assigned": 1,
-  "assignments": [
-    {
-      "task_id": "AI-PHOENIX--TASK-1770617779126-912a0b8e",
-      "agent": "AI-NEBULOSA",
-      "status": "assigned"
-    }
-  ],
+  "timestamp": "2026-02-09T11:13:26.634Z",
+  "total_assigned": 0,
+  "assignments": [],
   "agent_loads": {
     "AI-PHOENIX": {
       "current": 0,

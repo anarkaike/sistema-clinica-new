@@ -1,0 +1,63 @@
+{
+  "timestamp": "2026-02-09T11:14:03.642Z",
+  "local_to_clickup": [
+    {
+      "clickup_id": "868hdtyr6",
+      "local_id": "AI-CENTAUR--TASK-20260204-mcp-n8n-ides",
+      "updated_at": "2026-02-09T11:13:57.826Z"
+    },
+    {
+      "clickup_id": "868hdtyr8",
+      "local_id": "AI-JAY--TASK-20260209-test-openhands",
+      "updated_at": "2026-02-09T11:13:58.591Z"
+    },
+    {
+      "clickup_id": "868hdtyr9",
+      "local_id": "AI-LYNX--TASK-20260209--habilitar-https-publico",
+      "updated_at": "2026-02-09T11:13:59.518Z"
+    },
+    {
+      "clickup_id": "868hdtyrb",
+      "local_id": "AI-ORION--TASK-20260208-vps-bootstrap-setup",
+      "updated_at": "2026-02-09T11:14:00.217Z"
+    },
+    {
+      "clickup_id": "868hdtyrc",
+      "local_id": "AI-PHOENIX--TASK-1770617779126-912a0b8e",
+      "updated_at": "2026-02-09T11:14:00.908Z"
+    },
+    {
+      "clickup_id": "868hdtyrd",
+      "local_id": "AI-VENTURE--TASK-20260207--fazer-projeto-funcionar",
+      "updated_at": "2026-02-09T11:14:01.848Z"
+    }
+  ],
+  "clickup_to_local": [
+    {
+      "local_id": "AI-VENTURE--TASK-20260207--fazer-projeto-funcionar",
+      "clickup_id": "868hdtyrd",
+      "updated_at": "2026-02-09T11:14:03.639Z"
+    },
+    {
+      "local_id": "AI-PHOENIX--TASK-1770617779126-912a0b8e",
+      "clickup_id": "868hdtyrc",
+      "updated_at": "2026-02-09T11:14:03.640Z"
+    },
+    {
+      "local_id": "AI-ORION--TASK-20260208-vps-bootstrap-setup",
+      "clickup_id": "868hdtyrb",
+      "updated_at": "2026-02-09T11:14:03.641Z"
+    },
+    {
+      "local_id": "AI-LYNX--TASK-20260209--habilitar-https-publico",
+      "clickup_id": "868hdtyr9",
+      "updated_at": "2026-02-09T11:14:03.641Z"
+    },
+    {
+      "local_id": "AI-CENTAUR--TASK-20260204-mcp-n8n-ides",
+      "clickup_id": "868hdtyr6",
+      "updated_at": "2026-02-09T11:14:03.642Z"
+    }
+  ],
+  "total_processed": 11
+}

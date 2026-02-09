@@ -17,7 +17,7 @@ Diagnosticar por que a aplicação não está pronta para rodar localmente e apl
 ## 🔄 Sincronização ClickUp
 **ClickUp ID:** 868hdtyrd
 **Status ClickUp:** backlog
-**Última sincronização:** 2026-02-09T08:55:31.870Z
+**Última sincronização:** 2026-02-09T11:14:03.638Z
 **URL:** https://app.clickup.com/t/868hdtyrd
 
 ---

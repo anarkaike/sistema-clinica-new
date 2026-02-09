@@ -78,6 +78,7 @@
     "agents:dashboard": "node scripts/agents-status-server.js",
     "agents:dashboard:simple": "node scripts/agents-dashboard-simple.js",
     "agents:network": "node scripts/agents-network-dashboard.js",
+    "agents:enhanced": "node scripts/agents-dashboard-enhanced.js",
     "openhands:bot": "node scripts/openhands-bot.js",
     "openhands:webhook": "node scripts/telegram-webhook.js",
     "openhands:cron": "./scripts/openhands-cron.sh",
