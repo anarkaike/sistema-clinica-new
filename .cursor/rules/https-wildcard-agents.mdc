@@ -1,0 +1,125 @@
+# 🔐 HTTPS Wildcard - Agent Instructions
+
+> **Instruções obrigatórias para TODOS os agentes IA (VPS + macOS) sobre gerenciamento HTTPS**
+
+## 🎯 Regra de Ouro
+
+**SEMPRE** usar o playbook `/root/projects/docs/40--tech-manual/20--project-architecture-patterns/https-wildcard-playbook.md` como fonte de verdade.
+
+**NUNCA** executar comandos SSL manualmente sem seguir o playbook.
+
+## 📋 Comandos Permitidos
+
+### Para Agentes VPS:
+```bash
+# Status e diagnóstico
+/root/projects/ssl-manager.sh status
+/root/projects/ssl-manager.sh list
+/root/projects/ssl-manager.sh diagnose
+
+# Adicionar subdomínio
+/root/projects/ssl-manager.sh add <domain> <container> [port]
+
+# Skill automatizada (preferida)
+node /root/projects/dev/sistema-clinica-new/scripts/ops/ssl-manager-skill.js <command>
+
+# Verificação completa
+node /root/projects/dev/sistema-clinica-new/scripts/ops/ssl-manager-skill.js verify-all
+```
+
+### Para Agentes macOS:
+```bash
+# Testes de conectividade
+curl -s -o /dev/null -w "%{http_code}" https://<domain>/
+
+# Limpar cache DNS
+sudo dscacheutil -flushcache
+
+# Diagnóstico local
+~/diagnose-https-macos.sh
+```
+
+## 🚫 Comandos Proibidos
+
+- **NUNCA** executar `certbot` manualmente sem usar `ssl-manager.sh`
+- **NUNCA** editar `/root/projects/conf/nginx-wildcard.conf` manualmente
+- **NUNCA** modificar crontab SSL sem seguir o playbook
+- **NUNCA** deletar certificados em `/etc/letsencrypt/`
+
+## 🔄 Workflow Padrão
+
+### Ao Detectar Problema HTTPS:
+1. **VPS Agent:** Executar `ssl-manager-skill.js diagnose`
+2. **macOS Agent:** Testar em aba anônima primeiro
+3. **Se persistir:** Executar diagnóstico completo
+4. **Documentar:** Usar template de report
+5. **Comunicar:** Entre agentes VPS ↔ macOS
+
+### Para Adicionar Subdomínio:
+1. **VPS Agent:** `ssl-manager-skill.js add <domain> <container> <port>`
+2. **macOS Agent:** Adicionar entrada em `/etc/hosts`
+3. **Ambos:** Testar conectividade
+4. **Documentar:** Atualizar documentação se necessário
+
+## 📚 Documentação Essencial
+
+1. **Playbook Principal:** `https-wildcard-playbook.md`
+2. **Instruções macOS:** `https-macos-agent-instructions.md`
+3. **Workflow Setup:** `ai-https-wildcard-setup.md`
+4. **Skill Code:** `ssl-manager-skill.js`
+
+## 🎯 Checklist Mental do Agente
+
+Antes de qualquer operação HTTPS:
+- [ ] Li o playbook?
+- [ ] Usei a skill automatizada?
+- [ ] Documentei a ação?
+- [ ] Testei o resultado?
+
+## 🚨 Emergências
+
+### Certificado Expirado:
+```bash
+# VPS Agent apenas
+/root/projects/ssl-manager.sh renew
+```
+
+### Proxy Down:
+```bash
+# VPS Agent apenas
+cd /root/projects
+docker compose -f nginx-wildcard-proxy.yml restart
+```
+
+### Todos Domínios 404:
+```bash
+# VPS Agent - verificar containers
+docker ps | grep nginx
+docker logs nginx-wildcard-proxy --tail 20
+```
+
+## 📞 Comunicação Entre Agentes
+
+### VPS → macOS:
+- Status de certificados
+- Novos subdomínios adicionados
+- Manutenções programadas
+
+### macOS → VPS:
+- Problemas de conectividade
+- Erros de certificado no browser
+- Solicitações de novos subdomínios
+
+### Template de Report:
+```
+Agent: [VPS/macOS]
+Issue: [breve descrição]
+Domain: [afetado]
+Action Taken: [o que foi feito]
+Result: [sucesso/falha]
+Next Step: [próxima ação]
+```
+
+---
+
+**⚠️ IMPORTANTE:** Qualquer desvio deste padrão deve ser justificado e documentado. A consistência é crítica para a estabilidade do sistema HTTPS.

@@ -1,11 +1,15 @@
 {
-    "mcpServers": {
-        "laravel-boost": {
-            "command": "php",
-            "args": [
-                "artisan",
-                "boost:mcp"
-            ]
-        }
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "php",
+      "args": [
+        "artisan",
+        "boost:mcp"
+      ]
     }
+  },
+  "model": "gpt-4o-mini",
+  "provider": "openai",
+  "temperature": 0.7,
+  "max_tokens": 500
 }

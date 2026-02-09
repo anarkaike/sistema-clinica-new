@@ -13,5 +13,9 @@
       "path": "cmd.exe",
       "args": []
     }
-  }
+  },
+  "model": "gpt-4o-mini",
+  "provider": "openai",
+  "temperature": 0.7,
+  "max_tokens": 500
 }

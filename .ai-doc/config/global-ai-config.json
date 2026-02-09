@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "updated": "2026-02-09T15:07:00Z",
+  "default_model": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "cost_per_million_tokens": 0.15,
+    "currency": "USD"
+  },
+  "agents": {
+    "AI-PHOENIX": {
+      "model": "gpt-4o-mini",
+      "specialty": "Vue, Laravel, Fullstack",
+      "temperature": 0.7
+    },
+    "AI-NEBULOSA": {
+      "model": "gpt-4o-mini", 
+      "specialty": "Testes, Debugging, QA",
+      "temperature": 0.5
+    },
+    "AI-LEIPZIG": {
+      "model": "gpt-4o-mini",
+      "specialty": "i18n, Documentação, Tradução",
+      "temperature": 0.3
+    },
+    "AI-SENTINEL": {
+      "model": "gpt-4o-mini",
+      "specialty": "Segurança, DevOps, Docker",
+      "temperature": 0.2
+    },
+    "AI-HEALER": {
+      "model": "gpt-4o-mini",
+      "specialty": "Database, PostgreSQL, Migrations",
+      "temperature": 0.4
+    },
+    "AI-SPARK": {
+      "model": "gpt-4o-mini",
+      "specialty": "UX, CSS, Tailwind",
+      "temperature": 0.8
+    },
+    "AI-NEXUS": {
+      "model": "gpt-4o-mini",
+      "specialty": "Gerência, Estratégia, Automação",
+      "temperature": 0.6
+    },
+    "AI-LIRA": {
+      "model": "gpt-4o-mini",
+      "specialty": "Integração, Estratégia, Automação",
+      "temperature": 0.6
+    },
+    "AI-JAY": {
+      "model": "gpt-4o-mini",
+      "specialty": "Full Stack, Architecture, Performance",
+      "temperature": 0.7
+    },
+    "JUNIODEVIA-CONCIERGE": {
+      "model": "gpt-4o-mini",
+      "specialty": "Product Owner, Project Manager, Telegram Bot",
+      "temperature": 0.7
+    }
+  },
+  "fallback_chain": [
+    {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "priority": 1
+    },
+    {
+      "provider": "gemini", 
+      "model": "gemini-2.5-flash",
+      "priority": 2
+    },
+    {
+      "provider": "local",
+      "model": "codex-rules",
+      "priority": 3
+    }
+  ],
+  "cost_optimization": {
+    "enable_caching": true,
+    "cache_ttl": 3600,
+    "max_requests_per_hour": 1000,
+    "monthly_budget_limit": 10.0
+  },
+  "quality_settings": {
+    "max_tokens": 500,
+    "top_p": 0.9,
+    "frequency_penalty": 0.1,
+    "presence_penalty": 0.1
+  }
+}
