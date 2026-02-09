@@ -82,7 +82,8 @@
     "openhands:health": "node scripts/openhands-health.js",
     "openhands:task": "node scripts/openhands-task.js",
     "openhands:performance": "node scripts/openhands-performance.js",
-    "openhands:backup": "node scripts/openhands-backup.js"
+    "openhands:backup": "node scripts/openhands-backup.js",
+    "openhands:deploy": "bash scripts/openhands-deploy.sh"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
