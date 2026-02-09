@@ -1,0 +1,38 @@
+{
+  "conv-1770617885698-b086d655": {
+    "task_id": "REMOTE-1770617885558-98b0035f",
+    "status": "active",
+    "started_at": "2026-02-09T06:18:05.698Z",
+    "messages": [
+      {
+        "type": "system",
+        "content": "Conversação iniciada para aprovação de task",
+        "timestamp": "2026-02-09T06:18:05.698Z"
+      }
+    ]
+  },
+  "conv-1770621450698-4da86bf3": {
+    "task_id": "REMOTE-1770621450512-d36c3188",
+    "status": "active",
+    "started_at": "2026-02-09T07:17:30.704Z",
+    "messages": [
+      {
+        "type": "system",
+        "content": "Conversação iniciada para aprovação de task",
+        "timestamp": "2026-02-09T07:17:30.704Z"
+      }
+    ]
+  },
+  "conv-1770621504177-9efb1a47": {
+    "task_id": "REMOTE-1770621503462-00147391",
+    "status": "active",
+    "started_at": "2026-02-09T07:18:24.179Z",
+    "messages": [
+      {
+        "type": "system",
+        "content": "Conversação iniciada para aprovação de task",
+        "timestamp": "2026-02-09T07:18:24.179Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "REMOTE-1770617885558-98b0035f",
+    "subject": "Corrigir erro 500",
+    "description": "Implementar fix no login conforme reportado dos usuários",
+    "type": "BUG",
+    "related_files": "AuthController.php",
+    "timestamp": 1770617885558,
+    "status": "awaiting_approval",
+    "source": "remote_agent"
+  },
+  {
+    "id": "REMOTE-1770621450512-d36c3188",
+    "subject": "Teste de integração real",
+    "description": "Validando envio real via Telegram API",
+    "type": "TEST",
+    "related_files": "N/A",
+    "timestamp": 1770621450517,
+    "status": "awaiting_approval",
+    "source": "remote_agent"
+  },
+  {
+    "id": "REMOTE-1770621503462-00147391",
+    "subject": "Teste Real Telegram",
+    "description": "Validando integração real do ecossistema de automação",
+    "type": "TEST",
+    "related_files": "N/A",
+    "timestamp": 1770621503462,
+    "status": "awaiting_approval",
+    "source": "remote_agent"
+  }
+]

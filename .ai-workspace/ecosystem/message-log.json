@@ -1,0 +1,14 @@
+[
+  {
+    "id": "local-1770621450695-9492ab16",
+    "channel": "telegram",
+    "message": "⏳ *Task ID: REMOTE-1770621450512-d36c3188*\n\n📝 *Assunto:* Teste de integração real\n🤖 *Fonte:* remote_agent\n📊 *Tipo:* TEST\n⏰ *Data:* 09/02/2026, 08:17:30\n\n📄 *Descrição:*\nValidando envio real via Telegram API\n\n📎 *Arquivos:* N/A\n\n🎯 *Ações Disponíveis:*\n/approve_REMOTE-1770621450512-d36c3188 - Aprovar task\n/reject_REMOTE-1770621450512-d36c3188 - Rejeitar task\n/info_REMOTE-1770621450512-d36c3188 - Mais informações\n/priority_REMOTE-1770621450512-d36c3188_<high|medium|low> - Definir prioridade\n",
+    "timestamp": "2026-02-09T07:17:30.694Z"
+  },
+  {
+    "id": "local-1770621504163-20e88841",
+    "channel": "telegram",
+    "message": "⏳ *Task ID: REMOTE-1770621503462-00147391*\n\n📝 *Assunto:* Teste Real Telegram\n🤖 *Fonte:* remote_agent\n📊 *Tipo:* TEST\n⏰ *Data:* 09/02/2026, 08:18:23\n\n📄 *Descrição:*\nValidando integração real do ecossistema de automação\n\n📎 *Arquivos:* N/A\n\n🎯 *Ações Disponíveis:*\n/approve_REMOTE-1770621503462-00147391 - Aprovar task\n/reject_REMOTE-1770621503462-00147391 - Rejeitar task\n/info_REMOTE-1770621503462-00147391 - Mais informações\n/priority_REMOTE-1770621503462-00147391_<high|medium|low> - Definir prioridade\n",
+    "timestamp": "2026-02-09T07:18:23.718Z"
+  }
+]
