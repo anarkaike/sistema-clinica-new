@@ -125,6 +125,7 @@
     "@fullcalendar/vue3": "^6.1.19",
     "@headlessui/vue": "^1.7.23",
     "@inertiajs/vue3": "^2.2.18",
+    "@nanobot-ai/nanobot": "file:packages/nanobot-lib",
     "@tanstack/query-persist-client-core": "^5.0.0",
     "@tanstack/vue-query": "^5.0.0",
     "@tanstack/vue-query-devtools": "^6.0.0",
