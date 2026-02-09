@@ -16,44 +16,52 @@ function discoverAgents() {
     const agents = {};
     
     try {
-        // Obter IPs da rede Tailscale
-        const tailscaleIPs = execSync('tailscale ip -4', { encoding: 'utf8' }).trim().split('\n');
+        // Tentar obter IPs da rede Tailscale
+        let tailscaleIPs = [];
+        try {
+            tailscaleIPs = execSync('tailscale ip -4', { encoding: 'utf8' }).trim().split('\n');
+        } catch (error) {
+            console.log('Tailscale não disponível, usando modo local');
+            tailscaleIPs = ['localhost'];
+        }
         
         // Agentes conhecidos na rede
         const knownAgents = {
             '100.106.133.79': { name: 'VPS-Mothership', type: 'server', role: 'Mothership' },
             '100.106.133.80': { name: 'macOS-Station', type: 'client', role: 'Development' },
-            // Adicionar mais IPs conforme descobertos
+            'localhost': { name: 'Local-Dev', type: 'local', role: 'Development' }
         };
         
-        // Adicionar agentes conhecidos
-        Object.entries(knownAgents).forEach(([ip, info]) => {
-            if (tailscaleIPs.includes(ip)) {
-                agents[info.name] = {
-                    ...info,
-                    ip: ip,
-                    status: 'online',
-                    lastSeen: new Date().toISOString(),
-                    current: 'Operacional na rede Tailscale',
-                    completed: [
-                        'Conectado à rede Tailscale',
-                        'Mothership Server ativo',
-                        'Skills MCP configuradas',
-                        'Rede neural funcional'
-                    ],
-                    upcoming: [
-                        'Monitorar novos agentes',
-                        'Processar comandos remotos',
-                        'Manter segurança da rede',
-                        'Expandir capacidades',
-                        'Otimizar performance'
-                    ],
-                    reasoning: `Agente ${info.role} operando na rede segura Tailscale via IP ${ip}. Mantendo comunicação segura com criptografia ponta a ponta. Status: ${info.type} pronto para receber comandos administrativos.`,
-                    capabilities: ['network', 'mcp', 'communication', 'administration'],
-                    load: Math.floor(Math.random() * 30) + 10 // % de carga simulada
-                };
-            }
-        });
+        // Adicionar agentes conhecidos (se Tailscale disponível)
+        if (tailscaleIPs.length > 0 && tailscaleIPs[0] !== 'localhost') {
+            Object.entries(knownAgents).forEach(([ip, info]) => {
+                if (tailscaleIPs.includes(ip)) {
+                    agents[info.name] = {
+                        ...info,
+                        ip: ip,
+                        status: 'online',
+                        lastSeen: new Date().toISOString(),
+                        current: 'Operacional na rede Tailscale',
+                        completed: [
+                            'Conectado à rede Tailscale',
+                            'Mothership Server ativo',
+                            'Skills MCP configuradas',
+                            'Rede neural funcional'
+                        ],
+                        upcoming: [
+                            'Monitorar novos agentes',
+                            'Processar comandos remotos',
+                            'Manter segurança da rede',
+                            'Expandir capacidades',
+                            'Otimizar performance'
+                        ],
+                        reasoning: `Agente ${info.role} operando na rede segura Tailscale via IP ${ip}. Mantendo comunicação segura com criptografia ponta a ponta. Status: ${info.type} pronto para receber comandos administrativos.`,
+                        capabilities: ['network', 'mcp', 'communication', 'administration'],
+                        load: Math.floor(Math.random() * 30) + 10 // % de carga simulada
+                    };
+                }
+            });
+        }
         
         // Adicionar agentes locais
         agents['AI-ORION'] = {
