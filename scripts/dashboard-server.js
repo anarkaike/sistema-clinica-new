@@ -422,6 +422,78 @@ const server = http.createServer((req, res) => {
       res.end(JSON.stringify(getDashboardData()));
       break;
 
+    case '/api/task':
+      const taskId = parsedUrl.query.id;
+      if (taskId) {
+        const task = getTaskDetails(taskId);
+        if (task) {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(task));
+        } else {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Task not found' }));
+        }
+      } else {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Task ID required' }));
+      }
+      break;
+
+    case '/api/agent':
+      const agentName = parsedUrl.query.name;
+      if (agentName) {
+        const agent = getAgentDetails(agentName);
+        if (agent) {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(agent));
+        } else {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Agent not found' }));
+        }
+      } else {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Agent name required' }));
+      }
+      break;
+
+    case '/api/conversation':
+      const convId = parsedUrl.query.id;
+      if (convId) {
+        const conv = getConversationDetails(convId);
+        if (conv) {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(conv));
+        } else {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Conversation not found' }));
+        }
+      } else {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Conversation ID required' }));
+      }
+      break;
+
+    case '/api/task-action':
+      if (req.method === 'POST') {
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', () => {
+          try {
+            const { taskId, action, value } = JSON.parse(body);
+            const result = executeTaskAction(taskId, action, value);
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify(result));
+          } catch (e) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'Invalid request' }));
+          }
+        });
+      } else {
+        res.writeHead(405, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Method not allowed' }));
+      }
+      break;
+
     case '/api/agents':
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(getAgentLoads()));
