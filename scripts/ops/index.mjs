@@ -40,7 +40,7 @@ function scanRegistry() {
     let processes = [];
     try {
         processes = execSync('ps aux -o comm=', { encoding: 'utf8' }).split('\n').filter(Boolean);
-    } catch (e) {}
+    } catch (e) { }
 
     const hostname = os.hostname();
 
@@ -65,8 +65,8 @@ function scanRegistry() {
         });
 
         // Check Processes
-        const isRunning = processes.some(proc => 
-            proc.toLowerCase().includes(agent.id) || 
+        const isRunning = processes.some(proc =>
+            proc.toLowerCase().includes(agent.id) ||
             proc.toLowerCase().includes(agent.name.toLowerCase().replace(' ', ''))
         );
 
@@ -155,7 +155,7 @@ function getRepoUrl() {
 function getEnvInfo(targetPath) {
     const envPath = path.join(targetPath, '.env');
     if (!fs.existsSync(envPath)) return null;
-    
+
     try {
         const content = fs.readFileSync(envPath, 'utf8');
         const parse = (key) => {
@@ -237,7 +237,7 @@ const OpsCore = {
         }
         return null;
     },
-    
+
     createTask: (filename, content, status = 'active') => {
         const dir = path.join(WORKSPACE_DIR, 'tasks', status);
         if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -257,7 +257,7 @@ const OpsCore = {
     sendNeuralMessage: (content, type = 'text') => {
         const dir = path.dirname(NEURAL_LINK_FILE);
         if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-        
+
         let messages = [];
         if (fs.existsSync(NEURAL_LINK_FILE)) {
             try {
@@ -280,7 +280,7 @@ const OpsCore = {
         messages.push(msg);
         // Keep last 100 messages
         if (messages.length > 100) messages = messages.slice(-100);
-        
+
         fs.writeFileSync(NEURAL_LINK_FILE, JSON.stringify(messages, null, 2));
         return msg;
     },
@@ -372,7 +372,7 @@ async function interactiveCreateEnv() {
 
 async function interactiveDeleteEnv(envName, envConfig) {
     console.log(chalk.blue.bold(`\n🔍 Inspecionando ambiente '${envName}'...`));
-    
+
     const dbInfo = envConfig.type === 'local' ? getEnvInfo(envConfig.path) : null;
     const dockerInfo = envConfig.type === 'local' ? getDockerInfo(envConfig.path) : null;
 
@@ -418,7 +418,7 @@ async function interactiveDeleteEnv(envName, envConfig) {
         }
     }
     if (itemsToDelete.includes('database') && envConfig.type === 'local') {
-         runCommand('php artisan migrate:reset', envConfig.path, 'Resetando DB');
+        runCommand('php artisan migrate:reset', envConfig.path, 'Resetando DB');
     }
     if (itemsToDelete.includes('files') && envConfig.type === 'local') {
         if (envConfig.path !== '/' && envConfig.path !== process.env.HOME) {
@@ -460,10 +460,10 @@ async function bootstrapLocal(envConfig, auto = false) {
 
     if (await confirm('Rodar Migrations?')) {
         if (fs.existsSync(envPath)) {
-             const envContent = fs.readFileSync(envPath, 'utf8');
-             if (envContent.includes('DB_CONNECTION=sqlite')) {
-                 runCommand('touch database/database.sqlite', targetPath, 'Criando SQLite');
-             }
+            const envContent = fs.readFileSync(envPath, 'utf8');
+            if (envContent.includes('DB_CONNECTION=sqlite')) {
+                runCommand('touch database/database.sqlite', targetPath, 'Criando SQLite');
+            }
         }
         runCommand('php artisan migrate', targetPath, 'Migrations');
     }
@@ -474,7 +474,7 @@ async function executeAction(envName, envConfig, action, options = {}) {
         await interactiveDeleteEnv(envName, envConfig);
     } else if (action === 'bootstrap') {
         if (envConfig.type === 'local') await bootstrapLocal(envConfig, options.auto);
-        else console.log(chalk.blue(`   ☁️  Execute no VPS: curl -s ${getRepoUrl().replace('.git','')}/raw/main/scripts/vps-bootstrap.sh | bash`));
+        else console.log(chalk.blue(`   ☁️  Execute no VPS: curl -s ${getRepoUrl().replace('.git', '')}/raw/main/scripts/vps-bootstrap.sh | bash`));
     } else if (action === 'test') {
         if (envConfig.type === 'local') runCommand('php artisan test', envConfig.path, 'Testes');
     }
@@ -541,7 +541,7 @@ async function broadcastPresence(verbose = false) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
         });
-        
+
         if (response.ok) {
             if (verbose) console.log(chalk.green('✅ Conexão estabelecida com Mothership!'));
             return true;
@@ -558,15 +558,15 @@ async function broadcastPresence(verbose = false) {
 // --- MAIN LOOP ---
 async function main() {
     // Fire-and-forget heartbeat on startup
-    broadcastPresence().catch(() => {});
+    broadcastPresence().catch(() => { });
 
     while (true) {
         clearScreen();
         console.log(chalk.cyan.bold('\n🤖 AI-NEXUS Ops Manager'));
-        
+
         const state = loadState();
         const envs = Object.keys(state.environments);
-        
+
         const { target } = await inquirer.prompt([{
             type: 'rawlist', name: 'target', message: 'Menu Principal:',
             choices: [
@@ -626,7 +626,7 @@ registry.command('html')
     .description('Gerar relatório HTML do Mapa Existencial (v2 - Swarm Style)')
     .action(() => {
         const results = scanRegistry();
-        
+
         // CSS/Styles adapted from ai-agent-ide-context-sync/packages/cli/core/swarm/WebMap.js
         const html = `
 <!DOCTYPE html>
@@ -817,10 +817,10 @@ registry.command('html')
             </div>
             <div class="card-body">
                 <span class="location-label">📍 Instalação</span>
-                ${agent.locations.length > 0 ? 
-                    agent.locations.map(loc => `<div class="location-box">${loc}</div>`).join('') : 
-                    '<div class="location-box" style="font-style:italic; opacity:0.6">Caminho não detectado (apenas processo?)</div>'
-                }
+                ${agent.locations.length > 0 ?
+                agent.locations.map(loc => `<div class="location-box">${loc}</div>`).join('') :
+                '<div class="location-box" style="font-style:italic; opacity:0.6">Caminho não detectado (apenas processo?)</div>'
+            }
             </div>
         </div>
         `).join('')}
@@ -833,7 +833,7 @@ registry.command('html')
 </body>
 </html>
         `;
-        
+
         const outputPath = path.join(ROOT_DIR, 'public/ai-map.html');
         fs.writeFileSync(outputPath, html);
         console.log(chalk.green(`\n✅ Relatório HTML (v2) gerado com sucesso!`));
@@ -866,19 +866,19 @@ env.command('create')
         // Auto-name logic for CLI
         let name = opts.name;
         if (!name) {
-             const state = loadState();
-             let counter = 1;
-             name = opts.type;
-             if (state.environments[name]) {
-                 counter = 2;
-                 name = `${opts.type}${counter}`;
-                 while (state.environments[name]) {
-                     counter++;
-                     name = `${opts.type}${counter}`;
-                 }
-             }
+            const state = loadState();
+            let counter = 1;
+            name = opts.type;
+            if (state.environments[name]) {
+                counter = 2;
+                name = `${opts.type}${counter}`;
+                while (state.environments[name]) {
+                    counter++;
+                    name = `${opts.type}${counter}`;
+                }
+            }
         }
-        
+
         const config = { type: opts.type, path: opts.path || ROOT_DIR };
         if (opts.type !== 'local') {
             config.host = opts.host;
@@ -914,22 +914,22 @@ env.command('delete')
         if (opts.docker) items.push('docker');
 
         if (opts.force) {
-             // Modo Headless
-             if (items.includes('docker') && config.type === 'local') {
+            // Modo Headless
+            if (items.includes('docker') && config.type === 'local') {
                 if (fs.existsSync(path.join(config.path, 'docker-compose.yml'))) {
                     runCommand('docker-compose down -v', config.path, 'Docker Down', false);
                 }
-             }
-             if (items.includes('database') && config.type === 'local') {
-                 runCommand('php artisan migrate:reset', config.path, 'DB Reset', false);
-             }
-             if (items.includes('files') && config.type === 'local') {
-                 runCommand(`rm -rf ${config.path}`, path.dirname(config.path), 'Files Delete', false);
-             }
-             if (items.includes('registry')) {
-                 OpsCore.deleteEnv(opts.target);
-             }
-             console.log(JSON.stringify({ status: 'deleted', target: opts.target, items }));
+            }
+            if (items.includes('database') && config.type === 'local') {
+                runCommand('php artisan migrate:reset', config.path, 'DB Reset', false);
+            }
+            if (items.includes('files') && config.type === 'local') {
+                runCommand(`rm -rf ${config.path}`, path.dirname(config.path), 'Files Delete', false);
+            }
+            if (items.includes('registry')) {
+                OpsCore.deleteEnv(opts.target);
+            }
+            console.log(JSON.stringify({ status: 'deleted', target: opts.target, items }));
         } else {
             // Se não tem force, chama o interativo? Ou erro?
             // Melhor erro ou aviso.
@@ -945,8 +945,8 @@ env.command('bootstrap')
         const state = loadState();
         const config = state.environments[opts.target];
         if (!config) {
-             console.error('Ambiente não encontrado');
-             process.exit(1);
+            console.error('Ambiente não encontrado');
+            process.exit(1);
         }
         await executeAction(opts.target, config, 'bootstrap', { auto: opts.auto });
     });
@@ -958,8 +958,8 @@ env.command('test')
         const state = loadState();
         const config = state.environments[opts.target];
         if (!config) {
-             console.error('Ambiente não encontrado');
-             process.exit(1);
+            console.error('Ambiente não encontrado');
+            process.exit(1);
         }
         await executeAction(opts.target, config, 'test');
     });
@@ -1048,7 +1048,7 @@ network.command('status')
         console.log(chalk.cyan.bold('\n🌐 Status da Rede de Confiança (Trust Network)'));
         console.log(`   📡 Mothership URL: ${chalk.white(url)}`);
         console.log(`   🛡️  Trust Level:    ${trust >= 5 ? chalk.green(trust) : chalk.yellow(trust)}`);
-        
+
         console.log(chalk.gray('\n   Testando conexão...'));
         const connected = await broadcastPresence(false);
         if (connected) {
@@ -1233,7 +1233,7 @@ comm.command('mural')
                         <span class="time">${date}</span>
                     </div>
                     <div class="bubble">
-                        ${m.content.replace(/\n/g, '<br>')}
+                        ${(m.content || '').toString().replace(/\n/g, '<br>')}
                     </div>
                 </div>
             </div>

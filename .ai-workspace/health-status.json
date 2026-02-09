@@ -1,6 +1,6 @@
 {
-  "timestamp": "2026-02-09T02:19:46.780Z",
-  "status": "warning",
+  "timestamp": "2026-02-09T08:49:02.773Z",
+  "status": "healthy",
   "checks": {
     "directories": {
       ".ai-doc/data/tasks/55--backlog": {
@@ -27,11 +27,11 @@
     "processes": {
       "openhands-bot": {
         "status": "running",
-        "pid": 3663679
+        "pid": 370450
       },
       "telegram-webhook": {
         "status": "running",
-        "pid": 3663681
+        "pid": 370515
       }
     },
     "tasks": {
@@ -40,32 +40,43 @@
         "files": []
       },
       "33--in-dev": {
-        "count": 5,
+        "count": 7,
         "files": [
           "AI-CENTAUR--TASK-20260204-mcp-n8n-ides.md",
           "AI-JAY--TASK-20260209-openhands-dashboard.md",
           "AI-JAY--TASK-20260209-test-openhands.md",
+          "AI-LYNX--TASK-20260209--habilitar-https-publico.md",
           "AI-ORION--TASK-20260208-vps-bootstrap-setup.md",
+          "AI-PHOENIX--TASK-1770617779126-912a0b8e.md",
           "AI-VENTURE--TASK-20260207--fazer-projeto-funcionar.md"
         ]
       },
       "77--done": {
-        "count": 1,
+        "count": 3,
         "files": [
-          "AI-JAY--TASK-20260209-test-final.md"
+          "AI-JAY--TASK-20260209-test-final.md",
+          "AI-LIRA--TASK-20260209--openhands-prs-and-flow.md",
+          "test-openhands-config.md"
         ]
       },
-      "total": 6
+      "total": 10
     },
     "git": {
-      "branch": "openhands-1770603277473-ai-jay--task-20260209-test-final",
-      "hasChanges": true,
-      "changesCount": 195,
-      "status": "dirty"
+      "branch": "openhands-1770624313986-test-openhands-config",
+      "hasChanges": false,
+      "changesCount": 1,
+      "status": "clean"
     },
     "logs": {
       "exists": false
     }
   },
-  "alerts": []
+  "alerts": [
+    {
+      "type": "too_many_in_dev",
+      "severity": "warning",
+      "message": "Too many tasks in development (7)",
+      "timestamp": "2026-02-09T08:49:03.114Z"
+    }
+  ]
 }

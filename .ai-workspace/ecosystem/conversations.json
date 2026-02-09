@@ -34,5 +34,17 @@
         "timestamp": "2026-02-09T07:18:24.179Z"
       }
     ]
+  },
+  "conv-1770633442477-c94c8b7e": {
+    "task_id": "REMOTE-1770633442145-3a9c7a04",
+    "status": "active",
+    "started_at": "2026-02-09T10:37:22.478Z",
+    "messages": [
+      {
+        "type": "system",
+        "content": "Conversação iniciada para aprovação de task",
+        "timestamp": "2026-02-09T10:37:22.478Z"
+      }
+    ]
   }
 }

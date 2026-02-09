@@ -28,5 +28,15 @@
     "timestamp": 1770621503462,
     "status": "awaiting_approval",
     "source": "remote_agent"
+  },
+  {
+    "id": "REMOTE-1770633442145-3a9c7a04",
+    "subject": "Teste OpenHands Integration",
+    "description": "Testando o ecossistema de automação diretamente do OpenHands",
+    "type": "INTEGRATION",
+    "related_files": "N/A",
+    "timestamp": 1770633442146,
+    "status": "awaiting_approval",
+    "source": "remote_agent"
   }
 ]

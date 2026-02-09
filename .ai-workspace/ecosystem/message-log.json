@@ -10,5 +10,12 @@
     "channel": "telegram",
     "message": "⏳ *Task ID: REMOTE-1770621503462-00147391*\n\n📝 *Assunto:* Teste Real Telegram\n🤖 *Fonte:* remote_agent\n📊 *Tipo:* TEST\n⏰ *Data:* 09/02/2026, 08:18:23\n\n📄 *Descrição:*\nValidando integração real do ecossistema de automação\n\n📎 *Arquivos:* N/A\n\n🎯 *Ações Disponíveis:*\n/approve_REMOTE-1770621503462-00147391 - Aprovar task\n/reject_REMOTE-1770621503462-00147391 - Rejeitar task\n/info_REMOTE-1770621503462-00147391 - Mais informações\n/priority_REMOTE-1770621503462-00147391_<high|medium|low> - Definir prioridade\n",
     "timestamp": "2026-02-09T07:18:23.718Z"
+  },
+  {
+    "id": "msg-1770633442475-d13e00fe",
+    "channel": "telegram",
+    "message": "⏳ *Task ID: REMOTE-1770633442145-3a9c7a04*\n\n📝 *Assunto:* Teste OpenHands Integration\n🤖 *Fonte:* remote_agent\n📊 *Tipo:* INTEGRATION\n⏰ *Data:* 09/02/2026, 11:37:22\n\n📄 *Descrição:*\nTestando o ecossistema de automação diretamente do OpenHands\n\n📎 *Arquivos:* N/A\n\n🎯 *Ações Disponíveis:*\n/approve_REMOTE-1770633442145-3a9c7a04 - Aprovar task\n/reject_REMOTE-1770633442145-3a9c7a04 - Rejeitar task\n/info_REMOTE-1770633442145-3a9c7a04 - Mais informações\n/priority_REMOTE-1770633442145-3a9c7a04_<high|medium|low> - Definir prioridade\n",
+    "timestamp": "2026-02-09T10:37:22.235Z",
+    "delivered_to": []
   }
 ]

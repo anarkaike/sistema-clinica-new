@@ -46,7 +46,7 @@ Configurar setup completo multi-ambiente com Docker/Sail, SSL Let's Encrypt, e t
 ## 🔄 Sincronização ClickUp
 **ClickUp ID:** 868hdtyrb
 **Status ClickUp:** backlog
-**Última sincronização:** 2026-02-09T07:43:09.949Z
+**Última sincronização:** 2026-02-09T08:55:31.871Z
 **URL:** https://app.clickup.com/t/868hdtyrb
 
 ---
