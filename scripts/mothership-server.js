@@ -9,7 +9,7 @@ const http = require('http');
 const url = require('url');
 
 const PORT = 3456;
-const HOST = '0.0.0.0';
+const HOST = '0.0.0.0'; // Aceita conexões de qualquer IP
 
 // Log simples com timestamp
 function log(message) {
@@ -39,7 +39,7 @@ const server = http.createServer((req, res) => {
     // Rota principal: /api/agent/register
     if (path === '/api/agent/register' && method === 'POST') {
         let body = '';
-        
+
         req.on('data', chunk => {
             body += chunk.toString();
         });
@@ -48,7 +48,7 @@ const server = http.createServer((req, res) => {
             try {
                 const payload = JSON.parse(body);
                 log(`Agente registrado: ${payload.name} (${payload.id}) - Trust Level: ${payload.security_level}`);
-                
+
                 // Resposta de sucesso
                 res.writeHead(200, { 'Content-Type': 'application/json' });
                 res.end(JSON.stringify({
@@ -66,7 +66,7 @@ const server = http.createServer((req, res) => {
                 }));
             }
         });
-    } 
+    }
     // Health check
     else if (path === '/health' && method === 'GET') {
         res.writeHead(200, { 'Content-Type': 'application/json' });

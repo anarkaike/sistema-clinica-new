@@ -1,0 +1,31 @@
+agents:
+  AI-PHOENIX:
+    specialties:
+      - vue
+      - laravel
+      - architecture
+      - fullstack
+    capacity: 3
+    current_load: 0
+  AI-NEBULOSA:
+    specialties:
+      - testing
+      - debugging
+      - quality
+      - e2e
+    capacity: 2
+    current_load: 1
+  AI-LEIPZIG:
+    specialties:
+      - i18n
+      - documentation
+      - translation
+    capacity: 2
+    current_load: 0
+  AI-LIRA:
+    specialties:
+      - integration
+      - strategy
+      - automation
+    capacity: 2
+    current_load: 0

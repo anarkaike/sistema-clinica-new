@@ -35,7 +35,7 @@ class EcosystemRunner {
   // Inicia todos os componentes do ecossistema
   async start() {
     console.log('🚀 Iniciando ecossistema de automação...');
-    
+
     // Verifica se já está rodando
     if (this.isRunning()) {
       console.log('⚠️ Ecossistema já está rodando. Use "status" para verificar.');
@@ -76,7 +76,7 @@ class EcosystemRunner {
     console.log(`🔄 Iniciando ${name}...`);
 
     const scriptPath = path.join(__dirname, `${name}.js`);
-    
+
     if (!fs.existsSync(scriptPath)) {
       console.log(`⚠️ Script ${name}.js não encontrado, pulando...`);
       return;
@@ -99,7 +99,7 @@ class EcosystemRunner {
     child.on('exit', (code) => {
       this.log(`${name} exited with code ${code}`);
       this.processes.delete(name);
-      
+
       // Reinicia automaticamente se não for shutdown normal
       if (code !== 0 && this.getStatus() === 'running') {
         console.log(`🔄 Reiniciando ${name}...`);
@@ -131,10 +131,10 @@ class EcosystemRunner {
     // Para todos os processos filhos
     for (const [name, component] of this.processes) {
       console.log(`🔄 Parando ${name} (PID: ${component.pid})...`);
-      
+
       try {
         process.kill(component.pid, 'SIGTERM');
-        
+
         // Espera um pouco e força kill se necessário
         setTimeout(() => {
           try {
@@ -144,7 +144,7 @@ class EcosystemRunner {
             // Processo já não existe
           }
         }, 5000);
-        
+
       } catch (error) {
         console.log(`⚠️ Erro ao parar ${name}:`, error.message);
       }
@@ -153,7 +153,7 @@ class EcosystemRunner {
     // Limpa arquivos
     try {
       fs.unlinkSync(this.pidFile);
-    } catch (e) {}
+    } catch (e) { }
 
     this.processes.clear();
     this.updateStatus('stopped');
@@ -181,7 +181,7 @@ class EcosystemRunner {
       // Processo não existe, limpa arquivo
       try {
         fs.unlinkSync(this.pidFile);
-      } catch (e2) {}
+      } catch (e2) { }
       return false;
     }
   }
@@ -190,11 +190,11 @@ class EcosystemRunner {
   showStatus() {
     console.log('\n📊 Status do Ecossistema:');
     console.log('========================');
-    
+
     const status = this.getStatus();
     console.log(`🔄 Status: ${status}`);
     console.log(`📦 Componentes ativos: ${this.processes.size}`);
-    
+
     if (this.processes.size > 0) {
       console.log('\n🤖 Componentes:');
       for (const [name, component] of this.processes) {
@@ -211,7 +211,7 @@ class EcosystemRunner {
   // Mostra métricas do ecossistema
   showMetrics() {
     console.log('\n📈 Métricas Rápidas:');
-    
+
     try {
       // Tasks na fila
       const queueFile = path.join(__dirname, '../.ai-workspace/ecosystem/task-queue.json');
@@ -276,34 +276,153 @@ class EcosystemRunner {
   async executeDailyStandup() {
     console.log('☀️ Gerando Daily Stand-up automático...');
 
-    // Coleta dados de todos os agentes
     const agentData = await this.collectAgentData();
-    
-    // Gera relatório
+    const emotionsFile = path.join(__dirname, '../.ai-workspace/ecosystem/emotions.json');
+    let emotionalHealth = 'good';
+    if (fs.existsSync(emotionsFile)) {
+      try {
+        const emotions = JSON.parse(fs.readFileSync(emotionsFile, 'utf8'));
+        if (emotions.length > 0) emotionalHealth = emotions[emotions.length - 1].ecosystem_health || 'good';
+      } catch (e) { /* ignore */ }
+    }
+
     const dailyReport = {
       date: new Date().toISOString().split('T')[0],
+      generated_at: new Date().toISOString(),
       participants: Object.keys(agentData),
-      yesterday: {},
-      today: {},
-      blockers: {},
-      emotional_health: 'good'
+      agents: agentData,
+      emotional_health: emotionalHealth
     };
 
-    // Salva relatório
     const reportPath = path.join(__dirname, `../.ai-workspace/ecosystem/daily-${dailyReport.date}.json`);
     fs.writeFileSync(reportPath, JSON.stringify(dailyReport, null, 2));
-
-    console.log('✅ Daily stand-up gerado');
+    console.log(`✅ Daily stand-up gerado: ${reportPath}`);
+    return dailyReport;
   }
 
-  // Coleta dados dos agentes
-  async collectAgentData() {
-    // Implementação simplificada
-    return {
-      'AI-NEXUS': { status: 'active', current_tasks: 3 },
-      'AI-PHOENIX': { status: 'active', current_tasks: 2 },
-      'AI-NEBULOSA': { status: 'active', current_tasks: 1 }
+  // Executa sprint planning
+  async executeSprintPlanning() {
+    console.log('📋 Gerando Sprint Planning automático...');
+
+    const agentData = await this.collectAgentData();
+    const queueFile = path.join(__dirname, '../.ai-workspace/ecosystem/task-queue.json');
+    let pendingTasks = [];
+    if (fs.existsSync(queueFile)) {
+      try {
+        const queue = JSON.parse(fs.readFileSync(queueFile, 'utf8'));
+        pendingTasks = queue.filter(t => t.status === 'queued_for_triage');
+      } catch (e) { /* ignore */ }
+    }
+
+    const planning = {
+      sprint_start: new Date().toISOString(),
+      sprint_end: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      generated_at: new Date().toISOString(),
+      agents: agentData,
+      pending_tasks: pendingTasks.length,
+      capacity: Object.values(agentData).reduce((sum, a) => sum + a.available_capacity, 0)
     };
+
+    const reportPath = path.join(__dirname, `../.ai-workspace/ecosystem/sprint-planning-${planning.sprint_start.split('T')[0]}.json`);
+    fs.writeFileSync(reportPath, JSON.stringify(planning, null, 2));
+    console.log(`✅ Sprint Planning gerado: ${reportPath}`);
+    return planning;
+  }
+
+  // Executa sprint review
+  async executeSprintReview() {
+    console.log('🔍 Gerando Sprint Review automático...');
+
+    const assignmentsFile = path.join(__dirname, '../.ai-workspace/ecosystem/assignments.json');
+    let assignments = [];
+    if (fs.existsSync(assignmentsFile)) {
+      try { assignments = JSON.parse(fs.readFileSync(assignmentsFile, 'utf8')); } catch (e) { /* ignore */ }
+    }
+
+    const oneWeekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const weekAssignments = assignments.filter(a => new Date(a.assigned_at).getTime() > oneWeekAgo);
+
+    const review = {
+      generated_at: new Date().toISOString(),
+      total_tasks_assigned: weekAssignments.length,
+      completed: weekAssignments.filter(a => a.status === 'completed').length,
+      in_progress: weekAssignments.filter(a => a.status === 'assigned').length,
+      by_agent: {}
+    };
+
+    for (const a of weekAssignments) {
+      if (!review.by_agent[a.agent]) review.by_agent[a.agent] = { assigned: 0, completed: 0 };
+      review.by_agent[a.agent].assigned++;
+      if (a.status === 'completed') review.by_agent[a.agent].completed++;
+    }
+
+    const reportPath = path.join(__dirname, `../.ai-workspace/ecosystem/sprint-review-${new Date().toISOString().split('T')[0]}.json`);
+    fs.writeFileSync(reportPath, JSON.stringify(review, null, 2));
+    console.log(`✅ Sprint Review gerado: ${reportPath}`);
+    return review;
+  }
+
+  // Executa retrospective
+  async executeRetrospective() {
+    console.log('🔄 Gerando Retrospective automático...');
+
+    const emotionsFile = path.join(__dirname, '../.ai-workspace/ecosystem/emotions.json');
+    let emotions = [];
+    if (fs.existsSync(emotionsFile)) {
+      try { emotions = JSON.parse(fs.readFileSync(emotionsFile, 'utf8')); } catch (e) { /* ignore */ }
+    }
+
+    const oneWeekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const weekEmotions = emotions.filter(e => new Date(e.timestamp).getTime() > oneWeekAgo);
+
+    const retro = {
+      generated_at: new Date().toISOString(),
+      emotional_trend: weekEmotions.length > 0
+        ? weekEmotions.map(e => ({ date: e.timestamp, health: e.ecosystem_health, sentiment: e.sentiment.overall }))
+        : [],
+      went_well: [],
+      to_improve: [],
+      action_items: []
+    };
+
+    // Auto-generate insights
+    const positiveCount = weekEmotions.filter(e => e.sentiment.overall === 'positive').length;
+    const negativeCount = weekEmotions.filter(e => e.sentiment.overall === 'negative').length;
+    if (positiveCount > negativeCount) retro.went_well.push('Sentimento geral positivo durante a sprint');
+    if (negativeCount > 0) retro.to_improve.push(`${negativeCount} momentos de sentimento negativo detectados`);
+    retro.action_items.push('Revisar tasks bloqueadas e priorizar desbloqueio');
+
+    const reportPath = path.join(__dirname, `../.ai-workspace/ecosystem/retrospective-${new Date().toISOString().split('T')[0]}.json`);
+    fs.writeFileSync(reportPath, JSON.stringify(retro, null, 2));
+    console.log(`✅ Retrospective gerado: ${reportPath}`);
+    return retro;
+  }
+
+  // Coleta dados reais dos agentes a partir das tasks
+  async collectAgentData() {
+    const inDevDir = path.join(__dirname, '../.ai-doc/data/tasks/33--in-dev');
+    const agentData = {
+      'AI-NEXUS': { status: 'active', current_tasks: 0, tasks: [], available_capacity: 10 },
+      'AI-PHOENIX': { status: 'active', current_tasks: 0, tasks: [], available_capacity: 3 },
+      'AI-NEBULOSA': { status: 'active', current_tasks: 0, tasks: [], available_capacity: 2 },
+      'AI-LEIPZIG': { status: 'active', current_tasks: 0, tasks: [], available_capacity: 2 },
+      'AI-LIRA': { status: 'active', current_tasks: 0, tasks: [], available_capacity: 2 }
+    };
+
+    if (fs.existsSync(inDevDir)) {
+      const files = fs.readdirSync(inDevDir).filter(f => f.endsWith('.md'));
+      for (const file of files) {
+        for (const agentName of Object.keys(agentData)) {
+          if (file.toUpperCase().includes(agentName)) {
+            agentData[agentName].current_tasks++;
+            agentData[agentName].tasks.push(file);
+            agentData[agentName].available_capacity = Math.max(0, agentData[agentName].available_capacity - 1);
+          }
+        }
+      }
+    }
+
+    return agentData;
   }
 
   // Mantém o processo vivo
@@ -345,7 +464,7 @@ class EcosystemRunner {
   log(message) {
     const timestamp = new Date().toISOString();
     const logMessage = `[${timestamp}] ${message}\n`;
-    
+
     console.log(message);
     fs.appendFileSync(this.logFile, logMessage);
   }
@@ -363,7 +482,7 @@ class EcosystemRunner {
 
   getStatus() {
     if (!fs.existsSync(this.statusFile)) return 'unknown';
-    
+
     try {
       const status = JSON.parse(fs.readFileSync(this.statusFile, 'utf8'));
       return status.status;
@@ -382,19 +501,19 @@ async function main() {
     case 'start':
       await runner.start();
       break;
-      
+
     case 'stop':
       await runner.stop();
       break;
-      
+
     case 'restart':
       await runner.restart();
       break;
-      
+
     case 'status':
       runner.showStatus();
       break;
-      
+
     case 'ritual':
       const ritualName = process.argv[3];
       if (!ritualName) {
@@ -403,7 +522,7 @@ async function main() {
       }
       await runner.executeRitual(ritualName);
       break;
-      
+
     default:
       console.log(`
 🌐 Ecosystem Runner - Sistema Clínica AI

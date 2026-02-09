@@ -81,29 +81,30 @@ class EmotionalModulator {
   analyzeSentiment(conversations) {
     let positiveScore = 0;
     let negativeScore = 0;
-    let neutralScore = 0;
 
-    const positiveWords = ['ótimo', 'excelente', 'perfeito', 'amazing', 'fantástico', 'bom', 'legal', 'show', 'sucesso', 'vitória'];
-    const negativeWords = ['erro', 'problema', 'bug', 'falha', 'difícil', 'complicado', 'ruim', 'falhou', 'quebrou'];
+    const positiveWords = ['ótimo', 'excelente', 'perfeito', 'amazing', 'fantástico', 'bom', 'legal', 'show', 'sucesso', 'vitória', 'pronto', 'feito', 'concluído'];
+    const negativeWords = ['erro', 'problema', 'bug', 'falha', 'difícil', 'complicado', 'ruim', 'falhou', 'quebrou', 'bloqueio', 'travou'];
 
     for (const conversation of conversations) {
       const text = (conversation.content || '').toLowerCase();
-      
+
       for (const word of positiveWords) {
         if (text.includes(word)) positiveScore++;
       }
-      
+
       for (const word of negativeWords) {
         if (text.includes(word)) negativeScore++;
       }
     }
 
-    const total = positiveScore + negativeScore + neutralScore;
-    
+    const total = positiveScore + negativeScore;
+    const neutralScore = conversations.length > 0 && total === 0 ? 1 : 0;
+    const grandTotal = total + neutralScore;
+
     return {
-      positive: total > 0 ? positiveScore / total : 0.5,
-      negative: total > 0 ? negativeScore / total : 0.2,
-      neutral: total > 0 ? neutralScore / total : 0.3,
+      positive: grandTotal > 0 ? positiveScore / grandTotal : 0.5,
+      negative: grandTotal > 0 ? negativeScore / grandTotal : 0.2,
+      neutral: grandTotal > 0 ? neutralScore / grandTotal : 0.3,
       overall: positiveScore > negativeScore ? 'positive' : negativeScore > positiveScore ? 'negative' : 'neutral'
     };
   }
@@ -149,7 +150,7 @@ ${quote}
     }
 
     console.log(`☕ Coffee break criado: ${idea}`);
-    
+
     return {
       type: 'coffee_break',
       message: idea,
@@ -191,7 +192,7 @@ ${message}
     }
 
     console.log(`🎉 Celebração registrada: ${type}`);
-    
+
     return {
       type: 'celebration',
       achievement_type: type,
@@ -208,15 +209,15 @@ ${message}
     // 1. Analisa sentimento das conversações recentes
     const conversations = this.loadRecentConversations();
     const sentiment = this.analyzeSentiment(conversations);
-    
+
     console.log(`📊 Sentimento atual: ${sentiment.overall} (Positivo: ${(sentiment.positive * 100).toFixed(1)}%)`);
 
     // 2. Gera mensagem motivacional
     const motivationalMessage = this.generateMotivationalMessage(sentiment);
-    
+
     // 3. Decide se precisa de intervenção emocional
     const needsIntervention = sentiment.overall === 'negative' || Math.random() < 0.1; // 10% de chance anyway
-    
+
     if (needsIntervention) {
       await this.createCoffeeBreak();
       console.log(`☕ Intervenção emocional aplicada: Coffee break`);
@@ -235,15 +236,15 @@ ${message}
   // Carrega conversações recentes
   loadRecentConversations() {
     const conversationsFile = path.join(__dirname, '../.ai-workspace/ecosystem/conversations.json');
-    
+
     if (!fs.existsSync(conversationsFile)) return [];
-    
+
     const conversations = JSON.parse(fs.readFileSync(conversationsFile, 'utf8'));
     const recent = [];
-    
+
     // Pega conversações das últimas 24 horas
     const oneDayAgo = Date.now() - (24 * 60 * 60 * 1000);
-    
+
     for (const conversation of Object.values(conversations)) {
       for (const message of conversation.messages || []) {
         if (new Date(message.timestamp).getTime() > oneDayAgo) {
@@ -251,7 +252,7 @@ ${message}
         }
       }
     }
-    
+
     return recent;
   }
 
@@ -270,7 +271,7 @@ ${message}
     }
 
     emotions.push(emotionalState);
-    
+
     // Mantém apenas últimos 30 dias
     const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
     emotions = emotions.filter(e => new Date(e.timestamp).getTime() > thirtyDaysAgo);
@@ -284,9 +285,9 @@ ${message}
 
     const emotions = JSON.parse(fs.readFileSync(this.emotionsFile, 'utf8'));
     const oneWeekAgo = Date.now() - (7 * 24 * 60 * 60 * 1000);
-    
+
     const weekEmotions = emotions.filter(e => new Date(e.timestamp).getTime() > oneWeekAgo);
-    
+
     if (weekEmotions.length === 0) return null;
 
     const positiveDays = weekEmotions.filter(e => e.sentiment.overall === 'positive').length;
@@ -340,6 +341,29 @@ ${message}
 // CLI Interface
 async function main() {
   const command = process.argv[2];
+
+  if (command === 'daemon') {
+    // Modo daemon - fica rodando continuamente
+    console.log(`🎭 Emotional Modulator iniciado em modo daemon...`);
+
+    const modulator = new EmotionalModulator();
+
+    // Loop principal
+    const runInterval = async () => {
+      try {
+        await modulator.modulateEcosystem();
+        await new Promise(resolve => setTimeout(resolve, 1800000)); // 30 minutos
+        runInterval(); // Próximo ciclo
+      } catch (error) {
+        console.error('Erro no ciclo do modulator:', error);
+        setTimeout(runInterval, 300000); // Retry em 5 minutos
+      }
+    };
+
+    runInterval();
+    return;
+  }
+
   const modulator = new EmotionalModulator();
 
   switch (command) {
@@ -383,10 +407,11 @@ async function main() {
     default:
       console.log(`
 Uso:
-  node scripts/emotional-modulator.js modulate          # Modula emocionalmente o ecossistema
-  node scripts/emotional-modulator.js coffee-break      # Cria coffee break aleatório
-  node scripts/emotional-modulator.js celebrate <type>  # Celebra conquista
-  node scripts/emotional-modulator.js report            # Gera relatório semanal
+  node scripts/emotional-modulator.js daemon               # Modo daemon
+  node scripts/emotional-modulator.js modulate            # Modula emocionalmente o ecossistema
+  node scripts/emotional-modulator.js coffee-break        # Cria coffee break aleatório
+  node scripts/emotional-modulator.js celebrate <type>     # Celebra conquista
+  node scripts/emotional-modulator.js report              # Gera relatório semanal
       `);
   }
 }

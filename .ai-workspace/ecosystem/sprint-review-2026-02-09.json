@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-02-09T07:17:18.605Z",
+  "total_tasks_assigned": 1,
+  "completed": 0,
+  "in_progress": 1,
+  "by_agent": {
+    "AI-NEBULOSA": {
+      "assigned": 1,
+      "completed": 0
+    }
+  }
+}

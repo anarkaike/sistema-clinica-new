@@ -41,6 +41,21 @@ class TaskOrchestrator {
             specialties: ['integration', 'strategy', 'automation'],
             capacity: 2,
             current_load: 0
+          },
+          'AI-SENTINEL': {
+            specialties: ['security', 'devops', 'docker', 'ci_cd', 'monitoring', 'nginx'],
+            capacity: 2,
+            current_load: 0
+          },
+          'AI-HEALER': {
+            specialties: ['database', 'postgres', 'migrations', 'performance', 'caching'],
+            capacity: 2,
+            current_load: 0
+          },
+          'AI-SPARK': {
+            specialties: ['ux', 'css', 'tailwind', 'accessibility', 'responsive', 'animations'],
+            capacity: 2,
+            current_load: 0
           }
         }
       };
@@ -68,14 +83,19 @@ class TaskOrchestrator {
 
     // Padrões para detectar especialidades necessárias
     const patterns = {
-      'vue': /vue|componente|frontend|ui|interface/gi,
-      'laravel': /laravel|php|backend|controller|model/gi,
-      'architecture': /arquitetura|padrão|design|structure/gi,
-      'testing': /test|teste|spec|e2e|unit/gi,
-      'debugging': /bug|erro|debug|issue|problem/gi,
-      'i18n': /i18n|tradução|translation|locale/gi,
-      'documentation': /doc|documentação|readme|guide/gi,
-      'integration': /integrar|api|webhook|sync/gi
+      'vue': /vue|componente|frontend|ui|interface/i,
+      'laravel': /laravel|php|backend|controller|model/i,
+      'architecture': /arquitetura|padrão|design|structure/i,
+      'testing': /test|teste|spec|e2e|unit/i,
+      'debugging': /bug|erro|debug|issue|problem/i,
+      'i18n': /i18n|tradução|translation|locale/i,
+      'documentation': /doc|documentação|readme|guide/i,
+      'integration': /integrar|api|webhook|sync/i,
+      'security': /segurança|security|auth|csrf|xss|injection|vulnerab/i,
+      'devops': /deploy|ci|cd|pipeline|docker|container|nginx|server/i,
+      'database': /database|banco|postgres|sql|migration|query|index/i,
+      'performance': /performance|lento|slow|otimiz|cache|redis|memory/i,
+      'ux': /ux|usabilidade|acessibilidade|responsiv|animação|css|tailwind/i
     };
 
     for (const [specialty, pattern] of Object.entries(patterns)) {
@@ -127,7 +147,7 @@ class TaskOrchestrator {
 
     // Atualiza arquivo da task com a atribuição
     let content = fs.readFileSync(task.path, 'utf8');
-    
+
     const assignment = `
 
 ## 🤖 Atribuição Automática
@@ -142,7 +162,7 @@ class TaskOrchestrator {
     // Adiciona atribuição após o frontmatter
     const frontmatterEnd = content.indexOf('---', 3) + 3;
     content = content.slice(0, frontmatterEnd) + assignment + content.slice(frontmatterEnd);
-    
+
     fs.writeFileSync(task.path, content);
 
     // Registra atribuição
@@ -190,7 +210,7 @@ class TaskOrchestrator {
 
     const queue = this.loadQueue();
     const agentsConfig = this.loadAgentsConfig();
-    
+
     if (queue.length === 0) {
       console.log(`📋 Fila vazia. Nenhuma task para orquestrar.`);
       return;
@@ -208,7 +228,7 @@ class TaskOrchestrator {
 
       // Encontra melhor agente
       const bestAgent = this.findBestAgent(specialties, agentsConfig);
-      
+
       if (bestAgent) {
         // Atribui task
         const assignment = await this.assignTask(task, bestAgent);
@@ -279,13 +299,35 @@ class TaskOrchestrator {
 async function main() {
   const command = process.argv[2];
 
+  if (command === 'daemon') {
+    // Modo daemon - fica rodando continuamente
+    console.log(`🎼 Task Orchestrator iniciado em modo daemon...`);
+
+    const orchestrator = new TaskOrchestrator();
+
+    // Loop principal
+    const runInterval = async () => {
+      try {
+        await orchestrator.orchestrate();
+        await new Promise(resolve => setTimeout(resolve, 600000)); // 10 minutos
+        runInterval(); // Próximo ciclo
+      } catch (error) {
+        console.error('Erro no ciclo do orquestrador:', error);
+        setTimeout(runInterval, 60000); // Retry em 1 minuto
+      }
+    };
+
+    runInterval();
+    return;
+  }
+
   const orchestrator = new TaskOrchestrator();
 
   switch (command) {
     case 'orchestrate':
       await orchestrator.orchestrate();
       break;
-    
+
     case 'release':
       const agentName = process.argv[3];
       if (!agentName) {
@@ -294,7 +336,7 @@ async function main() {
       }
       await orchestrator.releaseAgent(agentName);
       break;
-    
+
     case 'status':
       const loads = orchestrator.calculateAgentLoads();
       console.log('📊 Status dos Agentes:');
@@ -302,13 +344,14 @@ async function main() {
         console.log(`  ${agent}: ${load.current}/${load.capacity} (${load.availability} disponíveis)`);
       }
       break;
-    
+
     default:
       console.log(`
 Uso:
-  node scripts/task-orchestrator.js orchestrate    # Orquestra tasks pendentes
-  node scripts/task-orchestrator.js release <agent> # Libera agente
-  node scripts/task-orchestrator.js status         # Mostra status dos agentes
+  node scripts/task-orchestrator.js daemon               # Modo daemon
+  node scripts/task-orchestrator.js orchestrate          # Orquestra tasks pendentes
+  node scripts/task-orchestrator.js release <agent>      # Libera agente
+  node scripts/task-orchestrator.js status               # Mostra status dos agentes
       `);
       process.exit(1);
   }

@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-02-09T06:16:50.247Z",
+  "total_assigned": 1,
+  "assignments": [
+    {
+      "task_id": "AI-PHOENIX--TASK-1770617779126-912a0b8e",
+      "agent": "AI-NEBULOSA",
+      "status": "assigned"
+    }
+  ],
+  "agent_loads": {
+    "AI-PHOENIX": {
+      "current": 0,
+      "capacity": 3,
+      "availability": 3
+    },
+    "AI-NEBULOSA": {
+      "current": 1,
+      "capacity": 2,
+      "availability": 1
+    },
+    "AI-LEIPZIG": {
+      "current": 0,
+      "capacity": 2,
+      "availability": 2
+    },
+    "AI-LIRA": {
+      "current": 0,
+      "capacity": 2,
+      "availability": 2
+    }
+  }
+}

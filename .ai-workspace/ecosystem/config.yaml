@@ -109,6 +109,40 @@ agents:
       - "process_optimization"
     max_concurrent_tasks: 2
 
+  # Novos Especialistas
+  ai-sentinel:
+    role: "security_devops"
+    specialties:
+      - "security"
+      - "devops"
+      - "docker"
+      - "ci_cd"
+      - "monitoring"
+      - "nginx"
+    max_concurrent_tasks: 2
+
+  ai-healer:
+    role: "database_performance"
+    specialties:
+      - "database"
+      - "postgres"
+      - "migrations"
+      - "performance"
+      - "query_optimization"
+      - "caching"
+    max_concurrent_tasks: 2
+
+  ai-spark:
+    role: "ux_frontend"
+    specialties:
+      - "ux"
+      - "css"
+      - "tailwind"
+      - "accessibility"
+      - "responsive"
+      - "animations"
+    max_concurrent_tasks: 2
+
 # Canais de Comunicação
 channels:
   telegram:
@@ -129,6 +163,24 @@ channels:
       - "urgent_tasks"
       - "deployment_status"
       
+  slack:
+    enabled: true
+    webhook_url: "${SLACK_WEBHOOK_URL}"
+    channel: "${SLACK_CHANNEL}"
+    notification_types:
+      - "task_approval"
+      - "daily_report"
+      - "milestone_reached"
+
+  discord:
+    enabled: true
+    webhook_url: "${DISCORD_WEBHOOK_URL}"
+    notification_types:
+      - "task_approval"
+      - "daily_report"
+      - "coffee_break"
+      - "celebration"
+
   clickup:
     enabled: true
     api_token: "${CLICKUP_API_TOKEN}"

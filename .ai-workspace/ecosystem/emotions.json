@@ -1,0 +1,24 @@
+[
+  {
+    "timestamp": "2026-02-09T06:00:51.572Z",
+    "sentiment": {
+      "positive": 0.5,
+      "negative": 0.2,
+      "neutral": 0.3,
+      "overall": "neutral"
+    },
+    "motivational_message": "⚖️ **Equilíbrio é a chave!** Mantemos o foco e a positividade em cada passo!",
+    "ecosystem_health": "needs_attention"
+  },
+  {
+    "timestamp": "2026-02-09T07:23:30.796Z",
+    "sentiment": {
+      "positive": 0,
+      "negative": 0,
+      "neutral": 1,
+      "overall": "neutral"
+    },
+    "motivational_message": "⚖️ **Equilíbrio é a chave!** Mantemos o foco e a positividade em cada passo!",
+    "ecosystem_health": "needs_attention"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-02-09T07:17:18.796Z",
+  "emotional_trend": [
+    {
+      "date": "2026-02-09T06:00:51.572Z",
+      "health": "needs_attention",
+      "sentiment": "neutral"
+    }
+  ],
+  "went_well": [],
+  "to_improve": [],
+  "action_items": [
+    "Revisar tasks bloqueadas e priorizar desbloqueio"
+  ]
+}
