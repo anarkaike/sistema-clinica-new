@@ -24,18 +24,19 @@ class TaskDetector {
   // Detecta automaticamente necessidades baseado em conversas/logs
   async detectNeeds(context) {
     const needs = [];
-    
+
     // Analisa contexto em busca de padrões
     const patterns = {
-      error: /erro|bug|falha|quebrou|não funciona/gi,
-      feature: /preciso|gostaria|novo|implementar|criar/gi,
-      refactor: /melhorar|otimizar|refatorar|limpar/gi,
-      infrastructure: /openclaw|nanobot|docker|servidor|deploy/gi
+      error: /erro|bug|falha|quebrou|não funciona/i,
+      feature: /preciso|gostaria|novo|implementar|criar/i,
+      refactor: /melhorar|otimizar|refatorar|limpar/i,
+      infrastructure: /openclaw|nanobot|docker|servidor|deploy/i
     };
 
     for (const [type, pattern] of Object.entries(patterns)) {
-      if (pattern.test(context)) {
-        needs.push({ type, matched: context.match(pattern)[0] });
+      const match = context.match(pattern);
+      if (match) {
+        needs.push({ type, matched: match[0] });
       }
     }
 
@@ -50,7 +51,7 @@ class TaskDetector {
       .filter(file => file.endsWith('.md'));
 
     const existingTasks = [];
-    
+
     for (const file of files) {
       const content = fs.readFileSync(path.join(this.inDevDir, file), 'utf8');
       if (content.toLowerCase().includes(subject.toLowerCase())) {
@@ -72,7 +73,7 @@ class TaskDetector {
       .update(`${agent}-${subject}-${timestamp}`)
       .digest('hex')
       .substring(0, 8);
-    
+
     return `${agent}--TASK-${timestamp}-${hash}`;
   }
 
@@ -136,7 +137,7 @@ ${context.original || 'N/A'}
 
     // Garante que o diretório existe
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
-    
+
     // Escreve a task
     fs.writeFileSync(filePath, template);
 
@@ -152,7 +153,7 @@ ${context.original || 'N/A'}
   // Atualiza task existente
   async updateTask(task, context) {
     let content = fs.readFileSync(task.path, 'utf8');
-    
+
     // Adiciona atualização ao final
     const update = `
 ---
@@ -190,7 +191,7 @@ ${context.description || 'N/A'}
 
     // 2. Busca tasks existentes
     const existingTasks = this.searchExistingTasks(subject);
-    
+
     let result;
 
     if (existingTasks.length > 0) {
@@ -217,11 +218,11 @@ ${context.description || 'N/A'}
   async notifyOrchestrator(task) {
     // Aqui seria integrado com o task-orchestrator
     console.log(`📢 Task ${task.status} e notificada para orquestrador: ${task.id}`);
-    
+
     // Salva na fila de triagem
     const queueFile = path.join(__dirname, '../.ai-workspace/ecosystem/task-queue.json');
     let queue = [];
-    
+
     if (fs.existsSync(queueFile)) {
       queue = JSON.parse(fs.readFileSync(queueFile, 'utf8'));
     }
@@ -238,12 +239,38 @@ ${context.description || 'N/A'}
 
 // CLI Interface
 async function main() {
+  const command = process.argv[2];
+
+  if (command === 'daemon') {
+    // Modo daemon - fica rodando continuamente
+    console.log(`🔄 Task Detector iniciado em modo daemon...`);
+
+    const detector = new TaskDetector();
+
+    // Loop principal
+    const runInterval = async () => {
+      try {
+        // Aqui poderia implementar lógica de detecção contínua
+        // Por enquanto, apenas mantém o processo ativo
+        await new Promise(resolve => setTimeout(resolve, 300000)); // 5 minutos
+        runInterval(); // Próximo ciclo
+      } catch (error) {
+        console.error('Erro no ciclo do detector:', error);
+        setTimeout(runInterval, 30000); // Retry em 30 segundos
+      }
+    };
+
+    runInterval();
+    return;
+  }
+
   const args = process.argv.slice(2);
-  
+
   if (args.length < 3) {
     console.log(`
 Uso:
   node scripts/task-detector.js <agente> <assunto> <descrição>
+  node scripts/task-detector.js daemon                     # Modo daemon
 
 Exemplo:
   node scripts/task-detector.js AI-PHOENIX "Bug no login" "Usuários reportaram erro 500 ao fazer login"
@@ -255,7 +282,7 @@ Exemplo:
   const description = descriptionParts.join(' ');
 
   const detector = new TaskDetector();
-  
+
   const result = await detector.process(agent, subject, {
     description,
     source: 'CLI',

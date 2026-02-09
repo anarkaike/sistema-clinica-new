@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const https = require('https');
 
 class TelegramGateway {
   constructor() {
@@ -67,7 +68,7 @@ class TelegramGateway {
     };
 
     const emoji = emojis[action] || 'ℹ️';
-    
+
     let message = `${emoji} *Task ID: ${task.id}*\n\n`;
     message += `📝 *Assunto:* ${task.subject || 'Sem assunto'}\n`;
     message += `🤖 *Fonte:* ${task.source || 'Sistema'}\n`;
@@ -94,27 +95,186 @@ class TelegramGateway {
     return message;
   }
 
-  // Envia mensagem (simulado - integrar com APIs reais)
+  // Envia mensagem via canal configurado ou fallback para log
   async sendMessage(message, channel = 'telegram') {
-    console.log(`📤 Enviando mensagem via ${channel}:`);
-    console.log(message);
-    
-    // Simulação de envio
-    const messageId = `msg-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
-    
-    // Aqui seria integrado com APIs reais:
-    // if (channel === 'telegram') {
-    //   await this.sendTelegramMessage(message);
-    // } else if (channel === 'whatsapp') {
-    //   await this.sendWhatsAppMessage(message);
-    // }
+    const timestamp = new Date().toISOString();
+    const results = [];
 
-    return {
-      success: true,
-      message_id: messageId,
-      channel,
-      timestamp: new Date().toISOString()
-    };
+    // Tenta enviar pelo canal principal
+    if (channel === 'telegram' && this.config.telegram.bot_token && this.config.telegram.chat_id) {
+      try {
+        const result = await this.sendTelegramMessage(message);
+        console.log(`📤 Mensagem enviada via Telegram (msg_id: ${result.message_id})`);
+        results.push({ success: true, channel: 'telegram', message_id: String(result.message_id) });
+      } catch (error) {
+        console.error(`❌ Telegram: ${error.message}`);
+      }
+    }
+
+    // Broadcast para Slack se configurado
+    const slackUrl = process.env.SLACK_WEBHOOK_URL || '';
+    if (slackUrl) {
+      try {
+        await this.sendSlackMessage(slackUrl, message);
+        console.log(`📤 Mensagem enviada via Slack`);
+        results.push({ success: true, channel: 'slack' });
+      } catch (error) {
+        console.error(`❌ Slack: ${error.message}`);
+      }
+    }
+
+    // Broadcast para Discord se configurado
+    const discordUrl = process.env.DISCORD_WEBHOOK_URL || '';
+    if (discordUrl) {
+      try {
+        await this.sendDiscordMessage(discordUrl, message);
+        console.log(`� Mensagem enviada via Discord`);
+        results.push({ success: true, channel: 'discord' });
+      } catch (error) {
+        console.error(`❌ Discord: ${error.message}`);
+      }
+    }
+
+    // Fallback: salva localmente se nenhum canal funcionou
+    const messageId = `msg-${Date.now()}-${crypto.randomBytes(4).toString('hex')}`;
+    const logFile = path.join(__dirname, '../.ai-workspace/ecosystem/message-log.json');
+    let log = [];
+    if (fs.existsSync(logFile)) {
+      try { log = JSON.parse(fs.readFileSync(logFile, 'utf8')); } catch (e) { /* ignore */ }
+    }
+    log.push({ id: messageId, channel, message, timestamp, delivered_to: results.map(r => r.channel) });
+    // Mantém apenas últimas 200 mensagens
+    if (log.length > 200) log = log.slice(-200);
+    fs.writeFileSync(logFile, JSON.stringify(log, null, 2));
+
+    if (results.length === 0) {
+      console.log(`📤 Mensagem salva localmente (nenhum canal ativo): ${messageId}`);
+    }
+
+    return { success: results.length > 0, message_id: messageId, channel, timestamp, delivered_to: results };
+  }
+
+  // Envia mensagem real via Telegram Bot API
+  async sendTelegramMessage(text) {
+    return new Promise((resolve, reject) => {
+      const payload = JSON.stringify({
+        chat_id: this.config.telegram.chat_id,
+        text,
+        parse_mode: 'Markdown',
+        disable_web_page_preview: true
+      });
+
+      const options = {
+        hostname: 'api.telegram.org',
+        port: 443,
+        path: `/bot${this.config.telegram.bot_token}/sendMessage`,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload)
+        }
+      };
+
+      const req = https.request(options, (res) => {
+        let body = '';
+        res.on('data', chunk => body += chunk);
+        res.on('end', () => {
+          try {
+            const response = JSON.parse(body);
+            if (response.ok) {
+              resolve({ message_id: response.result.message_id });
+            } else {
+              reject(new Error(`Telegram API: ${response.description || 'Unknown error'}`));
+            }
+          } catch (e) {
+            reject(new Error(`Invalid Telegram response: ${body.substring(0, 200)}`));
+          }
+        });
+      });
+
+      req.on('error', reject);
+      req.write(payload);
+      req.end();
+    });
+  }
+
+  // Envia mensagem via Slack Webhook
+  async sendSlackMessage(webhookUrl, text) {
+    return new Promise((resolve, reject) => {
+      const parsed = new URL(webhookUrl);
+      const payload = JSON.stringify({
+        text,
+        unfurl_links: false,
+        unfurl_media: false
+      });
+
+      const options = {
+        hostname: parsed.hostname,
+        port: 443,
+        path: parsed.pathname,
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload)
+        }
+      };
+
+      const req = https.request(options, (res) => {
+        let body = '';
+        res.on('data', chunk => body += chunk);
+        res.on('end', () => {
+          if (res.statusCode === 200) {
+            resolve({ ok: true });
+          } else {
+            reject(new Error(`Slack Webhook: ${res.statusCode} - ${body.substring(0, 200)}`));
+          }
+        });
+      });
+
+      req.on('error', reject);
+      req.write(payload);
+      req.end();
+    });
+  }
+
+  // Envia mensagem via Discord Webhook
+  async sendDiscordMessage(webhookUrl, text) {
+    return new Promise((resolve, reject) => {
+      const parsed = new URL(webhookUrl);
+      // Discord tem limite de 2000 chars por mensagem
+      const truncated = text.length > 1900 ? text.substring(0, 1900) + '...' : text;
+      const payload = JSON.stringify({
+        content: truncated,
+        username: 'AI-NEXUS Bot'
+      });
+
+      const options = {
+        hostname: parsed.hostname,
+        port: 443,
+        path: parsed.pathname + (parsed.search || ''),
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload)
+        }
+      };
+
+      const req = https.request(options, (res) => {
+        let body = '';
+        res.on('data', chunk => body += chunk);
+        res.on('end', () => {
+          if (res.statusCode >= 200 && res.statusCode < 300) {
+            resolve({ ok: true });
+          } else {
+            reject(new Error(`Discord Webhook: ${res.statusCode} - ${body.substring(0, 200)}`));
+          }
+        });
+      });
+
+      req.on('error', reject);
+      req.write(payload);
+      req.end();
+    });
   }
 
   // Processa task vinda do OpenClaw/Nanobot
@@ -167,7 +327,7 @@ class TelegramGateway {
   // Inicia conversação com humano
   startConversation(task) {
     const conversationId = this.generateConversationId();
-    
+
     const conversations = this.loadConversations();
     conversations[conversationId] = {
       task_id: task.id,
@@ -203,13 +363,13 @@ class TelegramGateway {
 
     const approvalQueue = this.loadApprovalQueue();
     const taskIndex = approvalQueue.findIndex(t => t.id === taskId);
-    
+
     if (taskIndex === -1) {
       throw new Error(`Task ${taskId} não encontrada na fila de aprovação`);
     }
 
     const task = approvalQueue[taskIndex];
-    
+
     // Adiciona mensagem à conversão
     await this.addMessageToConversation(taskId, {
       type: 'human',
@@ -226,10 +386,10 @@ class TelegramGateway {
         task.status = 'approved';
         task.approved_at = new Date().toISOString();
         task.approved_by = 'human';
-        
+
         // Envia para o task detector criar task formal
         await this.sendToTaskDetector(task);
-        
+
         result = { status: 'approved', message: '✅ Task aprovada e encaminhada para desenvolvimento' };
         break;
 
@@ -237,7 +397,7 @@ class TelegramGateway {
         task.status = 'rejected';
         task.rejected_at = new Date().toISOString();
         task.rejection_reason = message;
-        
+
         result = { status: 'rejected', message: '❌ Task rejeitada' };
         break;
 
@@ -245,7 +405,7 @@ class TelegramGateway {
         // Faz pergunta adicional
         const questionMessage = `❓ *Pergunta sobre ${taskId}:*\n\n${message}\n\nPor favor, responda com /answer_${taskId} <sua_resposta>`;
         await this.sendMessage(questionMessage);
-        
+
         result = { status: 'question_asked', message: '❓ Pergunta enviada' };
         break;
 
@@ -272,7 +432,7 @@ class TelegramGateway {
   // Adiciona mensagem à conversação
   async addMessageToConversation(taskId, message) {
     const conversations = this.loadConversations();
-    
+
     // Encontra conversação pela task
     const conversationId = Object.keys(conversations).find(
       id => conversations[id].task_id === taskId
@@ -333,6 +493,30 @@ class TelegramGateway {
 // CLI Interface
 async function main() {
   const command = process.argv[2];
+
+  if (command === 'daemon') {
+    // Modo daemon - fica rodando continuamente
+    console.log(`📱 Telegram Gateway iniciado em modo daemon...`);
+
+    const gateway = new TelegramGateway();
+
+    // Loop principal
+    const runInterval = async () => {
+      try {
+        // Aqui poderia implementar polling de mensagens
+        // Por enquanto, apenas mantém o processo ativo
+        await new Promise(resolve => setTimeout(resolve, 60000)); // 1 minuto
+        runInterval(); // Próximo ciclo
+      } catch (error) {
+        console.error('Erro no ciclo do gateway:', error);
+        setTimeout(runInterval, 30000); // Retry em 30 segundos
+      }
+    };
+
+    runInterval();
+    return;
+  }
+
   const gateway = new TelegramGateway();
 
   switch (command) {
@@ -344,7 +528,7 @@ async function main() {
         type: process.argv[5] || 'FEATURE',
         related_files: process.argv[6] || 'N/A'
       };
-      
+
       const result = await gateway.processRemoteTask(taskData);
       console.log(`✅ Task enviada: ${result.task_id}`);
       console.log(`💬 Conversação: ${result.conversation_id}`);
@@ -358,7 +542,7 @@ async function main() {
         message: 'Task aprovada pelo humano',
         data: {}
       };
-      
+
       await gateway.processHumanResponse(response);
       console.log(`✅ Task ${taskId} aprovada`);
       break;
@@ -372,7 +556,7 @@ async function main() {
         message: rejectReason,
         data: {}
       };
-      
+
       await gateway.processHumanResponse(rejectResponse);
       console.log(`❌ Task ${rejectTaskId} rejeitada`);
       break;
@@ -389,6 +573,7 @@ async function main() {
     default:
       console.log(`
 Uso:
+  node scripts/telegram-gateway.js daemon                    # Modo daemon
   node scripts/telegram-gateway.js send-task <subject> <description> <type> <files>
   node scripts/telegram-gateway.js approve <task-id>
   node scripts/telegram-gateway.js reject <task-id> <reason>
