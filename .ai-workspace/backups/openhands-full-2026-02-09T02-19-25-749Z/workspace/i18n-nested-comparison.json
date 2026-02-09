@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-01-18T11:15:58.706Z",
+  "reference": {
+    "file": "pt-BR.ts",
+    "keys": 2180
+  },
+  "comparisons": {
+    "en-US.ts": {
+      "total": 2180,
+      "missing": [],
+      "extra": []
+    },
+    "de-DE.ts": {
+      "total": 2180,
+      "missing": [],
+      "extra": []
+    },
+    "ja-JP.ts": {
+      "total": 2180,
+      "missing": [],
+      "extra": []
+    }
+  }
+}

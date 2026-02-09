@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-02-09T02:19:24.613Z",
+  "status": "warning",
+  "checks": {
+    "directories": {
+      ".ai-doc/data/tasks/55--backlog": {
+        "status": "ok",
+        "message": "Directory exists"
+      },
+      ".ai-doc/data/tasks/33--in-dev": {
+        "status": "ok",
+        "message": "Directory exists"
+      },
+      ".ai-doc/data/tasks/77--done": {
+        "status": "ok",
+        "message": "Directory exists"
+      },
+      ".ai-workspace/logs": {
+        "status": "ok",
+        "message": "Directory exists"
+      },
+      ".ai-workspace/backups": {
+        "status": "ok",
+        "message": "Directory exists"
+      }
+    },
+    "processes": {
+      "openhands-bot": {
+        "status": "running",
+        "pid": 3662746
+      },
+      "telegram-webhook": {
+        "status": "running",
+        "pid": 3662768
+      }
+    },
+    "tasks": {
+      "55--backlog": {
+        "count": 0,
+        "files": []
+      },
+      "33--in-dev": {
+        "count": 5,
+        "files": [
+          "AI-CENTAUR--TASK-20260204-mcp-n8n-ides.md",
+          "AI-JAY--TASK-20260209-openhands-dashboard.md",
+          "AI-JAY--TASK-20260209-test-openhands.md",
+          "AI-ORION--TASK-20260208-vps-bootstrap-setup.md",
+          "AI-VENTURE--TASK-20260207--fazer-projeto-funcionar.md"
+        ]
+      },
+      "77--done": {
+        "count": 1,
+        "files": [
+          "AI-JAY--TASK-20260209-test-final.md"
+        ]
+      },
+      "total": 6
+    },
+    "git": {
+      "branch": "openhands-1770603277473-ai-jay--task-20260209-test-final",
+      "hasChanges": true,
+      "changesCount": 193,
+      "status": "dirty"
+    },
+    "logs": {
+      "exists": false
+    }
+  },
+  "alerts": []
+}

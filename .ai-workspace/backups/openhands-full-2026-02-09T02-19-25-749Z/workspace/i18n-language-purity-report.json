@@ -1,0 +1,1988 @@
+{
+  "timestamp": "2026-01-18T11:10:10.903Z",
+  "issues": {
+    "pt-BR.ts": [
+      {
+        "key": "validation.tooSmall",
+        "value": "Valor muito pequeno",
+        "detected": "en-US"
+      },
+      {
+        "key": "validation.tooBig",
+        "value": "Valor muito grande",
+        "detected": "en-US"
+      },
+      {
+        "key": "pagination.prev",
+        "value": "Anterior",
+        "detected": "en-US"
+      },
+      {
+        "key": "roles.placeholders.roleName",
+        "value": "Administrador",
+        "detected": "en-US"
+      },
+      {
+        "key": "sales.fields.final",
+        "value": "Valor Final",
+        "detected": "en-US"
+      },
+      {
+        "key": "sales.fields.amount",
+        "value": "Valor",
+        "detected": "en-US"
+      },
+      {
+        "key": "sales.creatingNewSale",
+        "value": "Criando nova venda",
+        "detected": "en-US"
+      },
+      {
+        "key": "sales.editingSale",
+        "value": "Editando venda",
+        "detected": "en-US"
+      },
+      {
+        "key": "menu.orders",
+        "value": "Comandas",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.overview.roleFallback",
+        "value": "Colaborador",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.proceduresCategory.create_subtitle",
+        "value": "Organize seus procedimentos por categoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.color.blendModes.normal",
+        "value": "Normal",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.color.blendModes.hard-light",
+        "value": "Luz forte",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.color.blendModes.color-dodge",
+        "value": "Color dodge",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.color.blendModes.color-burn",
+        "value": "Color burn",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.days.domingo",
+        "value": "domingo",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.procedures.newCategory",
+        "value": "Nova categoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.procedures.category",
+        "value": "Categoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.now",
+        "value": "Agora",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.selectTime",
+        "value": "Selecionar hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.timeSelect",
+        "value": "Selecionar hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.previousYear",
+        "value": "Ano anterior (Control + esquerda)",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.nowButton",
+        "value": "Agora",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.timePicker.placeholder",
+        "value": "Selecionar hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.timePicker.now",
+        "value": "Agora",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.timePicker.timeSelect",
+        "value": "Selecionar hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.timePicker.hour",
+        "value": "Hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.density.normal.title",
+        "value": "Normal",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.color",
+        "value": "Cor",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.loading_data",
+        "value": "Carregando dados...",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.loading",
+        "value": "Carregando...",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.modeladora360",
+        "value": "Modeladora 360",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.peeling",
+        "value": "Peeling",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.bioestimulador",
+        "value": "Bioestimulador",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.error_occurred",
+        "value": "Ocorreu um erro",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.weekdaysFull.sunday",
+        "value": "Domingo",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.prev",
+        "value": "Anterior",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.expand",
+        "value": "Expandir",
+        "detected": "en-US"
+      },
+      {
+        "key": "navigation.tooSmall",
+        "value": "Valor muito pequeno",
+        "detected": "en-US"
+      },
+      {
+        "key": "navigation.tooBig",
+        "value": "Valor muito grande",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.mobile.normal",
+        "value": "Normal",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.tags.presetCounter",
+        "value": "Contador 120/99",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboardV2.lastAppointmentsSubtitle",
+        "value": "Status e valores dos atendimentos",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.filters.origin",
+        "value": "Origem",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.fields.origin",
+        "value": "Origem",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.fields.originLookup",
+        "value": "Origem (Lookup)",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.placeholders.selectOrigin",
+        "value": "Selecione a origem",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.sections.origin",
+        "value": "Origem",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.filters.operator",
+        "value": "Operador",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.overview.roleFallback",
+        "value": "Colaborador",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.security.activeSessionsDescription",
+        "value": "Gerencie dispositivos e navegadores conectados.",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.creatingNewService",
+        "value": "Criando um novo procedimento",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.editingService",
+        "value": "Editando um procedimento",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.fields.category",
+        "value": "Categoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.categoryPlaceholder",
+        "value": "Categoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.filters.operator",
+        "value": "Operador",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.categories",
+        "value": "Categorias",
+        "detected": "en-US"
+      },
+      {
+        "key": "servicePackages.creatingNewService",
+        "value": "Criando um novo procedimento",
+        "detected": "en-US"
+      },
+      {
+        "key": "agenda.category",
+        "value": "Categoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "theme.gradient.baseColor",
+        "value": "Cor base:",
+        "detected": "en-US"
+      },
+      {
+        "key": "themeBuilder.appearances.outline",
+        "value": "Contorno",
+        "detected": "en-US"
+      },
+      {
+        "key": "themeBuilder.colorFields.border",
+        "value": "Borda:",
+        "detected": "en-US"
+      },
+      {
+        "key": "metrics.cards.recurringRevenue",
+        "value": "Receita Recorrente",
+        "detected": "en-US"
+      },
+      {
+        "key": "metrics.cards.pendingValue",
+        "value": "Valor Pendente",
+        "detected": "en-US"
+      },
+      {
+        "key": "metrics.areaTitle",
+        "value": "Receita Recorrente vs Nova",
+        "detected": "en-US"
+      },
+      {
+        "key": "metrics.series.recurring",
+        "value": "Recorrente",
+        "detected": "en-US"
+      },
+      {
+        "key": "metrics.deltaSuffix",
+        "value": "p.p. vs semana anterior",
+        "detected": "en-US"
+      },
+      {
+        "key": "experience.donutTitle",
+        "value": "Origem dos Pacientes",
+        "detected": "en-US"
+      },
+      {
+        "key": "lookups.notification_category.compliance",
+        "value": "Conformidade",
+        "detected": "en-US"
+      },
+      {
+        "key": "reports.exportPdf",
+        "value": "Exportar PDF",
+        "detected": "en-US"
+      },
+      {
+        "key": "reports.procedures.modeladora360",
+        "value": "Modeladora 360",
+        "detected": "en-US"
+      },
+      {
+        "key": "reports.series.recurring",
+        "value": "Recorrente",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.exportar_css",
+        "value": "Exportar CSS",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.horizontal",
+        "value": "Horizontal",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.overflow_10",
+        "value": "Transbordo 10",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.overflow_99",
+        "value": "Transbordo 99",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.custom_color",
+        "value": "Cor personalizada",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.imagem_grande",
+        "value": "Imagem grande",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.text.carregando",
+        "value": "Carregando",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.text.processando",
+        "value": "Processando",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.label.valor",
+        "value": "Valor",
+        "detected": "en-US"
+      },
+      {
+        "key": "finance.cards.recurringRevenue",
+        "value": "Receita Recorrente",
+        "detected": "en-US"
+      },
+      {
+        "key": "finance.cards.pendingValue",
+        "value": "Valor Pendente",
+        "detected": "en-US"
+      },
+      {
+        "key": "finance.areaTitle",
+        "value": "Receita Recorrente vs Nova",
+        "detected": "en-US"
+      },
+      {
+        "key": "finance.series.recurring",
+        "value": "Recorrente",
+        "detected": "en-US"
+      },
+      {
+        "key": "weekdaysFull.sunday",
+        "value": "Domingo",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.modeladora360",
+        "value": "Modeladora 360",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.peeling",
+        "value": "Peeling",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.bioestimulador",
+        "value": "Bioestimulador",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.loading",
+        "value": "Carregando...",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.category",
+        "value": "Categoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.subcategory",
+        "value": "Subcategoria",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.presetInfo",
+        "value": "Dica informativa",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.fixErrors",
+        "value": "Corrija os erros",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.onlyImagesUnder2mb",
+        "value": "Apenas imagens menores que 2MB",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.errorImageTooBig",
+        "value": "Imagem maior que 2MB",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.switchAdvancedTitle",
+        "value": "Interruptor Avançado",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.loading",
+        "value": "Carregando",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.datetime",
+        "value": "Data/Hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.time",
+        "value": "Hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.placeholderCustom",
+        "value": "Marcador personalizado",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.toggleSubtitle",
+        "value": "Checkbox e Interruptor",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.switchSmall",
+        "value": "Interruptor pequeno",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.radioHorizontal",
+        "value": "Radio horizontal",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectVirtual.noMatchWidth",
+        "value": "Largura correspondente desativada",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectAdvanced.loading",
+        "value": "Carregando",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectAdvanced.value",
+        "value": "Valor",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.datetimeDisabledTime",
+        "value": "Data e Hora (Horários desativados)",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.timeTitle",
+        "value": "Hora",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.twelveHours",
+        "value": "12 Horas",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formLayout.horizontal",
+        "value": "Horizontal",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.transfer.source",
+        "value": "Origem",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.treeSelect.labelInValue",
+        "value": "Label In Value",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formPlayground.placeholder",
+        "value": "Marcador",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.collapse.noBorder",
+        "value": "Sem borda",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.cards.headerVsBody",
+        "value": "Cabeçalho vs corpo",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.charts.labels.marketing",
+        "value": "Marketing",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.charts.labels.retorno",
+        "value": "Retorno",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tags.presetCounter",
+        "value": "Contador predefinido",
+        "detected": "en-US"
+      },
+      {
+        "key": "api_keys.editingApiKey",
+        "value": "Editando chave API",
+        "detected": "en-US"
+      },
+      {
+        "key": "api_keys.creatingNewApiKey",
+        "value": "Criando nova chave API",
+        "detected": "en-US"
+      },
+      {
+        "key": "ThemeBuilder.Components.BackgroundPicker.heading.resumo_das_camadas",
+        "value": "Resumo das camadas",
+        "detected": "de-DE"
+      }
+    ],
+    "en-US.ts": [
+      {
+        "key": "roles.createSubtitle",
+        "value": "Register a new role",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "sales.createSubtitle",
+        "value": "Create a new sale",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "entities.user.roles.createSubtitle",
+        "value": "Register a new role",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "entities.user.role.placeholder",
+        "value": "Select a role",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "entities.marketVertical.placeholder",
+        "value": "Select a market",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "profile.session.subtitleEmpty",
+        "value": "No tenant selected",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "settings.anamnesis.active.empty",
+        "value": "No active questions found",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "settings.anamnesis.global.empty",
+        "value": "No global questions found",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "period.periodPicker.monthSelect",
+        "value": "Choose a month",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "period.periodPicker.yearSelect",
+        "value": "Choose a year",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "period.periodPicker.decadeSelect",
+        "value": "Choose a decade",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "common.no_records",
+        "value": "No records found",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "common.noResults",
+        "value": "No results found",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "common.no",
+        "value": "No",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "patients.placeholders.selectUser",
+        "value": "Select a user",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "patients.createSubtitle",
+        "value": "Register a new patient",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "users.empty.title",
+        "value": "No users registered",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "users.createSubtitle",
+        "value": "Create a new user",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "users.session.subtitleEmpty",
+        "value": "No tenant selected",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "docs.emptyState.title",
+        "value": "No documents found",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "docs.access.noTokenGenerated",
+        "value": "No token generated yet",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "docs.participants.noParticipants",
+        "value": "No participants linked",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "services.empty.title",
+        "value": "No services found",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "services.createSubtitle",
+        "value": "Register a new service",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "services.emptyState.title",
+        "value": "No procedures registered",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Charts.Tests.ChartCardMixed.spec.heading.fluxo_de_caixa",
+        "value": "Fluxo de caixa",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "servicePackages.createSubtitle",
+        "value": "Register a new service package",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "servicePackages.noDescription",
+        "value": "No description provided.",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "servicePackages.emptyState.title",
+        "value": "No packages registered",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "experience.categorySatisfaction.linkNote",
+        "value": "Satisfaction categories do not yet have structured data. See studies at: {path}.",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Commons.text.sem_detalhes",
+        "value": "No details",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Commons.text.nenhuma_camada",
+        "value": "No layer",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Commons.text.nenhum_profissional_associado",
+        "value": "No associated professionals",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Commons.text.no_professionals",
+        "value": "No professionals",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Commons.heading.sem_rodape",
+        "value": "No footer",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.notifications.noAutoClose",
+        "value": "No auto close",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.form.confirmDeleteMessage",
+        "value": "Do you want to remove this image permanently?",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.form.hasPet",
+        "value": "Has a pet?",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.form.no",
+        "value": "No",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.form.noOptionsFree",
+        "value": "No options (free)",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.form.selectAdvanced.none",
+        "value": "No result",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.modals.variants.items.mdNoFooter.label",
+        "value": "Modal MD no footer",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.modals.variants.items.mdNoFooter.title",
+        "value": "No footer",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.modals.variants.items.smNoIcon.title",
+        "value": "SM No Icon",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.modals.variants.table.values.no",
+        "value": "no",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "components.collapse.noBorder",
+        "value": "No border",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "dashboardV2.emptyDesc",
+        "value": "No birthdays in this period",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "filters.noneActive",
+        "value": "No active filters",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "stat.noChange",
+        "value": "No change",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_pos",
+        "value": "No Pre/Post Session Recommendations",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_sessao",
+        "value": "No Pre Session Recommendations",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pos_sessao",
+        "value": "No Post Session Recommendations",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_pos",
+        "value": "No pre-post recommendations",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_venda",
+        "value": "No pre-sale recommendations",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pos_venda",
+        "value": "No post-sale recommendations",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "ThemeBuilder.Components.BackgroundPicker.text.nenhuma_camada_adicionada",
+        "value": "No layer added",
+        "detected": "pt-BR"
+      }
+    ],
+    "de-DE.ts": [
+      {
+        "key": "Components.FormTab.UploadProgressExamples.text.simulacao_de_progresso",
+        "value": "Fortschrittssimulation",
+        "detected": "en-US"
+      },
+      {
+        "key": "sales.fields.preSaleRecommendations",
+        "value": "Empfehlungen vor dem Verkauf",
+        "detected": "en-US"
+      },
+      {
+        "key": "entities.user.password.label",
+        "value": "Passwort",
+        "detected": "en-US"
+      },
+      {
+        "key": "entities.user.passwordConfirmation.label",
+        "value": "Passwort wiederholen",
+        "detected": "en-US"
+      },
+      {
+        "key": "auth.resetPassword",
+        "value": "Passwort zurücksetzen",
+        "detected": "en-US"
+      },
+      {
+        "key": "auth.password",
+        "value": "Passwort",
+        "detected": "en-US"
+      },
+      {
+        "key": "auth.passwordConfirm",
+        "value": "Passwort bestätigen",
+        "detected": "en-US"
+      },
+      {
+        "key": "auth.forgotPassword",
+        "value": "Passwort vergessen?",
+        "detected": "en-US"
+      },
+      {
+        "key": "auth.sendResetLink",
+        "value": "Link zum Zurücksetzen des Passworts senden",
+        "detected": "en-US"
+      },
+      {
+        "key": "menu.apiDocs",
+        "value": "API-Dokumentation",
+        "detected": "en-US"
+      },
+      {
+        "key": "menu.themeBuilder",
+        "value": "Theme-Builder",
+        "detected": "en-US"
+      },
+      {
+        "key": "menu.transactions",
+        "value": "Transaktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.session.subtitleEmpty",
+        "value": "Kein Mandant ausgewählt",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.session.forceRefresh",
+        "value": "Synchronisation erzwingen",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.session.lastSync",
+        "value": "Letzte Synchronisation: {date}",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.tooltips.overviewBusiness.title",
+        "value": "Standardunternehmen",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.tooltips.forceRefresh.title",
+        "value": "Synchronisation erzwingen",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.tooltips.changePassword.title",
+        "value": "Passwort ändern",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.tooltips.revokeSessions.description",
+        "value": "Widerruft andere aktive Sitzungen und authentifizierte Integrationen.",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.tooltips.notifications.marketing.title",
+        "value": "Marketing-Tipps",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.preferences.density.cozy",
+        "value": "Gemütlich (Standardabstand)",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.security.changePassword",
+        "value": "Passwort ändern",
+        "detected": "en-US"
+      },
+      {
+        "key": "profile.notifications.items.marketing",
+        "value": "Marketing-Tipps",
+        "detected": "en-US"
+      },
+      {
+        "key": "appearance.colors.orange",
+        "value": "Orange",
+        "detected": "en-US"
+      },
+      {
+        "key": "appearance.colors.rose",
+        "value": "Rosé",
+        "detected": "pt-BR"
+      },
+      {
+        "key": "settings.color.blendModes.normal",
+        "value": "Normal",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.color.highlight",
+        "value": "Hervorhebungsfarbe",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.anamnesis.optional",
+        "value": "Optional",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.anamnesis.required",
+        "value": "Erforderlich",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.anamnesis.options",
+        "value": "optionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.tabs.proceduresCategory",
+        "value": "Verfahrenskategorien",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.clinicInfo",
+        "value": "Unternehmensinformationen",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.alertMessageDesc",
+        "value": "Erhalten Sie dringende Benachrichtigungen per WhatsApp",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.alertRemindersDesc",
+        "value": "Senden Sie automatische Erinnerungen an Patienten",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.alertMarketing",
+        "value": "Marketing-E-Mails",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.proceduresCategory.create_title",
+        "value": "Neue Verfahrenskategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.proceduresCategory.create_subtitle",
+        "value": "Organisieren Sie Ihre Verfahren nach Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.proceduresCategory.edit_title",
+        "value": "Verfahrenskategorie bearbeiten",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.proceduresCategory.edit_subtitle",
+        "value": "Kategorieinformationen aktualisieren",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.procedures.newCategory",
+        "value": "Neue Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.procedures.category",
+        "value": "Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "settings.procedures.actions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.beforeYesterday",
+        "value": "Vorgestern",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.dayBeforeYesterday",
+        "value": "Vorgestern",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.twoWeeksAgo",
+        "value": "Vor zwei Wochen",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.twoMonthsAgo",
+        "value": "Vor zwei Monaten",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.previousMonth",
+        "value": "Vorheriger Monat (PageUp)",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.previousYear",
+        "value": "Vorheriges Jahr (Control + links)",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.previousDecade",
+        "value": "Vorheriges Jahrzehnt",
+        "detected": "en-US"
+      },
+      {
+        "key": "period.periodPicker.previousCentury",
+        "value": "Vorheriges Jahrhundert",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.density.normal.title",
+        "value": "Normal",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.density.compact.description",
+        "value": "Mehr Informationen auf weniger Raum",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.actions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.lastSync",
+        "value": "Letzte Synchronisation",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.modeladora360",
+        "value": "Modeladora 360",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.drenagemRedutoraTermoterapia",
+        "value": "Reduzierende Drainage mit Thermotherapie",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.microagulhamento",
+        "value": "Microneedling",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.peeling",
+        "value": "Peeling",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.bioestimulador",
+        "value": "Biostimulator",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.procedures.mesoterapia",
+        "value": "Mesotherapie",
+        "detected": "en-US"
+      },
+      {
+        "key": "common.footerStats.canceledTotal",
+        "value": "{count} storniert",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.mobile.normal",
+        "value": "Normal",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.tags.previewTag",
+        "value": "Vorschau Tag",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.tags.previewBadge",
+        "value": "Vorschau Badge",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.cards.appointments",
+        "value": "Behandlungen",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.lineTitle",
+        "value": "Umsatz vs. Behandlungen",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboard.barSubtitle",
+        "value": "Indikatoren pro Monat",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboardV2.emptyDesc",
+        "value": "Keine Geburtstage in diesem Zeitraum",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboardV2.currentBalance",
+        "value": "Aktueller Kontostand",
+        "detected": "en-US"
+      },
+      {
+        "key": "dashboardV2.lastAppointments",
+        "value": "Letzte Behandlungen",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.fields.addressState",
+        "value": "Bundesland",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.placeholders.addressState",
+        "value": "Bundesland-Kürzel",
+        "detected": "en-US"
+      },
+      {
+        "key": "patients.tabs.recentProcedures",
+        "value": "Letzte Behandlungen",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.modeladora360",
+        "value": "Modeladora 360",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.drenagemRedutoraTermoterapia",
+        "value": "Reduzierende Drainage mit Thermotherapie",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.microagulhamento",
+        "value": "Microneedling",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.peeling",
+        "value": "Peeling",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.bioestimulador",
+        "value": "Biostimulator",
+        "detected": "en-US"
+      },
+      {
+        "key": "procedures.mesoterapia",
+        "value": "Mesotherapie",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.filters.reception",
+        "value": "Rezeption",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.tooltips.overviewBusiness.title",
+        "value": "Standardunternehmen",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.tooltips.forceRefresh.title",
+        "value": "Synchronisation erzwingen",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.tooltips.changePassword.title",
+        "value": "Passwort ändern",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.tooltips.revokeSessions.description",
+        "value": "Widerruft andere aktive Sitzungen.",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.tooltips.notifications.product.description",
+        "value": "Bleiben Sie über Releases informiert.",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.tooltips.notifications.marketing.title",
+        "value": "Marketing-Tipps",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.session.subtitleEmpty",
+        "value": "Kein Mandant ausgewählt",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.session.forceRefresh",
+        "value": "Synchronisation erzwingen",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.session.lastSync",
+        "value": "Letzte Synchronisation: {date}",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.security.changePassword",
+        "value": "Passwort ändern",
+        "detected": "en-US"
+      },
+      {
+        "key": "users.notifications.items.marketing",
+        "value": "Marketing-Tipps",
+        "detected": "en-US"
+      },
+      {
+        "key": "docs.fields.titlePlaceholder",
+        "value": "Dokumenttitel eingeben",
+        "detected": "en-US"
+      },
+      {
+        "key": "docs.fields.contentPlaceholder",
+        "value": "Dokumentinhalt eingeben",
+        "detected": "en-US"
+      },
+      {
+        "key": "docs.fields.excerptPlaceholder",
+        "value": "Zusammenfassung eingeben (max. 500 Zeichen)",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.fields.category",
+        "value": "Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.fields.pricePromotional",
+        "value": "Aktionspreis",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.filters.reception",
+        "value": "Rezeption",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.categoryPlaceholder",
+        "value": "Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.categories",
+        "value": "Kategorien",
+        "detected": "en-US"
+      },
+      {
+        "key": "services.pricePromotional",
+        "value": "Aktionspreis",
+        "detected": "en-US"
+      },
+      {
+        "key": "servicePackages.placeholders.name",
+        "value": "Aktionspaket",
+        "detected": "en-US"
+      },
+      {
+        "key": "agenda.category",
+        "value": "Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "theme.buttons.standardAppearance",
+        "value": "Standarderscheinungsbild nach Rolle",
+        "detected": "en-US"
+      },
+      {
+        "key": "theme.categories.promotions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "theme.categories.aesthetic",
+        "value": "Ästhetik",
+        "detected": "en-US"
+      },
+      {
+        "key": "metrics.recentTransactions",
+        "value": "Jüngste Transaktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "metrics.deltaSuffix",
+        "value": "p.p. vs Vorwoche",
+        "detected": "en-US"
+      },
+      {
+        "key": "experience.cards.responseTime",
+        "value": "Antwortzeit",
+        "detected": "en-US"
+      },
+      {
+        "key": "experience.lineSubtitle",
+        "value": "Monatlicher NPS-Zufriedenheits-Score",
+        "detected": "en-US"
+      },
+      {
+        "key": "experience.categorySatisfaction.title",
+        "value": "Zufriedenheit nach Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "lookups.patient_origin.others",
+        "value": "Andere",
+        "detected": "en-US"
+      },
+      {
+        "key": "reports.procedures.modeladora360",
+        "value": "Modeladora 360",
+        "detected": "en-US"
+      },
+      {
+        "key": "reports.exportPdf",
+        "value": "PDF exportieren",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.horizontal",
+        "value": "Horizontal",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.exportar_css",
+        "value": "CSS exportieren",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.inbox",
+        "value": "Posteingang",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.button.restaurar_padroes",
+        "value": "Standardeinstellungen wiederherstellen",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.currentBalance",
+        "value": "Aktueller Kontostand",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.lastAppointments",
+        "value": "Letzte Behandlungen",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.lineSubtitle",
+        "value": "Tägliche Indikatoren",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.donutSubtitle",
+        "value": "Zusammensetzung nach Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.text.preview",
+        "value": "Vorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.text.recomendacoes_pre_venda",
+        "value": "Empfehlungen vor dem Verkauf",
+        "detected": "en-US"
+      },
+      {
+        "key": "Commons.heading.drawer_acoes",
+        "value": "Drawer Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "finance.recentTransactions",
+        "value": "Jüngste Transaktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.catalog.tabs.form",
+        "value": "Formulare",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.buttons.specialized.categories.promotions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.buttons.specialized.categories.aesthetic",
+        "value": "Ästhetik",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.buttons.default.title",
+        "value": "Standard-Schaltflächen-Erscheinungsbild nach Funktion",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.positionOf",
+        "value": "Position: {pos}",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.category",
+        "value": "Kategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.subcategory",
+        "value": "Unterkategorie",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.actions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.presetInfo",
+        "value": "Informativer Tipp",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.positions",
+        "value": "Positionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.notifications.pendingConfig",
+        "value": "Ausstehende Konfigurationen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.feedbackTitle",
+        "value": "Formular-Feedback",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.emailSuggested",
+        "value": "Vorgeschlagenes E-Mail-Format: name@domain",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.password",
+        "value": "Passwort",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.errorUser",
+        "value": "Benutzer eingeben",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formValid",
+        "value": "Formular gültig",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.uploadBeforeSubtitle",
+        "value": "Validierungen vor dem Hochladen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.inputTitle",
+        "value": "Eingabe",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.textPlaceholder",
+        "value": "Eingeben",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.noOptionsFree",
+        "value": "Keine Optionen (frei)",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.option",
+        "value": "Option",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.on",
+        "value": "An",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.radioHorizontal",
+        "value": "Radio horizontal",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.optionA",
+        "value": "Option A",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.optionB",
+        "value": "Option B",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.optionC",
+        "value": "Option C",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.uploadSubtitle",
+        "value": "Upload-Variationen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectVirtual.title",
+        "value": "Zustand & Virtualisierung",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectTag.title",
+        "value": "Tag-Rendering",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectTag.multipleRender",
+        "value": "Mehrfach-Rendering",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectAdvanced.errorState",
+        "value": "Fehlerzustand",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.selectAdvanced.warningState",
+        "value": "Warnzustand",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.timeSubtitle",
+        "value": "Zeiteingabe",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.uploadDraggerTitle",
+        "value": "Drag-and-Drop Upload",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.uploadPreviewTitle",
+        "value": "Upload-Vorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.uploadPreviewSubtitle",
+        "value": "Bildvorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.uploadPreview",
+        "value": "Vorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formLayout.title",
+        "value": "Formular-Layouts",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formLayout.horizontal",
+        "value": "Horizontal",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.treeSelect.labelInValue",
+        "value": "Label In Value",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.sliderAdvanced.subtitle",
+        "value": "Schiebereglervariationen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formPlayground.input",
+        "value": "Eingabe",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formPlayground.preview",
+        "value": "Vorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.formTab.title",
+        "value": "Formular",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.form.preview",
+        "value": "Vorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.card.title",
+        "value": "Modal/Drawer-Variationen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.items.mdSubActions.label",
+        "value": "Modal MD (Sub+Aktionen)",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.items.drawerRightLg.label",
+        "value": "Drawer rechts LG (Aktionen)",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.items.drawerRightLg.title",
+        "value": "Drawer Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.table.subtitle",
+        "value": "Tabelle der in jedem Beispiel verwendeten Props",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.table.columns.actions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.table.values.default",
+        "value": "Standard",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.customFooter.actions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.variants.api.modal.label",
+        "value": "Etwas eingeben",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.modals.formDemo",
+        "value": "Formular-Demo",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.collapse.accordion",
+        "value": "Akkordeon",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.collapse.bordered",
+        "value": "Umrandet",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.collapse.standard",
+        "value": "Standard",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.collapse.accordionHeader",
+        "value": "Akkordeon-Header",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.collapse.noBorder",
+        "value": "Kein Rand",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.charts.series.actual",
+        "value": "Ist-Zustand",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.charts.labels.aesthetics",
+        "value": "Ästhetik",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.charts.labels.marketing",
+        "value": "Marketing",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.charts.waterfallCategories.promotions",
+        "value": "Aktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tabs.presetDashboard",
+        "value": "Voreinstellung Dashboard",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tabs.presetCardVertical",
+        "value": "Voreinstellung Karte vertikal",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tabs.presetMany",
+        "value": "Voreinstellung Viele",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tabs.presetCentered",
+        "value": "Voreinstellung Zentriert",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tags.previewTag",
+        "value": "Tag-Vorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tags.previewBadge",
+        "value": "Badge-Vorschau",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tags.presetSuccess",
+        "value": "Voreinstellung Erfolg",
+        "detected": "en-US"
+      },
+      {
+        "key": "components.tags.presetWarningDot",
+        "value": "Voreinstellung Warnpunkt",
+        "detected": "en-US"
+      },
+      {
+        "key": "navigation.requiredField",
+        "value": "{field} ist erforderlich",
+        "detected": "en-US"
+      },
+      {
+        "key": "transactions.title",
+        "value": "Transaktionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "validation.requiredField",
+        "value": "{field} ist erforderlich",
+        "detected": "en-US"
+      },
+      {
+        "key": "pagination.prev",
+        "value": "Vorherige",
+        "detected": "en-US"
+      },
+      {
+        "key": "filters.aesthetic",
+        "value": "Ästhetik",
+        "detected": "en-US"
+      },
+      {
+        "key": "themeBuilder.colorFields.border",
+        "value": "Rand:",
+        "detected": "en-US"
+      },
+      {
+        "key": "themeBuilder.colorFields.emphasis",
+        "value": "Hervorhebung:",
+        "detected": "en-US"
+      },
+      {
+        "key": "themeBuilder.title",
+        "value": "Design-Konfigurator",
+        "detected": "en-US"
+      },
+      {
+        "key": "stat.vsPrevMonth",
+        "value": "vs. Vormonat",
+        "detected": "en-US"
+      },
+      {
+        "key": "stat.improved",
+        "value": "Verbessert im Vergleich zum Vorzeitraum",
+        "detected": "en-US"
+      },
+      {
+        "key": "stat.worsened",
+        "value": "Verschlechtert im Vergleich zum Vorzeitraum",
+        "detected": "en-US"
+      },
+      {
+        "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_pos",
+        "value": "Keine Empfehlungen vor/nach dem Verkauf",
+        "detected": "en-US"
+      },
+      {
+        "key": "Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_venda",
+        "value": "Keine Empfehlungen vor dem Verkauf",
+        "detected": "en-US"
+      },
+      {
+        "key": "Sales.Edit.text.itens_da_venda",
+        "value": "Verkaufspositionen",
+        "detected": "en-US"
+      },
+      {
+        "key": "ThemeBuilder.Components.BackgroundPicker.text.para_a_area_de",
+        "value": "In die Zwischenablage",
+        "detected": "en-US"
+      },
+      {
+        "key": "ThemeBuilder.Components.BackgroundPicker.text.aplica_o_estilo_copiado",
+        "value": "Wendet den kopierten Stil an",
+        "detected": "en-US"
+      },
+      {
+        "key": "ThemeBuilder.Components.BackgroundPicker.label.editor_de_gradiente",
+        "value": "Verlauf-Editor",
+        "detected": "en-US"
+      },
+      {
+        "key": "ThemeBuilder.Components.Components2.ComponentExamples.text.configuracao_padrao_do_componente",
+        "value": "Standard-Komponentenkonfiguration",
+        "detected": "en-US"
+      },
+      {
+        "key": "ThemeBuilder.Components.GradientPicker.text.preview_do_gradiente",
+        "value": "Verlauf-Vorschau",
+        "detected": "en-US"
+      }
+    ],
+    "ja-JP.ts": [
+      {
+        "key": "settings.timezones.sao_paulo_utc3",
+        "value": "São Paulo (UTC-3)",
+        "detected": "pt-BR"
+      }
+    ]
+  }
+}

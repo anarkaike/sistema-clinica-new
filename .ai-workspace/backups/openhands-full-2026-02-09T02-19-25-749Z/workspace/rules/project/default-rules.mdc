@@ -1,0 +1,11 @@
+---
+description: "Diretrizes gerais do projeto"
+alwaysApply: true
+globs: []
+---
+
+# Diretrizes Gerais do Projeto
+
+- Mantenha a consistência dos paths e do workspace.
+- Prefira comandos do `ai-doc` e não scripts legados.
+- Atualize o contexto com `ai-doc build` quando houver mudanças estruturais.

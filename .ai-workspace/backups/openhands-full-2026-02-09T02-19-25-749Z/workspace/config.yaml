@@ -1,0 +1,75 @@
+# .ai-workspace/config.yaml
+# Configuração do Workspace para este projeto
+
+# Versão do workspace
+version: "2.0.0"
+
+# Metadados do projeto
+project:
+  name: "Sistema Clínica"
+  description: "Sistema de gestão para clínicas de saúde"
+  repository: "sistema-clinica-new"
+  created_at: "2026-01-16"
+  
+# Kernel utilizado
+kernel:
+  path: "~/.ai-doc/kernel"
+  version: "2.0.0-alpha.1"
+  
+# Tech Stack deste projeto
+tech_stack:
+  backend:
+    framework: "Laravel"
+    version: "12"
+    language: "PHP"
+    language_version: "8.2"
+  frontend:
+    framework: "Vue.js"
+    version: "3"
+    ui_library: "Ant Design Vue"
+    css: "Tailwind CSS 4"
+  database:
+    type: "PostgreSQL"
+    version: "16"
+  testing:
+    unit: "PHPUnit"
+    e2e: "Playwright"
+  extras:
+    - "Inertia.js v2"
+    - "Laravel Sanctum"
+    - "TanStack Query"
+
+# Personas ativas neste projeto
+personas:
+  active: []
+  available:
+    - "AI-SASUKE"
+    - "AI-NARUTO"
+    - "AI-SAKURA"
+    
+# Módulos habilitados para este workspace
+modules:
+  enabled:
+    - "tasks"
+    - "memory"
+    - "analysis"
+    - "scrum"
+    - "reports"
+    - "changelog"
+    
+# Integrações
+integrations:
+  clickup:
+    enabled: false
+    space_id: null
+  mcp:
+    enabled: true
+    servers:
+      - "laravel-boost"
+      - "memory"
+      
+# Preferências locais
+preferences:
+  language: "pt-BR"
+  auto_sync_ide: true
+  log_sessions: true

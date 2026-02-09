@@ -1,0 +1,20 @@
+# OpenHands Production Cron Jobs
+# Generated on Mon Feb  9 03:19:26 CET 2026
+
+# Bot automation - a cada 30 minutos
+*/30 * * * * cd /root/projects/dev/sistema-clinica-new && ./scripts/openhands-cron.sh >> .ai-workspace/logs/cron.log 2>&1
+
+# Performance monitoring - a cada hora
+0 * * * * cd /root/projects/dev/sistema-clinica-new && node scripts/openhands-performance.js collect >> .ai-workspace/logs/performance.log 2>&1
+
+# Health check - a cada 15 minutos
+*/15 * * * * cd /root/projects/dev/sistema-clinica-new && node scripts/openhands-health.js >> .ai-workspace/logs/health.log 2>&1
+
+# Backup diário as 2h da manhã
+0 2 * * * cd /root/projects/dev/sistema-clinica-new && node scripts/openhands-backup.js create full >> .ai-workspace/logs/backup.log 2>&1
+
+# Manter webhook server ativo
+*/5 * * * * cd /root/projects/dev/sistema-clinica-new && pgrep -f "node scripts/telegram-webhook.js" > /dev/null || npm run openhands:webhook >> .ai-workspace/logs/webhook.log 2>&1
+
+# Limpeza de logs semanal
+0 3 * * 0 find /root/projects/dev/sistema-clinica-new/.ai-workspace/logs -name "*.log" -mtime +7 -delete

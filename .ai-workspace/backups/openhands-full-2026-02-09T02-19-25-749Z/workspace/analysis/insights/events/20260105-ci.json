@@ -1,0 +1,10 @@
+[
+  {
+    "source": "ci",
+    "type": "tests",
+    "severity": "info",
+    "message": "Vitest ok",
+    "timestamp": "2026-01-05T02:23:49.964Z",
+    "metadata": {}
+  }
+]

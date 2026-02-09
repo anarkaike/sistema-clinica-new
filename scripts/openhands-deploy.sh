@@ -37,7 +37,6 @@ fi
 # Verificar arquivos críticos
 CRITICAL_FILES=(
     "scripts/openhands-bot.js"
-    "scripts/openhands-webhook.js"
     "scripts/openhands-cron.sh"
     "scripts/openhands-health.js"
     "scripts/openhands-task.js"

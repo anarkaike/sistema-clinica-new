@@ -1,0 +1,85 @@
+# Experiência Laravel - Patterns
+
+insights:
+  - id: service-repository-pattern
+    category: architecture
+    learned_from: "múltiplos projetos"
+    abstracted: true
+    insight: |
+      A combinação Service + Repository funciona bem para
+      lógica de negócio complexa. Services orquestram,
+      Repositories abstraem acesso a dados. Facilita testes
+      e manutenção.
+    trigger: "Quando criar lógica de negócio complexa"
+    action: "Sugerir padrão Service + Repository"
+    structure: |
+      app/
+      ├── Services/
+      │   └── UserService.php      # Lógica de negócio
+      └── Repositories/
+          └── UserRepository.php   # Acesso a dados
+    benefits:
+      - "Separação de responsabilidades"
+      - "Facilita testes unitários"
+      - "Reutilização de lógica"
+      - "Manutenção mais fácil"
+    confidence: 0.88
+    times_applied: 0
+    created_at: "2026-01-16"
+    
+  - id: form-request-validation
+    category: validation
+    learned_from: "projeto-clinica"
+    abstracted: true
+    insight: |
+      Usar Form Requests para validação ao invés de validar
+      no Controller. Mantém Controllers limpos e validação
+      reutilizável.
+    trigger: "Quando criar endpoint que recebe dados"
+    action: "Criar Form Request"
+    code_example: |
+      // ❌ Validação no Controller
+      public function store(Request $request) {
+          $validated = $request->validate([
+              'name' => 'required|string',
+              'email' => 'required|email'
+          ]);
+      }
+      
+      // ✅ Form Request
+      public function store(StoreUserRequest $request) {
+          $validated = $request->validated();
+      }
+    confidence: 0.92
+    times_applied: 0
+    created_at: "2026-01-16"
+    
+  - id: api-resource-transformation
+    category: api
+    learned_from: "projeto-clinica"
+    abstracted: true
+    insight: |
+      Usar API Resources para transformar dados de resposta.
+      Evita expor estrutura interna do banco e permite
+      versionamento de API.
+    trigger: "Quando criar endpoint de API"
+    action: "Criar API Resource"
+    code_example: |
+      // ❌ Retornar Model diretamente
+      return User::find($id);
+      
+      // ✅ Usar Resource
+      return new UserResource(User::find($id));
+    confidence: 0.90
+    times_applied: 0
+    created_at: "2026-01-16"
+
+meta:
+  total_insights: 3
+  stack: laravel
+  category_breakdown:
+    architecture: 1
+    validation: 1
+    api: 1
+  last_updated: "2026-01-16"
+  soul_version: "1.0.0"

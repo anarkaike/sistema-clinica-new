@@ -1,0 +1,16 @@
+{
+  "notifications": {
+    "whatsapp": {
+      "profiles": {
+        "default": {
+          "type": "number",
+          "value": "5511976871674",
+          "description": "testando",
+          "last_confirmed_at": "2025-12-31T07:00:05.092Z",
+          "last_used_at": "2025-12-31T07:31:37.873Z"
+        }
+      },
+      "lastProfile": "default"
+    }
+  }
+}

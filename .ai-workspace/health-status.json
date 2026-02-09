@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-09T02:16:47.191Z",
+  "timestamp": "2026-02-09T02:19:46.780Z",
   "status": "warning",
   "checks": {
     "directories": {
@@ -27,11 +27,11 @@
     "processes": {
       "openhands-bot": {
         "status": "running",
-        "pid": 3655015
+        "pid": 3663679
       },
       "telegram-webhook": {
         "status": "running",
-        "pid": 3655017
+        "pid": 3663681
       }
     },
     "tasks": {
@@ -60,7 +60,7 @@
     "git": {
       "branch": "openhands-1770603277473-ai-jay--task-20260209-test-final",
       "hasChanges": true,
-      "changesCount": 3,
+      "changesCount": 195,
       "status": "dirty"
     },
     "logs": {
