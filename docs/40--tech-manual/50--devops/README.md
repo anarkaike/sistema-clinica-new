@@ -55,6 +55,16 @@ php artisan optimize:clear
 php artisan queue:work
 ```
 
+### ✅ Health-check HTTPS
+```bash
+scripts/health-check-https.sh
+```
+
+### 🌐 Proxy Público (Nginx)
+- **Config**: `/root/projects/conf/nginx-proxy.conf`
+- **Compose**: `/root/projects/nginx-simple-proxy.yml`
+- **Certificados**: `/root/projects/letsencrypt` (montado em `/etc/letsencrypt` no proxy)
+
 ## 🛡 Segurança
 *   Nunca commite arquivos `.env`.
 *   Use `php artisan config:cache` em produção.

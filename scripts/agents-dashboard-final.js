@@ -9,7 +9,7 @@ const http = require('http');
 const { execSync } = require('child_process');
 const fs = require('fs');
 
-const PORT = 3464;
+const PORT = 3465;
 
 // Status global dos agentes
 let agentsStatus = {};
@@ -487,347 +487,343 @@ function getDashboardHTML() {
                         <svg class="w-6 h-6 text-` + statusColor + `-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                         </svg>
-                    </div>
-                    <div>
-                        <h2 class="text-xl font-bold">` + agent.name + `</h2>
-                        <div class="flex items-center gap-2 text-sm text-gray-400">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            <span>` + agent.current + `</span>
                         </div>
-                        <div class="flex items-center gap-2 text-xs text-gray-500 mt-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21.12 16.24a7.5 7.5 0 01-9.88-7.15c.075-.424.12-.856.12-1.29 0-1.34-.273-2.617-.77-3.78L15 6.5l-3.12-3.12c.97-.273 1.995-.42 3.053-.42 1.735 0 3.34.566 4.645 1.525l2.16-2.16a9 9 0 0110.072 14.075z"></path>
-                            </svg>
-                            <span>` + agent.ip + ` • ` + agent.role + `</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="flex items-center gap-1 text-` + statusColor + `-400 group relative">
-                        <div class="w-2 h-2 bg-` + statusColor + `-400 rounded-full animate-pulse"></div>
-                        <span class="text-xs uppercase">` + agent.status + `</span>
-                        <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                            Status: ` + (agent.status === 'active' ? 'Agente está executando tarefas ativamente' : 'Agente está em modo de baixa atividade') + `
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1 text-` + loadColor + `-400 group relative">
-                        <div class="w-2 h-2 bg-` + loadColor + `-400 rounded-full"></div>
-                        <span class="text-xs">` + agent.load + `%</span>
-                        <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                            Carga: ` + agent.load + `% - Uso de CPU/Memória do agente
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Abas -->
-            <div class="mb-4">
-                <div class="flex border-b border-gray-700">
-                    <button onclick="switchTab('` + agent.name + `', 'status')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ` + agent.name + `-tab-status active" data-tab="` + agent.name + `">
-                        📊 Status
-                    </button>
-                    <button onclick="switchTab('` + agent.name + `', 'tasks')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ` + agent.name + `-tab-tasks" data-tab="` + agent.name + `">
-                        📋 Tarefas
-                    </button>
-                    <button onclick="switchTab('` + agent.name + `', 'chat')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ` + agent.name + `-tab-chat" data-tab="` + agent.name + `">
-                        💬 Chat
-                    </button>
-                    <button onclick="switchTab('` + agent.name + `', 'logs')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ` + agent.name + `-tab-logs" data-tab="` + agent.name + `">
-                        📝 Logs
-                    </button>
-                    <button onclick="switchTab('` + agent.name + `', 'actions')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ` + agent.name + `-tab-actions" data-tab="` + agent.name + `">
-                        ⚙️ Ações
-                    </button>
-                </div>
-            </div>
-
-            <!-- Conteúdo das Abas -->
-            <div class="space-y-4">
-                <!-- Aba Status -->
-                <div id="` + agent.name + `-content-status" class="tab-content">
-                    <!-- Já fez + Vai fazer (mesma linha) -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
-                            <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                                Já fez
-                            </h3>
-                            <ul class="space-y-1">
-                                ` + agent.completed.slice(0, 3).map(item => 
-                                    `<li class="text-sm text-gray-400 flex items-start gap-2">
-                                        <svg class="w-3 h-3 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                        </svg>
-                                        <span>` + item + `</span>
-                                    </li>`
-                                ).join('') + `
-                            </ul>
+                            <h2 class="text-xl font-bold">' + agent.name + '</h2>
+                            <div class="flex items-center gap-2 text-sm text-gray-400">
+                                <span>' + agent.current + '</span>
+                                <span>•</span>
+                                <span>' + agent.ip + ' • ' + agent.role + '</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- Status -->
+                        <div class="flex items-center gap-1 text-' + statusColor + '-400 group relative">
+                            <div class="w-2 h-2 bg-' + statusColor + '-400 rounded-full animate-pulse"></div>
+                            <span class="text-xs uppercase">' + agent.status + '</span>
+                            <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                Status: ' + (agent.status === 'active' ? 'Agente está executando tarefas ativamente' : 'Agente está em modo de baixa atividade') + '
+                            </div>
+                        </div>
+                        
+                        <!-- Carga -->
+                        <div class="flex items-center gap-1 text-' + loadColor + '-400 group relative">
+                            <div class="w-2 h-2 bg-' + loadColor + '-400 rounded-full"></div>
+                            <span class="text-xs">' + agent.load + '%</span>
+                            <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                                Carga: ' + agent.load + '% - Uso de CPU/Memória do agente
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abas -->
+                <div class="mb-4">
+                    <div class="flex border-b border-gray-700">
+                        <button onclick="switchTab(\'' + agent.name + '\', \'status\')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ' + agent.name + '-tab-status active" data-tab="' + agent.name + '">
+                            📊 Status
+                        </button>
+                        <button onclick="switchTab(\'' + agent.name + '\', \'tasks\')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ' + agent.name + '-tab-tasks" data-tab="' + agent.name + '">
+                            📋 Tarefas
+                        </button>
+                        <button onclick="switchTab(\'' + agent.name + '\', \'chat\')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ' + agent.name + '-tab-chat" data-tab="' + agent.name + '">
+                            💬 Chat
+                        </button>
+                        <button onclick="switchTab(\'' + agent.name + '\', \'logs\')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ' + agent.name + '-tab-logs" data-tab="' + agent.name + '">
+                            📝 Logs
+                        </button>
+                        <button onclick="switchTab(\'' + agent.name + '\', \'actions\')" class="tab-button px-3 py-2 text-sm font-medium text-gray-300 hover:text-white border-b-2 border-transparent hover:border-gray-500 ' + agent.name + '-tab-actions" data-tab="' + agent.name + '">
+                            ⚙️ Ações
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Conteúdo das Abas -->
+                <div class="space-y-4">
+                    <!-- Aba Status -->
+                    <div id="' + agent.name + '-content-status" class="tab-content">
+                        <!-- Já fez + Vai fazer (mesma linha) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Já fez
+                                </h3>
+                                <ul class="space-y-1">
+                                    ' + agent.completed.slice(0, 3).map(item => 
+                                        '<li class="text-sm text-gray-400 flex items-start gap-2">
+                                            <svg class="w-3 h-3 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                            </svg>
+                                            <span>' + item + '</span>
+                                        </li>'
+                                    ).join('') + '
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    Vai fazer
+                                </h3>
+                                <ul class="space-y-1">
+                                    ' + agent.upcoming.slice(0, 3).map(item => 
+                                        '<li class="text-sm text-gray-400 flex items-start gap-2">
+                                            <svg class="w-3 h-3 text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                            </svg>
+                                            <span>' + item + '</span>
+                                        </li>'
+                                    ).join('') + '
+                                </ul>
+                            </div>
                         </div>
 
+                        <!-- Raciocínio (linha completa) -->
+                        <div class="mb-4">
+                            <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                                Raciocínio
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">' + agent.reasoning + '</p>
+                        </div>
+
+                        <!-- Capacidades (com espaço acima) -->
+                        <div class="mb-4">
+                            <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                                </svg>
+                                Capacidades
+                            </h3>
+                            <div class="flex flex-wrap gap-2">
+                                ' + agent.capabilities.map(cap => 
+                                    '<span class="px-2 py-1 bg-gray-700 text-gray-300 text-xs rounded">' + cap + '</span>'
+                                ).join('') + '
+                            </div>
+                        </div>
+
+                        <!-- Informações do Sistema -->
                         <div>
                             <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
                                 <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                 </svg>
-                                Vai fazer
+                                Informações do Sistema
                             </h3>
-                            <ul class="space-y-1">
-                                ` + agent.upcoming.slice(0, 3).map(item => 
-                                    `<li class="text-sm text-gray-400 flex items-start gap-2">
-                                        <svg class="w-3 h-3 text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
-                                        </svg>
-                                        <span>` + item + `</span>
-                                    </li>`
-                                ).join('') + `
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Raciocínio (linha completa) -->
-                    <div class="mb-4">
-                        <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                            </svg>
-                            Raciocínio
-                        </h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">` + agent.reasoning + `</p>
-                    </div>
-
-                    <!-- Capacidades (com espaço acima) -->
-                    <div class="mb-4">
-                        <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-                            </svg>
-                            Capacidades
-                        </h3>
-                        <div class="flex flex-wrap gap-2">
-                            ` + agent.capabilities.map(cap => 
-                                `<span class="px-2 py-1 bg-gray-700 text-gray-300 text-xs rounded">` + cap + `</span>`
-                            ).join('') + `
-                        </div>
-                    </div>
-
-                    <!-- Informações do Sistema -->
-                    <div>
-                        <h3 class="text-sm font-semibold text-gray-300 mb-2 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
-                            Informações do Sistema
-                        </h3>
-                        <div class="bg-gray-700/30 rounded-lg p-3">
-                            <div class="grid grid-cols-2 gap-4 text-xs">
-                                <div>
-                                    <span class="text-gray-400">Endereço:</span>
-                                    <span class="text-white ml-1">` + agent.ip + `</span>
-                                </div>
-                                <div>
-                                    <span class="text-gray-400">Porta:</span>
-                                    <span class="text-white ml-1">` + agent.port + `</span>
-                                </div>
-                                <div>
-                                    <span class="text-gray-400">Última atualização:</span>
-                                    <span class="text-white ml-1">` + new Date(agent.lastUpdate).toLocaleTimeString('pt-BR') + `</span>
-                                </div>
-                                <div>
-                                    <span class="text-gray-400">Versão:</span>
-                                    <span class="text-white ml-1">` + agent.version + `</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Aba Tarefas -->
-                <div id="` + agent.name + `-content-tasks" class="tab-content hidden">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-sm font-semibold text-gray-300 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                            </svg>
-                            Tarefas (` + (tasksData[agent.name] ? tasksData[agent.name].length : 0) + `)
-                        </h3>
-                        <button onclick="openTaskModal('` + agent.name + `', null)" 
-                            class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-sm rounded transition">
-                            + Nova Tarefa
-                        </button>
-                    </div>
-                    
-                    <div class="space-y-2">
-                        ` + (tasksData[agent.name] ? tasksData[agent.name].map(task => {
-                            const statusColors = {
-                                'pending': 'yellow',
-                                'in_progress': 'blue', 
-                                'active': 'green',
-                                'completed': 'gray'
-                            };
-                            const statusIcons = {
-                                'pending': '⏳',
-                                'in_progress': '🔄',
-                                'active': '✅',
-                                'completed': '✅'
-                            };
-                            const color = statusColors[task.status] || 'gray';
-                            const icon = statusIcons[task.status] || '📋';
-                            
-                            return `
-                                <div class="bg-gray-700/50 rounded-lg p-3 hover:bg-gray-700 cursor-pointer transition" onclick="openTaskModal('` + agent.name + `', '` + task.id + `')">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span class="text-sm">` + icon + `</span>
-                                        <span class="text-sm font-medium text-` + color + `-400">` + task.status.replace('_', ' ') + `</span>
-                                        <span class="text-sm text-gray-400">` + task.progress + `%</span>
-                                        <span class="text-xs px-2 py-1 bg-red-500/20 text-red-400 rounded">` + task.priority.toUpperCase() + `</span>
+                            <div class="bg-gray-700/30 rounded-lg p-3">
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div>
+                                        <span class="text-gray-400">Endereço:</span>
+                                        <span class="text-white ml-1">' + agent.ip + '</span>
                                     </div>
-                                    <div class="text-sm text-gray-300 font-medium mb-1">` + task.title + `</div>
-                                    <div class="text-xs text-gray-500 mb-2">` + task.description + `</div>
-                                    <div class="text-xs text-gray-500">` + task.id + `</div>
-                                    <!-- Barra de progresso -->
-                                    <div class="w-full bg-gray-600 rounded-full h-1.5 mt-2">
-                                        <div class="bg-` + color + `-500 h-1.5 rounded-full transition-all duration-300" style="width: ` + task.progress + `%"></div>
+                                    <div>
+                                        <span class="text-gray-400">Porta:</span>
+                                        <span class="text-white ml-1">' + agent.port + '</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-400">Última atualização:</span>
+                                        <span class="text-white ml-1">' + new Date(agent.lastUpdate).toLocaleTimeString('pt-BR') + '</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-400">Versão:</span>
+                                        <span class="text-white ml-1">' + agent.version + '</span>
                                     </div>
                                 </div>
-                            `;
-                        }).join('') : `
-                            <div class="text-center text-gray-500 py-8">
-                                <svg class="w-12 h-12 mx-auto mb-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                                </svg>
-                                <p>Nenhuma tarefa atribuída</p>
-                                <button onclick="openTaskModal('` + agent.name + `', null)" class="mt-2 px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-sm rounded transition">
-                                    Criar primeira tarefa
-                                </button>
-                            </div>
-                        `) + `
-                    </div>
-                </div>
-
-                <!-- Aba Chat -->
-                <div id="` + agent.name + `-content-chat" class="tab-content hidden">
-                    <div class="space-y-3">
-                        <!-- Histórico de Conversas -->
-                        <div class="bg-gray-900 rounded-lg p-4 max-h-64 overflow-y-auto">
-                            <div class="flex items-center justify-between mb-3">
-                                <h4 class="text-sm font-semibold text-gray-300">Conversas Anteriores</h4>
-                                <button onclick="clearChatHistory('` + agent.name + `')" 
-                                    class="text-xs text-gray-500 hover:text-red-400 transition" 
-                                    title="Limpar histórico">
-                                    🗑️ Limpar
-                                </button>
-                            </div>
-                            <div class="space-y-3" id="chat-` + agent.name + `">
-                                ` + agent.conversations.map(conv => `
-                                    <div class="border-l-2 ` + (conv.from === 'user' ? 'border-blue-500' : 'border-green-500') + ` pl-3">
-                                        <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
-                                            <span class="font-medium ` + (conv.from === 'user' ? 'text-blue-400' : 'text-green-400') + `">` + conv.from + `</span>
-                                            <span>` + new Date(conv.timestamp).toLocaleString('pt-BR') + `</span>
-                                        </div>
-                                        <div class="text-sm text-gray-300">` + conv.message + `</div>
-                                        ` + (conv.response ? `
-                                            <div class="text-sm text-gray-400 mt-2 italic">↳ ` + conv.response + `</div>
-                                        ` : '') + `
-                                    </div>
-                                `).join('') + `
                             </div>
                         </div>
-
-                        <!-- Input de Mensagem -->
-                        <div class="flex gap-2">
-                            <input type="text" 
-                                id="chat-input-` + agent.name + `" 
-                                placeholder="Enviar mensagem para ` + agent.name + `..." 
-                                class="flex-1 px-3 py-2 bg-gray-800 text-white rounded border border-gray-700 focus:border-blue-500 focus:outline-none"
-                                onkeypress="if(event.key === 'Enter') sendMessage('` + agent.name + `')">
-                            <button onclick="sendMessage('` + agent.name + `')" 
-                                class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition">
-                                Enviar
-                            </button>
-                        </div>
                     </div>
-                </div>
 
-                <!-- Aba Logs -->
-                <div id="` + agent.name + `-content-logs" class="tab-content hidden">
-                    <div class="space-y-3">
+                    <!-- Aba Tarefas -->
+                    <div id="' + agent.name + '-content-tasks" class="tab-content hidden">
                         <div class="flex items-center justify-between mb-4">
                             <h3 class="text-sm font-semibold text-gray-300 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
                                 </svg>
-                                Logs do Sistema
+                                Tarefas (' + (tasksData[agent.name] ? tasksData[agent.name].length : 0) + ')
                             </h3>
-                            <button onclick="reloadLogs('` + agent.name + `')" 
-                                class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded transition flex items-center gap-2">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                            <button onclick="openTaskModal(\'' + agent.name + '\', null)" 
+                                class="px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-sm rounded transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                                 </svg>
-                                Recarregar
+                                Nova Tarefa
                             </button>
                         </div>
                         
-                        <!-- Conteúdo dos Logs -->
-                        <div class="bg-gray-900 rounded-lg p-4 max-h-96 overflow-y-auto">
-                            <div id="logs-content-` + agent.name + `" class="font-mono text-xs space-y-1">
-                                <!-- Logs serão carregados aqui -->
-                                <div class="text-gray-500 text-center py-8">
-                                    <svg class="w-8 h-8 mx-auto mb-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                    </svg>
-                                    <p>Carregando logs...</p>
+                        <div id="tasks-list-' + agent.name + '" class="space-y-2">
+                            ' + (tasksData[agent.name] && tasksData[agent.name].length > 0 ? tasksData[agent.name].map(task => {
+                                const statusColors = {
+                                    'pending': 'yellow',
+                                    'in_progress': 'blue',
+                                    'completed': 'green',
+                                    'cancelled': 'red'
+                                };
+                                const color = statusColors[task.status] || 'gray';
+                                const icon = task.status === 'completed' ? '✓' : task.status === 'in_progress' ? '⟳' : '○';
+                                
+                                return '
+                                <div class="bg-gray-700/50 rounded-lg p-3 hover:bg-gray-700 cursor-pointer transition" onclick="openTaskModal(\'' + agent.name + '\', \'' + task.id + '\')">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-sm">' + icon + '</span>
+                                            <span class="text-sm font-medium text-' + color + '-400">' + task.status.replace('_', ' ') + '</span>
+                                            <span class="text-sm text-gray-400">' + task.progress + '%</span>
+                                            <span class="text-xs px-2 py-1 bg-red-500/20 text-red-400 rounded">' + task.priority.toUpperCase() + '</span>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm text-gray-300 font-medium mb-1">' + task.title + '</div>
+                                    <div class="text-xs text-gray-500 mb-2">' + task.description + '</div>
+                                    <div class="text-xs text-gray-500">' + task.id + '</div>
+                                    <div class="w-full bg-gray-600 rounded-full h-1.5 mt-2">
+                                        <div class="bg-' + color + '-500 h-1.5 rounded-full transition-all duration-300" style="width: ' + task.progress + '%"></div>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Filtros e Opções -->
-                        <div class="flex items-center justify-center gap-4 text-xs mb-4">
-                            <label class="flex items-center gap-2 text-gray-400">
-                                <input type="checkbox" id="logs-auto-refresh-` + agent.name + `" checked class="rounded">
-                                Auto-refresh (30s)
-                            </label>
-                            <select id="logs-level-` + agent.name + `" class="px-2 py-1 bg-gray-700 text-white rounded text-xs">
-                                <option value="all">Todos os níveis</option>
-                                <option value="error">Apenas erros</option>
-                                <option value="warning">Apenas avisos</option>
-                                <option value="info">Apenas infos</option>
-                            </select>
-                            <span class="text-gray-500">
-                                Última atualização: <span id="logs-last-update-` + agent.name + `">Nunca</span>
-                            </span>
+                            ';}).join('') : '
+                                <div class="text-center py-8 text-gray-500">
+                                    <svg class="w-12 h-12 mx-auto mb-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                    </svg>
+                                    <p class="mb-4">Nenhuma tarefa encontrada</p>
+                                    <button onclick="openTaskModal(\'' + agent.name + '\', null)" class="mt-2 px-3 py-1 bg-green-600 hover:bg-green-700 text-white text-sm rounded transition">
+                                        Criar primeira tarefa
+                                    </button>
+                                </div>
+                            ') + '
                         </div>
                     </div>
-                </div>
 
-                <!-- Aba Ações -->
-                <div id="` + agent.name + `-content-actions" class="tab-content hidden">
-                    <div class="space-y-3">
-                        <h3 class="text-sm font-semibold text-gray-300 flex items-center gap-2">
-                            <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                            Comandos Administrativos
-                        </h3>
-                        
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            ` + Object.entries(adminCommands).map(([key, cmd]) => `
-                                <button onclick="executeCommand('` + agent.name + `', '` + key + `')" 
-                                    class="bg-gray-700/50 hover:bg-gray-700 rounded-lg p-3 text-left transition group">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span class="text-lg">` + cmd.icon + `</span>
-                                        <span class="font-medium text-white">` + cmd.title + `</span>
-                                    </div>
-                                    <div class="text-xs text-gray-400 mb-2">` + cmd.description + `</div>
-                                    <div class="text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        ` + cmd.details + `
-                                    </div>
+                    <!-- Aba Chat -->
+                    <div id="' + agent.name + '-content-chat" class="tab-content hidden">
+                        <div class="space-y-3">
+                            <!-- Histórico de Conversas -->
+                            <div class="bg-gray-900 rounded-lg p-4 max-h-64 overflow-y-auto">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="text-sm font-semibold text-gray-300">Conversas Anteriores</h4>
+                                    <button onclick="clearChatHistory(\'' + agent.name + '\')" 
+                                        class="text-xs text-gray-500 hover:text-red-400 transition" 
+                                        title="Limpar histórico">
+                                        🗑️ Limpar
+                                    </button>
+                                </div>
+                                <div class="space-y-3" id="chat-' + agent.name + '">
+                                    ' + agent.conversations.map(conv => `
+                                        <div class="border-l-2 ' + (conv.from === 'user' ? 'border-blue-500' : 'border-green-500') + ' pl-3">
+                                            <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                                                <span class="font-medium ' + (conv.from === 'user' ? 'text-blue-400' : 'text-green-400') + '">' + conv.from + '</span>
+                                                <span>' + new Date(conv.timestamp).toLocaleString('pt-BR') + '</span>
+                                            </div>
+                                            <div class="text-sm text-gray-300">' + conv.message + '</div>
+                                            ' + (conv.response ? `
+                                                <div class="text-sm text-gray-400 mt-2 italic">↳ ' + conv.response + '</div>
+                                            ` : '') + '
+                                        </div>
+                                    `).join('') + '
+                                </div>
+                            </div>
+
+                            <!-- Input de Mensagem -->
+                            <div class="flex gap-2">
+                                <input type="text" 
+                                    id="chat-input-' + agent.name + '" 
+                                    placeholder="Enviar mensagem para ' + agent.name + '..." 
+                                    class="flex-1 px-3 py-2 bg-gray-800 text-white rounded border border-gray-700 focus:border-blue-500 focus:outline-none"
+                                    onkeypress="if(event.key === \'Enter\') sendMessage(\'' + agent.name + '\')">
+                                <button onclick="sendMessage(\'' + agent.name + '\')" 
+                                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition">
+                                    Enviar
                                 </button>
-                            `).join('') + `
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aba Logs -->
+                    <div id="' + agent.name + '-content-logs" class="tab-content hidden">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-semibold text-gray-300 flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                    Logs do Sistema
+                                </h3>
+                                <button onclick="reloadLogs(\'' + agent.name + '\')" 
+                                    class="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded transition flex items-center gap-2">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                    </svg>
+                                    Recarregar
+                                </button>
+                            </div>
+                            
+                            <!-- Conteúdo dos Logs -->
+                            <div class="bg-gray-900 rounded-lg p-4 max-h-96 overflow-y-auto">
+                                <div id="logs-content-' + agent.name + '" class="font-mono text-xs space-y-1">
+                                    <!-- Logs serão carregados aqui -->
+                                    <div class="text-gray-500 text-center py-8">
+                                        <svg class="w-8 h-8 mx-auto mb-2 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                        <p>Carregando logs...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Filtros e Opções -->
+                            <div class="flex items-center justify-center gap-4 text-xs mb-4">
+                                <label class="flex items-center gap-2 text-gray-400">
+                                    <input type="checkbox" id="logs-auto-refresh-' + agent.name + '" checked class="rounded">
+                                    Auto-refresh (30s)
+                                </label>
+                                <select id="logs-level-' + agent.name + '" class="px-2 py-1 bg-gray-700 text-white rounded text-xs">
+                                    <option value="all">Todos os níveis</option>
+                                    <option value="error">Apenas erros</option>
+                                    <option value="warning">Apenas avisos</option>
+                                    <option value="info">Apenas infos</option>
+                                </select>
+                                <span class="text-gray-500">
+                                    Última atualização: <span id="logs-last-update-' + agent.name + '">Nunca</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aba Ações -->
+                    <div id="' + agent.name + '-content-actions" class="tab-content hidden">
+                        <div class="space-y-3">
+                            <h3 class="text-sm font-semibold text-gray-300 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                Comandos Administrativos
+                            </h3>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ' + Object.entries(adminCommands).map(([key, cmd]) => `
+                                    <button onclick="executeCommand(\'' + agent.name + '\', \'' + key + '\')" 
+                                        class="bg-gray-700/50 hover:bg-gray-700 rounded-lg p-3 text-left transition group">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="text-lg">' + cmd.icon + '</span>
+                                            <span class="font-medium text-white">' + cmd.title + '</span>
+                                        </div>
+                                        <div class="text-xs text-gray-400 mb-2">' + cmd.description + '</div>
+                                        <div class="text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            ' + cmd.details + '
+                                        </div>
+                                    </button>
+                                `).join('') + '
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -836,12 +832,11 @@ function getDashboardHTML() {
             <div class="pt-2 border-t border-gray-700">
                 <div class="flex items-center justify-between text-xs text-gray-500">
                     <span>Última atualização</span>
-                    <span>` + new Date(agent.lastSeen).toLocaleString('pt-BR') + `</span>
+                    <span>' + new Date(agent.lastSeen).toLocaleString('pt-BR') + '</span>
                 </div>
             </div>
         </div>
-        `;
-    }).join('');
+    `;}).join('');
 
     return `
 <!DOCTYPE html>
@@ -915,7 +910,7 @@ function getDashboardHTML() {
                         Rede Segura
                     </div>
                     <div class="flex items-center gap-2 px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm">
-                        <span id="agent-count">` + Object.keys(agentsStatus).length + `</span> Agentes
+                        <span id="agent-count">' + Object.keys(agentsStatus).length + '</span> Agentes
                     </div>
                     <span id="last-update" class="text-gray-400 text-sm"></span>
                 </div>
@@ -1024,7 +1019,7 @@ function getDashboardHTML() {
         </div>
 
         <main class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            ` + agentsHTML + `
+            ${agentsHTML}
         </main>
     </div>
 
@@ -1033,7 +1028,7 @@ function getDashboardHTML() {
         const activeTabs = {};
         
         // Inicializar abas
-        Object.keys(` + JSON.stringify(Object.keys(agentsStatus)) + `).forEach(agentName => {
+        Object.keys(agentsStatus).forEach(agentName => {
             activeTabs[agentName] = 'status';
         });
         
@@ -1083,7 +1078,7 @@ function getDashboardHTML() {
         // Enviar comando para agente
         async function sendCommand(agentName, command) {
             const resultDiv = document.getElementById('command-result-' + agentName);
-            const commands = ` + JSON.stringify(adminCommands) + `;
+            const commands = adminCommands;
             const cmdInfo = commands[command];
             
             // Mostrar loading
@@ -1638,15 +1633,13 @@ function getDashboardHTML() {
                 
                 content.innerHTML = \`
                     <div class="flex items-center justify-between mb-3">
-                        <h4 class="font-semibold text-gray-300">Logs de \${agentName}</h4>
-                        <span class="text-xs text-gray-500">\${data.total} entradas</span>
+                        <h4 class="font-semibold text-gray-300">Logs de ${agentName}</h4>
+                        <span class="text-xs text-gray-500">${data.total} entradas</span>
                     </div>
                     <div class="space-y-1">
-                        \${data.logs.map(log => 
-                            \`<div class="text-xs \${log.includes('ERROR') ? 'text-red-400' : log.includes('WARN') ? 'text-yellow-400' : log.includes('SUCCESS') ? 'text-green-400' : 'text-gray-400'}">\${log}</div>\`
-                        ).join('')}
+                        ${logsHtml}
                     </div>
-                \`;
+                `;
                 
                 modal.classList.remove('hidden');
                 
@@ -1702,10 +1695,10 @@ function getDashboardHTML() {
         updateLastUpdate();
         
         // Atualizar contador de agentes
-        document.getElementById('agent-count').textContent = '` + Object.keys(agentsStatus).length + `';
+        document.getElementById('agent-count').textContent = Object.keys(agentsStatus).length;
         
         // Carregar histórico dos chats ao iniciar a página
-        Object.keys(` + JSON.stringify(Object.keys(agentsStatus)) + `).forEach(agentName => {
+        Object.keys(agentsStatus).forEach(agentName => {
             // Tentar carregar histórico se a aba de chat estiver ativa
             const chatTab = document.querySelector('.' + agentName + '-tab-chat');
             const chatContent = document.getElementById(agentName + '-content-chat');
@@ -1797,7 +1790,7 @@ function getDashboardHTML() {
                 const isHighlighted = task.id === highlightTaskId;
                 
                 return \`
-                    <div class="bg-gray-700/50 rounded-lg p-4 hover:bg-gray-700 cursor-pointer transition \${isHighlighted ? 'ring-2 ring-blue-500' : ''}" 
+                    <div class="bg-gray-700/50 rounded-lg p-4 hover:bg-gray-700 cursor-pointer transition ' + (isHighlighted ? 'ring-2 ring-blue-500' : '') + '" 
                          onclick="editTask('\${task.id}')">
                         <div class="flex items-start justify-between mb-2">
                             <div class="flex-1">
@@ -1818,7 +1811,7 @@ function getDashboardHTML() {
                                 </div>
                                 \${task.tags && task.tags.length > 0 ? \`
                                     <div class="flex flex-wrap gap-1 mt-2">
-                                        \${task.tags.map(tag => \`<span class="px-2 py-1 bg-gray-600 text-gray-300 text-xs rounded">\${tag}</span>\`).join('')}
+                                        ' + (task.tags ? task.tags.map(tag => '<span class="px-2 py-1 bg-gray-600 text-gray-300 text-xs rounded">' + tag + '</span>').join('') : '') + '
                                     </div>
                                 \` : ''}
                             </div>
