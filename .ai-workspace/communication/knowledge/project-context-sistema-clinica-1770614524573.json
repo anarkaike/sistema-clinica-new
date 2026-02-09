@@ -1,0 +1,17 @@
+{
+  "source": "AI-NEXUS",
+  "topic": "project-context-sistema-clinica",
+  "data": {
+    "stack": "Laravel 12 + Vue 3",
+    "status": "Active Development",
+    "critical_paths": [
+      "/app/Http/Controllers",
+      "/resources/js/Pages"
+    ],
+    "goals": [
+      "Implementar Prontuário Eletrônico",
+      "Integrar com AI-DOC Kernel"
+    ]
+  },
+  "timestamp": "2026-02-09T05:22:04.573Z"
+}
