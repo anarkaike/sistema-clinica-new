@@ -30,7 +30,7 @@ Configurar os MCPs em cada IDE suportada, seguindo o padrão de configuração d
 ## 🔄 Sincronização ClickUp
 **ClickUp ID:** 868hdtyr6
 **Status ClickUp:** backlog
-**Última sincronização:** 2026-02-09T11:34:18.924Z
+**Última sincronização:** 2026-02-09T12:04:41.505Z
 **URL:** https://app.clickup.com/t/868hdtyr6
 
 ---
