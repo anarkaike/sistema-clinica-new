@@ -1,0 +1,19 @@
+{
+  "telegram": {
+    "bot_token": "your_telegram_bot_token_here",
+    "chat_id": ""
+  },
+  "whatsapp": {
+    "api_key": "",
+    "phone_number": ""
+  },
+  "human_contacts": {
+    "primary": "",
+    "fallback": []
+  },
+  "auto_approve": {
+    "bug_fixes": true,
+    "documentation": true,
+    "tests": false
+  }
+}

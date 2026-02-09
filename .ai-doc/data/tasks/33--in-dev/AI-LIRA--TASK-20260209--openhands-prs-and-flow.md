@@ -10,7 +10,7 @@ epic_id: openhands-continuous-flow
 # 🎯 OpenHands PRs + Fluxo Contínuo de IA
 
 ## Contexto
-Precisamos abrir e aprovar PRs das branches OpenHands e desenhar um fluxo contínuo de desenvolvimento baseado em agente PM (persona) sincronizado com ClickUp, sprints e tasks.
+✅ Branches OpenHands mescladas na master. Agora我们需要 desenhar e implementar o fluxo contínuo de desenvolvimento baseado em agente PM (persona) sincronizado com ClickUp, sprints e tasks automáticas.
 
 ## 🗺️ Mapa de Contexto do Projeto
 
@@ -30,19 +30,33 @@ Precisamos abrir e aprovar PRs das branches OpenHands e desenhar um fluxo contí
 - `clickup_map.json` - mapeamento de integração.
 
 ## ✅ Passo a Passo (Checklist)
-- [ ] Validar escopo e objetivo de cada branch OpenHands.
-- [ ] Criar PR da branch `openhands-1770603245723-ai-jay--task-20260209-test-openhands`.
-- [ ] Criar PR da branch `openhands-1770603277473-ai-jay--task-20260209-test-final`.
-- [ ] Resolver conflitos/ajustes necessários em cada PR.
-- [ ] Propor fluxo contínuo (ClickUp, sprints, rituais, cron).
-- [ ] Documentar padrão e pontos de automação.
+- [x] Validar escopo e objetivo de cada branch OpenHands.
+- [x] Mesclar branches OpenHands na master (concluído pelo usuário).
+- [x] Definir persona do PM IA (AI-NEXUS já existe no projeto).
+- [x] Implementar AI-NEXUS como gateway central de gestão.
+- [x] Criar ecossistema completo de automação (detecção, orquestração, comunicação).
+- [x] Implementar sprint semanal com dailys automatizadas.
+- [x] Criar gateway Telegram/WhatsApp para aprovação humana.
+- [x] Implementar modulação emocional e coffee breaks.
+- [x] Criar orquestrador principal (ecosystem-runner.js).
+- [ ] Mapear integração com ClickUp (campos, status, webhooks).
+- [ ] Implementar sincronização ClickUp (script clickup-sync.js).
+- [ ] Configurar variáveis de ambiente (Telegram, WhatsApp, ClickUp).
+- [ ] Testar fluxo completo end-to-end.
+- [ ] Documentar playbook operacional completo.
 
 ## 🧪 Definição de Pronto (DoD)
-- PRs OpenHands criados, revisáveis e sem conflitos críticos.
 - Fluxo contínuo documentado e validado com o usuário.
-- Próximos passos claros para ativar cron/rituais.
+- PM IA definido: AI-NEXUS (já existe e está ativa).
+- Integração ClickUp mapeada com campos e status.
+- Sprint cadência e rituais definidos.
+- Automações iniciais implementadas (cron/telemetria).
+- Playbook operacional criado e testado.
 
 ## ⚠️ Dúvidas & Riscos
-- Definir qual persona assume o papel de PM IA.
-- Confirmar cadência de sprints e regras do ClickUp.
+- ✅ Persona do PM IA definida: AI-NEXUS (já existe no projeto)
+- Qual cadência de sprints? (semanal, quinzenal, mensal?)
+- Quais campos do ClickUp são críticos para sincronização?
+- Como lidar com conflitos de merge no fluxo automático?
+- Qual o primeiro ritual a ser automatizado?
 

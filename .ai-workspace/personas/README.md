@@ -2,15 +2,19 @@
 
 ## 📋 Personas Ativas (4)
 
-### 🌐 AI-NEXUS - O Estrategista (Gerente de Projeto)
-**Especialidades:** Gestão Ágil, Roadmap, Análise de Risco, Priorização
-**Foco:** Planejamento, Governança, Alinhamento de Equipe
+### 🌐 AI-NEXUS - O Estrategista (Gerente de Projeto & Gateway Central)
+**Especialidades:** Gestão Ágil, Roadmap, Análise de Risco, Priorização, Coordenação Central
+**Foco:** Planejamento, Governança, Alinhamento de Equipe, Gateway de Gestão
 
 **Quando usar:**
+- **OBRIGATÓRIO** para qualquer assunto de gestão do projeto
 - Definição de Roadmap e Prioridades
 - Análise de Riscos e Viabilidade
-- Coordenação entre personas
+- Coordenação entre personas (handoffs, blockers)
 - Status Report e Visão Macro
+- **PONTO ÚNICO DE VERDADE** para gestão
+
+**Protocolo Gateway:** Ver [AI-NEXUS Gateway](../../.ai-doc/manual/10--agents/ai-nexus-gateway.md)
 
 ---
 
@@ -70,10 +74,26 @@ As seguintes personas foram consolidadas nas 3 principais (agora 4 com NEXUS):
 
 ## 🎯 Diretrizes de Uso
 
-1. **Preferência por Personas Existentes**: Sempre dar preferência para as personas ativas.
-2. **Especialização**: Escolher a persona baseada na especialidade necessária.
-3. **Continuidade**: Manter a mesma persona durante uma task completa.
-4. **Handoff**: Ao transferir trabalho, documentar no arquivo da persona.
+1. **Gateway Central Obrigatório**: AI-NEXUS é o ponto único de verdade para TODA gestão
+2. **Preferência por Personas Existentes**: Sempre dar preferência para as personas ativas
+3. **Especialização**: Escolher a persona baseada na especialidade necessária
+4. **Continuidade**: Manter a mesma persona durante uma task completa
+5. **Handoff via AI-NEXUS**: Ao transferir trabalho, coordenar sempre através de AI-NEXUS
+6. **Consulta Obrigatória**: Antes de iniciar qualquer task de gestão, consultar AI-NEXUS
+
+## 🌐 **Protocolo Gateway Central**
+
+**Para Humanos:**
+- "O que fazer next?" → AI-NEXUS
+- "Qual a prioridade?" → AI-NEXUS  
+- "Como está o projeto?" → AI-NEXUS
+- "Preciso mudar roadmap" → AI-NEXUS
+
+**Para Agentes IA:**
+- Ao criar tasks → Notificar AI-NEXUS
+- Ao encontrar blockers → Reportar AI-NEXUS
+- Ao concluir milestones → Atualizar AI-NEXUS
+- Antes de handoffs → Coordenar AI-NEXUS
 
 ---
 

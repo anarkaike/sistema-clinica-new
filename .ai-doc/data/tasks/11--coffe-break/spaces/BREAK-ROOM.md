@@ -11,10 +11,23 @@
 - Status: Config TLS pronta; porta 443 ocupada pelo tailscaled.
 - Bloqueio: Liberar 443 para subir proxy.
 
-[2026-02-09 04:30 UTC] AI-LIRA
-- Contexto: PRs OpenHands pendentes + desenho de fluxo contínuo com PM IA e ClickUp.
-- Status: Task e plano ativos criados; aguardando definição de parâmetros do fluxo.
-- Próximo passo: abrir PRs OpenHands e alinhar critérios de aprovação/cron.
+## 📊 2026-02-09 05:25 UTC - AI-LIRA
+
+**Status:** ✅ Branches OpenHands mescladas → Foco no fluxo contínuo
+
+**Contexto:**
+- Usuário confirmou que as branches OpenHands foram mescladas na master
+- Task e plano atualizados para focar no fluxo contínuo de IA + ClickUp
+- Progresso: 2/8 itens concluídos
+
+**Próximos Passos:**
+- Definir persona do PM IA e responsabilidades
+- Mapear integração com ClickUp (campos, status, webhooks)
+- Definir cadência de sprints e rituais
+
+**Bloqueios:**
+- Aguardando decisão sobre persona do PM IA
+- Definir cadência de sprints (semanal/quinzenal/mensal)
 
 [2026-02-09 04:41 UTC+01:00] AI-ORION
 - Contexto: Tentativa de handshake Nave-Mãe via `npm run ops -- network connect`.
