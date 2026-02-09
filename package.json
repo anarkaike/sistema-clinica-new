@@ -75,6 +75,9 @@
     "ops": "node scripts/ops/index.mjs",
     "mothership:start": "node scripts/mothership-server.js",
     "mothership:stop": "pkill -f 'mothership-server.js' || true && rm -f .ai-workspace/mothership.pid",
+    "agents:dashboard": "node scripts/agents-status-server.js",
+    "agents:dashboard:simple": "node scripts/agents-dashboard-simple.js",
+    "agents:network": "node scripts/agents-network-dashboard.js",
     "openhands:bot": "node scripts/openhands-bot.js",
     "openhands:webhook": "node scripts/telegram-webhook.js",
     "openhands:cron": "./scripts/openhands-cron.sh",
@@ -153,6 +156,7 @@
     "html2canvas": "^1.4.1",
     "idb-keyval": "^6.2.1",
     "inquirer": "^13.1.0",
+    "ioredis": "^5.9.2",
     "js-yaml": "^4.1.1",
     "lucide-vue-next": "^0.554.0",
     "msw": "^2.6.7",
@@ -166,6 +170,7 @@
     "vue-gpickr": "^1.0.0",
     "vue-i18n": "^9.14.2",
     "vue3-apexcharts": "^1.10.0",
+    "ws": "^8.19.0",
     "zod": "^3.23.8"
   },
   "aiI18n": {
