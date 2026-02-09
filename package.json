@@ -73,6 +73,8 @@
     "ai:update-rules": "npx ai-doc build",
     "ai:kernel": "npx ai-doc kernel",
     "ops": "node scripts/ops/index.mjs",
+    "mothership:start": "node scripts/mothership-server.js",
+    "mothership:stop": "pkill -f 'mothership-server.js' || true",
     "openhands:bot": "node scripts/openhands-bot.js",
     "openhands:webhook": "node scripts/telegram-webhook.js",
     "openhands:cron": "./scripts/openhands-cron.sh",
