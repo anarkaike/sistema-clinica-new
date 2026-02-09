@@ -71,7 +71,7 @@ class Demo {
 
     // Simula processamento
     await this.log('Processando task...', '⚙️');
-    await this.sleep(3000);
+    await this.sleep(1000); // Reduzido de 3s para 1s
 
     // Simula resultado
     const taskResult = {
@@ -140,16 +140,16 @@ class Demo {
 
     // Simula deploy
     await this.log('Buildando assets...', '🔨');
-    await this.sleep(2000);
+    await this.sleep(500); // Reduzido
 
     await this.log('Copiando para container HMG...', '📋');
-    await this.sleep(1000);
+    await this.sleep(500); // Reduzido
 
     await this.log('Limpando caches...', '🧹');
-    await this.sleep(1000);
+    await this.sleep(500); // Reduzido
 
     await this.log('Reiniciando serviços...', '🔄');
-    await this.sleep(3000);
+    await this.sleep(1000); // Reduzido
 
     const deployResult = {
       ...deployment,
@@ -182,7 +182,7 @@ class Demo {
     const taskResult = JSON.parse(result[1]);
     
     await this.log('Gerando comentário no ClickUp...', '💬');
-    await this.sleep(1000);
+    await this.sleep(500); // Reduzido
 
     const comment = `🤖 **Relatório do Agente IA**
 
@@ -233,8 +233,8 @@ ${taskResult.result}
     await this.log('');
     await this.log('Botões: [✅ Aprovar PROD] [🔧 Ajustar HMG] [⏰ Manter HMG]');
 
-    // Simula aprovação após 5 segundos
-    await this.sleep(5000);
+    // Simula aprovação após 2 segundos
+    await this.sleep(2000);
     await this.log('Usuário aprovou via Telegram!', '✅');
 
     // Enfileira deploy em PROD
