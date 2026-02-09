@@ -40,7 +40,7 @@ Habilitar HTTPS público (porta 443) para HMG/PROD, com redirects HTTP->HTTPS e 
 ## 🔄 Sincronização ClickUp
 **ClickUp ID:** 868hdtyr9
 **Status ClickUp:** backlog
-**Última sincronização:** 2026-02-09T11:14:03.641Z
+**Última sincronização:** 2026-02-09T11:34:18.923Z
 **URL:** https://app.clickup.com/t/868hdtyr9
 
 ---

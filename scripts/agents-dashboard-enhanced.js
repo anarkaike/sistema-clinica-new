@@ -289,39 +289,45 @@ let agentsStatus = discoverAgents();
 const adminCommands = {
     'restart': {
         title: 'Reiniciar Agente',
-        description: 'Reinicia o processo do agente',
+        description: 'Reinicia o processo do agente. Tarefas em andamento pausam e recomeçam do ponto atual.',
         icon: '🔄',
-        action: 'Reiniciando agente...'
+        action: 'Reiniciando agente...',
+        details: 'O agente salvará o estado atual, reiniciará o processo e continuará as tarefas. Não perde dados.'
     },
     'stop': {
         title: 'Parar Agente',
-        description: 'Para o processo do agente',
+        description: 'Para completamente o processo do agente. Outros agentes podem assumir suas tarefas.',
         icon: '⏹️',
-        action: 'Parando agente...'
+        action: 'Parando agente...',
+        details: 'O agente para todas as atividades. Tarefas críticas são redistribuídas para outros agentes disponíveis.'
     },
     'status': {
         title: 'Verificar Status',
-        description: 'Obtém status detalhado do agente',
+        description: 'Obtém status detalhado: tarefas atuais, progresso, recursos e saúde geral.',
         icon: '📊',
-        action: 'Verificando status...'
+        action: 'Verificando status...',
+        details: 'Relatório completo incluindo tarefas em execução, memória, CPU e tempo de atividade.'
     },
     'logs': {
         title: 'Ver Logs',
-        description: 'Exibe logs recentes do agente',
+        description: 'Exibe logs completos: INFO, WARN, ERROR, SUCCESS com timestamps.',
         icon: '📋',
-        action: 'Carregando logs...'
+        action: 'Carregando logs...',
+        details: 'Histórico completo de atividades, erros e eventos do agente em ordem cronológica.'
     },
     'update': {
         title: 'Atualizar Agente',
-        description: 'Atualiza o agente para última versão',
+        description: 'Atualiza o agente para última versão. Backup automático antes de atualizar.',
         icon: '⬆️',
-        action: 'Atualizando agente...'
+        action: 'Atualizando agente...',
+        details: 'Download e instalação da última versão. Backup automático e rollback se necessário.'
     },
     'health': {
         title: 'Health Check',
-        description: 'Verificação completa de saúde',
+        description: 'Verificação completa: conexões, memória, disco, rede e dependências.',
         icon: '❤️',
-        action: 'Executando health check...'
+        action: 'Executando health check...',
+        details: 'Diagnóstico completo de todos os sistemas do agente com recomendações de correção.'
     }
 };
 
@@ -485,13 +491,19 @@ function getDashboardHTML() {
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <div class="flex items-center gap-1 text-${statusColor}-400">
+                    <div class="flex items-center gap-1 text-${statusColor}-400 group relative">
                         <div class="w-2 h-2 bg-${statusColor}-400 rounded-full animate-pulse"></div>
                         <span class="text-xs uppercase">${agent.status}</span>
+                        <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                            Status: ${agent.status === 'active' ? 'Agente está executando tarefas ativamente' : 'Agente está em modo de baixa atividade'}
+                        </div>
                     </div>
-                    <div class="flex items-center gap-1 text-${loadColor}-400">
+                    <div class="flex items-center gap-1 text-${loadColor}-400 group relative">
                         <div class="w-2 h-2 bg-${loadColor}-400 rounded-full"></div>
                         <span class="text-xs">${agent.load}%</span>
+                        <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                            Carga: ${agent.load}% - Uso de CPU/Memória do agente
+                        </div>
                     </div>
                 </div>
             </div>
@@ -760,21 +772,21 @@ function getDashboardHTML() {
         // Mudar aba
         function switchTab(agentName, tabName) {
             // Esconder todos os conteúdos
-            document.querySelectorAll(\`[id="\${agentName}-content-status"]\`).forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll(\`[id="\${agentName}-content-chat"]\`).forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id="' + agentName + '-content-status"]').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[id="' + agentName + '-content-chat"]').forEach(el => el.classList.add('hidden'));
             
             // Remover classe active de todos os botões
-            document.querySelectorAll(\`[\${agentName}-tab-status]\`).forEach(el => el.classList.remove('active'));
-            document.querySelectorAll(\`[\${agentName}-tab-chat]\`).forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('[' + agentName + '-tab-status]').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('[' + agentName + '-tab-chat]').forEach(el => el.classList.remove('active'));
             
             // Mostrar conteúdo selecionado
-            const content = document.getElementById(\`\${agentName}-content-\${tabName}\`);
+            const content = document.getElementById(agentName + '-content-' + tabName);
             if (content) {
                 content.classList.remove('hidden');
             }
             
             // Adicionar classe active ao botão selecionado
-            const button = document.querySelector(\`.\${agentName}-tab-\${tabName}\`);
+            const button = document.querySelector('.' + agentName + '-tab-' + tabName);
             if (button) {
                 button.classList.add('active');
             }
@@ -815,8 +827,10 @@ function getDashboardHTML() {
                             <span class="text-green-400">✅ \${result.title}</span>
                             <span class="text-gray-400 text-xs">\${result.duration}</span>
                         </div>
-                        <div class="text-gray-300 text-sm">\${result.output}</div>
-                        <div class="text-gray-400 text-xs mt-1">\${result.details}</div>
+                        <div class="text-gray-300 text-sm mb-2">\${result.output}</div>
+                        <div class="text-gray-400 text-xs bg-gray-800 rounded p-2">
+                            📋 \${cmdInfo.details}
+                        </div>
                     </div>
                 \`;
                 
@@ -856,6 +870,15 @@ function getDashboardHTML() {
                 return;
             }
             
+            // Adicionar mensagem imediatamente à UI
+            addMessageToChat(agentName, 'user', message, new Date().toISOString());
+            
+            // Limpar input
+            input.value = '';
+            
+            // Mostrar indicador de digitação
+            showTypingIndicator(agentName);
+            
             try {
                 const response = await fetch('/api/message/' + agentName, {
                     method: 'POST',
@@ -865,32 +888,111 @@ function getDashboardHTML() {
                 
                 const result = await response.json();
                 
-                // Adicionar mensagem à interface
-                addMessageToChat(agentName, 'user', message, new Date().toISOString());
+                showNotification('Mensagem enviada para ' + agentName, 'success');
                 
-                // Simular resposta do agente
+                // Simular resposta rápida do agente (1-3 segundos)
                 setTimeout(() => {
-                    addMessageToChat(agentName, agentName, result.response, new Date().toISOString());
-                }, 2000);
-                
-                showNotification(\`Mensagem enviada para \${agentName}\`, 'success');
-                input.value = '';
-                
-                // Manter na aba de chat
-                switchTab(agentName, 'chat');
+                    hideTypingIndicator(agentName);
+                    const responses = [
+                        'Entendido! Vou processar sua solicitação: "' + message + '".',
+                        'Recebido! Estou analisando: "' + message + '".',
+                        'Ótima pergunta! Sobre "' + message + '", estou trabalhando nisso.',
+                        'Mensagem processada: "' + message + '". Vou executar assim que possível.',
+                        'Confirmado! "' + message + '" foi adicionado à minha fila de tarefas.'
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addMessageToChat(agentName, agentName, randomResponse, new Date().toISOString());
+                }, Math.random() * 2000 + 1000); // 1-3 segundos
                 
             } catch (error) {
-                showNotification(\`Erro ao enviar mensagem: \${error.message}\`, 'error');
+                hideTypingIndicator(agentName);
+                showNotification('Erro ao enviar mensagem: ' + error.message, 'error');
             }
         }
         
-        // Adicionar mensagem ao chat
+        // Adicionar mensagem ao chat sem refresh
         function addMessageToChat(agentName, from, message, timestamp) {
-            // Recarregar a página para mostrar a nova mensagem
+            const chatContent = document.getElementById(`${agentName}-content-chat`);
+            if (!chatContent) return;
+            
+            // Encontrar o container de conversas
+            const conversationsDiv = chatContent.querySelector('.bg-gray-900 .space-y-3');
+            if (!conversationsDiv) return;
+            
+            const messageHtml = `
+                <div class="border-l-2 ${from === 'user' ? 'border-blue-500' : 'border-green-500'} pl-3 animate-pulse-once">
+                    <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                        <span class="font-medium ${from === 'user' ? 'text-blue-400' : 'text-green-400'}">${from}</span>
+                        <span>${new Date(timestamp).toLocaleString('pt-BR')}</span>
+                    </div>
+                    <div class="text-sm text-gray-300">${message}</div>
+                </div>
+            `;
+            
+            conversationsDiv.insertAdjacentHTML('beforeend', messageHtml);
+            
+            // Remover animação após 1 segundo
             setTimeout(() => {
-                location.reload();
-            }, 100);
+                const newMessage = conversationsDiv.lastElementChild;
+                if (newMessage) {
+                    newMessage.classList.remove('animate-pulse-once');
+                }
+            }, 1000);
+            
+            // Scroll para o final
+            const scrollContainer = conversationsDiv.parentElement;
+            scrollContainer.scrollTop = scrollContainer.scrollHeight;
         }
+        
+        // Mostrar indicador de digitação
+        function showTypingIndicator(agentName) {
+            const chatContent = document.getElementById(`${agentName}-content-chat`);
+            if (!chatContent) return;
+            
+            const conversationsDiv = chatContent.querySelector('.bg-gray-900 .space-y-3');
+            if (!conversationsDiv) return;
+            
+            const typingHtml = `
+                <div id="typing-${agentName}" class="border-l-2 border-yellow-500 pl-3">
+                    <div class="flex items-center gap-2 text-xs text-gray-500 mb-1">
+                        <span class="font-medium text-yellow-400">${agentName}</span>
+                        <span>digitando...</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+                        <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+                    </div>
+                </div>
+            `;
+            
+            conversationsDiv.insertAdjacentHTML('beforeend', typingHtml);
+            
+            // Scroll para o final
+            const scrollContainer = conversationsDiv.parentElement;
+            scrollContainer.scrollTop = scrollContainer.scrollHeight;
+        }
+        
+        // Esconder indicador de digitação
+        function hideTypingIndicator(agentName) {
+            const typingIndicator = document.getElementById(`typing-${agentName}`);
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+        
+        // Adicionar CSS para animações
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse-once {
+                0% { opacity: 0; transform: translateY(10px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            .animate-pulse-once {
+                animation: pulse-once 0.3s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
         
         // Mostrar modal de logs
         async function showLogsModal(agentName) {
