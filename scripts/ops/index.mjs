@@ -1058,6 +1058,26 @@ network.command('status')
         }
     });
 
+network.command('health')
+    .description('Validar saúde da Mothership (/health)')
+    .action(async () => {
+        const base = getMothershipUrl();
+        const target = `${String(base).replace(/\/$/, '')}/health`;
+        console.log(chalk.blue(`🔍 Verificando saúde em: ${target}`));
+        try {
+            const res = await fetch(target, { method: 'GET' });
+            if (res.ok) {
+                const data = await res.json();
+                console.log(chalk.green('✅ Saúde OK'));
+                console.log(JSON.stringify(data, null, 2));
+            } else {
+                console.log(chalk.red(`❌ Erro HTTP: ${res.status} ${res.statusText}`));
+            }
+        } catch (e) {
+            console.log(chalk.red(`❌ Falha na conexão: ${e.message}`));
+        }
+    });
+
 network.command('wakeup')
     .description('Enviar sinal de despertar para um agente na rede')
     .argument('<agentId>', 'ID do agente alvo (ex: vps-sentinel-01)')
