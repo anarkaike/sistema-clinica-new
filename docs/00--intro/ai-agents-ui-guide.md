@@ -1,10 +1,10 @@
 ---
 title: Guia de UI para Agentes
-subtitle: ant design wrappers + tailwind v4
-description: Regras rápidas para manter consistência visual ao colaborar no frontend do Alpha Clinic.
+subtitle: ant design wrappers + tailwind v4 + mothership network
+description: Regras rápidas para manter consistência visual ao colaborar no frontend do Alpha Clinic, incluindo configuração da rede neural Mothership.
 author: Frontend Chapter
 status: active
-last_updated: 2026-01-05
+last_updated: 2026-02-09
 ---
 
 > 🍞 **Caminho**: [Docs](../README.md) > [00--intro](./README.md) > Guia de UI
@@ -63,6 +63,48 @@ Este guia resume o mínimo que todo agente (humano ou IA) deve saber antes de to
 - [ ] Estados de loading/erro/sucesso visíveis.
 - [ ] Testes unitários atualizados (`vitest` + snapshots se necessário).
 - [ ] Documentação atualizada (README da página ou componente).
+- [ ] Conectado à rede neural Mothership para coordenação.
+- [ ] Comunicado status/mudanças para outros agentes via rede.
+
+---
+
+## 🌐 Conexão com a Rede Neural Mothership
+
+Antes de começar a desenvolver, conecte-se à rede neural para coordenação com outros agentes:
+
+### Setup Rápido
+```bash
+# 1. Iniciar Mothership (se não estiver rodando)
+npm run mothership:start
+
+# 2. Conectar à rede
+npm run ops -- network config http://localhost:3456
+npm run ops -- network connect
+
+# 3. Verificar status
+npm run ops -- network status
+```
+
+### Para Desenvolvimento Cross-Máquina
+```bash
+# Se estiver no macOS, criar tunnel para VPS
+ssh -L 3456:localhost:3456 user@vps-ip
+
+# Depois conectar normalmente
+npm run ops -- network connect
+```
+
+### Comunicação Durante Desenvolvimento
+```bash
+# Enviar status para outros agentes
+npm run ops -- communication say "AI-[NOME]: Iniciando trabalho na feature X"
+
+# Verificar mural de comunicação
+npm run ops -- communication mural
+```
+
+> [!IMPORTANT]
+> **Documentação completa**: Veja [Mothership Network Setup](../40--tech-manual/50--ai-agents/02--mothership-network-setup.md) para detalhes completos da rede neural.
 
 ---
 
