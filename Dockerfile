@@ -32,7 +32,7 @@ RUN apk add --no-cache postgresql-dev \
  && docker-php-ext-install bcmath
 WORKDIR /var/www/html
 COPY . .
-COPY .env .
+# COPY .env .
 RUN rm -f bootstrap/cache/config.php \
     bootstrap/cache/packages.php \
     bootstrap/cache/services.php
