@@ -28,25 +28,6 @@ O **Alpha Clinic** é um sistema de gestão **[SaaS (Software as a Service)](doc
 
 O propósito central do projeto é servir como uma **Implementação de Referência** para arquiteturas Laravel modernas, demonstrando como desacoplar regras de negócio (**[Backend Service Layer](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/services.md)**) da interface de usuário (**[Frontend Modular Monolith](docs/40--tech-manual/20--project-architecture-patterns/frontend-patterns/estrutura-modulos.md)**). O sistema suporta múltiplas clínicas (**[Tenants](docs/40--tech-manual/20--project-architecture-patterns/backend-patterns/multi-tenancy.md)**) em uma única base de dados, utilizando isolamento lógico rigoroso em três níveis. As clínicas podem gerenciar filiais.
 
-### 📊 Estado Operacional Atual · Wave 1 (AI-GAARA)
-
-> Fonte oficial: `.ai-workspace/memory/project-state.json`
-
-| Item | Valor |
-| :--- | :--- |
-| **Fase** | Wave 1 — **AI-GAARA** |
-| **Sprint** | #5 · 04/01/2026 → 18/01/2026 |
-| **Objetivo** | Executar a Onda 1 e normalizar o kernel após a auditoria |
-| **Task ativa** | `wave-1-ai-gaara` |
-
-> 💡 **Ritual Diário**: rode `npm run ai:auto-ritual` para processar fila, dashboard, lint e presença em um único fluxo (detalhes em `docs/40--tech-manual/41--ia/README.md`).
-
-> 🔗 **Veja também**:
-> *   **[Manual do Usuário](docs/30--user-manual/README.md)**: Visão funcional do sistema para quem opera.
-> *   **[Tarefas e Backlog](.ai-workspace/tasks/README.md)**: O que estamos construindo e o que já foi entregue.
-> *   **[Manual Técnico](docs/40--tech-manual/README.md)**: Documentação profunda para desenvolvedores.
-
----
 
 ## 🤖 Instruções para Agentes de IA e Humanos
 
