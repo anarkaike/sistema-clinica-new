@@ -627,6 +627,20 @@ BusinessIntegration::create([
 
 ---
 
+## 🗃️ Modelos de Persistência
+
+Além de `business_integrations` (credenciais), o sistema persiste os recursos do Mercado Pago em tabelas dedicadas (migrations de `2026-01-18`). Cada uma tem ficha de entidade própria:
+
+| Entidade | Tabela | Descrição |
+| :--- | :--- | :--- |
+| **[BusinessIntegration](../40--entities/entities/business_integration.entity.md)** | `business_integrations` | Credenciais/configuração por tenant. |
+| **[MercadoPagoTransaction](../40--entities/entities/mercadopago_transaction.entity.md)** | `mercadopago_transactions` | Espelho local de cada pagamento (`payment`), incluindo taxas, valor líquido e `webhook_data`. |
+| **[MercadoPagoSubscription](../40--entities/entities/mercadopago_subscription.entity.md)** | `mercadopago_subscriptions` | Assinaturas recorrentes (`preapproval`) e seu ciclo de cobrança. |
+
+> ℹ️ Ambos os modelos usam `TenantOwned` + `SoftDeletes` e garantem idempotência via índice único (`payment_id` / `preapproval_id`).
+
+---
+
 ## 🧪 Testes
 
 ### Executar Testes
