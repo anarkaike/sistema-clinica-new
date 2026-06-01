@@ -40,6 +40,7 @@ A base de tudo. Se você não ler isso, vai escrever código legado no dia 1.
 ### ⚙️ Operacional e Convenções
 *   **[Nomenclatura](00--nomenclatura.md)**: Como dar nomes às coisas (e evitar brigas nos PRs).
 *   **[DevOps](50--devops/README.md)**: Pipelines, deploy e infraestrutura.
+*   **[Integrações Externas](50--integrations/README.md)**: Provedores de terceiros (pagamentos, webhooks).
 *   **[Erros Conhecidos](60--known-errors/README.md)**: Se deu ruim, olhe aqui antes de chorar.
 
 > 🔗 **Veja também**:
@@ -95,6 +96,13 @@ Infraestrutura e Deploy.
 > 🔗 **Veja também**:
 > *   **[Tech Stack](../55--tech-stack/README.md)**: Tecnologias de infra.
 > *   **[Variáveis de Ambiente](../55--tech-stack/laravel.md)**: Configurações do Laravel.
+
+### [`50--integrations`](50--integrations/) (Integrações Externas)
+Conexões com provedores de terceiros (pagamentos, webhooks).
+*   **[Mercado Pago](50--integrations/mercadopago.md)**: Gateway de pagamento multi-tenant.
+
+> 🔗 **Veja também**:
+> *   **[BusinessIntegration](40--entities/entities/business_integration.entity.md)**: Credenciais por tenant.
 
 ### [`60--known-errors`](60--known-errors/) (Erros Conhecidos)
 Base de conhecimento para troubleshooting.
