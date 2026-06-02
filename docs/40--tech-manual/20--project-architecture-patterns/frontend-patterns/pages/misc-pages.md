@@ -50,8 +50,8 @@ Exibe dados do usuário autenticado e seu contexto: visão geral (último acesso
 | :--- | :--- |
 | **Componente** | `IasPage` (`resources/js/Pages/IasPage.vue`) |
 
-> [!WARNING]
-> **Stub não implementado.** O componente é apenas `<div />` com um texto solto de depuração (`"aaa Pode ver isso?"`) renderizado fora de qualquer elemento. **Ação recomendada (código):** remover o texto solto e substituir por um *empty state* adequado ou remover a rota até a tela existir.
+> [!NOTE]
+> **Placeholder (em construção).** A tela exibe hoje um *empty state* ("Assistentes de IA — em construção"). É o ponto de partida para a futura gestão de assistentes de IA. _(Anteriormente era um stub com texto de debug solto; corrigido.)_
 
 ## 📚 Documentos — `/documentos`
 
