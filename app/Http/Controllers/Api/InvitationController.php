@@ -29,7 +29,7 @@ class InvitationController extends Controller
     {
         $data = $request->validate([
             'email' => 'required|email',
-            'role_id' => 'nullable|integer|exists:roles,role_id',
+            'role_id' => 'required|integer|exists:roles,role_id',
             'business_unit_id' => 'nullable|integer',
         ]);
 
@@ -52,7 +52,7 @@ class InvitationController extends Controller
         $invitation = UserInvitation::create([
             'business_id' => $businessId,
             'business_unit_id' => $data['business_unit_id'] ?? null,
-            'role_id' => $data['role_id'] ?? null,
+            'role_id' => $data['role_id'],
             'email' => $data['email'],
             'token' => $hashed,
             'status' => 'pending',
