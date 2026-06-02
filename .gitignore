@@ -67,3 +67,13 @@ _legacy_v1_ai-doc
 # OpenHands - Agent context and conversations
 .openhands/
 .openhands-state/
+
+# Test/debug artifacts (não versionar saídas de execução)
+all_tests_output.txt
+all_tests_result.txt
+test-results.txt
+test_output.txt
+test-failure.json
+test_failures*.txt
+/logfile
+error_log.txt
