@@ -86,7 +86,7 @@ class AppointmentRepository implements AppointmentRepositoryInterface
                         $sub->select('lookup_id')
                             ->from('lookups')
                             ->where('type', 'appointment_status')
-                            ->whereIn('slug', ['canceled', 'no_show']);
+                            ->whereIn('value', ['canceled', 'no_show']);
                     });
             })
             ->exists();
