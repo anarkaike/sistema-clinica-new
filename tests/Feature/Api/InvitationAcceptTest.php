@@ -4,6 +4,7 @@ namespace Tests\Feature\Api;
 
 use App\Models\Business;
 use App\Models\Membership;
+use App\Models\Role;
 use App\Models\User;
 use App\Models\UserInvitation;
 use Tests\Concerns\RefreshesPostgresDatabase;
@@ -16,10 +17,12 @@ class InvitationAcceptTest extends TestCase
     public function test_accepting_invitation_creates_user_and_active_membership(): void
     {
         $business = Business::factory()->create();
+        $role = Role::factory()->create();
         [$plain, $hashed] = UserInvitation::generateToken();
 
         $invitation = UserInvitation::create([
             'business_id' => $business->business_id,
+            'role_id' => $role->role_id,
             'email' => 'novo@example.com',
             'token' => $hashed,
             'status' => 'pending',
