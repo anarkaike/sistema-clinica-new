@@ -916,6 +916,7 @@ const ptBR: MessageSchema = {
       noShow: 'No-show',
       conversionRate: 'Taxa de conversão',
       newPatients: 'Novos pacientes',
+      activePatients: 'Pacientes Ativos',
       averageTicket: 'Ticket Médio'
     },
     title: 'Dashboard',

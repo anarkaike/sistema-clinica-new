@@ -15,7 +15,7 @@
   >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
-      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
+      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" :loading="metricsLoading" @click="loadMetrics" />
       <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
       <GlobalButton
         :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
@@ -29,14 +29,14 @@
     </template>
     <template #body-content>
 
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboardV2.perPatient')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" /> 
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.monthlyRevenue')" :value="kpiRevenue" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.appointments')" :value="kpiAppointments" :loading="metricsLoading" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboardV2.perPatient')" :value="kpiAverageTicket" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.confirmed')" :value="kpiConfirmed" :loading="metricsLoading" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.noShow')" :value="kpiNoShow" :loading="metricsLoading" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('dashboard.points')" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.activePatients')" :value="kpiActivePatients" :loading="metricsLoading" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
     
       <ChartCardLine
         :class="cardMaxClass"
@@ -111,8 +111,17 @@ import EmptyState from '@components/ui/EmptyState.vue'
 import dayjs from 'dayjs'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useLayoutDensity, useGrid } from '@composables/layoutDensity'
+import { useDashboardMetrics } from '@composables/useDashboardMetrics'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
+
+const { metrics, loading: metricsLoading, load: loadMetrics } = useDashboardMetrics()
+const kpiRevenue = computed(() => metrics.value?.revenue ?? 0)
+const kpiAppointments = computed(() => metrics.value?.appointments ?? 0)
+const kpiAverageTicket = computed(() => metrics.value?.average_ticket ?? 0)
+const kpiConfirmed = computed(() => metrics.value?.appointments_confirmed ?? 0)
+const kpiNoShow = computed(() => metrics.value?.appointments_no_show ?? 0)
+const kpiActivePatients = computed(() => metrics.value?.active_patients ?? 0)
 
 const period = ref({ start: dayjs().subtract(29,'day').startOf('day').toDate(), end: dayjs().endOf('day').toDate(), key: 'ult_30' })
 const isMobile = ref(false)
@@ -122,6 +131,7 @@ const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'right')
 onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
+  loadMetrics()
 })
 
 onUnmounted(() => {
