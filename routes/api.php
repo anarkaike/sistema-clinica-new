@@ -104,6 +104,13 @@ Route::middleware(['api'])->group(function () {
     Route::post('v1/auth/logout', [\App\Http\Controllers\Api\AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::get('v1/auth/session', [\App\Http\Controllers\Api\AuthController::class, 'session'])->middleware('auth:sanctum');
 
+    // Convites de usuário: criação exige autenticação; aceite é público (valida token)
+    Route::post('v1/invitations', [\App\Http\Controllers\Api\InvitationController::class, 'store'])->middleware('auth:sanctum');
+    Route::post('v1/invitations/{token}/accept', [\App\Http\Controllers\Api\InvitationController::class, 'accept'])->middleware('throttle:login');
+
+    // Métricas agregadas do dashboard (por tenant)
+    Route::get('v1/metrics/dashboard', [\App\Http\Controllers\Api\MetricsController::class, 'dashboard'])->middleware('auth:sanctum');
+
     Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')))
         ->withoutMiddleware([
             \App\Http\Middleware\EnsureAuthenticated::class,
