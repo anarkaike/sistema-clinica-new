@@ -27,6 +27,7 @@ Enquanto `frontend-patterns` explica os padrões arquiteturais gerais, esta subp
 
 - **[`users-page.md`](./users-page.md)**: Blueprint completo da página de usuários (UI, catálogo, testes).
 - **[`schedule-page.md`](./schedule-page.md)**: Blueprint da página de Agenda (`/agenda`, calendário e filtros).
+- **[`entity-index-page.md`](./entity-index-page.md)**: Padrão compartilhado das telas de listagem CRUD (`EntityIndexPage` + `useEntityPage`) — cobre comandas, pacientes, procedimentos, pacotes, agendamentos e usuários.
 - _(adicione novas páginas conforme criado no produto)._
 
 ## 🗺️ Inventário de Páginas
@@ -44,12 +45,12 @@ Fonte da verdade: as chamadas `Inertia::render(...)` em `routes/web.php`. Págin
 | `/relatorios` | `NewPages/Dashboard/ReportsPage` | — | 📄 |
 | `/experiencia` | `NewPages/Dashboard/ExperiencePage` | — | 📄 |
 | `/agenda` | `NewPages/Schedule/SchedulePage` | ✅ | ✅ [schedule-page](schedule-page.md) |
-| `/agendamentos` | `NewPages/Appointments/AppointmentsPage` | — | 📄 |
-| `/comandas` | `NewPages/Sales/SalesPage` | — | 📄 |
+| `/agendamentos` | `NewPages/Appointments/AppointmentsPage` | — | ✅ [entity-index-page](entity-index-page.md) |
+| `/comandas` | `NewPages/Sales/SalesPage` | — | ✅ [entity-index-page](entity-index-page.md) |
 | `/users` | `NewPages/Users/UsersPage` | ✅ | ✅ [users-page](users-page.md) |
-| `/procedimentos` | `NewPages/Services/ServicesPage` | ✅ | 📄 |
-| `/pacotes-de-procedimentos` | `NewPages/Services/ServicePackagesPage` | ✅ | 📄 |
-| `/pacientes` · `/patients` | `NewPage/Patients/PatientsPage` | — | 📄 |
+| `/procedimentos` | `NewPages/Services/ServicesPage` | ✅ | ✅ [entity-index-page](entity-index-page.md) |
+| `/pacotes-de-procedimentos` | `NewPages/Services/ServicePackagesPage` | ✅ | ✅ [entity-index-page](entity-index-page.md) |
+| `/pacientes` · `/patients` | `NewPage/Patients/PatientsPage` | — | ✅ [entity-index-page](entity-index-page.md) |
 | `/configuracoes` | `NewPages/Settings/SettingsPage` | — | 📄 |
 | `/profile` | `Profile/Index` | — | 📄 |
 | `/ias` | `IasPage` | — | 📄 |
