@@ -235,6 +235,17 @@ const ptBR: MessageSchema = {
     resetLinkSent: 'Link de redefinição enviado',
     resetLinkError: 'Erro ao enviar link de redefinição'
   },
+  invite: {
+    title: 'Aceitar convite',
+    subtitle: 'Você foi convidado para participar de {business}.',
+    subtitleGeneric: 'Você foi convidado para participar da equipe.',
+    accept: 'Aceitar convite',
+    invalidTitle: 'Convite inválido',
+    invalid: 'Este convite é inválido, já foi utilizado ou expirou.',
+    success: 'Convite aceito! Redirecionando para o login...',
+    error: 'Não foi possível aceitar o convite. Tente novamente.',
+    toLogin: 'Ir para o login'
+  },
   app: {
     title: 'ClinicaCare',
     welcome: 'Bem-vindo!',
@@ -916,6 +927,7 @@ const ptBR: MessageSchema = {
       noShow: 'No-show',
       conversionRate: 'Taxa de conversão',
       newPatients: 'Novos pacientes',
+      activePatients: 'Pacientes Ativos',
       averageTicket: 'Ticket Médio'
     },
     title: 'Dashboard',

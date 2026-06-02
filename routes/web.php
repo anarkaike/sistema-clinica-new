@@ -3,15 +3,16 @@
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
-use Illuminate\Support\Facades\Log;
 
 Route::get('/', fn () => redirect('/login'));
 
 Route::get('/test-log', function () {
     Log::info('Test backend log entry from web route.');
+
     return 'Log entry added!';
 });
 
@@ -118,6 +119,22 @@ $loginPageHandler = function ($slugOrDomain = null) {
 };
 
 Route::get('/login', $loginPageHandler)->name('login');
+
+Route::get('/convite/{token}', function (string $token) {
+    $invitation = \App\Models\UserInvitation::query()
+        ->where('token', \App\Models\UserInvitation::hashToken($token))
+        ->first();
+
+    $valid = $invitation !== null && $invitation->isPending();
+
+    return Inertia::render('Auth/AcceptInvitePage', [
+        'token' => $token,
+        'email' => $valid ? $invitation->email : null,
+        'businessName' => $valid ? ($invitation->business?->name ?? null) : null,
+        'valid' => $valid,
+    ]);
+})->name('invitations.accept');
+
 Route::get('/{slugOrDomain}/login', $loginPageHandler)->name('login.tenant');
 
 Route::post('/login', function () {
@@ -134,7 +151,7 @@ Route::post('/login', function () {
         ->where('email', $data['email'])
         ->first();
 
-    if (!$user) {
+    if (! $user) {
         Log::warning('Login failed: user not found', ['username' => $data['email']]);
     } elseif (! Hash::check($data['password'], (string) ($user->password))) {
         Log::warning('Login failed: invalid password', ['username' => $data['email']]);
