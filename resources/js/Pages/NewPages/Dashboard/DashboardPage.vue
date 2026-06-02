@@ -14,19 +14,19 @@
   >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
-      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
+      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" :loading="metricsLoading" @click="loadMetrics" />
       <GlobalButton :label="t('common.generateReport')" icon="FileDown" color="violet" appearance="solid" size="md" />
       <DensityPopoverButton />
     </template>
     <template #body-content>
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.monthlyRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.appointments')" :value="125" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.monthlyRevenue')" :value="kpiRevenue" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.appointments')" :value="kpiAppointments" :loading="metricsLoading" format="number" :delta="0.0" icon="Calendar" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.averageTicket')" :value="kpiAverageTicket" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.nps')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="'pt'" icon="HeartHandshake" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.confirmed')" :value="53" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.noShow')" :value="10" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.confirmed')" :value="kpiConfirmed" :loading="metricsLoading" format="number" :delta="0.0" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.noShow')" :value="kpiNoShow" :loading="metricsLoading" format="number" :delta="0.0" invert icon="XOctagon" variant="amber" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('dashboard.cards.conversionRate')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="'pt'" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('dashboard.cards.activePatients')" :value="kpiActivePatients" :loading="metricsLoading" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
 
       <ChartCardLine :class="cardMinMaxClass" :title="t('dashboard.lineTitle')" :subtitle="t('dashboard.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
       <ChartCardDonut :class="cardMinClass" :title="t('dashboard.donutTitle')" :subtitle="t('dashboard.donutSubtitle')" :legendPosition="donutLegendPosition" :height="220" :options="donutOptions" :series="donutSeries" />
@@ -50,6 +50,7 @@ import { useAuthStore } from '@stores/auth'
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useDensityProvider, useDensityClasses, gridCols, useGridCards } from '@composables/layoutDensity'
+import { useDashboardMetrics } from '@composables/useDashboardMetrics'
 import DensityPopoverButton from '@components/ui/density/DensityPopoverButton.vue'
 
 const defaultMessages: Record<string, string> = {
@@ -65,6 +66,7 @@ const defaultMessages: Record<string, string> = {
   'dashboard.cards.noShow': 'No-Show',
   'dashboard.cards.conversionRate': 'Taxa de Conversão',
   'dashboard.cards.newPatients': 'Novos Pacientes',
+  'dashboard.cards.activePatients': 'Pacientes Ativos',
   'dashboard.lineTitle': 'Receitas por Mês',
   'dashboard.lineSubtitle': 'Evolução mensal',
   'dashboard.donutTitle': 'Serviços',
@@ -121,6 +123,14 @@ const donutLegendPosition = computed(() => (isMobile.value ? 'bottom' : 'bottom'
 const controller = useDensityProvider('ui:dashboardLayoutDensity', 'auto')
 const mobileView = controller.density
 
+const { metrics, loading: metricsLoading, load: loadMetrics } = useDashboardMetrics()
+const kpiRevenue = computed(() => metrics.value?.revenue ?? 0)
+const kpiAppointments = computed(() => metrics.value?.appointments ?? 0)
+const kpiAverageTicket = computed(() => metrics.value?.average_ticket ?? 0)
+const kpiConfirmed = computed(() => metrics.value?.appointments_confirmed ?? 0)
+const kpiNoShow = computed(() => metrics.value?.appointments_no_show ?? 0)
+const kpiActivePatients = computed(() => metrics.value?.active_patients ?? 0)
+
 const cards = useGridCards(mobileView)
 const cardMiniClass = cards.mini
 const cardMaxClass = cards.max
@@ -133,6 +143,7 @@ const cardMinMaxClass = cards.minMax
 onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
+  loadMetrics()
 })
 onUnmounted(() => {
   window.removeEventListener('resize', checkMobile)
