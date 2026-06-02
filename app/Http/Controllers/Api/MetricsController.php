@@ -24,4 +24,30 @@ class MetricsController extends Controller
             'data' => $this->metrics->dashboardMetrics((int) $businessId),
         ]);
     }
+
+    /**
+     * KPIs operacionais (agenda) para o tenant corrente.
+     */
+    public function operational(Request $request): JsonResponse
+    {
+        $businessId = TenantContext::fromRequest($request)->businessId();
+        abort_if(! $businessId, 422, 'Contexto de tenant ausente.');
+
+        return response()->json([
+            'data' => $this->metrics->operationalMetrics((int) $businessId),
+        ]);
+    }
+
+    /**
+     * KPIs de relatório (faturamento + agenda) para o tenant corrente.
+     */
+    public function reports(Request $request): JsonResponse
+    {
+        $businessId = TenantContext::fromRequest($request)->businessId();
+        abort_if(! $businessId, 422, 'Contexto de tenant ausente.');
+
+        return response()->json([
+            'data' => $this->metrics->reportsMetrics((int) $businessId),
+        ]);
+    }
 }

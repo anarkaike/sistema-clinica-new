@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\Lookup;
 use App\Models\Sale;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Agrega métricas do dashboard por tenant. Todas as consultas são escopadas
@@ -58,6 +59,117 @@ class MetricsService
             'appointments_confirmed' => $confirmed,
             'appointments_no_show' => $noShow,
             'active_patients' => $activePatients,
+        ];
+    }
+
+    /**
+     * KPIs operacionais (agenda) para a MetricsPage.
+     *
+     * Observação: a taxa de ocupação (occupancy_rate) depende de expandir as
+     * escalas semanais (UserWorkSchedule) e os overrides ao longo do período,
+     * ficando como próximo passo.
+     *
+     * @return array<string,mixed>
+     */
+    public function operationalMetrics(int $businessId, ?Carbon $from = null, ?Carbon $to = null): array
+    {
+        $from ??= now()->startOfMonth();
+        $to ??= now()->endOfMonth();
+
+        $appointments = Appointment::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('start_time', [$from, $to]);
+
+        $total = (clone $appointments)->count();
+        $confirmed = (clone $appointments)->whereIn('status_lookup_id', $this->statusIds(['confirmed', 'completed']))->count();
+        $noShow = (clone $appointments)->whereIn('status_lookup_id', $this->statusIds(['no_show']))->count();
+        $reschedules = (clone $appointments)->whereIn('status_lookup_id', $this->statusIds(['rescheduled']))->count();
+        $cancellations = (clone $appointments)->whereIn('status_lookup_id', $this->statusIds(['canceled']))->count();
+
+        $avgMinutes = (float) (clone $appointments)
+            ->whereIn('status_lookup_id', $this->statusIds(['completed']))
+            ->whereNotNull('end_time')
+            ->avg(DB::raw('EXTRACT(EPOCH FROM (end_time - start_time)) / 60'));
+
+        return [
+            'period' => $this->periodPayload($from, $to),
+            'total_appointments' => $total,
+            'confirmation_rate' => $this->rate($confirmed, $total),
+            'no_show_rate' => $this->rate($noShow, $total),
+            'reschedules' => $reschedules,
+            'cancellations' => $cancellations,
+            'new_patients' => $this->newPatientsCount($businessId, $from, $to),
+            'avg_time_per_consult' => round($avgMinutes, 1),
+        ];
+    }
+
+    /**
+     * KPIs de relatório (faturamento + agenda) para a ReportsPage.
+     *
+     * @return array<string,mixed>
+     */
+    public function reportsMetrics(int $businessId, ?Carbon $from = null, ?Carbon $to = null): array
+    {
+        $from ??= now()->startOfMonth();
+        $to ??= now()->endOfMonth();
+
+        $sales = Sale::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('created_at', [$from, $to]);
+
+        $revenue = (float) (clone $sales)->sum('final_amount');
+        $salesCount = (clone $sales)->count();
+
+        $appointments = Appointment::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('start_time', [$from, $to])
+            ->count();
+
+        return [
+            'period' => $this->periodPayload($from, $to),
+            'total_revenue' => round($revenue, 2),
+            'appointments' => $appointments,
+            'new_patients' => $this->newPatientsCount($businessId, $from, $to),
+            'average_ticket' => $salesCount > 0 ? round($revenue / $salesCount, 2) : 0.0,
+        ];
+    }
+
+    /**
+     * Pacientes "novos" no período: cujo primeiro agendamento na empresa
+     * ocorreu dentro da janela (não tinham agendamento antes de `from`).
+     */
+    private function newPatientsCount(int $businessId, Carbon $from, Carbon $to): int
+    {
+        $hadBefore = Appointment::query()
+            ->where('business_id', $businessId)
+            ->where('start_time', '<', $from)
+            ->distinct()
+            ->pluck('user_patient_id');
+
+        return Appointment::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('start_time', [$from, $to])
+            ->whereNotIn('user_patient_id', $hadBefore)
+            ->distinct()
+            ->count('user_patient_id');
+    }
+
+    /**
+     * Percentual (0–100) de `part` sobre `total`, com 1 casa decimal.
+     */
+    private function rate(int $part, int $total): float
+    {
+        return $total > 0 ? round($part / $total * 100, 1) : 0.0;
+    }
+
+    /**
+     * @return array{from:string,to:string}
+     */
+    private function periodPayload(Carbon $from, Carbon $to): array
+    {
+        return [
+            'from' => $from->toIso8601String(),
+            'to' => $to->toIso8601String(),
         ];
     }
 
