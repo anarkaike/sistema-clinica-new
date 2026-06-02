@@ -50,4 +50,17 @@ class MetricsController extends Controller
             'data' => $this->metrics->reportsMetrics((int) $businessId),
         ]);
     }
+
+    /**
+     * KPIs financeiros para o tenant corrente.
+     */
+    public function financial(Request $request): JsonResponse
+    {
+        $businessId = TenantContext::fromRequest($request)->businessId();
+        abort_if(! $businessId, 422, 'Contexto de tenant ausente.');
+
+        return response()->json([
+            'data' => $this->metrics->financialMetrics((int) $businessId),
+        ]);
+    }
 }

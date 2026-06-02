@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Appointment;
 use App\Models\Lookup;
+use App\Models\MercadoPagoSubscription;
 use App\Models\Sale;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -135,6 +136,63 @@ class MetricsService
     }
 
     /**
+     * KPIs financeiros para a FinancialPage.
+     *
+     * Cobre apenas o que tem fonte de dados confiável: receita (vendas não
+     * canceladas), ticket médio, crescimento vs. período anterior de mesma
+     * duração, valor pendente (vendas com status `pending`) e receita
+     * recorrente (assinaturas MercadoPago ativas). Receita nova, conversão e
+     * margem de lucro dependem de dados de origem/custo e ficam como próximos
+     * passos.
+     *
+     * @return array<string,mixed>
+     */
+    public function financialMetrics(int $businessId, ?Carbon $from = null, ?Carbon $to = null): array
+    {
+        $from ??= now()->startOfMonth();
+        $to ??= now()->endOfMonth();
+
+        $cancelled = $this->lookupIds('sale_status', ['cancelled']);
+
+        $sales = Sale::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('created_at', [$from, $to])
+            ->whereNotIn('status_lookup_id', $cancelled);
+
+        $revenue = (float) (clone $sales)->sum('final_amount');
+        $salesCount = (clone $sales)->count();
+
+        $length = (int) $from->diffInSeconds($to);
+        $prevTo = (clone $from)->subSecond();
+        $prevFrom = (clone $prevTo)->subSeconds($length);
+        $prevRevenue = (float) Sale::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('created_at', [$prevFrom, $prevTo])
+            ->whereNotIn('status_lookup_id', $cancelled)
+            ->sum('final_amount');
+
+        $pendingValue = (float) Sale::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('created_at', [$from, $to])
+            ->whereIn('status_lookup_id', $this->lookupIds('sale_status', ['pending']))
+            ->sum('final_amount');
+
+        $recurringRevenue = (float) MercadoPagoSubscription::query()
+            ->where('business_id', $businessId)
+            ->where('status', 'authorized')
+            ->sum('amount');
+
+        return [
+            'period' => $this->periodPayload($from, $to),
+            'total_revenue' => round($revenue, 2),
+            'recurring_revenue' => round($recurringRevenue, 2),
+            'average_ticket' => $salesCount > 0 ? round($revenue / $salesCount, 2) : 0.0,
+            'growth' => $prevRevenue > 0 ? round(($revenue - $prevRevenue) / $prevRevenue * 100, 1) : 0.0,
+            'pending_value' => round($pendingValue, 2),
+        ];
+    }
+
+    /**
      * Pacientes "novos" no período: cujo primeiro agendamento na empresa
      * ocorreu dentro da janela (não tinham agendamento antes de `from`).
      */
@@ -175,15 +233,26 @@ class MetricsService
 
     /**
      * IDs de lookup (type=appointment_status) para os valores informados.
-     * Obs.: a coluna de chave do lookup é `value` (não `slug`).
      *
      * @param  array<int,string>  $values
      * @return array<int,int>
      */
     private function statusIds(array $values): array
     {
+        return $this->lookupIds('appointment_status', $values);
+    }
+
+    /**
+     * IDs de lookup do tipo informado para os valores dados.
+     * Obs.: a coluna de chave do lookup é `value` (não `slug`).
+     *
+     * @param  array<int,string>  $values
+     * @return array<int,int>
+     */
+    private function lookupIds(string $type, array $values): array
+    {
         return Lookup::query()
-            ->where('type', 'appointment_status')
+            ->where('type', $type)
             ->whereIn('value', $values)
             ->pluck('lookup_id')
             ->all();
