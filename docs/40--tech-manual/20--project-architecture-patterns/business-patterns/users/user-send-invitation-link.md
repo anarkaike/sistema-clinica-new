@@ -1,9 +1,9 @@
 ---
 title: Regra · Enviar Link de Convite
 subtitle: business-patterns/users
-description: Convite de usuário por link/e-mail — estado atual (não implementado no backend) e proposta.
+description: Convite de usuário por link/e-mail — tabela, token, e-mail e aceite que cria User + Membership.
 author: Domain Chapter
-status: draft
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Business Patterns](../README.md) > [Users](README.md) > Enviar Convite
@@ -14,22 +14,26 @@ status: draft
 
 > 📅 **Última Atualização**: 2026-06-01 | 👤 **Responsável**: Domain Chapter
 >
-> ![Status](https://img.shields.io/badge/Status-Não_implementado-lightgrey?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Implementado-success?style=flat-square)
 
 ---
 
-## ⚠️ Estado Atual
+## 📋 Implementação
 
-> [!WARNING]
-> **Não há fluxo de convite por link implementado no backend.** Uma busca por `invit*` encontra apenas **strings de UI** nos arquivos de i18n (`resources/js/i18n/messages/*.ts`) — não existem tabela de convites, token, e-mail de convite, controller ou rota correspondentes.
+| Atributo | Valor |
+| :--- | :--- |
+| **Tabela** | `user_invitations` (`invitation_id`, `business_id`, `business_unit_id`, `role_id`, `email`, `token` (sha256), `status`, `expires_at`, `accepted_at`, `invited_by`) |
+| **Model** | `App\Models\UserInvitation` (`TenantOwned`; `generateToken()`/`hashToken()`, `isPending()`, `markAccepted()`) |
+| **Controller** | `App\Http\Controllers\Api\InvitationController` (`store`, `accept`) |
+| **E-mail** | `App\Mail\UserInvitationMail` + view `emails/invitation.blade.php` |
+| **Rotas** | `POST /api/v1/invitations` (auth) · `POST /api/v1/invitations/{token}/accept` (público, throttle) |
+| **TTL** | 72h (constante no controller) |
 
-O **provisionamento atual** de usuários ocorre por:
-1. **Criação direta** com senha definida pelo admin (`POST /api/users`), ou
-2. **Silent Attach** — vincular um usuário global já existente ao tenant via novo `Membership` (ver **[Criar Usuário](user-create.md)**).
+### Fluxo
+1. **Criar** (`store`, autenticado): valida `email`/`role_id`; resolve `business_id` do [TenantContext](../../backend-patterns/multi-tenancy.md); recusa se já for membro; gera token (**guarda só o hash** sha256), cria o convite `pending` e envia o e-mail com link `…/convite/{token}`.
+2. **Aceitar** (`accept`, público): valida token (pendente + não expirado) e `name`/`password` (confirmados); numa transação, cria o `User` se novo (senha hash) e o `Membership` (`status active`) — reaproveitando o **Silent Attach** ([Criar Usuário](user-create.md)) — e marca o convite como `accepted`.
 
-Em ambos os casos, **o admin define os dados**; a pessoa convidada não recebe um link para autoconcluir o cadastro.
-
-## ✅ Cenários (Gherkin — alvo da implementação)
+## ✅ Cenários (Gherkin)
 
 ```gherkin
 Cenário: Convidar por e-mail
@@ -49,12 +53,15 @@ Cenário: Convite expirado
   Então o aceite é recusado e um novo convite pode ser solicitado
 ```
 
-## 🧩 Proposta de Implementação
+## 🔒 Segurança & Limitações
 
-1. **Persistência**: tabela `user_invitations` (`email`, `business_id`, `role_id`, `token` hash, `expires_at`, `accepted_at`, `invited_by`).
-2. **Envio**: Mailable de convite (ver [Integrações & Mail](../../backend-patterns/integrations-mail.md)) com link assinado (`signed` route) ou token.
-3. **Aceite**: endpoint público que valida token/expiração e cria `User` (se novo) + `Membership` (`active`), reaproveitando a lógica de **Silent Attach**.
-4. **Segurança**: token de uso único, expiração curta, rate limiting; auditar emissão e aceite.
+- **Token nunca em claro no banco**: persistimos apenas `sha256(token)`; o valor em claro só vai no link do e-mail.
+- **Expiração**: 72h (constante `InvitationController::TTL_HOURS`); `accept` recusa convites expirados/não-pendentes (422).
+- **Rate limiting**: o aceite usa `throttle:login`.
+- **Não duplica vínculo**: `store` recusa e-mail já membro; `accept` não recria `Membership` existente.
+
+> [!NOTE]
+> Pendências (próximos passos): página de frontend em `/convite/{token}` (o link já aponta para lá); auditar emissão/aceite via [Telemetria](../../backend-patterns/telemetry-insights.md); permitir reenvio/revogação explícita do convite (`status` já suporta `revoked`).
 
 ---
 

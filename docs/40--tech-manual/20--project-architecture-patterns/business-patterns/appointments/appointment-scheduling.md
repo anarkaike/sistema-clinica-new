@@ -87,8 +87,16 @@ $this->events->dispatch(new ModelChanged(Appointment::class, 'created', $appoint
 > [!NOTE]
 > **Ponto de atenção**: tanto `HandleAppointmentBooked` quanto `AppointmentObserver@created` chamam `notifyAppointmentCreated`. Confirme a estratégia de deduplicação antes de adicionar novos canais.
 
-> [!WARNING]
-> **Limitação atual**: a detecção de **conflito de horário** (overlap com outro agendamento do mesmo profissional) não é imposta nesta camada — o `AppointmentRepository` não valida sobreposição na criação. Tratar como invariante a reforçar (validação no `AppointmentRequest`/Handler ou constraint).
+### Detecção de conflito de horário
+
+O `BookAppointmentHandler` valida sobreposição **dentro da transação**, antes de criar: se houver outro agendamento **ativo** do mesmo profissional (`user_id`) no mesmo tenant cujo intervalo se sobrepõe, lança `App\Domain\Agenda\Exceptions\AppointmentConflictException` (HTTP **409 Conflict**).
+
+- **Overlap**: `start_time_existente < novo_end` **E** `end_time_existente > novo_start` (slots adjacentes não conflitam).
+- **Ignora** agendamentos cancelados/`no_show` e soft-deletados (`AppointmentRepository::hasConflict()`).
+- **Profissionais diferentes** podem ter o mesmo horário.
+
+> [!NOTE]
+> O caminho de **reagendamento** (update genérico) ainda não revalida conflito — ver [Reagendar](appointment-rescheduling.md). Reaproveitar `hasConflict(..., ignoreAppointmentId)` ao mover horários é o próximo passo.
 
 ---
 

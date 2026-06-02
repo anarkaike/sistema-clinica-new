@@ -26,6 +26,7 @@ Lista de débitos técnicos, refatorações desejadas e melhorias arquiteturais 
 ### Refatoração
 *   [ ] Extrair lógica de `AppointmentController` para `AppointmentService`.
 *   [ ] Padronizar respostas de erro da API (RFC-7807).
+*   [ ] **[Duplicação dos Repositórios Finance](finance-repository-duplication.md)** ⚠️ risco financeiro — bindings divergentes para o mesmo contrato.
 
 ### Performance
 *   [ ] Implementar cache em `ServiceCategoryController::index`.

@@ -65,6 +65,33 @@ class AppointmentRepository implements AppointmentRepositoryInterface
         return QueryOptimizationService::optimizeAppointmentsQuery(Appointment::query());
     }
 
+    public function hasConflict(
+        int $userId,
+        int $businessId,
+        string $startTime,
+        string $endTime,
+        ?int $ignoreAppointmentId = null
+    ): bool {
+        return Appointment::query()
+            ->where('business_id', $businessId)
+            ->where('user_id', $userId)
+            ->when($ignoreAppointmentId, fn (Builder $q) => $q->where('appointment_id', '!=', $ignoreAppointmentId))
+            // Sobreposição: início existente < novo fim E fim existente > novo início
+            ->where('start_time', '<', $endTime)
+            ->where('end_time', '>', $startTime)
+            // Ignora status que não ocupam a agenda (cancelado / no-show)
+            ->where(function (Builder $q) {
+                $q->whereNull('status_lookup_id')
+                    ->orWhereNotIn('status_lookup_id', function ($sub) {
+                        $sub->select('lookup_id')
+                            ->from('lookups')
+                            ->where('type', 'appointment_status')
+                            ->whereIn('value', ['canceled', 'no_show']);
+                    });
+            })
+            ->exists();
+    }
+
     /**
      * Get appointments for a specific business with optimization
      */

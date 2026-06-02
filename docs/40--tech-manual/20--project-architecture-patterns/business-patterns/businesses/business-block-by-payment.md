@@ -1,9 +1,9 @@
 ---
 title: Regra · Bloqueio por Pagamento
 subtitle: business-patterns/businesses
-description: Suspensão de acesso de um tenant por inadimplência — estado atual (building blocks) e lacunas de implementação.
+description: Suspensão de acesso de um tenant por inadimplência via blocked_at + evento/listener + middleware opt-in.
 author: Domain Chapter
-status: draft
+status: done
 ---
 
 > 🍞 **Caminho**: [Home](../../../../../README.md) > [Tech Manual](../../../README.md) > [Business Patterns](../README.md) > [Businesses](README.md) > Bloqueio por Pagamento
@@ -14,7 +14,7 @@ status: draft
 
 > 📅 **Última Atualização**: 2026-06-01 | 👤 **Responsável**: Domain Chapter
 >
-> ![Status](https://img.shields.io/badge/Status-Parcial-orange?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Implementado_(opt--in)-success?style=flat-square)
 
 ---
 
@@ -40,28 +40,36 @@ Cenário: Regularização reativa o acesso
   Então o acesso é restaurado
 ```
 
-## 🧩 Building blocks existentes
+## ⚙️ Implementação
 
-Os componentes para implementar a regra **já existem**, mas ainda **não estão orquestrados** num fluxo de bloqueio automático:
+O bloqueio automático por inadimplência usa uma flag reversível no `Business` (não muta memberships):
 
 | Peça | Onde | Papel |
 | :--- | :--- | :--- |
-| `mercadopago_subscriptions.status` | [MercadoPagoSubscription](../../../40--entities/entities/mercadopago_subscription.entity.md) | `authorized` / `paused` / `cancelled` / `pending` |
-| Webhook de assinatura | [Integração Mercado Pago](../../../50--integrations/mercadopago.md) | Atualiza o status da assinatura |
-| `Membership.status` | `App\Models\Membership` | `active` / `blocked` / `suspended` (contado em `UserController`) |
+| `businesses.blocked_at` / `blocked_reason` | migration `add_blocked_at_to_businesses_table` | Estado de bloqueio (nulo = ativo); `Business::isBlocked()` |
+| `SubscriptionStatusChanged` (evento) | `app/Domain/Finance/Events` | Emitido pelo webhook ao mudar status da assinatura (`lapsed()`/`restored()`) |
+| `MercadoPagoWebhookHandler::handleSubscription` | [Integração Mercado Pago](../../../50--integrations/mercadopago.md) | Dispara o evento quando há `business_id` |
+| `ApplyTenantBlockOnSubscription` (listener) | `app/Listeners/Finance` | `cancelled`/`paused` → seta `blocked_at`; `authorized` → limpa |
+| `EnsureBusinessNotBlocked` (middleware) | alias `business.active` | Responde **402 Payment Required** quando o tenant está bloqueado |
 
-## 🚧 Lacunas (a implementar)
+```mermaid
+flowchart LR
+    WH[Webhook subscription] --> EV[SubscriptionStatusChanged]
+    EV --> L[ApplyTenantBlockOnSubscription]
+    L -->|cancelled/paused| B[(blocked_at = now)]
+    L -->|authorized| U[(blocked_at = null)]
+    REQ[Request em rota protegida] --> MW{business.active}
+    MW -->|bloqueado| R402[402 Payment Required]
+    MW -->|ativo| OK[segue]
+```
+
+### Fluxo
+1. O webhook de assinatura atualiza `mercadopago_subscriptions.status` e dispara `SubscriptionStatusChanged(businessId, status)`.
+2. `ApplyTenantBlockOnSubscription` define/limpa `businesses.blocked_at` conforme o status.
+3. Rotas operacionais protegidas com o alias `business.active` retornam **402** enquanto bloqueado.
 
 > [!WARNING]
-> **Não há, hoje, bloqueio automático por pagamento no nível de `Business`**:
-> - A tabela `businesses` **não** possui coluna de status/bloqueio.
-> - Não existe listener/observer que reaja a `subscription.cancelled`/`paused` para suspender o tenant ou seus memberships.
-> - O bloqueio efetivo hoje é manual, via `Membership.status = 'blocked'/'suspended'` (sem ligação automática com a assinatura).
-
-**Proposta de implementação** (quando priorizado):
-1. Reagir ao webhook de assinatura (`MercadoPagoWebhookHandler::handleSubscription`) emitindo um evento de domínio (ex.: `SubscriptionLapsed`).
-2. Listener aplica política de bloqueio (ex.: marcar memberships como `suspended` ou adicionar `blocked_at` ao Business via migration).
-3. Middleware de acesso verifica o estado e responde com erro orientado à regularização (ver [Error Handling](../../backend-patterns/error-handling.md)).
+> **Aplicação é opt-in (intencional).** O middleware **não** é global: deve ser aplicado apenas a grupos de rotas operacionais — **nunca** às rotas de billing/pagamento/login, senão o tenant não conseguiria regularizar. O bloqueio é reversível e **não** remove memberships (ver [Bloquear Usuário](../users/user-block.md) para o bloqueio por vínculo).
 
 ---
 

@@ -48,11 +48,20 @@ AppShell (title-icon, title/subtitle, footerInfos, layoutDensity)
 ## ⚠️ Estado dos Dados
 
 > [!WARNING]
-> **Os dashboards atualmente exibem dados estáticos/placeholder, não métricas reais.** Os valores de `StatCard` (ex.: `:value="530"`, `125`, `4.9`) e as séries dos gráficos são **literais no template**; mesmo os "feedbacks recentes" da `ExperiencePage` são um `ref` hardcoded. As páginas **não** consultam o backend para métricas (não usam `useQuery`/catálogo de dados).
->
-> O único dado dinâmico observado é `useLookupsByType('patient_origin')` (categorias de um gráfico).
+> **As telas de dashboard ainda exibem valores estáticos no template** (`:value="530"`, feedbacks hardcoded). A fiação ao backend é o passo pendente do **frontend**.
 
-**Extensão recomendada (quando priorizado):** criar um módulo de métricas (`@modules/metrics` ou endpoints de agregação) e alimentar os `StatCard`/`ChartCard*` via [TanStack Query](../tanstack-query.md), substituindo os literais. Os botões "Atualizar"/"Gerar relatório" ainda não têm handler de dados conectado.
+**Backend já disponível:** existe um endpoint de métricas agregadas por tenant:
+
+```
+GET /api/v1/metrics/dashboard   (auth:sanctum)
+→ { data: { revenue, sales_count, average_ticket, appointments,
+            appointments_confirmed, appointments_no_show, active_patients, period } }
+```
+
+- Implementado por `App\Services\MetricsService::dashboardMetrics()` + `App\Http\Controllers\Api\MetricsController` (escopo `business_id`, mês corrente).
+- Cobre métricas com fonte confiável (vendas + agendamentos). **NPS, taxa de conversão e origem de pacientes** dependem de modelagem adicional e ficam como próximos passos.
+
+**Próximo passo (frontend):** criar `@modules/metrics` (query [TanStack Query](../tanstack-query.md) sobre o endpoint) e substituir os literais dos `StatCard`/`ChartCard*` pelos valores reais, com *loading/empty states*. Os botões "Atualizar"/"Gerar relatório" também precisam de handler conectado.
 
 ## ✅ Testes
 
