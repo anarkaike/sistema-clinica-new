@@ -80,6 +80,7 @@ Convenção (ver [Estrutura de Módulos](../estrutura-modulos.md)):
 | Pacotes | `/pacotes-de-procedimentos` | `@modules/services` | `ListServicePackages` / form | — |
 | Agendamentos | `/agendamentos` | `@modules/appointments` | `ListAppointments` / `AppointmentForm` | — |
 | Usuários | `/users` | `@modules/users` | ver **[users-page](users-page.md)** (blueprint detalhado) |
+| Documentos | `/documentos` | `@modules/docs` | `ListDocs` / `DocForm` | — |
 
 > [!TIP]
 > Para criar uma nova listagem de entidade, **reutilize** `EntityIndexPage` + `useEntityPage` e crie o módulo `@modules/{entity}` seguindo a convenção. Evite páginas artesanais.

@@ -29,6 +29,7 @@ Enquanto `frontend-patterns` explica os padrões arquiteturais gerais, esta subp
 - **[`schedule-page.md`](./schedule-page.md)**: Blueprint da página de Agenda (`/agenda`, calendário e filtros).
 - **[`entity-index-page.md`](./entity-index-page.md)**: Padrão compartilhado das telas de listagem CRUD (`EntityIndexPage` + `useEntityPage`) — cobre comandas, pacientes, procedimentos, pacotes, agendamentos e usuários.
 - **[`dashboard-pages.md`](./dashboard-pages.md)**: Família de dashboards (visão geral, métricas, financeiro, relatórios, experiência) — layout + componentes e estado (dados estáticos hoje).
+- **[`misc-pages.md`](./misc-pages.md)**: Telas avulsas (perfil, catálogo de componentes, theme builder, página de IAs).
 - _(adicione novas páginas conforme criado no produto)._
 
 ## 🗺️ Inventário de Páginas
@@ -53,11 +54,11 @@ Fonte da verdade: as chamadas `Inertia::render(...)` em `routes/web.php`. Págin
 | `/pacotes-de-procedimentos` | `NewPages/Services/ServicePackagesPage` | ✅ | ✅ [entity-index-page](entity-index-page.md) |
 | `/pacientes` · `/patients` | `NewPage/Patients/PatientsPage` | — | ✅ [entity-index-page](entity-index-page.md) |
 | `/configuracoes` | `NewPages/Settings/SettingsPage` | — | 📄 |
-| `/profile` | `Profile/Index` | — | 📄 |
-| `/ias` | `IasPage` | — | 📄 |
-| `/documentos` | `Docs/Index` | — | 📄 |
-| `/theme-builder` | `ThemeBuilder/Index` | — | 📄 |
-| `/componentes` | `components/Componentes` | ✅ | 📄 (showcase de UI) |
+| `/profile` | `Profile/Index` | — | ✅ [misc-pages](misc-pages.md) |
+| `/ias` | `IasPage` | — | ✅ [misc-pages](misc-pages.md) ⚠️ stub |
+| `/documentos` | `Docs/Index` | — | ✅ [entity-index-page](entity-index-page.md) |
+| `/theme-builder` | `ThemeBuilder/Index` | — | ✅ [misc-pages](misc-pages.md) |
+| `/componentes` | `components/Componentes` | ✅ | ✅ [misc-pages](misc-pages.md) (showcase de UI) |
 
 ### Telas legadas / a consolidar
 
