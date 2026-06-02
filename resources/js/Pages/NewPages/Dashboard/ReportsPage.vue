@@ -27,10 +27,10 @@
     </template>
 
     <template #body-content>
-      <StatCard :class="cardMiniClass" :title="t('reports.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('reports.cards.appointments')" :value="81" format="number" :fractionDigits="0" :delta="0.0" icon="CalendarCheck" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('reports.cards.newPatients')" :value="49" format="number" :fractionDigits="0" :delta="0.0" icon="UserPlus" variant="violet" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('reports.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="Ticket" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.totalRevenue')" :value="kpiTotalRevenue" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.appointments')" :value="kpiAppointments" :loading="metricsLoading" format="number" :fractionDigits="0" :delta="0.0" icon="CalendarCheck" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.newPatients')" :value="kpiNewPatients" :loading="metricsLoading" format="number" :fractionDigits="0" :delta="0.0" icon="UserPlus" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('reports.cards.averageTicket')" :value="kpiAverageTicket" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="Ticket" variant="amber" variantStyle="soft" />
 
       <ChartCardArea
         :class="cardMaxClass"
@@ -93,9 +93,10 @@ import ChartCardDonut from '@components/charts/ChartCardDonut.vue'
 import ChartCardBar from '@components/charts/ChartCardBar.vue'
 import Badge from '@components/ui/Badge.vue'
 import dayjs from 'dayjs'
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLayoutDensity, gridCols } from '@composables/layoutDensity'
+import { useReportsMetrics } from '@composables/useReportsMetrics'
 const defaultMessages: Record<string, string> = {
   'reports.title': 'Relatórios',
   'reports.subtitle': 'Análises e exportações',
@@ -125,6 +126,14 @@ try {
 } catch {}
 
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
+
+const { metrics, loading: metricsLoading, load: loadMetrics } = useReportsMetrics()
+const kpiTotalRevenue = computed(() => metrics.value?.total_revenue ?? 0)
+const kpiAppointments = computed(() => metrics.value?.appointments ?? 0)
+const kpiNewPatients = computed(() => metrics.value?.new_patients ?? 0)
+const kpiAverageTicket = computed(() => metrics.value?.average_ticket ?? 0)
+
+onMounted(() => { loadMetrics() })
 
 function onExportPdf(){
   window.print()

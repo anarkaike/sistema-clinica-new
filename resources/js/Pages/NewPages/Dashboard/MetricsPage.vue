@@ -14,7 +14,7 @@
   >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
-      <GlobalButton :label="t('common.update')" icon="RefreshCcw" size="md" />
+      <GlobalButton :label="t('common.update')" icon="RefreshCcw" size="md" :loading="metricsLoading" @click="refresh" />
       <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" size="md" />
       <GlobalButton
         :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
@@ -28,14 +28,14 @@
     </template>
 
     <template #body-content>
-      <StatCard :class="cardMiniClass" :title="t('metrics.cards.totalAppointments')" :value="0" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('metrics.cards.confirmationRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="CheckCircle" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('metrics.cards.noShowRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" invert icon="XOctagon" variant="amber" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('metrics.cards.reschedules')" :value="0" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('metrics.cards.cancellations')" :value="0" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('metrics.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.totalAppointments')" :value="kpiTotalAppointments" :loading="metricsLoading" format="number" :delta="0.0" icon="Calendar" variant="default" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.confirmationRate')" :value="kpiConfirmationRate" :loading="metricsLoading" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="CheckCircle" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.noShowRate')" :value="kpiNoShowRate" :loading="metricsLoading" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" invert icon="XOctagon" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.reschedules')" :value="kpiReschedules" :loading="metricsLoading" format="number" :delta="0.0" icon="RotateCcw" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.cancellations')" :value="kpiCancellations" :loading="metricsLoading" format="number" :delta="0.0" icon="CircleX" variant="rose" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.newPatients')" :value="kpiNewPatients" :loading="metricsLoading" format="number" :delta="0.0" icon="UserPlus" variant="green" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('metrics.cards.occupancyRate')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('metrics.deltaSuffix')" icon="TrendingUp" variant="blue" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('metrics.cards.avgTimePerConsult')" :value="0" format="number" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('metrics.cards.avgTimePerConsult')" :value="kpiAvgTime" :loading="metricsLoading" format="number" :fractionDigits="1" :delta="0.0" icon="Timer" variant="violet" variantStyle="soft" />
 
       <ChartCardArea
         :class="cardMinClass"
@@ -71,11 +71,21 @@ import Pagination from '@components/ui/Pagination.vue'
 import GlobalButton from '@components/ui/buttons/GlobalButton.vue'
 import PeriodPickerButton from '@components/ui/buttons/PeriodPickerButton.vue'
 import Icon from '@components/ui/Icon.vue'
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useLayoutDensity, gridCols } from '@composables/layoutDensity'
+import { useOperationalMetrics } from '@composables/useOperationalMetrics'
 import dayjs from 'dayjs'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
+
+const { metrics, loading: metricsLoading, load: loadMetrics } = useOperationalMetrics()
+const kpiTotalAppointments = computed(() => metrics.value?.total_appointments ?? 0)
+const kpiConfirmationRate = computed(() => metrics.value?.confirmation_rate ?? 0)
+const kpiNoShowRate = computed(() => metrics.value?.no_show_rate ?? 0)
+const kpiReschedules = computed(() => metrics.value?.reschedules ?? 0)
+const kpiCancellations = computed(() => metrics.value?.cancellations ?? 0)
+const kpiNewPatients = computed(() => metrics.value?.new_patients ?? 0)
+const kpiAvgTime = computed(() => metrics.value?.avg_time_per_consult ?? 0)
 
 const page = ref(1)
 const pages = ref(1)
@@ -85,8 +95,10 @@ const { density: mobileView, toggle: toggleMobileView } = useLayoutDensity('ui:m
 
 const period = ref({ start: dayjs().startOf('week').toDate(), end: dayjs().endOf('week').toDate(), key: 'semana' })
 
-function refresh(){ /* placeholder para ação de atualização */ }
+function refresh(){ loadMetrics() }
 function generateReport(){ /* placeholder para ação de relatório */ }
+
+onMounted(() => { loadMetrics() })
 
 let weekdaysShort = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
 try {

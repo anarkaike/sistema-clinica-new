@@ -110,6 +110,8 @@ Route::middleware(['api'])->group(function () {
 
     // Métricas agregadas do dashboard (por tenant)
     Route::get('v1/metrics/dashboard', [\App\Http\Controllers\Api\MetricsController::class, 'dashboard'])->middleware('auth:sanctum');
+    Route::get('v1/metrics/operational', [\App\Http\Controllers\Api\MetricsController::class, 'operational'])->middleware('auth:sanctum');
+    Route::get('v1/metrics/reports', [\App\Http\Controllers\Api\MetricsController::class, 'reports'])->middleware('auth:sanctum');
 
     Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')))
         ->withoutMiddleware([
@@ -221,7 +223,6 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Route::get('business-units/sync', [\App\Http\Controllers\Api\BusinessUnitController::class, 'sync']);
     Orion::resource('business-units', \App\Http\Controllers\Api\BusinessUnitController::class);
 
-
     Orion::resource('businesses', \App\Http\Controllers\Api\BusinessController::class);
     Orion::resource('cache', \App\Http\Controllers\Api\CacheController::class);
     Orion::resource('cache-locks', \App\Http\Controllers\Api\CacheLockController::class);
@@ -271,11 +272,11 @@ Route::prefix('v1')->middleware(['throttle:api', 'auth:sanctum'])->group(functio
     Orion::resource('transactions', \App\Http\Controllers\Api\TransactionController::class);
     Orion::resource('user-patients', \App\Http\Controllers\Api\UserPatientController::class);
     Orion::resource('user-professionals', \App\Http\Controllers\Api\UserProfessionalController::class);
-    
+
     // Rotas customizadas para horários de trabalho (antes do Orion resource)
     Route::get('users/{userId}/work-schedules', [\App\Http\Controllers\UserWorkScheduleController::class, 'index']);
     Route::post('users/{userId}/work-schedules', [\App\Http\Controllers\UserWorkScheduleController::class, 'store']);
-    
+
     Orion::resource('user-work-schedules', \App\Http\Controllers\Api\UserWorkScheduleController::class);
 });
 
