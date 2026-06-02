@@ -26,7 +26,50 @@ Enquanto `frontend-patterns` explica os padrões arquiteturais gerais, esta subp
 ## 📑 Conteúdo
 
 - **[`users-page.md`](./users-page.md)**: Blueprint completo da página de usuários (UI, catálogo, testes).
+- **[`schedule-page.md`](./schedule-page.md)**: Blueprint da página de Agenda (`/agenda`, calendário e filtros).
 - _(adicione novas páginas conforme criado no produto)._
+
+## 🗺️ Inventário de Páginas
+
+Fonte da verdade: as chamadas `Inertia::render(...)` em `routes/web.php`. Páginas com `__tests__` têm cobertura de testes de componente (Vitest).
+
+### Telas ativas
+
+| URL | Componente Inertia | Testes | Ficha |
+| :--- | :--- | :---: | :--- |
+| `/dashboard` | `NewPages/Dashboard/DashboardPage` | — | 📄 |
+| `/dashboard-v2` | `NewPages/Dashboard/DashboardV2Page` | — | 📄 |
+| `/metricas` | `NewPages/Dashboard/MetricsPage` | — | 📄 |
+| `/financeiro` | `NewPages/Dashboard/FinancialPage` | — | 📄 |
+| `/relatorios` | `NewPages/Dashboard/ReportsPage` | — | 📄 |
+| `/experiencia` | `NewPages/Dashboard/ExperiencePage` | — | 📄 |
+| `/agenda` | `NewPages/Schedule/SchedulePage` | ✅ | ✅ [schedule-page](schedule-page.md) |
+| `/agendamentos` | `NewPages/Appointments/AppointmentsPage` | — | 📄 |
+| `/comandas` | `NewPages/Sales/SalesPage` | — | 📄 |
+| `/users` | `NewPages/Users/UsersPage` | ✅ | ✅ [users-page](users-page.md) |
+| `/procedimentos` | `NewPages/Services/ServicesPage` | ✅ | 📄 |
+| `/pacotes-de-procedimentos` | `NewPages/Services/ServicePackagesPage` | ✅ | 📄 |
+| `/pacientes` · `/patients` | `NewPage/Patients/PatientsPage` | — | 📄 |
+| `/configuracoes` | `NewPages/Settings/SettingsPage` | — | 📄 |
+| `/profile` | `Profile/Index` | — | 📄 |
+| `/ias` | `IasPage` | — | 📄 |
+| `/documentos` | `Docs/Index` | — | 📄 |
+| `/theme-builder` | `ThemeBuilder/Index` | — | 📄 |
+| `/componentes` | `components/Componentes` | ✅ | 📄 (showcase de UI) |
+
+### Telas legadas / a consolidar
+
+> ⚠️ Coexistem rotas antigas e novas. Documentadas aqui para evitar edição na tela errada.
+
+| URL | Componente | Observação |
+| :--- | :--- | :--- |
+| `/sales` · `/sales/create` | `Sales/Index` · `Sales/Create` | Substituídas por `/comandas` (`NewPages/Sales/SalesPage`). |
+| `/appointments*` | `Appointments/Index` · `Create` · `Edit` | Versão nova é `/agendamentos`. |
+| `/transactions` | `Transactions/Index` | Fluxo financeiro legado. |
+| `/patients/create` · `/patients/{id}/edit` | `Patients/Create` · `Patients/Edit` | CRUD legado (a listagem já usa `NewPage/Patients`). |
+| — | `Pages/Agenda/Index.vue` | **Não roteada**; legado de calendário. |
+
+> **Legenda**: ✅ tem ficha/testes · 📄 sem ficha (candidata a blueprint) · — sem testes de componente.
 
 ## 🤝 Convenções Locais
 
