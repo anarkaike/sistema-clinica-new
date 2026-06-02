@@ -28,6 +28,8 @@ Enquanto `frontend-patterns` explica os padrões arquiteturais gerais, esta subp
 - **[`users-page.md`](./users-page.md)**: Blueprint completo da página de usuários (UI, catálogo, testes).
 - **[`schedule-page.md`](./schedule-page.md)**: Blueprint da página de Agenda (`/agenda`, calendário e filtros).
 - **[`entity-index-page.md`](./entity-index-page.md)**: Padrão compartilhado das telas de listagem CRUD (`EntityIndexPage` + `useEntityPage`) — cobre comandas, pacientes, procedimentos, pacotes, agendamentos e usuários.
+- **[`dashboard-pages.md`](./dashboard-pages.md)**: Família de dashboards (visão geral, métricas, financeiro, relatórios, experiência) — layout + componentes e estado (dados estáticos hoje).
+- **[`misc-pages.md`](./misc-pages.md)**: Telas avulsas (perfil, catálogo de componentes, theme builder, página de IAs).
 - _(adicione novas páginas conforme criado no produto)._
 
 ## 🗺️ Inventário de Páginas
@@ -38,12 +40,12 @@ Fonte da verdade: as chamadas `Inertia::render(...)` em `routes/web.php`. Págin
 
 | URL | Componente Inertia | Testes | Ficha |
 | :--- | :--- | :---: | :--- |
-| `/dashboard` | `NewPages/Dashboard/DashboardPage` | — | 📄 |
-| `/dashboard-v2` | `NewPages/Dashboard/DashboardV2Page` | — | 📄 |
-| `/metricas` | `NewPages/Dashboard/MetricsPage` | — | 📄 |
-| `/financeiro` | `NewPages/Dashboard/FinancialPage` | — | 📄 |
-| `/relatorios` | `NewPages/Dashboard/ReportsPage` | — | 📄 |
-| `/experiencia` | `NewPages/Dashboard/ExperiencePage` | — | 📄 |
+| `/dashboard` | `NewPages/Dashboard/DashboardPage` | — | ✅ [dashboard-pages](dashboard-pages.md) |
+| `/dashboard-v2` | `NewPages/Dashboard/DashboardV2Page` | — | ✅ [dashboard-pages](dashboard-pages.md) |
+| `/metricas` | `NewPages/Dashboard/MetricsPage` | — | ✅ [dashboard-pages](dashboard-pages.md) |
+| `/financeiro` | `NewPages/Dashboard/FinancialPage` | — | ✅ [dashboard-pages](dashboard-pages.md) |
+| `/relatorios` | `NewPages/Dashboard/ReportsPage` | — | ✅ [dashboard-pages](dashboard-pages.md) |
+| `/experiencia` | `NewPages/Dashboard/ExperiencePage` | — | ✅ [dashboard-pages](dashboard-pages.md) |
 | `/agenda` | `NewPages/Schedule/SchedulePage` | ✅ | ✅ [schedule-page](schedule-page.md) |
 | `/agendamentos` | `NewPages/Appointments/AppointmentsPage` | — | ✅ [entity-index-page](entity-index-page.md) |
 | `/comandas` | `NewPages/Sales/SalesPage` | — | ✅ [entity-index-page](entity-index-page.md) |
@@ -52,11 +54,11 @@ Fonte da verdade: as chamadas `Inertia::render(...)` em `routes/web.php`. Págin
 | `/pacotes-de-procedimentos` | `NewPages/Services/ServicePackagesPage` | ✅ | ✅ [entity-index-page](entity-index-page.md) |
 | `/pacientes` · `/patients` | `NewPage/Patients/PatientsPage` | — | ✅ [entity-index-page](entity-index-page.md) |
 | `/configuracoes` | `NewPages/Settings/SettingsPage` | — | 📄 |
-| `/profile` | `Profile/Index` | — | 📄 |
-| `/ias` | `IasPage` | — | 📄 |
-| `/documentos` | `Docs/Index` | — | 📄 |
-| `/theme-builder` | `ThemeBuilder/Index` | — | 📄 |
-| `/componentes` | `components/Componentes` | ✅ | 📄 (showcase de UI) |
+| `/profile` | `Profile/Index` | — | ✅ [misc-pages](misc-pages.md) |
+| `/ias` | `IasPage` | — | ✅ [misc-pages](misc-pages.md) ⚠️ stub |
+| `/documentos` | `Docs/Index` | — | ✅ [entity-index-page](entity-index-page.md) |
+| `/theme-builder` | `ThemeBuilder/Index` | — | ✅ [misc-pages](misc-pages.md) |
+| `/componentes` | `components/Componentes` | ✅ | ✅ [misc-pages](misc-pages.md) (showcase de UI) |
 
 ### Telas legadas / a consolidar
 

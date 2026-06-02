@@ -86,6 +86,7 @@ Integração MCP para ferramentas de diagnóstico e análise, incluindo o AI Log
 
 | Padrão | Descrição |
 |--------|-----------|
+| **[Arquitetura em Camadas](layered-architecture.md)** | DDD-lite: Domain/Application/Infrastructure por contexto (Agenda, Finance, Integrations). |
 | **[Controllers](controllers.md)** | ResourceController, **[Orion](../../../../55--tech-stack/laravel-orion.md)** e API REST. |
 | **[Models](models.md)** | Traits, Scopes, Soft Deletes e Multitenancy. |
 | **[Services](services.md)** | Camada de serviço e lógica de negócio. |
@@ -100,3 +101,7 @@ Integração MCP para ferramentas de diagnóstico e análise, incluindo o AI Log
 | **[Agenda · Booking Flow](agenda-booking.md)** | Como Domain/Application/Infra cooperam no agendamento. |
 | **[Agenda · Notifications Flow](notifications.md)** | Notificações internas via NotificationService + observers. |
 | **[Integrations · Mail Provider](integrations-mail.md)** | Contrato e providers Mailersend (HTTP/SDK). |
+| **[Sistema de Exportação](export-system.md)** | Pipeline de Adapters: PDF/PNG/HTML/Markdown a partir de templates. |
+| **[Estratégia de Cache](caching-strategy.md)** | Cache services (lookups/permissões/business) com invalidação por tags. |
+| **[Telemetria & Insights](telemetry-insights.md)** | `InsightsRecorder` + log tap para observabilidade. |
+| **[Utilitários de Suporte](support-utilities.md)** | `SearchBuilder`, `SyncValidator`, `LoggingKeyResolver`, debug com IA. |
