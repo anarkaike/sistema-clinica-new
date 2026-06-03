@@ -63,4 +63,17 @@ class MetricsController extends Controller
             'data' => $this->metrics->financialMetrics((int) $businessId),
         ]);
     }
+
+    /**
+     * KPIs de experiência do paciente para o tenant corrente.
+     */
+    public function experience(Request $request): JsonResponse
+    {
+        $businessId = TenantContext::fromRequest($request)->businessId();
+        abort_if(! $businessId, 422, 'Contexto de tenant ausente.');
+
+        return response()->json([
+            'data' => $this->metrics->experienceMetrics((int) $businessId),
+        ]);
+    }
 }
