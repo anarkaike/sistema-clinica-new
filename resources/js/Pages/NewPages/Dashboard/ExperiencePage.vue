@@ -27,13 +27,13 @@
     </template>
 
     <template #body-content>
-      <StatCard :class="cardMiniClass" :title="t('experience.cards.npsScore')" :value="4.9" format="number" :fractionDigits="1" :delta="4.9" :deltaSuffix="t('experience.deltaSuffix')" icon="HeartHandshake" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('experience.cards.returnRate')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="RotateCcw" variant="sky" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('experience.cards.averageRating')" value="4.9/5" format="number" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Star" variant="violet" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('experience.cards.recommendations')" :value="100" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="ThumbsUp" variant="amber" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('experience.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.npsScore')" :value="kpiNps" :loading="metricsLoading" format="number" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="HeartHandshake" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.returnRate')" :value="kpiReturnRate" :loading="metricsLoading" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="RotateCcw" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.averageRating')" :value="kpiAverageRating" :loading="metricsLoading" format="number" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Star" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.recommendations')" :value="kpiRecommendations" :loading="metricsLoading" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="ThumbsUp" variant="amber" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.newPatients')" :value="kpiNewPatients" :loading="metricsLoading" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('experience.cards.responseTime')" value="—" format="number" :delta="null" icon="MessagesSquare" variant="green" variantStyle="soft" :footerBadgeText="t('experience.metricsUnavailable')" footerBadgeColor="neutral" />
-      <StatCard :class="cardMiniClass" :title="t('experience.cards.complaints')" :value="0" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.complaints')" :value="kpiComplaints" :loading="metricsLoading" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('experience.cards.loyalty')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Recycling" variant="rose" variantStyle="soft" />
 
       <ChartCardLine :class="cardMinClass" :title="t('experience.lineTitle')" :subtitle="t('experience.lineSubtitle')" legendAlign="center" :height="220" :options="lineOptions" :series="lineSeries" />
@@ -93,12 +93,22 @@ import Card from '@components/ui/Card.vue'
 import Pagination from '@components/ui/Pagination.vue'
 import Badge from '@components/ui/Badge.vue'
 import Icon from '@components/ui/Icon.vue'
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useLookupsByType } from '@modules/lookups/data/queries'
 import { useI18n } from 'vue-i18n'
 import { useLayoutDensity, useGrid } from '@composables/layoutDensity'
+import { useExperienceMetrics } from '@composables/useExperienceMetrics'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
+
+const { metrics, loading: metricsLoading, load: loadMetrics } = useExperienceMetrics()
+const kpiNps = computed(() => metrics.value?.nps_score ?? 0)
+const kpiReturnRate = computed(() => metrics.value?.return_rate ?? 0)
+const kpiAverageRating = computed(() => metrics.value?.average_rating ?? 0)
+const kpiRecommendations = computed(() => metrics.value?.recommendations ?? 0)
+const kpiNewPatients = computed(() => metrics.value?.new_patients ?? 0)
+const kpiComplaints = computed(() => metrics.value?.complaints ?? 0)
+onMounted(() => { loadMetrics() })
 
 let t = (k: string, ...args: any[]) => k
 let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
