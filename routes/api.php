@@ -113,6 +113,7 @@ Route::middleware(['api'])->group(function () {
     Route::get('v1/metrics/operational', [\App\Http\Controllers\Api\MetricsController::class, 'operational'])->middleware('auth:sanctum');
     Route::get('v1/metrics/reports', [\App\Http\Controllers\Api\MetricsController::class, 'reports'])->middleware('auth:sanctum');
     Route::get('v1/metrics/financial', [\App\Http\Controllers\Api\MetricsController::class, 'financial'])->middleware('auth:sanctum');
+    Route::get('v1/metrics/experience', [\App\Http\Controllers\Api\MetricsController::class, 'experience'])->middleware('auth:sanctum');
 
     Route::get('v1/docs/ui', fn () => response()->file(public_path('swagger.html')))
         ->withoutMiddleware([
