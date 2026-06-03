@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Appointment;
 use App\Models\Lookup;
 use App\Models\MercadoPagoSubscription;
+use App\Models\PatientFeedback;
 use App\Models\Sale;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -189,6 +190,47 @@ class MetricsService
             'average_ticket' => $salesCount > 0 ? round($revenue / $salesCount, 2) : 0.0,
             'growth' => $prevRevenue > 0 ? round(($revenue - $prevRevenue) / $prevRevenue * 100, 1) : 0.0,
             'pending_value' => round($pendingValue, 2),
+        ];
+    }
+
+    /**
+     * KPIs de experiência para a ExperiencePage.
+     *
+     * NPS, recomendações, avaliação média e reclamações vêm de `patient_feedbacks`;
+     * taxa de retorno e novos pacientes derivam da agenda. Tempo de resposta
+     * (inbox) e fidelidade ficam como próximos passos por falta de fonte clara.
+     *
+     * @return array<string,mixed>
+     */
+    public function experienceMetrics(int $businessId, ?Carbon $from = null, ?Carbon $to = null): array
+    {
+        $from ??= now()->startOfMonth();
+        $to ??= now()->endOfMonth();
+
+        $feedback = PatientFeedback::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('created_at', [$from, $to]);
+
+        $npsRows = (clone $feedback)->whereNotNull('nps_score');
+        $npsTotal = (clone $npsRows)->count();
+        $promoters = (clone $npsRows)->where('nps_score', '>=', 9)->count();
+        $detractors = (clone $npsRows)->where('nps_score', '<=', 6)->count();
+
+        $patientsInPeriod = Appointment::query()
+            ->where('business_id', $businessId)
+            ->whereBetween('start_time', [$from, $to])
+            ->distinct()
+            ->count('user_patient_id');
+        $newPatients = $this->newPatientsCount($businessId, $from, $to);
+
+        return [
+            'period' => $this->periodPayload($from, $to),
+            'nps_score' => $npsTotal > 0 ? round(($promoters - $detractors) / $npsTotal * 100, 1) : 0.0,
+            'return_rate' => $patientsInPeriod > 0 ? round(($patientsInPeriod - $newPatients) / $patientsInPeriod * 100, 1) : 0.0,
+            'average_rating' => round((float) (clone $feedback)->whereNotNull('rating')->avg('rating'), 1),
+            'recommendations' => $npsTotal > 0 ? round($promoters / $npsTotal * 100, 1) : 0.0,
+            'new_patients' => $newPatients,
+            'complaints' => (clone $feedback)->where('is_complaint', true)->count(),
         ];
     }
 

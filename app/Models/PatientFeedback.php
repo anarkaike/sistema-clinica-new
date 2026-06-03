@@ -30,9 +30,9 @@ class PatientFeedback extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['business_id', 'business_unit_id', 'appointment_id', 'user_patient_id', 'rating', 'comment', 'created_by', 'updated_by', 'deleted_by'];
+    protected $fillable = ['business_id', 'business_unit_id', 'appointment_id', 'user_patient_id', 'rating', 'nps_score', 'comment', 'is_complaint', 'created_by', 'updated_by', 'deleted_by'];
 
-    protected $casts = ['created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
+    protected $casts = ['rating' => 'integer', 'nps_score' => 'integer', 'is_complaint' => 'boolean', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
 
     public function business()
     {
