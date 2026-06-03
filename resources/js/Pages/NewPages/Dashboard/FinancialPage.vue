@@ -14,7 +14,7 @@
   >
     <template #header-actions>
       <PeriodPickerButton v-model="period" />
-      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" />
+      <GlobalButton :label="t('common.update')" icon="RefreshCw" size="md" :loading="metricsLoading" @click="loadMetrics" />
       <GlobalButton :label="t('common.generateReport')" icon="FileText" color="violet" appearance="solid" size="md" />
       <GlobalButton
         :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
@@ -28,13 +28,13 @@
     </template>
 
     <template #body-content>
-      <StatCard :class="cardMiniClass" :title="t('finance.cards.totalRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('finance.cards.recurringRevenue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Repeat" variant="green" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('finance.cards.averageTicket')" :value="265" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('finance.cards.growth')" :value="0.0" format="percent" :fractionDigits="1" :delta="0.0" icon="TrendingUp" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.totalRevenue')" :value="kpiTotalRevenue" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="CircleDollarSign" variant="sky" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.recurringRevenue')" :value="kpiRecurringRevenue" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="Repeat" variant="green" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.averageTicket')" :value="kpiAverageTicket" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="TrendingUp" variant="violet" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.growth')" :value="kpiGrowth" :loading="metricsLoading" format="percent" :fractionDigits="1" :delta="0.0" icon="TrendingUp" variant="green" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('finance.cards.newRevenue')" :value="530" format="currency" :fractionDigits="0" :delta="0.0" icon="Sparkles" variant="blue" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('finance.cards.conversion')" :value="2.4" format="percent" :fractionDigits="1" :delta="0.0" icon="Gauge" variant="violet" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('finance.cards.pendingValue')" :value="0" format="currency" :fractionDigits="0" :delta="0.0" icon="Wallet" variant="cyan" variantStyle="soft" />
+      <StatCard :class="cardMiniClass" :title="t('finance.cards.pendingValue')" :value="kpiPendingValue" :loading="metricsLoading" format="currency" :fractionDigits="0" :delta="0.0" icon="Wallet" variant="cyan" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('finance.cards.profitMargin')" :value="t('common.unavailable')" format="number" :delta="0.0" icon="Percent" variant="amber" variantStyle="soft" />
 
       <ChartCardArea
@@ -126,12 +126,22 @@ import ChartCardBar from '@components/charts/ChartCardBar.vue'
 import Badge from '@components/ui/Badge.vue'
 import Icon from '@components/ui/Icon.vue'
 import dayjs from 'dayjs'
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useLayoutDensity, gridCols } from '@composables/layoutDensity'
+import { useFinancialMetrics } from '@composables/useFinancialMetrics'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const period = ref({ start: dayjs().startOf('month').toDate(), end: dayjs().endOf('month').toDate(), key: 'mes' })
+
+const { metrics, loading: metricsLoading, load: loadMetrics } = useFinancialMetrics()
+const kpiTotalRevenue = computed(() => metrics.value?.total_revenue ?? 0)
+const kpiRecurringRevenue = computed(() => metrics.value?.recurring_revenue ?? 0)
+const kpiAverageTicket = computed(() => metrics.value?.average_ticket ?? 0)
+const kpiGrowth = computed(() => metrics.value?.growth ?? 0)
+const kpiPendingValue = computed(() => metrics.value?.pending_value ?? 0)
+
+onMounted(() => { loadMetrics() })
 
 let monthsShort = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez']
 try {
