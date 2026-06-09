@@ -13,7 +13,7 @@
     ]"
   >
     <template #header-actions>
-      <GlobalButton :label="t('experience.actions.feedback')" icon="MessageSquare" color="neutral" appearance="outline" size="md" />
+      <GlobalButton :label="t('experience.actions.feedback')" icon="MessageSquare" color="neutral" appearance="outline" size="md" @click="feedbackOpen = true" />
       <GlobalButton :label="t('experience.actions.npsSurvey')" icon="HeartHandshake" color="violet" appearance="solid" size="md" />
       <GlobalButton
         :label="mobileView!=='compact' ? t('dashboard.mobile.normal') : t('dashboard.mobile.compact')"
@@ -79,6 +79,8 @@
           <Pagination v-model:page="page" :pages="pages" />
         </div>
       </Card>
+
+      <FeedbackModal v-model:open="feedbackOpen" @saved="onFeedbackSaved" />
     </template>
   </AppShell>
   </template>
@@ -100,6 +102,12 @@ import { useLayoutDensity, useGrid } from '@composables/layoutDensity'
 import { useExperienceMetrics } from '@composables/useExperienceMetrics'
 import { useAuthStore } from '@stores/auth'
 import { pinia } from '@/stores'
+import FeedbackModal from './components/FeedbackModal.vue'
+
+const feedbackOpen = ref(false)
+function onFeedbackSaved(): void {
+  loadMetrics()
+}
 
 const { metrics, loading: metricsLoading, load: loadMetrics } = useExperienceMetrics()
 const kpiNps = computed(() => metrics.value?.nps_score ?? 0)

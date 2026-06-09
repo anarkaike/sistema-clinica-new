@@ -32,6 +32,7 @@ const baseStubs = {
   PeriodPickerButton: stub('PeriodPickerButton'),
   GlobalButton: { name: 'GlobalButton', props: ['label'], template: '<button>{{ label }}</button>' },
   Icon: stub('Icon'),
+  FeedbackModal: stub('FeedbackModal'),
 }
 
 describe('useExperienceMetrics', () => {
