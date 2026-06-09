@@ -1692,6 +1692,18 @@ const ptBR: MessageSchema = {
       feedback: 'Feedback',
       npsSurvey: 'Pesquisa NPS'
     },
+    feedbackModal: {
+      title: 'Registrar feedback',
+      subtitle: 'Registre o feedback recebido de um paciente',
+      patient: 'Paciente',
+      patientPlaceholder: 'Selecione o paciente',
+      nps: 'NPS (0 a 10)',
+      npsPlaceholder: 'Quão provável é recomendar?',
+      rating: 'Avaliação',
+      comment: 'Comentário',
+      commentPlaceholder: 'Comentário do paciente (opcional)',
+      isComplaint: 'Marcar como reclamação'
+    },
     cards: {
       npsScore: 'Pontuação NPS',
       returnRate: 'Taxa de Retorno',
