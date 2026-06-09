@@ -3,15 +3,25 @@ title: ADR/Débito · Duplicação dos Repositórios Finance
 subtitle: 80--backlog
 description: Dois bindings divergentes para os contratos de repositório do Finance — risco de comportamento não-determinístico em código financeiro.
 author: Architecture Chapter
-status: open
-last_updated: 2026-06-01
+status: resolved
+last_updated: 2026-06-04
 ---
 
 > 🏠 [Docs](../../../README.md) > [Tech Manual](../../README.md) > [Backlog](README.md) > Finance Repository Duplication
 
 # 🧨 Débito: Duplicação dos Repositórios Finance
 
-> ![Status](https://img.shields.io/badge/Status-Aberto-orange?style=flat-square) · ![Risco](https://img.shields.io/badge/Risco-Alto_(financeiro)-red?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Resolvido-green?style=flat-square) · ![Risco](https://img.shields.io/badge/Risco-Mitigado-green?style=flat-square)
+
+## ✅ Resolução (2026-06-04)
+
+Executado com a suíte rodando (Postgres + Sanctum no ambiente):
+
+1. **Implementação ativa confirmada em runtime**: `app(SalesRepository::class)` resolvia para `Infrastructure\Finance\Persistence\*` (binding do `RepositoryServiceProvider`).
+2. **Constatação adicional**: a duplicata `Infrastructure\Finance\Repositories\*` estava **quebrada** — usava `$method->value`, propriedade que **não existe** no VO `PaymentMethod` (só `->method`), gravando `payment_method` nulo. Além disso, o `markAsFailed` da versão ativa gravava a coluna `notes`, que **não existe** em `transactions` (erro SQL latente).
+3. **Canônica eleita**: `Persistence\*`, **reconciliada** (união de campos): agora também persiste `payment_metadata` (incl. `installment_plan` em `addTransaction`), o `markAsCaptured` faz *merge* do `gateway_response` preservando metadados existentes e o `markAsFailed` registra `failure_reason`/`failed_at` em `payment_metadata` (em vez da coluna inexistente).
+4. **Removidos**: `app/Infrastructure/Finance/Repositories/`, `App\Providers\FinanceServiceProvider` e sua entrada em `config/app.php` — restou **um único** binding determinístico.
+5. **Cobertura**: `tests/Feature/Finance/FinanceRepositoryConsolidationTest` asserta a classe resolvida e os campos persistidos (payment_method, installment_plan, metadata em captura/falha).
 
 ## 🔎 Problema
 
