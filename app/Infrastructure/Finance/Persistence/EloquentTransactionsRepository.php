@@ -8,15 +8,13 @@ use App\Domain\Finance\ValueObjects\PaymentMethod;
 use App\Models\Sale;
 use App\Models\Transaction;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 
 class EloquentTransactionsRepository implements TransactionsRepository
 {
     public function __construct(
         protected Transaction $transactions,
         protected Sale $sales
-    ) {
-    }
+    ) {}
 
     public function findById(int $transactionId): ?array
     {
@@ -52,6 +50,7 @@ class EloquentTransactionsRepository implements TransactionsRepository
             'external_payment_id' => $metadata['external_payment_id'] ?? null,
             'status_lookup_id' => $metadata['status_lookup_id'] ?? null,
             'created_by' => $metadata['created_by'] ?? $sale->created_by,
+            'payment_metadata' => $metadata['payment_metadata'] ?? null,
         ]);
 
         return (int) $transaction->getKey();
@@ -61,27 +60,30 @@ class EloquentTransactionsRepository implements TransactionsRepository
         int $transactionId,
         ?string $externalReference = null,
         array $gatewayPayload = []
-    ): void
-    {
-        $this->transactions->newQuery()
-            ->whereKey($transactionId)
-            ->update([
-                'external_payment_id' => $externalReference,
-                'status_lookup_id' => $this->resolveCapturedStatus(),
-                'payment_metadata' => $gatewayPayload,
-                'updated_at' => now(),
-            ]);
+    ): void {
+        $transaction = $this->transactions->newQuery()->findOrFail($transactionId);
+
+        $transaction->forceFill([
+            'external_payment_id' => $externalReference,
+            'status_lookup_id' => $this->resolveCapturedStatus(),
+            'payment_metadata' => array_merge(
+                $transaction->payment_metadata ?? [],
+                ['gateway_response' => $gatewayPayload]
+            ),
+        ])->save();
     }
 
     public function markAsFailed(int $transactionId, string $reason): void
     {
-        $this->transactions->newQuery()
-            ->whereKey($transactionId)
-            ->update([
-                'status_lookup_id' => $this->resolveFailedStatus(),
-                'notes' => $reason,
-                'updated_at' => now(),
-            ]);
+        $transaction = $this->transactions->newQuery()->findOrFail($transactionId);
+
+        $transaction->forceFill([
+            'status_lookup_id' => $this->resolveFailedStatus(),
+            'payment_metadata' => array_merge(
+                $transaction->payment_metadata ?? [],
+                ['failure_reason' => $reason, 'failed_at' => now()->toIso8601String()]
+            ),
+        ])->save();
     }
 
     protected function resolveCapturedStatus(): ?int

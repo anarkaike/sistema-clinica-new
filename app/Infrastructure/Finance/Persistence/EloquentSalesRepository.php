@@ -19,8 +19,7 @@ class EloquentSalesRepository implements SalesRepository
         protected Sale $sales,
         protected SaleItem $saleItems,
         protected Transaction $transactions
-    ) {
-    }
+    ) {}
 
     public function createSaleAggregate(array $salePayload, array $itemsPayload, array $transactionPayload): int
     {
@@ -89,9 +88,27 @@ class EloquentSalesRepository implements SalesRepository
             'external_payment_id' => $metadata['external_payment_id'] ?? null,
             'status_lookup_id' => $metadata['status_lookup_id'] ?? null,
             'created_by' => $sale->created_by,
+            'payment_metadata' => $this->buildPaymentMetadata($installmentPlan, $metadata),
         ]);
 
         return (int) $transaction->getKey();
+    }
+
+    /**
+     * Une o payment_metadata informado com o plano de parcelamento, preservando
+     * o comportamento reconciliado no ADR de duplicação dos repositórios Finance.
+     *
+     * @return array<string,mixed>|null
+     */
+    protected function buildPaymentMetadata(?InstallmentPlan $installmentPlan, array $metadata): ?array
+    {
+        $payload = $metadata['payment_metadata'] ?? [];
+
+        if ($installmentPlan !== null) {
+            $payload['installment_plan'] = $installmentPlan->toArray();
+        }
+
+        return $payload !== [] ? $payload : null;
     }
 
     protected function buildItemAttributes(Sale $sale, array $itemPayload): array
@@ -120,6 +137,7 @@ class EloquentSalesRepository implements SalesRepository
             'external_payment_id' => $payload['payment_metadata']['external_payment_id'] ?? null,
             'status_lookup_id' => $payload['payment_metadata']['status_lookup_id'] ?? null,
             'created_by' => $sale->created_by,
+            'payment_metadata' => $payload['payment_metadata'] ?? null,
         ];
     }
 
