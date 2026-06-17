@@ -5,6 +5,7 @@ namespace App\Application\Agenda\Handlers;
 use App\Application\Agenda\Commands\BookAppointmentCommand;
 use App\Application\Agenda\Services\SaleItemConsumptionService;
 use App\Domain\Agenda\Events\AppointmentBooked;
+use App\Domain\Agenda\Exceptions\AppointmentConflictException;
 use App\Models\Appointment;
 use App\Repositories\Contracts\AppointmentRepositoryInterface;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -33,7 +34,20 @@ class BookAppointmentHandler
             );
         }
 
-        $appointment = DB::transaction(function () use ($payload, $saleItem) {
+        $appointment = DB::transaction(function () use ($payload, $command, $saleItem) {
+            if ($this->appointments->hasConflict(
+                userId: (int) $command->data->userId,
+                businessId: (int) $command->data->businessId,
+                startTime: (string) $payload['start_time'],
+                endTime: (string) $payload['end_time'],
+            )) {
+                throw AppointmentConflictException::forSlot(
+                    (int) $command->data->userId,
+                    (string) $payload['start_time'],
+                    (string) $payload['end_time'],
+                );
+            }
+
             $appointment = $this->appointments->create($payload);
 
             if ($saleItem) {

@@ -18,4 +18,18 @@ interface AppointmentRepositoryInterface
     public function delete($id): bool;
 
     public function query(): Builder;
+
+    /**
+     * Verifica se há sobreposição de horário com outro agendamento ativo
+     * do mesmo profissional (user_id) no mesmo tenant (business_id).
+     *
+     * Agendamentos cancelados/no-show e soft-deletados são ignorados.
+     */
+    public function hasConflict(
+        int $userId,
+        int $businessId,
+        string $startTime,
+        string $endTime,
+        ?int $ignoreAppointmentId = null
+    ): bool;
 }
