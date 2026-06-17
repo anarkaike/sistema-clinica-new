@@ -60,4 +60,18 @@ class UserRequest extends Request
             'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($this->route('user'))],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'cpf.regex' => 'CPF deve conter 11 dígitos',
+            'cpf.unique' => 'CPF já cadastrado no sistema',
+            'phone.regex' => 'Telefone inválido. Use formato com 10-15 dígitos',
+            'email.unique' => 'E-mail já cadastrado no sistema',
+            'email.email' => 'E-mail inválido',
+            'password.confirmed' => 'Senhas não conferem',
+            'password.min' => 'Senha deve ter no mínimo 8 caracteres',
+            'auth_user_id.uuid' => 'ID de autenticação deve ser um UUID válido',
+        ];
+    }
 }

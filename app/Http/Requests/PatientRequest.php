@@ -44,4 +44,14 @@ class PatientRequest extends Request
             ],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'emergency_contact_phone.regex' => 'Telefone de emergência inválido. Use formato com 10-15 dígitos',
+            'user_id.unique' => 'Este usuário já está registrado como paciente',
+            'address_state.max' => 'Estado deve ter no máximo 2 caracteres',
+            'address_zip_code.max' => 'CEP deve ter no máximo 10 caracteres',
+        ];
+    }
 }
