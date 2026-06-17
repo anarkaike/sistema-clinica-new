@@ -98,7 +98,7 @@ class InvitationController extends Controller
                 $user = User::create([
                     'name' => $payload['name'],
                     'email' => $invitation->email,
-                    'password' => Hash::make($payload['password']),
+                    'password' => $payload['password'],
                 ]);
             }
 
