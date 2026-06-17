@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasAuditableScopes;
 use App\Models\Concerns\SyncScopes;
 use App\Models\Traits\TenantOwned;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,7 @@ use Spiritix\LadaCache\Database\LadaCacheTrait;
 class User extends Authenticatable implements Auditable
 {
     use HasApiTokens;
+    use HasAuditableScopes;
     use HasFactory;
     use LadaCacheTrait;
     use Notifiable;
@@ -176,6 +178,7 @@ class User extends Authenticatable implements Auditable
     {
         return $this->memberships()
             ->where('business_id', $businessId)
+            ->where('status', 'active')
             ->whereNull('deleted_at')
             ->with(['role', 'businessUnit'])
             ->first();
@@ -214,13 +217,10 @@ class User extends Authenticatable implements Auditable
     public function setPasswordAttribute($value): void
     {
         if ($value && ! empty(trim((string) $value))) {
-            // Verifica se já é um hash (começa com $2y$ ou $2a$ ou $2b$ - bcrypt)
-            // ou se tem mais de 60 caracteres (tamanho típico de hash)
-            if (! preg_match('/^\$2[ayb]\$/', $value) && strlen($value) < 60) {
-                $this->attributes['password'] = Hash::make($value);
-            } else {
-                // Se já é um hash, mantém como está
+            if (preg_match('/^\$2[ayb]\$.{56}$/', $value)) {
                 $this->attributes['password'] = $value;
+            } else {
+                $this->attributes['password'] = Hash::make($value);
             }
         }
     }
