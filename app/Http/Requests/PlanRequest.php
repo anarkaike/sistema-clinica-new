@@ -14,11 +14,31 @@ class PlanRequest extends Request
 
     public function storeRules(): array
     {
-        return ['name' => 'required|string|max:100|unique:plans,name'];
+        return [
+            'name' => ['required', 'string', 'max:100', Rule::unique('plans', 'name')],
+            'description' => ['sometimes', 'nullable', 'string'],
+            'price' => ['sometimes', 'numeric', 'min:0'],
+            'billing_cycle' => ['sometimes', 'string', 'max:255'],
+            'is_active' => ['sometimes', 'boolean'],
+        ];
     }
 
     public function updateRules(): array
     {
-        return ['name' => [Rule::unique('plans', 'name')->ignore($this->route('plan'), 'plan_id')]];
+        return [
+            'name' => ['sometimes', 'string', 'max:100', Rule::unique('plans', 'name')->ignore($this->route('plan'), 'plan_id')],
+            'description' => ['sometimes', 'nullable', 'string'],
+            'price' => ['sometimes', 'numeric', 'min:0'],
+            'billing_cycle' => ['sometimes', 'string', 'max:255'],
+            'is_active' => ['sometimes', 'boolean'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'name.unique' => 'Nome de plano já existe',
+            'price.min' => 'Preço não pode ser negativo',
+        ];
     }
 }
