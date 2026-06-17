@@ -1,0 +1,142 @@
+---
+title: Débito · Migração de Type Safety (TypeScript `any`)
+subtitle: 01--type-safety-migration
+description: Eliminação de 657 ocorrências de `any` implícito/explícito e padronização de type hints em componentes Vue e funções TypeScript.
+author: Architecture Chapter
+status: open
+severity: HIGH
+effort: 40 hours (2-3 semanas)
+last_updated: 2026-06-17
+---
+
+> 🏠 [Docs](../../../README.md) > [Tech Manual](../../README.md) > [Backlog](README.md) > Type Safety Migration
+
+# 💾 Débito: Migração de Type Safety
+
+> ![Status](https://img.shields.io/badge/Status-Aberto-orange?style=flat-square) · ![Severidade](https://img.shields.io/badge/Severidade-ALTA-red?style=flat-square) · ![Esforço](https://img.shields.io/badge/Esforço-40h-yellow?style=flat-square)
+
+## 🔎 Problema
+
+O codebase contém **657 ocorrências de `any`** (implícito via `as any` ou sem type hint em functions), criando:
+
+- **Perda de segurança de tipos**: IDE não avisa sobre propriedades inválidas
+- **Maiores riscos de runtime**: bugs silenciosos em dados de API ou composables
+- **Dificuldade de refatoração**: não é possível validar mudanças de signature com confiança
+- **Documentação implícita**: novas features têm que adivinhar shapes esperados
+
+### Exemplo Problemático
+
+```typescript
+// ❌ sales/data/api.ts
+export const createSale = async (payload: any) => {
+  const response = await api.post('/sales', payload)
+  return response.data as any // duplo any
+}
+
+// ❌ patients/domain/model.ts
+export const parsePatient = (data: any): any => {
+  return {
+    id: data.id,
+    name: data.name_full, // não há type checking — 'name_full' pode estar errado
+  }
+}
+
+// ❌ sales/ui/SaleForm.vue
+<script setup lang="ts">
+const form = ref<any>({})
+const onSubmit = (values: any) => { // sem props typing
+  // ...
+}
+</script>
+```
+
+## 📊 Dados do Débito
+
+| Categoria | Contagem | Arquivos Afetados |
+| :--- | :--- | :--- |
+| API responses (`response.data as any`) | 180+ | `*/data/api.ts` (12 arquivos) |
+| Function params (`(data: any)`) | 220+ | Composables, Services |
+| Implicit any (props, state) | 150+ | Vue components (40+) |
+| Casting (`as any`) | 107+ | Various operations |
+
+### Top 3 Arquivos com Maior Concentração
+
+1. **`resources/js/modules/sales/data/api.ts`** — 24 ocorrências
+2. **`resources/js/modules/appointments/domain/composables.ts`** — 18 ocorrências
+3. **`resources/js/modules/patients/ui/PatientForm.vue`** — 15 ocorrências
+
+## ✅ Definição de Pronto (DoD)
+
+### Phase 1: Fundação (API Contracts)
+- [ ] Criar schemas Zod para **todas** as responses de API (sales, appointments, patients, finances, etc.)
+- [ ] Exportar tipos derivados: `type SaleResponse = z.infer<typeof saleSchema>`
+- [ ] Atualizar `*/data/api.ts` para retornar tipos derivados de Zod, não `any`
+- [ ] Testes: confirmar que runtime validation funciona para 100% das responses
+
+### Phase 2: Composables & Services
+- [ ] Auditar e tipar signatures de composables (`usePatientForm`, `useSalesCart`, etc.)
+- [ ] Converter `(data: any)` → `(data: TypedModel)` em todos os 20+ composables
+- [ ] Converter return types: `() => any` → `() => TReturnType`
+- [ ] Testes: rodar suite existente, sem regressions
+
+### Phase 3: Vue Components
+- [ ] Converter `<script setup lang="ts">` com `any` para typed props:
+  ```typescript
+  interface Props {
+    patient: Patient
+    onSave?: (patient: Patient) => void
+  }
+  defineProps<Props>()
+  ```
+- [ ] Tipar form states: `ref<any>({})` → `ref<FormState>({})`
+- [ ] 40+ componentes afetados
+
+### Phase 4: Type Consistency Across Frontend
+- [ ] Validar que nenhum `.eslintrc.json` permite `any` implícito
+- [ ] Adicionar rule: `@typescript-eslint/no-explicit-any: error` (com exceções documentadas)
+- [ ] Run type checker: `vue-tsc --noEmit` sem erros
+
+### Phase 5: Validation & Documentation
+- [ ] Rodar testes E2E com novos types (regressões)
+- [ ] Documentar padrão de type safety em [Backend Patterns](../20--project-architecture-patterns/backend-patterns/type-system.md)
+- [ ] Criar guide: "Como adicionar um novo endpoint e seu tipo"
+
+## 🎯 Resultado Esperado
+
+```typescript
+// ✅ Antes (this PR)
+export const createSale = async (payload: CreateSaleRequest) => {
+  const response = await api.post('/sales', payload)
+  return saleResponseSchema.parse(response.data) // type-safe
+}
+
+// ✅ Componente
+<script setup lang="ts">
+interface Props {
+  patient: PatientModel
+}
+const props = defineProps<Props>()
+
+const form = ref<SaleFormState>({
+  items: [],
+  total: 0,
+})
+</script>
+```
+
+## 🔗 Recursos
+
+- Zod Schema Guide: [Data Validation](../20--project-architecture-patterns/backend-patterns/data-validation.md)
+- Vue 3 + TypeScript: [Component Type Safety](../20--project-architecture-patterns/frontend-patterns/vue-typescript.md) *(criar)*
+- ESLint Config: `eslintrc.json` (atualizar para `no-explicit-any: error`)
+
+## 🚫 Por que não foi resolvido agora
+
+1. Alto risco de regressão: afeta 40+ componentes e 12+ serviços
+2. Requer refatoração em cascata (API → Composables → Components)
+3. Necessário consenso de design para Zod schemas compartilhados
+4. Teste E2E deve rodar com confiança antes de merge
+
+---
+
+> 🔗 **Veja também**: [Pages Consolidation](02--pages-duplication.md) • [Module Structure](03--module-structure-completion.md)
