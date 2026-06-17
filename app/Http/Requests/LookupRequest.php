@@ -49,4 +49,12 @@ class LookupRequest extends Request
 
         return $rules;
     }
+
+    public function messages(): array
+    {
+        return [
+            'color_hex.regex' => 'Código hexadecimal inválido. Use formato #RGB, #RRGGBB, #RGBA ou #RRGGBBAA',
+            'value.unique' => 'Valor já existe para o tipo selecionado',
+        ];
+    }
 }
