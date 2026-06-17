@@ -19,14 +19,25 @@ class RoleRequest extends Request
 
     public function storeRules(): array
     {
-        return ['role_name' => 'required|string|max:255|unique:roles,role_name', 'slug' => 'required|string|max:255|unique:roles,slug'];
+        return [
+            'role_name' => ['required', 'string', 'max:255', Rule::unique('roles', 'role_name')],
+            'slug' => ['required', 'string', 'max:255', Rule::unique('roles', 'slug')],
+        ];
     }
 
     public function updateRules(): array
     {
         return [
-            'role_name' => [Rule::unique('roles', 'role_name')->ignore($this->route('role'), 'role_id')],
-            'slug' => [Rule::unique('roles', 'slug')->ignore($this->route('role'), 'role_id')],
+            'role_name' => ['sometimes', 'string', 'max:255', Rule::unique('roles', 'role_name')->ignore($this->route('role'), 'role_id')],
+            'slug' => ['sometimes', 'string', 'max:255', Rule::unique('roles', 'slug')->ignore($this->route('role'), 'role_id')],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'role_name.unique' => 'Nome de papel já existe',
+            'slug.unique' => 'Slug já existe',
         ];
     }
 }

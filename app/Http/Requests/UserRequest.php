@@ -43,12 +43,12 @@ class UserRequest extends Request
     public function storeRules(): array
     {
         return [
-            'password' => 'required|string|max:255|min:8|confirmed',
-            'password_confirmation' => 'required|string|max:255|min:8',
-            'cpf' => 'nullable|string|max:14|regex:/^\d{11}$/|unique:users,cpf',
-            'auth_user_id' => 'nullable|uuid|unique:users,auth_user_id',
-            'email' => 'required|string|max:255|email',
-            'is_active' => 'nullable|boolean',
+            'password' => ['required', 'string', 'max:255', 'min:8', 'confirmed'],
+            'password_confirmation' => ['required', 'string', 'max:255', 'min:8'],
+            'cpf' => ['nullable', 'string', 'max:14', 'regex:/^\d{11}$/', Rule::unique('users', 'cpf')],
+            'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')],
+            'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')],
+            'is_active' => ['nullable', 'boolean'],
         ];
     }
 
