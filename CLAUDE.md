@@ -42,6 +42,13 @@ This application is a Laravel application and its main Laravel ecosystems packag
 ## Documentation Files
 - You must only create documentation files if explicitly requested by the user.
 
+## Authorization & Policies
+- When implementing new policies, follow the consolidado pattern: use `EnforcesTenantOwnership` trait
+- Type hints: always use specific model types (e.g., `Doc $doc`), never generic `Model`
+- Policies checklist: (1) Register in `AuthServiceProvider::$policies`, (2) Implement with trait or custom methods, (3) Add tests with happy/sad/cross-tenant paths
+- See: `docs/40--tech-manual/20--project-architecture-patterns/policies-implementation-guide.md` for detailed guide
+- See: `docs/40--tech-manual/20--project-architecture-patterns/POLICIES-SUMMARY.md` for current state and known issues
+
 
 === boost rules ===
 
