@@ -21,9 +21,14 @@ class Business extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['market_vertical_id', 'name', 'plan_id', 'domain', 'slug', 'colors', 'images', 'created_by', 'updated_by', 'deleted_by'];
+    protected $fillable = ['market_vertical_id', 'name', 'plan_id', 'domain', 'slug', 'colors', 'images', 'blocked_at', 'blocked_reason', 'created_by', 'updated_by', 'deleted_by'];
 
-    protected $casts = ['colors' => 'array', 'images' => 'array', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
+    protected $casts = ['colors' => 'array', 'images' => 'array', 'blocked_at' => 'datetime', 'created_at' => 'datetime', 'updated_at' => 'datetime', 'deleted_at' => 'datetime'];
+
+    public function isBlocked(): bool
+    {
+        return $this->blocked_at !== null;
+    }
 
     /**
      * Define a chave de rota para o Orion resolver corretamente o ID

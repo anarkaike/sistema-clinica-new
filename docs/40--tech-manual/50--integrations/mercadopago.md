@@ -1,9 +1,9 @@
 # Integração Mercado Pago · Payment Gateway Multi-Tenant
 
-> **Última atualização**: 2026-01-08  
-> **Responsável**: AI-JAY  
+> **Última atualização**: 2026-06-01  
+> **Responsável**: AI-JAY / Data Chapter  
 > **Status**: ✅ Produção  
-> **Versão**: 1.0.0
+> **Versão**: 1.1.0
 
 ## 📋 Visão Geral
 
@@ -86,6 +86,7 @@ A integração segue a **Clean Architecture** com separação clara de responsab
 │  └─ createPayment(PaymentRequestData): PaymentResponseData               │
 │  └─ createPreference(PreferenceData): object                             │
 │  └─ getPayment(id): PaymentResponseData                                  │
+│  └─ getPreapproval(id): object                                          │
 │  └─ refundPayment(id, amount?): object                                   │
 │  └─ cancelPayment(id): PaymentResponseData                               │
 │                                                                          │
@@ -151,25 +152,31 @@ app/
 ├── Http/Controllers/Api/Webhooks/
 │   └── MercadoPagoWebhookController.php # 66 linhas - Endpoint de webhook
 └── Models/
-    └── BusinessIntegration.php        # 65 linhas - Credenciais por tenant
+    ├── BusinessIntegration.php        # Credenciais por tenant
+    ├── MercadoPagoTransaction.php     # Pagamentos persistidos
+    └── MercadoPagoSubscription.php    # Assinaturas persistidas
 
 config/
 └── mercadopago.php                    # 85 linhas - Configurações globais
 
 database/migrations/
-└── 2026_01_07_230000_create_business_integrations_table.php
+├── 2026_01_07_230000_create_business_integrations_table.php
+├── 2026_01_18_125311_create_mercadopago_transactions_table.php
+└── 2026_01_18_125312_create_mercadopago_subscriptions_table.php
 
 tests/
+├── Unit/MercadoPagoModelTest.php                     # Models (estados/helpers)
 ├── Unit/Services/Integrations/MercadoPago/
-│   └── MercadoPagoClientTest.php      # 8 testes
+│   └── MercadoPagoClientTest.php                     # Resolução de credenciais
 └── Feature/Webhooks/
-    └── MercadoPagoWebhookTest.php     # 6 testes
+    ├── MercadoPagoWebhookTest.php                    # Endpoint + assinatura
+    └── MercadoPagoWebhookFallbackTest.php            # Fallback de credenciais
 
 docs/40--tech-manual/50--integrations/
 └── mercadopago.md                     # Este arquivo
 ```
 
-**Total**: 14 arquivos, ~1.300 linhas de código
+**Total**: ~17 arquivos (núcleo + models de persistência e testes), código de produção em `app/Services/Integrations/MercadoPago/`.
 
 ---
 
@@ -331,10 +338,13 @@ docs/40--tech-manual/50--integrations/
 │  5. handlePayment()                                                      │
 │     ┌─────────────────────────────────────────────────────────────┐     │
 │     │  a) Extrai paymentId do payload                              │     │
-│     │  b) Log: Processing payment webhook                          │     │
-│     │  c) TODO: service.getPayment(id)                             │     │
-│     │  d) TODO: Atualizar transaction no banco                     │     │
-│     │  e) return { processed: true, type, resource_id, action }    │     │
+│     │  b) Resolve business_id (transação local → external_ref →    │     │
+│     │     metadata da API)                                         │     │
+│     │  c) service.getPayment(id)                                   │     │
+│     │  d) firstOrNew(['payment_id']) + fill() (status, valores,    │     │
+│     │     taxas, método, pagador, webhook_data, processed_at)      │     │
+│     │  e) save() em mercadopago_transactions                       │     │
+│     │  f) return { processed, type, resource_id, transaction_id }  │     │
 │     └─────────────────────────────────────────────────────────────┘     │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -627,6 +637,20 @@ BusinessIntegration::create([
 
 ---
 
+## 🗃️ Modelos de Persistência
+
+Além de `business_integrations` (credenciais), o sistema persiste os recursos do Mercado Pago em tabelas dedicadas (migrations de `2026-01-18`). Cada uma tem ficha de entidade própria:
+
+| Entidade | Tabela | Descrição |
+| :--- | :--- | :--- |
+| **[BusinessIntegration](../40--entities/entities/business_integration.entity.md)** | `business_integrations` | Credenciais/configuração por tenant. |
+| **[MercadoPagoTransaction](../40--entities/entities/mercadopago_transaction.entity.md)** | `mercadopago_transactions` | Espelho local de cada pagamento (`payment`), incluindo taxas, valor líquido e `webhook_data`. |
+| **[MercadoPagoSubscription](../40--entities/entities/mercadopago_subscription.entity.md)** | `mercadopago_subscriptions` | Assinaturas recorrentes (`preapproval`) e seu ciclo de cobrança. |
+
+> ℹ️ Ambos os modelos usam `TenantOwned` + `SoftDeletes` e garantem idempotência via índice único (`payment_id` / `preapproval_id`).
+
+---
+
 ## 🧪 Testes
 
 ### Executar Testes
@@ -672,7 +696,10 @@ vendor/bin/phpunit tests/Feature/Webhooks/MercadoPagoWebhookTest.php --testdox
 | `test_webhook_endpoint_accepts_valid_signature` | Assinatura válida | Status 200 |
 | `test_webhook_endpoint_skips_validation_when_no_secret_configured` | Sem secret | Status 200 (skip) |
 
-**Resultado**: ✅ 14/14 testes passando (100%)
+> ℹ️ A suíte foi ampliada com `MercadoPagoModelTest` (estados/helpers dos models) e `MercadoPagoWebhookFallbackTest` (fallback de credenciais). Rode com:
+> ```bash
+> php artisan test --filter=MercadoPago
+> ```
 
 ---
 
@@ -680,9 +707,8 @@ vendor/bin/phpunit tests/Feature/Webhooks/MercadoPagoWebhookTest.php --testdox
 
 | Métrica | Valor |
 |---------|-------|
-| **Arquivos criados** | 14 |
-| **Linhas de código** | ~1.300 |
-| **Classes** | 9 |
+| **Arquivos** | ~17 (núcleo + models + testes) |
+| **Classes** | 11 (inclui 2 models de persistência) |
 | **DTOs** | 4 |
 | **Testes** | 14 (100% passing) |
 | **Cobertura** | Client, Service, Gateway, Webhooks |
@@ -707,12 +733,14 @@ vendor/bin/phpunit tests/Feature/Webhooks/MercadoPagoWebhookTest.php --testdox
 - [ ] Simular webhook via [Mercado Pago Simulator](https://www.mercadopago.com.br/developers/pt/docs/checkout-api/testing)
 - [ ] Validar fluxo completo de captura
 
-### 3. Implementar Lógica de Webhook
+### 3. Lógica de Webhook
 
-- [ ] Completar `handlePayment()` para atualizar `transactions`
+- [x] `handlePayment()` persiste em `mercadopago_transactions` (via `getPayment` + `firstOrNew`)
+- [x] `handleSubscription()` persiste em `mercadopago_subscriptions` (com `getPreapproval` para resolver `business_id`)
+- [x] `handleInvoice()` atualiza `next_payment_date` da assinatura relacionada
 - [ ] Disparar eventos para notificações (email, WhatsApp)
-- [ ] Implementar retry em caso de falha
-- [ ] Adicionar queue para processamento assíncrono
+- [ ] Implementar retry/queue assíncrono (idealmente via Finance Outbox)
+- [ ] `handleMerchantOrder()` ainda é um stub (apenas loga)
 
 ### 4. Monitoramento
 
@@ -723,9 +751,9 @@ vendor/bin/phpunit tests/Feature/Webhooks/MercadoPagoWebhookTest.php --testdox
 
 ### 5. Expansão
 
-- [ ] Suporte a assinaturas (subscriptions)
+- [x] Suporte a assinaturas (subscriptions) — model + webhook + persistência
+- [x] Checkout Pro (preferências) — `createPreference()`
 - [ ] Split de pagamentos (marketplace)
-- [ ] Checkout Pro (preferências)
 - [ ] Integração com outros gateways
 
 ---
@@ -754,6 +782,16 @@ vendor/bin/phpunit tests/Feature/Webhooks/MercadoPagoWebhookTest.php --testdox
 ---
 
 ## 📝 Changelog
+
+### v1.1.0 (2026-01-18)
+
+**Adicionado**:
+- ✅ Persistência de webhooks: `handlePayment()` grava em `mercadopago_transactions`; `handleSubscription()` grava em `mercadopago_subscriptions`; `handleInvoice()` atualiza `next_payment_date`.
+- ✅ Models `MercadoPagoTransaction` e `MercadoPagoSubscription` (`TenantOwned` + `SoftDeletes`, idempotência por `payment_id`/`preapproval_id`).
+- ✅ Método `getPreapproval()` no service (resolução de `business_id` de assinaturas).
+- ✅ Testes adicionais: `MercadoPagoModelTest`, `MercadoPagoWebhookFallbackTest`.
+
+> 🔗 Fichas de entidade: [MercadoPagoTransaction](../40--entities/entities/mercadopago_transaction.entity.md) · [MercadoPagoSubscription](../40--entities/entities/mercadopago_subscription.entity.md)
 
 ### v1.0.0 (2026-01-07)
 

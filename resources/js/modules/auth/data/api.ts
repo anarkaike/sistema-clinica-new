@@ -39,6 +39,11 @@ export async function refreshToken(rt: string) {
   return res
 }
 
+export async function acceptInvitation(token: string, p: { name: string; password: string; password_confirmation: string }) {
+  const res = await postJSON(`/v1/invitations/${encodeURIComponent(token)}/accept`, p)
+  return (res as any)?.data ?? res
+}
+
 export async function getSessionContext(businessId?: number) {
   const headers = businessId && businessId > 0 ? { 'X-Business-Id': String(businessId) } : undefined
   const res = await getJSON('/v1/auth/session', { headers })
