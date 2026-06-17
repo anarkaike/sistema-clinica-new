@@ -43,4 +43,11 @@ class ServiceCategoryRequest extends Request
             'is_active' => 'sometimes|boolean',
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'color.regex' => 'Cor deve ser um código hexadecimal válido (ex: #FF5733)',
+        ];
+    }
 }

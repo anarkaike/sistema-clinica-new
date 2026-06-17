@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\CpfRule;
+use App\Rules\PhoneRule;
 use Illuminate\Validation\Rule;
 use Orion\Http\Requests\Request;
 
@@ -43,21 +45,36 @@ class UserRequest extends Request
     public function storeRules(): array
     {
         return [
-            'password' => 'required|string|max:255|min:8|confirmed',
-            'password_confirmation' => 'required|string|max:255|min:8',
-            'cpf' => 'nullable|string|max:14|regex:/^\d{11}$/|unique:users,cpf',
-            'auth_user_id' => 'nullable|uuid|unique:users,auth_user_id',
-            'email' => 'required|string|max:255|email',
-            'is_active' => 'nullable|boolean',
+            'password' => ['required', 'string', 'max:255', 'min:8', 'confirmed'],
+            'password_confirmation' => ['required', 'string', 'max:255', 'min:8'],
+            'cpf' => ['nullable', new CpfRule(), Rule::unique('users', 'cpf')],
+            'phone' => ['nullable', new PhoneRule()],
+            'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')],
+            'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')],
+            'is_active' => ['nullable', 'boolean'],
         ];
     }
 
     public function updateRules(): array
     {
         return [
-            'cpf' => ['nullable', 'string', 'max:14', 'regex:/^\d{11}$/', Rule::unique('users', 'cpf')->ignore($this->route('user'))],
+            'cpf' => ['nullable', new CpfRule(), Rule::unique('users', 'cpf')->ignore($this->route('user'))],
+            'phone' => ['nullable', new PhoneRule()],
             'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')->ignore($this->route('user'))],
             'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($this->route('user'))],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'cpf.unique' => 'CPF já cadastrado no sistema',
+            'phone.unique' => 'Telefone já cadastrado no sistema',
+            'email.unique' => 'E-mail já cadastrado no sistema',
+            'email.email' => 'E-mail inválido',
+            'password.confirmed' => 'Senhas não conferem',
+            'password.min' => 'Senha deve ter no mínimo 8 caracteres',
+            'auth_user_id.uuid' => 'ID de autenticação deve ser um UUID válido',
         ];
     }
 }
