@@ -4,6 +4,7 @@ subtitle: Backend Patterns
 description: Separação DDD-lite em contextos delimitados (Agenda, Finance, Integrations) com Domain, Application e Infrastructure.
 author: Architecture Chapter
 status: done
+last_updated: 2026-06-17
 ---
 
 > 🍞 **Caminho**: [Home](../../../../README.md) > [Tech Manual](../../README.md) > [Arquitetura](../README.md) > [Backend Patterns](README.md) > Arquitetura em Camadas
@@ -77,9 +78,6 @@ A ligação **Domain ↔ Infrastructure** é feita por **contratos**: o domínio
 3. **Domínio livre de framework**: nada de `Eloquent`/`Request` em `app/Domain`. Dependa de contratos.
 4. **Eventos de domínio** desacoplam efeitos colaterais (notificações, outbox, sync) dos handlers — adicione listeners sem tocar no handler.
 5. **CRUD simples não precisa de camadas**: use o caminho enxuto (Orion + Service). Reserve este padrão para fluxos com invariantes de negócio.
-
-> [!NOTE]
-> Há duplicação histórica em `Infrastructure/Finance/Persistence` e `Infrastructure/Finance/Repositories` (ambas com `Eloquent*Repository`). Consolidar numa única pasta é um débito técnico de baixo risco.
 
 ---
 
