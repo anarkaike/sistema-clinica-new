@@ -393,4 +393,139 @@ Route::get('/users', function () {
 | overflow-ellipsis | text-ellipsis |
 | decoration-slice | box-decoration-slice |
 | decoration-clone | box-decoration-clone |
+
+=== git-workflow/v1 rules ===
+
+## Git Workflow & Issue Organization
+
+### Branch Patterns
+A aplicação utiliza um padrão de branches bem definido para organizar diferentes tipos de trabalho:
+
+```
+features/{ISSUE-ID}-slug-titulo-da-issue-igual-github
+hotfix/{ISSUE-ID}-slug-titulo-da-issue-igual-github
+docs/{ISSUE-ID}-slug-titulo-da-issue-igual-github
+ia/{ISSUE-ID}-slug-titulo-da-issue-igual-github
+testes/{ISSUE-ID}-slug-titulo-da-issue-igual-github
+infra/{ISSUE-ID}-slug-titulo-da-issue-igual-github
+```
+
+**Exemplo**:
+- `features/89-testes-bugs-corrigidos-via-issue-github`
+- `hotfix/45-fix-login-validation`
+- `docs/102-update-api-docs`
+- `testes/67-add-integration-tests`
+
+### Issue & Sub-Issue Structure
+
+Uma **Issue (História)** é sempre quebrada em **Sub-Issues** para melhor controle granular:
+
+1. **Sub-Issue: Planning** - Planejamento da implementação
+   - Análise de requisitos
+   - Definição de escopo
+   - Identificação de impactos
+
+2. **Sub-Issue: Implementation** - Implementação da funcionalidade
+   - Código-fonte principal
+   - Integração com sistema existente
+   - Validações de negócio
+
+3. **Sub-Issue: Tests** - Testes automatizados
+   - Testes unitários
+   - Testes de integração
+   - Cobertura de edge cases
+
+4. **Sub-Issue: Documentation** - Documentação
+   - Documentação técnica
+   - ADRs (Architecture Decision Records)
+   - Guias de uso
+
+5. **Sub-Issue: AI Tools/Skills** (opcional) - Ferramentas de IA
+   - Criação de skills
+   - Configuração de agentes
+   - MCP resources
+
+### Unified Branch Strategy
+
+**Importante**: Uma única **branch** é criada por Issue (não por sub-issue).
+
+Todas as sub-issues usam a **mesma branch** e são diferenciadas por commits separados.
+
+**Fluxo**:
+
+```
+Issue #89: Encontre 5 bugs
+  └─ Branch: features/89-testes-bugs-corrigidos-via-issue-github
+     ├─ Commit 1: Sub-Issue Planning
+     ├─ Commit 2: Sub-Issue Tests
+     ├─ Commit 3: Sub-Issue Bug Fixes
+     ├─ Commit 4: Sub-Issue Documentation
+     └─ 1 PR com todos os commits
+```
+
+### Commit Message Format
+
+Cada commit deve representar uma sub-issue completa e seguir este padrão:
+
+```
+{type}({issue-id}-{sub-issue}): {título descritivo}
+
+{descrição detalhada da sub-issue}
+{listagem do que foi feito}
+{informações técnicas relevantes}
+
+{emoji-type} Generated with [Claude Code](https://claude.ai/code)
+
+Co-Authored-By: {Nome} <{email}>
+```
+
+**Tipos de Commit**:
+- `feat` - Nova funcionalidade/feature
+- `fix` - Correção de bug
+- `test` - Testes automatizados
+- `docs` - Documentação
+- `refactor` - Refatoração de código
+- `chore` - Tarefas administrativas
+
+### Pull Request Process
+
+1. **Criar PR** com título referenciando a issue:
+   ```
+   [Issue #89] Encontre 5 bugs e corrija com testes
+   ```
+
+2. **Descrição do PR** deve incluir:
+   - Resumo das alterações
+   - Referência às sub-issues
+   - Link aos commits
+   - Checklist de validação
+
+3. **Code Review**:
+   - Validar cada sub-issue separadamente
+   - Verificar testes passam
+   - Revisar documentação
+
+4. **Aprovação e Merge**:
+   - Manter histórico de commits (não squash)
+   - Fechar automaticamente issue + sub-issues
+   - Usar "Squash and merge" apenas em casos específicos
+
+### Code Review Checklist
+
+- [ ] Código segue conventions do projeto
+- [ ] Testes cobrem cenários: happy path, edge cases, error cases
+- [ ] Documentação está atualizada
+- [ ] Pint (`vendor/bin/pint --dirty`) foi executado
+- [ ] PHPUnit testes passam (`php artisan test`)
+- [ ] TypeScript/Vue compilam sem erro
+- [ ] Sem secrets ou dados sensíveis commitados
+
+### Best Practices
+
+1. **Commits atômicos**: Cada commit deve ser uma unidade lógica completa
+2. **Mensagens descritivas**: Explique o "por quê", não apenas o "quê"
+3. **Uma branch por issue**: Evita fragmentação e facilita rastreamento
+4. **Teste antes de commit**: Sempre validate localmente
+5. **Documentação junto com código**: Não deixar para depois
+
 </laravel-boost-guidelines>
