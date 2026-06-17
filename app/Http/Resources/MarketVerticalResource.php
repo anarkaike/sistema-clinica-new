@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class MarketVerticalResource extends JsonResource
+class MarketVerticalResource extends BaseResource
 {
     public function toArray($request): array
     {

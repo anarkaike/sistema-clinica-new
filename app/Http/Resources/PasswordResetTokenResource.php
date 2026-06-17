@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class PasswordResetTokenResource extends JsonResource
+class PasswordResetTokenResource extends BaseResource
 {
     public function toArray($request): array
     {
