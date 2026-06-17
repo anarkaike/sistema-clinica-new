@@ -2,23 +2,25 @@
 
 namespace App\Policies;
 
+use App\Models\ServicePackage;
+use App\Models\User;
 use App\Policies\Concerns\EnforcesTenantOwnership;
 
 class ServicePackagePolicy
 {
     use EnforcesTenantOwnership;
 
-    public function viewAny(\App\Models\User $user): bool
+    public function viewAny(User $user): bool
     {
         return true;
     }
 
-    public function view(\App\Models\User $user, \Illuminate\Database\Eloquent\Model $model): bool
+    public function view(User $user, ServicePackage $model): bool
     {
         return $this->owns($user, $model);
     }
 
-    public function create(\App\Models\User $user): bool
+    public function create(User $user): bool
     {
         $businessId = $this->userBusinessId($user);
 
@@ -31,12 +33,12 @@ class ServicePackagePolicy
             ->exists();
     }
 
-    public function update(\App\Models\User $user, \Illuminate\Database\Eloquent\Model $model): bool
+    public function update(User $user, ServicePackage $model): bool
     {
         return $this->owns($user, $model);
     }
 
-    public function delete(\App\Models\User $user, \Illuminate\Database\Eloquent\Model $model): bool
+    public function delete(User $user, ServicePackage $model): bool
     {
         return $this->owns($user, $model);
     }

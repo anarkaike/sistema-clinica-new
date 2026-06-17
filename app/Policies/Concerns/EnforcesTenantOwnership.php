@@ -15,13 +15,12 @@ trait EnforcesTenantOwnership
             $request = request();
             if ($request) {
                 $path = $request->path();
-                if ($path && str_contains($path, 'calendar-integrations')) {
-                    Log::info('EnforcesTenantOwnership::userBusinessId - calendar-integrations', [
+                if ($path && str_contains($path, 'calendar-integrations') && config('app.debug')) {
+                    Log::debug('EnforcesTenantOwnership::userBusinessId - calendar-integrations', [
                         'path' => $path,
                         'x_business_id_header' => $request->header('X-Business-Id'),
                         'x_business_slug_header' => $request->header('X-Business-Slug'),
                         'session_business_id' => $request->hasSession() ? $request->session()->get('business_id') : null,
-                        'user_memberships' => $user->memberships()->pluck('business_id')->all(),
                     ]);
                 }
 
@@ -29,10 +28,9 @@ trait EnforcesTenantOwnership
                 $businessId = $tenantContext->businessId();
 
                 if ($businessId !== null) {
-                    Log::info('EnforcesTenantOwnership::userBusinessId', [
+                    Log::debug('EnforcesTenantOwnership::userBusinessId', [
                         'user_id' => $user->id,
                         'context_business_id' => $businessId,
-                        'x_business_id_header' => $request->header('X-Business-Id'),
                     ]);
 
                     return $businessId;
@@ -45,11 +43,13 @@ trait EnforcesTenantOwnership
                         ->where('business_id', $id)
                         ->exists();
 
-                    Log::info('EnforcesTenantOwnership::userBusinessId - Membership check', [
-                        'user_id' => $user->id,
-                        'business_id' => $id,
-                        'has_membership' => $hasMembership,
-                    ]);
+                    if (config('app.debug')) {
+                        Log::debug('EnforcesTenantOwnership::userBusinessId - Membership check', [
+                            'user_id' => $user->id,
+                            'business_id' => $id,
+                            'has_membership' => $hasMembership,
+                        ]);
+                    }
 
                     if ($hasMembership) {
                         return (int) $id;
@@ -57,35 +57,31 @@ trait EnforcesTenantOwnership
                 }
             }
         } catch (\Throwable $e) {
-            /*
-            Log::info('EnforcesTenantOwnership::userBusinessId - Error getting context', [
+            Log::debug('EnforcesTenantOwnership::userBusinessId - Error getting context', [
                 'error' => $e->getMessage(),
                 'user_id' => $user->id,
-                'trace' => $e->getTraceAsString(),
             ]);
-            */
         }
 
         $fallbackBusinessId = $user->memberships()
             ->orderBy('created_at', 'desc')
-            ->orderBy('membership_id', 'desc')
+            ->orderBy('id', 'desc')
             ->value('business_id');
 
-        /*
-        Log::info('EnforcesTenantOwnership::userBusinessId - Using fallback', [
-            'user_id' => $user->id,
-            'fallback_business_id' => $fallbackBusinessId,
-        ]);
-        */
+        if (config('app.debug')) {
+            Log::debug('EnforcesTenantOwnership::userBusinessId - Using fallback', [
+                'user_id' => $user->id,
+                'fallback_business_id' => $fallbackBusinessId,
+            ]);
+        }
 
         return $fallbackBusinessId;
     }
 
     protected function modelTenantId(Model $model): ?int
     {
-        // Se o modelo tem uma chave mas não está carregado (não existe ou não tem atributos),
-        // tentar recarregar do banco
-        if ($model->getKey() && (! $model->exists || empty($model->getAttributes()))) {
+        // Se o modelo não foi carregado, tentar recarregar apenas se necessário
+        if ($model->getKey() && ! $model->wasRecentlyCreated && ! $model->isDirty() && empty($model->getAttributes())) {
             try {
                 $freshModel = $model->fresh();
                 if ($freshModel) {
@@ -95,13 +91,11 @@ trait EnforcesTenantOwnership
                 Log::debug('EnforcesTenantOwnership::modelTenantId - Error refreshing model', [
                     'error' => $e->getMessage(),
                     'model_class' => get_class($model),
-                    'model_key' => $model->getKey(),
                 ]);
             }
         }
 
         // Verificar business_id primeiro (mais comum)
-        // Usar getAttribute para garantir que o valor seja carregado mesmo se não estiver nos atributos
         $businessId = $model->getAttribute('business_id');
         if ($businessId !== null) {
             $businessId = (int) $businessId;
