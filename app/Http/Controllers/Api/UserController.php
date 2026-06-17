@@ -16,11 +16,7 @@ class UserController extends ResourceController
 {
     use SyncableController;
 
-    public function __construct(protected UserService $userService)
-    {
-        $this->middleware('auth:sanctum');
-        parent::__construct();
-    }
+    public function __construct(protected readonly UserService $userService) {}
 
     protected $model = User::class;
 
@@ -30,11 +26,8 @@ class UserController extends ResourceController
 
     /**
      * Verifica a disponibilidade do e-mail no contexto do tenant atual.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
      */
-    public function checkEmail(\Illuminate\Http\Request $request)
+    public function checkEmail(\Illuminate\Http\Request $request): \Illuminate\Http\JsonResponse
     {
         $request->validate(['email' => 'required|email']);
 
@@ -94,7 +87,7 @@ class UserController extends ResourceController
     /**
      * Sobrescreve o método store para implementar a lógica de "Silent Attach".
      */
-    public function store(\Orion\Http\Requests\Request $request)
+    public function store(\Orion\Http\Requests\Request $request): \Illuminate\Http\JsonResponse
     {
         // Validação manual ou via Request (já relaxamos o unique:users no UserRequest)
         // Se quisermos validar unique SOMENTE se for criar novo, teríamos que fazer condicional
@@ -331,7 +324,7 @@ class UserController extends ResourceController
             ->exists();
     }
 
-    public function index(\Orion\Http\Requests\Request $request)
+    public function index(\Orion\Http\Requests\Request $request): \Illuminate\Http\JsonResponse
     {
         $response = parent::index($request);
 
@@ -390,7 +383,7 @@ class UserController extends ResourceController
         return response()->json($data);
     }
 
-    public function sync(SyncUsersRequest $request)
+    public function sync(SyncUsersRequest $request): \Illuminate\Http\JsonResponse
     {
         $validated = $request->validated();
         $businessId = (int) ($validated['business_id'] ?? 0);

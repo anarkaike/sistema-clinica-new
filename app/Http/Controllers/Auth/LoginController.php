@@ -3,42 +3,38 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Auth\LoginRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
 {
-    public function store(Request $request)
+    public function store(LoginRequest $request): RedirectResponse
     {
-        \Illuminate\Support\Facades\Log::info('LoginController store called', ['email' => $request->input('email')]);
+        Log::info('LoginController store called', ['email' => $request->input('email')]);
 
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string|min:6',
-        ]);
+        $authSuccess = Auth::attempt(
+            $request->only('email', 'password'),
+            $request->boolean('remember')
+        );
 
-        $authSuccess = Auth::attempt($request->only('email', 'password'), $request->boolean('remember'));
-        \Illuminate\Support\Facades\Log::info('Auth attempt result', ['success' => $authSuccess, 'email' => $request->input('email')]);
+        Log::info('Auth attempt result', ['success' => $authSuccess, 'email' => $request->input('email')]);
 
         if ($authSuccess) {
             $request->session()->regenerate();
 
-            // Set business context if user has membership
             $user = Auth::user();
             $membership = $user->memberships()->with('business')->first();
 
             if ($membership) {
                 session(['business_id' => $membership->business_id]);
                 session(['business_slug' => $membership->business->slug]);
+
+                return redirect()->intended("/{$membership->business->slug}/dashboard");
             }
 
-            // Redirect to tenant dashboard if user has business
-            if ($membership) {
-                $slug = $membership->business->slug;
-                return redirect()->intended("/{$slug}/dashboard");
-            } else {
-                return redirect()->intended('/dashboard');
-            }
+            return redirect()->intended('/dashboard');
         }
 
         return back()->withErrors([
