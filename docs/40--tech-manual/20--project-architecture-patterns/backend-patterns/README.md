@@ -45,6 +45,9 @@ Toda entrada de dados deve ser validada por um `FormRequest`.
 *   **Local**: `App\Http\Requests`.
 *   **Regra**: Nunca use `$request->validate()` diretamente no controller.
 *   **Autorização**: O método `authorize()` deve verificar permissões via Policy.
+*   **Padrões**: Orion-based `commonRules()` (59%) e `BaseSyncRequest` (35%).
+
+> 📘 **Detalhes**: Veja [Requests (Validação)](./requests.md) para CommonRules, Sync Requests, mensagens customizadas e best practices.
 
 ### 📦 Resources (API Response)
 
@@ -88,6 +91,7 @@ Integração MCP para ferramentas de diagnóstico e análise, incluindo o AI Log
 |--------|-----------|
 | **[Arquitetura em Camadas](layered-architecture.md)** | DDD-lite: Domain/Application/Infrastructure por contexto (Agenda, Finance, Integrations). |
 | **[Controllers](controllers.md)** | ResourceController, **[Orion](../../../../55--tech-stack/laravel-orion.md)** e API REST. |
+| **[Requests (Validação)](requests.md)** | CommonRules (Orion), BaseSyncRequest, e best practices de FormRequest. |
 | **[Models](models.md)** | Traits, Scopes, Soft Deletes e Multitenancy. |
 | **[Services](services.md)** | Camada de serviço e lógica de negócio. |
 | **[Repositories](repositories.md)** | Abstração de acesso a dados (opcional). |
