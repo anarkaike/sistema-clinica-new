@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\CpfRule;
+use App\Rules\PhoneRule;
 use Illuminate\Validation\Rule;
 use Orion\Http\Requests\Request;
 
@@ -45,7 +47,8 @@ class UserRequest extends Request
         return [
             'password' => ['required', 'string', 'max:255', 'min:8', 'confirmed'],
             'password_confirmation' => ['required', 'string', 'max:255', 'min:8'],
-            'cpf' => ['nullable', 'string', 'max:14', 'regex:/^\d{11}$/', Rule::unique('users', 'cpf')],
+            'cpf' => ['nullable', new CpfRule(), Rule::unique('users', 'cpf')],
+            'phone' => ['nullable', new PhoneRule()],
             'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')],
             'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')],
             'is_active' => ['nullable', 'boolean'],
@@ -55,7 +58,8 @@ class UserRequest extends Request
     public function updateRules(): array
     {
         return [
-            'cpf' => ['nullable', 'string', 'max:14', 'regex:/^\d{11}$/', Rule::unique('users', 'cpf')->ignore($this->route('user'))],
+            'cpf' => ['nullable', new CpfRule(), Rule::unique('users', 'cpf')->ignore($this->route('user'))],
+            'phone' => ['nullable', new PhoneRule()],
             'auth_user_id' => ['nullable', 'uuid', Rule::unique('users', 'auth_user_id')->ignore($this->route('user'))],
             'email' => ['required', 'string', 'max:255', 'email', Rule::unique('users', 'email')->ignore($this->route('user'))],
         ];
@@ -64,9 +68,8 @@ class UserRequest extends Request
     public function messages(): array
     {
         return [
-            'cpf.regex' => 'CPF deve conter 11 dígitos',
             'cpf.unique' => 'CPF já cadastrado no sistema',
-            'phone.regex' => 'Telefone inválido. Use formato com 10-15 dígitos',
+            'phone.unique' => 'Telefone já cadastrado no sistema',
             'email.unique' => 'E-mail já cadastrado no sistema',
             'email.email' => 'E-mail inválido',
             'password.confirmed' => 'Senhas não conferem',
