@@ -24,7 +24,7 @@ class TenantContext
             if ($business) {
                 $id = $business->business_id;
                 // Valida se usuário tem acesso ao tenant (se autenticado)
-                if ($user && ! $user->memberships()->where('business_id', $id)->exists()) {
+                if ($user && ! $user->memberships()->notDeleted()->where('business_id', $id)->exists()) {
                     return new self(null);
                 }
 
@@ -36,7 +36,7 @@ class TenantContext
         $id = (int) $request->get('business_id');
         if ($id) {
             // Valida se usuário tem acesso ao tenant (se autenticado)
-            if ($user && ! $user->memberships()->where('business_id', $id)->exists()) {
+            if ($user && ! $user->memberships()->notDeleted()->where('business_id', $id)->exists()) {
                 return new self(null);
             }
 
@@ -51,7 +51,7 @@ class TenantContext
                 if (! app()->runningUnitTests()) {
                     \DB::reconnect();
                 }
-                if (! $user->memberships()->where('business_id', $header)->exists()) {
+                if (! $user->memberships()->notDeleted()->where('business_id', $header)->exists()) {
                     return new self(null);
                 }
             }
@@ -64,7 +64,7 @@ class TenantContext
             $sessionBusinessId = (int) $request->session()->get('business_id');
             if ($sessionBusinessId) {
                 // Valida se usuário tem acesso ao tenant (se autenticado)
-                if ($user && ! $user->memberships()->where('business_id', $sessionBusinessId)->exists()) {
+                if ($user && ! $user->memberships()->notDeleted()->where('business_id', $sessionBusinessId)->exists()) {
                     // Usuário não tem acesso a este tenant, limpa sessão e retorna null
                     $request->session()->forget('business_id');
 
@@ -86,6 +86,7 @@ class TenantContext
             }
 
             $membership = $user->memberships()
+                ->notDeleted()
                 ->orderBy('created_at', 'desc')
                 ->orderBy('membership_id', 'desc')
                 ->first();
