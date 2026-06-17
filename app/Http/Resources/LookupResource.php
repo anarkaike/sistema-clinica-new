@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class LookupResource extends JsonResource
+class LookupResource extends BaseResource
 {
     public function toArray($request): array
     {
