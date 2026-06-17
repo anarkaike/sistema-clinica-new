@@ -20,7 +20,7 @@ class NotificationSettingController extends ResourceController
     public function __construct()
     {
         parent::__construct();
-        // $this->authorizeResource(NotificationSetting::class, 'notification_setting');
+        $this->authorizeResource(NotificationSetting::class, 'notification_setting');
     }
 
     public function searchableBy(): array
