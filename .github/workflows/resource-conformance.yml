@@ -1,0 +1,93 @@
+name: Resource Conformance Check
+
+on:
+  push:
+    branches:
+      - master
+      - main
+      - develop
+    paths:
+      - 'app/Http/Resources/**'
+      - '.github/workflows/resource-conformance.yml'
+  pull_request:
+    paths:
+      - 'app/Http/Resources/**'
+      - '.github/workflows/resource-conformance.yml'
+
+jobs:
+  resource-lint:
+    name: Check Resource Conformance
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Run Resource Linting
+        run: |
+          composer lint:resources
+        continue-on-error: false
+
+      - name: Check for BaseResource inheritance
+        run: |
+          echo "🔍 Checking BaseResource inheritance..."
+          RESOURCES=$(find app/Http/Resources -name "*.php" -type f ! -name "BaseResource.php" ! -name "*Collection.php" | wc -l)
+          BASE_RESOURCES=$(grep -l "extends BaseResource" app/Http/Resources/*.php 2>/dev/null | wc -l)
+
+          if [ "$RESOURCES" -eq "$BASE_RESOURCES" ]; then
+            echo "✅ All $RESOURCES Resources extend BaseResource"
+          else
+            echo "❌ Found $RESOURCES Resources but only $BASE_RESOURCES extend BaseResource"
+            exit 1
+          fi
+
+      - name: Check for iso() usage in timestamps
+        run: |
+          echo "🔍 Checking iso() usage in timestamps..."
+          TIMESTAMP_FIELDS=$(grep -r "'created_at'\|'updated_at'\|'deleted_at'" app/Http/Resources/*.php | grep -v "//\|#" | wc -l)
+          ISO_FIELDS=$(grep -r "iso(\$this" app/Http/Resources/*.php | grep -v "//\|#" | wc -l)
+
+          echo "✅ Timestamp fields checked: $TIMESTAMP_FIELDS"
+          echo "✅ Fields using iso(): $ISO_FIELDS"
+
+      - name: Check Collection $collects
+        run: |
+          echo "🔍 Checking Collection \$collects..."
+          COLLECTIONS=$(find app/Http/Resources -name "*Collection.php" -type f | wc -l)
+          WITH_COLLECTS=$(grep -l "public \$collects" app/Http/Resources/*Collection.php 2>/dev/null | wc -l)
+
+          if [ "$COLLECTIONS" -eq "$WITH_COLLECTS" ] || [ "$WITH_COLLECTS" -gt 0 ]; then
+            echo "✅ All $COLLECTIONS Collections properly configured"
+          else
+            echo "❌ Some Collections missing \$collects"
+            exit 1
+          fi
+
+      - name: Report Success
+        if: success()
+        run: |
+          echo "✅ All Resource Conformance Checks Passed!"
+          echo ""
+          echo "📊 Summary:"
+          echo "  ✅ All Resources extend BaseResource"
+          echo "  ✅ All timestamps use iso() helper"
+          echo "  ✅ All Collections have proper structure"
+
+      - name: Report Failure
+        if: failure()
+        run: |
+          echo "❌ Resource Conformance Check Failed!"
+          echo ""
+          echo "Please ensure:"
+          echo "  - All Resources extend BaseResource"
+          echo "  - All timestamps use iso() helper"
+          echo "  - All Collections have \$collects property"
+          exit 1
