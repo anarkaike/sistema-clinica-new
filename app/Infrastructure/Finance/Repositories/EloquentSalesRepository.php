@@ -11,6 +11,14 @@ use App\Models\SaleItem;
 use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 
+/**
+ * @deprecated Implementação não-canônica e não-utilizada. O binding ativo do contrato
+ * {@see SalesRepository} é {@see \App\Infrastructure\Finance\Persistence\EloquentSalesRepository}
+ * (registrado em RepositoryServiceProvider via bootstrap/app.php, que sobrescreve o
+ * FinanceServiceProvider). Esta classe referencia `$method->value`, que NÃO existe no
+ * VO PaymentMethod (apenas `$method->method`), e quebraria com fatal error se ativada.
+ * Marcada para remoção física — ver docs/40--tech-manual/80--backlog/finance-repository-duplication.md
+ */
 class EloquentSalesRepository implements SalesRepository
 {
     public function createSaleAggregate(array $salePayload, array $itemsPayload, array $transactionPayload): int
@@ -50,7 +58,7 @@ class EloquentSalesRepository implements SalesRepository
     {
         $sale = Sale::with(['saleItems', 'transactions'])->find($saleId);
 
-        if (!$sale) {
+        if (! $sale) {
             return null;
         }
 

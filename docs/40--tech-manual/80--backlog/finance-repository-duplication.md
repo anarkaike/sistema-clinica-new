@@ -3,15 +3,31 @@ title: ADR/Débito · Duplicação dos Repositórios Finance
 subtitle: 80--backlog
 description: Dois bindings divergentes para os contratos de repositório do Finance — risco de comportamento não-determinístico em código financeiro.
 author: Architecture Chapter
-status: open
-last_updated: 2026-06-01
+status: partially-resolved
+last_updated: 2026-06-18
 ---
 
 > 🏠 [Docs](../../../README.md) > [Tech Manual](../../README.md) > [Backlog](README.md) > Finance Repository Duplication
 
 # 🧨 Débito: Duplicação dos Repositórios Finance
 
-> ![Status](https://img.shields.io/badge/Status-Aberto-orange?style=flat-square) · ![Risco](https://img.shields.io/badge/Risco-Alto_(financeiro)-red?style=flat-square)
+> ![Status](https://img.shields.io/badge/Status-Parcialmente_Resolvido-yellow?style=flat-square) · ![Risco](https://img.shields.io/badge/Risco-Alto_(financeiro)-red?style=flat-square)
+
+## ✅ Resolução aplicada (2026-06-18)
+
+Investigação no ambiente confirmou:
+
+1. **Binding ativo determinado**: `app(SalesRepository::class)` resolve para `App\Infrastructure\Finance\Persistence\EloquentSalesRepository` — o `RepositoryServiceProvider` (carregado em `bootstrap/app.php`) sobrescreve o `FinanceServiceProvider`.
+2. **O código duplicado está quebrado, não apenas morto**: a versão `Repositories\*` usa `$method->value`, propriedade que **não existe** no VO `PaymentMethod` (apenas `$method->method`). Lançaria fatal error se ativada.
+3. **Bug latente corrigido**: a implementação canônica (`Persistence`) aceitava `?InstallmentPlan` mas o **descartava silenciosamente**. Agora `addTransaction` e `buildTransactionAttributes` persistem `payment_metadata` + `installment_plan` via novo helper `buildPaymentMetadata()`.
+4. **Cobertura**: `tests/Feature/Finance/EloquentSalesRepositoryTest.php` asserta o binding determinístico e a persistência de `installment_plan`/`payment_metadata`.
+5. **Código morto marcado `@deprecated`** apontando para a canônica.
+
+### 🔜 Follow-up pendente (não-destrutivo nesta etapa)
+
+- [ ] **Remoção física** de `app/Infrastructure/Finance/Repositories/` e `app/Providers/FinanceServiceProvider.php` + entrada em `config/app.php` (requer autorização explícita de deleção).
+
+---
 
 ## 🔎 Problema
 

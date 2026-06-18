@@ -8,6 +8,14 @@ use App\Domain\Finance\ValueObjects\PaymentMethod;
 use App\Models\Transaction;
 use Illuminate\Support\Collection;
 
+/**
+ * @deprecated Implementação não-canônica e não-utilizada. O binding ativo do contrato
+ * {@see TransactionsRepository} é {@see \App\Infrastructure\Finance\Persistence\EloquentTransactionsRepository}
+ * (registrado em RepositoryServiceProvider via bootstrap/app.php, que sobrescreve o
+ * FinanceServiceProvider). Esta classe referencia `$method->value`, que NÃO existe no
+ * VO PaymentMethod (apenas `$method->method`), e quebraria com fatal error se ativada.
+ * Marcada para remoção física — ver docs/40--tech-manual/80--backlog/finance-repository-duplication.md
+ */
 class EloquentTransactionsRepository implements TransactionsRepository
 {
     public function findById(int $transactionId): ?array

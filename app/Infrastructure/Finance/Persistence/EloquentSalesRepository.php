@@ -19,8 +19,7 @@ class EloquentSalesRepository implements SalesRepository
         protected Sale $sales,
         protected SaleItem $saleItems,
         protected Transaction $transactions
-    ) {
-    }
+    ) {}
 
     public function createSaleAggregate(array $salePayload, array $itemsPayload, array $transactionPayload): int
     {
@@ -88,6 +87,7 @@ class EloquentSalesRepository implements SalesRepository
             'transaction_date' => $metadata['transaction_date'] ?? Carbon::now(),
             'external_payment_id' => $metadata['external_payment_id'] ?? null,
             'status_lookup_id' => $metadata['status_lookup_id'] ?? null,
+            'payment_metadata' => $this->buildPaymentMetadata($metadata, $installmentPlan),
             'created_by' => $sale->created_by,
         ]);
 
@@ -119,8 +119,32 @@ class EloquentSalesRepository implements SalesRepository
             'transaction_date' => $this->resolveTransactionDate($payload),
             'external_payment_id' => $payload['payment_metadata']['external_payment_id'] ?? null,
             'status_lookup_id' => $payload['payment_metadata']['status_lookup_id'] ?? null,
+            'payment_metadata' => $this->buildPaymentMetadata(
+                $payload['payment_metadata'] ?? [],
+                $payload['installment_plan'] ?? null
+            ),
             'created_by' => $sale->created_by,
         ];
+    }
+
+    /**
+     * Combina metadados de pagamento com o plano de parcelamento (se houver).
+     *
+     * @param  array<string, mixed>  $metadata
+     * @param  InstallmentPlan|array<string, mixed>|null  $installmentPlan
+     * @return array<string, mixed>
+     */
+    protected function buildPaymentMetadata(array $metadata, InstallmentPlan|array|null $installmentPlan): array
+    {
+        if ($installmentPlan === null) {
+            return $metadata;
+        }
+
+        return array_merge($metadata, [
+            'installment_plan' => $installmentPlan instanceof InstallmentPlan
+                ? $installmentPlan->toArray()
+                : $installmentPlan,
+        ]);
     }
 
     protected function resolveTransactionDate(array $payload): CarbonInterface
