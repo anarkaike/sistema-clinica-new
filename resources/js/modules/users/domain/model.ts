@@ -36,6 +36,8 @@ export interface User {
   is_active?: boolean
   status?: string | null
   role_id?: number | null
+  /** Campo legado de perfil (string). Preferir `membership.role.slug`. */
+  role?: string | null
   initials?: string | null
   created_at?: string | null
   updated_at?: string | null

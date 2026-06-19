@@ -19,7 +19,7 @@ export async function listUsers(params: { business_id: number; search?: string; 
 
 export async function listUsersNoCache(params: { business_id: number; search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
   const { items, meta } = await api.listNoCache(params)
-  return { items: items as User[], meta }
+  return { users: items as User[], meta }
 }
 
 export async function getUserById(business_id: number, id: number) {
