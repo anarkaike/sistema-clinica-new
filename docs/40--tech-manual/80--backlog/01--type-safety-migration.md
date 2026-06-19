@@ -15,6 +15,16 @@ last_updated: 2026-06-17
 
 > ![Status](https://img.shields.io/badge/Status-Aberto-orange?style=flat-square) · ![Severidade](https://img.shields.io/badge/Severidade-ALTA-red?style=flat-square) · ![Esforço](https://img.shields.io/badge/Esforço-40h-yellow?style=flat-square)
 
+## 🧭 Descoberta de execução (2026-06-18)
+
+Investigação no ambiente refinou o diagnóstico e o caminho:
+
+- **Baseline real**: `npm run type-check` (`vue-tsc --noEmit`) tinha **7 erros pré-existentes** — todos corrigidos (User sem campo legado `role`; `listUsersNoCache` retornando chave `items` enquanto o caller esperava `users`). O type-check agora passa com **0 erros** e serve de **gate de regressão** para esta migração.
+- **Contagem atual**: ~**543** ocorrências de `any` nos módulos (`resources/js/modules/`).
+- **🚧 Bloqueador-raiz dos `any` na camada `data/`**: o tipo de domínio escrito à mão (ex: `Sale` em `domain/model.ts`) **diverge** do tipo inferido pelo schema Zod (ex: `SaleSchema` em `domain/validation.ts`). As funções de API retornam o tipo inferido do Zod, então tipar `createEntityQueries<Sale>` ou estreitar `payload: any` quebra o type-check. O `any` está **encobrindo essa divergência**.
+- **➡️ Passo fundacional recomendado (faça ANTES de remover `any` em massa)**: reconciliar modelo e schema **derivando o tipo do schema** — `export type Sale = z.infer<typeof SaleSchema>` — e remover o `model.ts` duplicado, OU alinhar os dois campo a campo. Só depois disso a remoção de `any` na camada `data/` flui sem regressão.
+- **Sem validação de runtime no ambiente**: o frontend usa Vitest/Cypress (pesados/instáveis aqui). O **único gate confiável** é o `type-check`. Toda remoção de `any` deve manter o type-check em 0 erros.
+
 ## 🔎 Problema
 
 O codebase contém **657 ocorrências de `any`** (implícito via `as any` ou sem type hint em functions), criando:
