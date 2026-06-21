@@ -40,17 +40,17 @@ Investigação no ambiente refinou o diagnóstico e o caminho:
 
 ### 🔜 Follow-ups por módulo (bloqueados — exigem decisão de schema)
 
-| Módulo | Bloqueador | Correção sugerida |
+| Módulo | Bloqueador | Investigação necessária |
 | :--- | :--- | :--- |
-| `appointments` | Schema marca `id`/campos obrigatórios como **opcionais** → retorno de `create/update` não é atribuível ao model | Tornar `id` obrigatório no `AppointmentSchema` (validar parse de listas) |
-| `business_units` | idem (id opcional no schema) | `id` obrigatório no `BusinessUnitSchema` |
-| `sale_items` | idem | `id` obrigatório no `SaleItemSchema` |
-| `transactions` | idem | `id` obrigatório no `TransactionSchema` |
+| `appointments` | `<Appointment>` no factory → o retorno inferido de `create/update` aparece como shape **frouxo (todos os campos opcionais, `null` removido)** e não-atribuível ao model — apesar de `AppointmentSchema` ter `id`/campos obrigatórios | Depurar a tipagem genérica de `createEntityApi` (`@common/api/entityApiFactory`): o `api.create/update` parece largar o tipo inferido de `Schema.parse(...)`. **Não é** simplesmente "tornar `id` obrigatório" (já é). |
+| `business_units` | idem | idem |
+| `sale_items` | idem | idem |
+| `transactions` | idem | idem |
 | `service_packages` | Bug latente de consumidor: `ServicePackageForm.vue:158` lê `service_package_id`, ausente no model `ServicePackage` | Decidir: adicionar `service_package_id` ao model **ou** corrigir o form |
 | `businesses` | **Sem schema Zod** em `validation.ts` | Criar `BusinessSchema` e então reconciliar |
 | `api_keys` | **Sem schema Zod** em `validation.ts` | Criar `ApiKeySchema` e então reconciliar |
 
-> ⚠️ As correções acima têm implicações de runtime (parsing de respostas) que **não podem ser validadas neste ambiente** (sem Vitest/Cypress confiáveis). Devem ser feitas com a suíte de frontend disponível.
+> ⚠️ **Culpado raiz identificado** — `@common/api/entityApiFactory.ts` declara `type NormalizeFn = (entity: any, business_id: number) => any`. Logo `create`/`update`/`getById` retornam `any`, e a tipagem `<Entity>` no `createEntityQueries` fica frágil/instável. **Fix de maior alavancagem**: tornar `createEntityApi` genérico — `createEntityApi<T>({ normalizeListItem: (e:any,bid:number)=>T, normalizeById: (e:any,bid:number)=>T })` retornando `Promise<T>` em `create/update/getById`. Isso destrava a tipagem de **todos** os módulos de uma vez. É mudança de alto alcance (cada módulo usa o factory) e **precisa da suíte de frontend** (Vitest/Cypress) para validar runtime — indisponível de forma confiável neste ambiente.
 
 
 ## 🔎 Problema
