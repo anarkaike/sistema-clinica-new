@@ -15,6 +15,21 @@ last_updated: 2026-06-17
 
 > ![Status](https://img.shields.io/badge/Status-Aberto-orange?style=flat-square) · ![Severidade](https://img.shields.io/badge/Severidade-ALTA-red?style=flat-square) · ![Esforço](https://img.shields.io/badge/Esforço-40h-yellow?style=flat-square)
 
+## 🧨 CAUSA-RAIZ (descoberta 2026-06-18) — `strict: false`
+
+> **`tsconfig.json` tem `"strict": false`.** O **Zod exige strict mode** (em especial `strictNullChecks`) para inferir tipos corretamente. Com strict desligado, `z.infer<typeof Schema>` **degrada**: campos obrigatórios viram opcionais e uniões `| null` são removidas. **Esta é a causa-raiz** por trás de (a) a divergência modelo↔schema (os models foram escritos à mão justamente porque `z.infer` não era confiável), (b) boa parte das ~543 `any`, e (c) a fragilidade ao tipar `createEntityQueries<Entity>`.
+
+**Blast radius medido**: habilitar **somente** `strictNullChecks` produz **120 erros** de type-check (full `strict` produz mais). É o número real do trabalho fundacional.
+
+### ➡️ Sequência fundacional correta (revisa o plano abaixo)
+
+1. **Pré-requisito #1 — ligar strict mode** (incremental): habilitar `strictNullChecks: true` e corrigir os ~120 erros; depois `strict: true`. **Nada de remoção séria de `any` faz sentido antes disto** — sem strict, os tipos não são confiáveis.
+2. **Pré-requisito #2 — reconciliar modelo↔schema** via `z.infer` (agora confiável) — derivar `Sale = z.infer<typeof SaleSchema>` etc., eliminando os models duplicados.
+3. **Tornar `createEntityApi` genérico** (`createEntityApi<T>`) — destrava a tipagem de `create/update/getById` em todos os módulos. (Tentado nesta sessão; falhou **porque** os pré-requisitos #1/#2 não estavam prontos — `z.infer` vinha all-optional, gerando 20 erros. Confirmado que o bloqueio é o strict, não o factory.)
+4. **Só então** remover as `any` em massa, módulo a módulo, com `type-check` em 0 como gate.
+
+> 💡 Para um item type-only (ex: tornar o factory genérico), o `vue-tsc` é gate suficiente (sem mudança de runtime). Para mudanças que alteram parsing/validação Zod, é preciso a suíte de frontend.
+
 ## 🧭 Descoberta de execução (2026-06-18)
 
 Investigação no ambiente refinou o diagnóstico e o caminho:
