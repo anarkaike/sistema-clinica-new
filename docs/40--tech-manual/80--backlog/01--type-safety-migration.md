@@ -25,6 +25,34 @@ Investigação no ambiente refinou o diagnóstico e o caminho:
 - **➡️ Passo fundacional recomendado (faça ANTES de remover `any` em massa)**: reconciliar modelo e schema **derivando o tipo do schema** — `export type Sale = z.infer<typeof SaleSchema>` — e remover o `model.ts` duplicado, OU alinhar os dois campo a campo. Só depois disso a remoção de `any` na camada `data/` flui sem regressão.
 - **Sem validação de runtime no ambiente**: o frontend usa Vitest/Cypress (pesados/instáveis aqui). O **único gate confiável** é o `type-check`. Toda remoção de `any` deve manter o type-check em 0 erros.
 
+## 📦 Progresso por módulo (reconciliação `createEntityQueries<any>` → `<Entity>`)
+
+### ✅ Reconciliados (type-check em 0)
+
+| Módulo | Abordagem |
+| :--- | :--- |
+| `sales` | `Sale` derivado de `z.infer<typeof SaleSchema>` (model duplicado removido) + `<Sale>` |
+| `services` | `<Service>` (modelo rico em relations preservado; schema-inferido é atribuível) |
+| `service_package_items` | `<ServicePackageItem>` |
+| `market_verticals` | `<MarketVertical>` |
+| `roles` | `<Role>` |
+| `users` / `user_professionals` | corrigidos os 7 erros de baseline (campo legado `role`, chave `users`/`items`) |
+
+### 🔜 Follow-ups por módulo (bloqueados — exigem decisão de schema)
+
+| Módulo | Bloqueador | Correção sugerida |
+| :--- | :--- | :--- |
+| `appointments` | Schema marca `id`/campos obrigatórios como **opcionais** → retorno de `create/update` não é atribuível ao model | Tornar `id` obrigatório no `AppointmentSchema` (validar parse de listas) |
+| `business_units` | idem (id opcional no schema) | `id` obrigatório no `BusinessUnitSchema` |
+| `sale_items` | idem | `id` obrigatório no `SaleItemSchema` |
+| `transactions` | idem | `id` obrigatório no `TransactionSchema` |
+| `service_packages` | Bug latente de consumidor: `ServicePackageForm.vue:158` lê `service_package_id`, ausente no model `ServicePackage` | Decidir: adicionar `service_package_id` ao model **ou** corrigir o form |
+| `businesses` | **Sem schema Zod** em `validation.ts` | Criar `BusinessSchema` e então reconciliar |
+| `api_keys` | **Sem schema Zod** em `validation.ts` | Criar `ApiKeySchema` e então reconciliar |
+
+> ⚠️ As correções acima têm implicações de runtime (parsing de respostas) que **não podem ser validadas neste ambiente** (sem Vitest/Cypress confiáveis). Devem ser feitas com a suíte de frontend disponível.
+
+
 ## 🔎 Problema
 
 O codebase contém **657 ocorrências de `any`** (implícito via `as any` ou sem type hint em functions), criando:
