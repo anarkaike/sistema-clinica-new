@@ -53,7 +53,7 @@ watch([() => props.businessId, params], () => { try { query.refetch?.() } catch 
 <template>
   <ListCard :items="items" key-field="user_professional_id" v-model:expandedMap="expanded" @edit-click="editClick" @delete-click="deleteClick">
     <template #item="{ item: userProfessional }">
-      <ListEntityItem :initials="userProfessional.initials" :title="userProfessional.name" :subtitle="formatSubtitle(userProfessional)" />
+      <ListEntityItem :initials="userProfessional.initials ?? undefined" :title="userProfessional.name" :subtitle="formatSubtitle(userProfessional)" />
     </template>
   </ListCard>
 </template>

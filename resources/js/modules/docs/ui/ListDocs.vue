@@ -68,7 +68,7 @@ const handleCreate = () => {
 const expanded = ref({})
 
 const formatSubtitle = (doc: Doc) => {
-  const parts = []
+  const parts: string[] = []
   if (doc.visibility_level) {
     parts.push(t(`docs.access.levels.${doc.visibility_level}`))
   }
@@ -105,7 +105,7 @@ const docMatches = (doc: Doc, search: string) => {
     return true
   }
   const s = search.toLowerCase()
-  return (
+  return !!(
     doc.title?.toLowerCase().includes(s) ||
     doc.content?.toLowerCase().includes(s) ||
     doc.excerpt?.toLowerCase().includes(s)

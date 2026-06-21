@@ -9,7 +9,7 @@
       v-model:value="form.password" :placeholder="t('entities.user.password.placeholder')" autocomplete="current-password" @keydown.enter.prevent
     />
     <div v-if="localErrors.password" class="text-red-500 text-sm">{{ localErrors.password }}</div>
-    <GlobalButton type="button" data-cy="login-submit" @click="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" :color="loginButtonColor" :button-style="loginButtonStyle" appearance="solid" :loading="loading" :disabled="loading" />
+    <GlobalButton type="button" data-cy="login-submit" @click="submit" :label="t('auth.login')" icon="LogIn" class="w-full !border-0 !mt-2" :color="loginButtonColor" :button-style="loginButtonStyle ?? undefined" appearance="solid" :loading="loading" :disabled="loading" />
 
     <div class="md:flex space-y-5 md:space-y-0 gap-2 mt-5">
       <GlobalButton data-cy="login-forgot-password" @click.stop="emit('click-forgot-password')" :label="t('auth.forgotPassword')" icon="KeyRound" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 hover:!text-white" />

@@ -73,10 +73,10 @@ export function useChangelog() {
           logger.log('[Changelog] Versões já vistas anteriormente. Modal não será aberto.')
         } else {
           hasUnviewed.value = true
-          unviewedCount.value = data.unviewed_count || 0
+          unviewedCount.value = data?.unviewed_count || 0
           logger.log('[Changelog] Versões não vistas detectadas:', {
             count: unviewedCount.value,
-            versions: data.unviewed_versions.map((v: any) => v.version)
+            versions: data?.unviewed_versions.map((v: any) => v.version)
           })
         }
       } else {

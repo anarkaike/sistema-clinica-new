@@ -6,8 +6,8 @@ import { getEntityFieldOptions } from '@modules/lookups/entity'
 const api = createEntityApi({
   basePath: '/user-professionals',
   syncPath: '/v1/user-professionals/sync', // Assuming a sync path might be needed in the future
-  normalizeListItem: (up: any) => UserProfessionalSchema.parse(up) as UserProfessional,
-  normalizeById: (up: any) => UserProfessionalSchema.parse(up) as UserProfessional
+  normalizeListItem: (up: any) => UserProfessionalSchema.parse(up) as unknown as UserProfessional,
+  normalizeById: (up: any) => UserProfessionalSchema.parse(up) as unknown as UserProfessional
 })
 
 export async function listUserProfessionals(business_id: number, params: { search?: string; page?: number; per_page?: number; filters?: Record<string, any> }) {
@@ -28,13 +28,13 @@ export async function getUserProfessionalById(business_id: number, id: number) {
 export async function createUserProfessional(payload: any) {
   const parsed = CreateUserProfessionalInput.parse(payload)
   const data = await api.create(parsed)
-  return UserProfessionalSchema.parse(data) as UserProfessional
+  return UserProfessionalSchema.parse(data) as unknown as UserProfessional
 }
 
 export async function updateUserProfessional(id: number, payload: any) {
   const parsed = UpdateUserProfessionalInput.parse(payload)
   const data = await api.update(id, parsed)
-  return UserProfessionalSchema.parse(data) as UserProfessional
+  return UserProfessionalSchema.parse(data) as unknown as UserProfessional
 }
 
 export async function removeUserProfessional(id: number) {

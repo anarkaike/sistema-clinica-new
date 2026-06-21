@@ -34,7 +34,7 @@
           data-cy="patient-form-emergency-contact-name"
           :label="t('patients.fields.emergencyContactName')"
           type="text"
-          v-model:value="localForm.emergency_contact_name"
+          v-model:value="(localForm.emergency_contact_name ?? undefined)"
           :placeholder="t('patients.placeholders.emergencyContactName')"
         />
         <FormField
@@ -42,7 +42,7 @@
           data-cy="patient-form-emergency-contact-phone"
           :label="t('patients.fields.emergencyContactPhone')"
           type="text"
-          v-model:value="localForm.emergency_contact_phone"
+          v-model:value="(localForm.emergency_contact_phone ?? undefined)"
           :placeholder="t('patients.placeholders.emergencyContactPhone')"
         />
       </div>
@@ -57,7 +57,7 @@
           data-cy="patient-form-origin"
           :label="t('patients.fields.origin')"
           type="text"
-          v-model:value="localForm.origin"
+          v-model:value="(localForm.origin ?? undefined)"
           :placeholder="t('patients.placeholders.origin')"
         />
         <FormField
@@ -65,7 +65,7 @@
           data-cy="patient-form-origin-lookup"
           :label="t('patients.fields.originLookup')"
           type="select"
-          v-model:value="localForm.origin_lookup_id"
+          v-model:value="(localForm.origin_lookup_id ?? undefined)"
           :options="originOptions"
           :placeholder="t('patients.placeholders.selectOrigin')"
         />
@@ -81,7 +81,7 @@
           data-cy="patient-form-address-street"
           :label="t('patients.fields.addressStreet')"
           type="text"
-          v-model:value="localForm.address_street"
+          v-model:value="(localForm.address_street ?? undefined)"
           :placeholder="t('patients.placeholders.addressStreet')"
           class="md:col-span-2"
         />
@@ -90,7 +90,7 @@
           data-cy="patient-form-address-number"
           :label="t('patients.fields.addressNumber')"
           type="text"
-          v-model:value="localForm.address_number"
+          v-model:value="(localForm.address_number ?? undefined)"
           :placeholder="t('patients.placeholders.addressNumber')"
         />
       </div>
@@ -100,7 +100,7 @@
           data-cy="patient-form-address-complement"
           :label="t('patients.fields.addressComplement')"
           type="text"
-          v-model:value="localForm.address_complement"
+          v-model:value="(localForm.address_complement ?? undefined)"
           :placeholder="t('patients.placeholders.addressComplement')"
         />
         <FormField
@@ -108,7 +108,7 @@
           data-cy="patient-form-address-neighborhood"
           :label="t('patients.fields.addressNeighborhood')"
           type="text"
-          v-model:value="localForm.address_neighborhood"
+          v-model:value="(localForm.address_neighborhood ?? undefined)"
           :placeholder="t('patients.placeholders.addressNeighborhood')"
         />
       </div>
@@ -118,7 +118,7 @@
           data-cy="patient-form-address-city"
           :label="t('patients.fields.addressCity')"
           type="text"
-          v-model:value="localForm.address_city"
+          v-model:value="(localForm.address_city ?? undefined)"
           :placeholder="t('patients.placeholders.addressCity')"
         />
         <FormField
@@ -126,7 +126,7 @@
           data-cy="patient-form-address-state"
           :label="t('patients.fields.addressState')"
           type="text"
-          v-model:value="localForm.address_state"
+          v-model:value="(localForm.address_state ?? undefined)"
           :placeholder="t('patients.placeholders.addressState')"
           maxlength="2"
         />
@@ -135,7 +135,7 @@
           data-cy="patient-form-address-zip-code"
           :label="t('patients.fields.addressZipCode')"
           type="text"
-          v-model:value="localForm.address_zip_code"
+          v-model:value="(localForm.address_zip_code ?? undefined)"
           :placeholder="t('patients.placeholders.addressZipCode')"
         />
       </div>
@@ -150,7 +150,7 @@
           data-cy="patient-form-notes-public"
           :label="t('patients.fields.notesPublic')"
           type="textarea"
-          v-model:value="localForm.notes_public"
+          v-model:value="(localForm.notes_public ?? undefined)"
           :placeholder="t('patients.placeholders.notesPublic')"
           :rows="4"
         />
@@ -159,7 +159,7 @@
           data-cy="patient-form-notes-private"
           :label="t('patients.fields.notesPrivate')"
           type="textarea"
-          v-model:value="localForm.notes_private"
+          v-model:value="(localForm.notes_private ?? undefined)"
           :placeholder="t('patients.placeholders.notesPrivate')"
           :rows="4"
         />

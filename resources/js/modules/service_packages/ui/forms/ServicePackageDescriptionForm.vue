@@ -6,7 +6,7 @@
       :label="t('servicePackages.fields.description')"
       class="flex-auto"
       type="richtext"
-      v-model:value="localForm.description"
+      v-model:value="(localForm.description ?? undefined)"
     />
   </div>
 </template>

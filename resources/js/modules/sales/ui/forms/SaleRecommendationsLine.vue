@@ -15,8 +15,8 @@
         v-if="localForm.pre_sale_recommendations==='' || localForm.pos_sale_recommendations===''"
       >
         <ExclamationCircleOutlined class="!text-orange-500 -top-[0.5px] relative mr-1" />
-        <template v-if="localForm.pre_sale_recommendations.trim()==='' && localForm.pos_sale_recommendations.trim()===''">{{$t('Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_pos')}}</template>
-        <template v-else-if="localForm.pre_sale_recommendations.trim()===''">{{$t('Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_venda')}}</template>
+        <template v-if="localForm.pre_sale_recommendations?.trim()==='' && localForm.pos_sale_recommendations?.trim()===''">{{$t('Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_pos')}}</template>
+        <template v-else-if="localForm.pre_sale_recommendations?.trim()===''">{{$t('Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pre_venda')}}</template>
         <template v-else>{{$t('Modules.Sales.Ui.Forms.SaleRecommendationsLine.text.sem_recomendacoes_pos_venda')}}</template>
       </a-tag>
     </div>

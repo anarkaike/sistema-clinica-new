@@ -35,8 +35,8 @@ export function openModal({ component, componentProps = {}, modalProps = {}, slo
       'onUpdate:open': v => { open.value = v }
     }, {
       default: () => h(component, componentProps),
-      footer: slots.footer ? (() => slots.footer({ close: handleCancel, ok: handleOk })) : undefined,
-      actions: slots.actions ? (() => slots.actions({ close: handleCancel, ok: handleOk })) : undefined,
+      footer: slots.footer ? (() => slots.footer?.({ close: handleCancel, ok: handleOk })) : undefined,
+      actions: slots.actions ? (() => slots.actions?.({ close: handleCancel, ok: handleOk })) : undefined,
     })
     const ctx = appContext || (instance && instance.appContext) || null
     if (ctx) vnode.appContext = ctx

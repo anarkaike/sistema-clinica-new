@@ -5,7 +5,7 @@
       v-model:value="form.email" :placeholder="t('entities.user.email.placeholder')" autocomplete="email"
     />
       
-    <GlobalButton type="submit" :label="t('auth.sendResetLink')" icon="Mail" class="w-full !border-0 !mt-1" :color="forgotButtonColor" :button-style="forgotButtonStyle" appearance="solid" />
+    <GlobalButton type="submit" :label="t('auth.sendResetLink')" icon="Mail" class="w-full !border-0 !mt-1" :color="forgotButtonColor" :button-style="forgotButtonStyle ?? undefined" appearance="solid" />
     <GlobalButton :label="t('auth.backToLogin')" icon="LogIn" class="w-full !border-0 !text-white/80 !bg-transparent !py-0 !h-5 mt-5 hover:!text-white" @click="emit('click-back-to-login')" />
 
     <p v-if="message" class="text-white/70 text-xs mt-2">{{ message }}</p>

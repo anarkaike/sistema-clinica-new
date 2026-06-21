@@ -32,7 +32,7 @@
       <StatCard :class="cardMiniClass" :title="t('experience.cards.averageRating')" value="4.9/5" format="number" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Star" variant="violet" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('experience.cards.recommendations')" :value="100" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="ThumbsUp" variant="amber" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('experience.cards.newPatients')" :value="49" format="number" :delta="0.0" icon="UserPlus" variant="sky" variantStyle="soft" />
-      <StatCard :class="cardMiniClass" :title="t('experience.cards.responseTime')" value="—" format="number" :delta="null" icon="MessagesSquare" variant="green" variantStyle="soft" :footerBadgeText="t('experience.metricsUnavailable')" footerBadgeColor="neutral" />
+      <StatCard :class="cardMiniClass" :title="t('experience.cards.responseTime')" value="—" format="number" :delta="undefined" icon="MessagesSquare" variant="green" variantStyle="soft" :footerBadgeText="t('experience.metricsUnavailable')" footerBadgeColor="neutral" />
       <StatCard :class="cardMiniClass" :title="t('experience.cards.complaints')" :value="0" format="number" :delta="0.0" icon="CircleAlert" variant="violet" variantStyle="soft" />
       <StatCard :class="cardMiniClass" :title="t('experience.cards.loyalty')" :value="69.4" format="percent" :fractionDigits="1" :delta="0.0" :deltaSuffix="t('experience.deltaSuffix')" icon="Recycling" variant="rose" variantStyle="soft" />
 

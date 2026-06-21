@@ -15,8 +15,8 @@
         v-if="localForm.pre_service_recommendations==='' || localForm.pos_service_recommendations===''"
       >
         <ExclamationCircleOutlined class="!text-orange-500 -top-[0.5px] relative mr-1" />
-        <template v-if="localForm.pre_service_recommendations.trim()==='' && localForm.pos_service_recommendations.trim()===''">{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_pos')}}</template>
-        <template v-else-if="localForm.pre_service_recommendations.trim()===''">{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_sessao')}}</template>
+        <template v-if="localForm.pre_service_recommendations?.trim()==='' && localForm.pos_service_recommendations?.trim()===''">{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_pos')}}</template>
+        <template v-else-if="localForm.pre_service_recommendations?.trim()===''">{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pre_sessao')}}</template>
         <template v-else>{{$t('Modules.Services.Ui.Forms.ServiceRecommendationsLine.text.sem_recomendacoes_pos_sessao')}}</template>
       </a-tag>
     </div>

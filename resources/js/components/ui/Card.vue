@@ -193,7 +193,7 @@ const mapSoft = {
 
 const effectiveAppearance = computed(() => (props.appearance || props.variantStyle || 'soft'))
 const effectiveHeaderAppearance = computed(() => props.headerAppearance || effectiveAppearance.value)
-let theme = null
+let theme: ReturnType<typeof useThemeStore> | null = null
 const localIsDark = ref(false)
 onMounted(() => { localIsDark.value = typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false })
 if (getActivePinia()) { theme = useThemeStore() }

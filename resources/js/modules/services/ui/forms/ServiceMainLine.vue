@@ -49,8 +49,8 @@
           <a-tag class="!text-[10px]" v-if="localForm.max_sessions || localForm.min_sessions">
               <template v-if="!localForm.min_sessions && localForm.max_sessions && localForm.max_sessions > 1">{{ t('services.sessions.upTo', { count: localForm.max_sessions }) }}</template>
               <template v-else-if="localForm.min_sessions && !localForm.max_sessions">{{ t('services.sessions.atLeast', { count: localForm.min_sessions }) }}</template>
-              <template v-else-if="localForm.min_sessions != localForm.max_sessions && localForm.min_sessions > 1">{{ t('services.sessions.range', { min: localForm.min_sessions, max: localForm.max_sessions }) }}</template>
-              <template v-else-if="localForm.max_sessions > 1">{{ t('services.sessions.multiple', { count: localForm.max_sessions }) }}</template>
+              <template v-else-if="localForm.min_sessions != localForm.max_sessions && (localForm.min_sessions ?? 0) > 1">{{ t('services.sessions.range', { min: localForm.min_sessions, max: localForm.max_sessions }) }}</template>
+              <template v-else-if="(localForm.max_sessions ?? 0) > 1">{{ t('services.sessions.multiple', { count: localForm.max_sessions }) }}</template>
               <template v-else>{{ t('services.sessions.single', { count: localForm.max_sessions }) }}</template>
           </a-tag>
         </a-tooltip>

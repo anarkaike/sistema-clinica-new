@@ -13,7 +13,7 @@
 
       <FormField
         id="api_key_expires_at"
-        v-model:value="form.expires_at"
+        v-model:value="(form.expires_at ?? undefined)"
         :label="t('api_keys.form.expiresAt')"
         name="expires_at"
         type="datetime"

@@ -30,7 +30,7 @@
 
     <div class="flex flex-col sm:flex-row mt-7 gap-2">
       <GlobalButton data-cy="register-back-to-login" :label="t('auth.backToLogin')" icon="LogIn" class="order-2 sm:order-1 w-full !border-0 !text-white/80 !bg-transparent !pl-1 !md:text-left hover:!text-white" @click="emit('click-back-to-login')" />
-      <GlobalButton type="submit" data-cy="register-submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="order-1 sm:order-2 w-full !border-0" :color="registerButtonColor" :button-style="registerButtonStyle" appearance="solid" :loading="isLoading" />
+      <GlobalButton type="submit" data-cy="register-submit" :label="t('auth.registerBusiness')" icon="UserPlus" class="order-1 sm:order-2 w-full !border-0" :color="registerButtonColor" :button-style="registerButtonStyle ?? undefined" appearance="solid" :loading="isLoading" />
     </div>
 
     </a-form>

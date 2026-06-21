@@ -3,7 +3,7 @@
     <div class="flex flex-col md:flex-row gap-3">
       <FormField id="image" data-cy="sale-form-image" label="Imagem" type="image" v-model="localForm.image" imageVariant="circle" class="col-span-full flex justify-center" />
       <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-        <FormField class="col-span-2" id="name" data-cy="sale-form-name" label="Nome da Venda" type="text" v-model:value="localForm.name" />
+        <FormField class="col-span-2" id="name" data-cy="sale-form-name" label="Nome da Venda" type="text" v-model:value="localForm.name ?? undefined" />
         <FormField
           id="status"
           data-cy="sale-form-status"
@@ -16,7 +16,7 @@
       </div>
     </div>
     <div class="md:flex mt-3 gap-3">
-      <FormField id="description" data-cy="sale-form-description" label="Descrição" class="row-span-2 flex-auto" type="richtext" v-model:value="localForm.description" />
+      <FormField id="description" data-cy="sale-form-description" label="Descrição" class="row-span-2 flex-auto" type="richtext" v-model:value="localForm.description ?? undefined" />
     </div>
   </div>
 </template>

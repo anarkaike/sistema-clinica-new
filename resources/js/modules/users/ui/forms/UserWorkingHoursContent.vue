@@ -37,7 +37,7 @@
             :data-cy-schedule-id="interval.id"
           >
             <FieldInput
-              v-model:value="interval.start"
+              v-model:value="(interval.start as any)"
               type="time"
               format="HH:mm"
               :placeholder="$t('common.startTime', 'Início')"
@@ -47,7 +47,7 @@
             />
             <span class="text-gray-400">-</span>
             <FieldInput
-              v-model:value="interval.end"
+              v-model:value="(interval.end as any)"
               type="time"
               format="HH:mm"
               :placeholder="$t('common.endTime', 'Fim')"

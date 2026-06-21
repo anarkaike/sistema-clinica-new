@@ -4,7 +4,7 @@
       <FormField id="image" data-cy="service-form-image" label="Imagem" type="image" v-model="localForm.image" imageVariant="circle" class="col-span-full flex justify-center" />
       <div class="flex-1 md:grid md:grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
         <FormField class="col-span-2" id="name" data-cy="service-form-name" label="Nome do Procedimento" type="text" v-model:value="localForm.name" />
-        <FormField id="duration" data-cy="service-form-duration" label="Duração (em minutos)" type="number" v-model:value="localForm.duration_minutes" />
+        <FormField id="duration" data-cy="service-form-duration" label="Duração (em minutos)" type="number" v-model:value="(localForm.duration_minutes ?? undefined)" />
         <FormField 
           id="status" 
           data-cy="service-form-status"
@@ -13,14 +13,14 @@
           v-model:value="displayStatus" 
           :options="statusOptions"
         />
-        <FormField id="price" data-cy="service-form-price" label="Preço" type="money" v-model:value="localForm.price" />
-        <FormField id="price_promotional" data-cy="service-form-price-promotional" label="Preço Promocional" type="money" v-model:value="localForm.price_promotional" />
+        <FormField id="price" data-cy="service-form-price" label="Preço" type="money" v-model:value="(localForm.price ?? undefined)" />
+        <FormField id="price_promotional" data-cy="service-form-price-promotional" label="Preço Promocional" type="money" v-model:value="(localForm.price_promotional ?? undefined)" />
         <FormField 
           id="category" 
           data-cy="service-form-category"
           label="Categoria" 
           type="select" 
-          v-model:value="localForm.category_id" 
+          v-model:value="(localForm.category_id ?? undefined)"
           :options="categoryOptions"
         />
         <FormField 
@@ -32,10 +32,10 @@
     </div>
     <div class="md:flex mt-3 gap-3">
       <div class="min-w-[200px] gap-5 space-y-2.5!">
-        <FormField id="min_sessions" data-cy="service-form-min-sessions" label="Mínimo de Sessões" type="number" :onlyNumbers="true" v-model:value="localForm.min_sessions" />
-        <FormField id="max_sessions" data-cy="service-form-max-sessions" label="Previsão de Sessões" type="number" :onlyNumbers="true" v-model:value="localForm.max_sessions" />
+        <FormField id="min_sessions" data-cy="service-form-min-sessions" label="Mínimo de Sessões" type="number" :onlyNumbers="true" v-model:value="(localForm.min_sessions ?? undefined)" />
+        <FormField id="max_sessions" data-cy="service-form-max-sessions" label="Previsão de Sessões" type="number" :onlyNumbers="true" v-model:value="(localForm.max_sessions ?? undefined)" />
       </div>
-      <FormField id="description" data-cy="service-form-description" label="Descrição" class="row-span-2 flex-auto" type="richtext" v-model:value="localForm.description" />
+      <FormField id="description" data-cy="service-form-description" label="Descrição" class="row-span-2 flex-auto" type="richtext" v-model:value="(localForm.description ?? undefined)" />
     </div>
   </div>
 </template>

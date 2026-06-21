@@ -920,10 +920,10 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
   await updateVersionStatusValue(version, {
     [field]: value, // Atualiza o valor imediatamente (otimista)
     saving: {
-      is_viewed: field === 'is_viewed' ? true : currentBefore.saving.is_viewed,
-      is_tested: field === 'is_tested' ? true : currentBefore.saving.is_tested,
-      is_readed: field === 'is_readed' ? true : currentBefore.saving.is_readed,
-      feedback: currentBefore.saving.feedback ?? false,
+      is_viewed: field === 'is_viewed' ? true : currentBefore.saving?.is_viewed,
+      is_tested: field === 'is_tested' ? true : currentBefore.saving?.is_tested,
+      is_readed: field === 'is_readed' ? true : currentBefore.saving?.is_readed,
+      feedback: currentBefore.saving?.feedback ?? false,
     },
   })
 
@@ -964,10 +964,10 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
         open_count: apiData.open_count !== undefined ? apiData.open_count : current.open_count,
         feedback: apiData.feedback !== undefined ? apiData.feedback : current.feedback,
         saving: {
-          is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
-          is_tested: field === 'is_tested' ? false : current.saving.is_tested,
-          is_readed: field === 'is_readed' ? false : current.saving.is_readed,
-          feedback: current.saving.feedback ?? false,
+          is_viewed: field === 'is_viewed' ? false : current.saving?.is_viewed,
+          is_tested: field === 'is_tested' ? false : current.saving?.is_tested,
+          is_readed: field === 'is_readed' ? false : current.saving?.is_readed,
+          feedback: current.saving?.feedback ?? false,
         },
       })
 
@@ -997,10 +997,10 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
       await updateVersionStatusValue(version, {
         [field]: value,
         saving: {
-          is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
-          is_tested: field === 'is_tested' ? false : current.saving.is_tested,
-          is_readed: field === 'is_readed' ? false : current.saving.is_readed,
-          feedback: current.saving.feedback ?? false,
+          is_viewed: field === 'is_viewed' ? false : current.saving?.is_viewed,
+          is_tested: field === 'is_tested' ? false : current.saving?.is_tested,
+          is_readed: field === 'is_readed' ? false : current.saving?.is_readed,
+          feedback: current.saving?.feedback ?? false,
         },
       })
     }
@@ -1017,10 +1017,10 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
     await updateVersionStatusValue(version, {
       [field]: !value,
       saving: {
-        is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
-        is_tested: field === 'is_tested' ? false : current.saving.is_tested,
-        is_readed: field === 'is_readed' ? false : current.saving.is_readed,
-        feedback: current.saving.feedback ?? false,
+        is_viewed: field === 'is_viewed' ? false : current.saving?.is_viewed,
+        is_tested: field === 'is_tested' ? false : current.saving?.is_tested,
+        is_readed: field === 'is_readed' ? false : current.saving?.is_readed,
+        feedback: current.saving?.feedback ?? false,
       },
     })
   } finally {
@@ -1029,10 +1029,10 @@ const updateVersionStatus = async (version: string, field: 'is_viewed' | 'is_tes
     const current = getVersionStatusRef(version)
     await updateVersionStatusValue(version, {
       saving: {
-        is_viewed: field === 'is_viewed' ? false : current.saving.is_viewed,
-        is_tested: field === 'is_tested' ? false : current.saving.is_tested,
-        is_readed: field === 'is_readed' ? false : current.saving.is_readed,
-        feedback: current.saving.feedback ?? false,
+        is_viewed: field === 'is_viewed' ? false : current.saving?.is_viewed,
+        is_tested: field === 'is_tested' ? false : current.saving?.is_tested,
+        is_readed: field === 'is_readed' ? false : current.saving?.is_readed,
+        feedback: current.saving?.feedback ?? false,
       },
     })
   }

@@ -242,7 +242,7 @@ function toggleOption(opt){
 }
 function isActive(opt){
   const key = currentCategory.value?.key
-  const cur = state.value[key]
+  const cur = key ? state.value[key] : undefined
   return isMultiple.value ? Array.isArray(cur) && cur.includes(opt.value) : cur === opt.value
 }
 
@@ -278,6 +278,7 @@ const dateValue = ref('')
 watch(() => state.value[currentCategory.value?.key || ''], v => { if (currentCategory.value?.type==='date') dateValue.value = v || '' })
 function onDateChange(date){
   const key = currentCategory.value?.key
+  if (!key) return
   const v = date ? (typeof date === 'string' ? date : date.format('YYYY-MM-DD')) : ''
   state.value = { ...state.value, [key]: v }
   emit('update:modelValue', state.value)
@@ -286,28 +287,30 @@ function clearDate(){ onDateChange('') }
 
 const timeDayjs = computed(() => {
   const key = currentCategory.value?.key
-  const v = state.value[key]
+  const v = key ? state.value[key] : undefined
   return v ? dayjs(v, 'HH:mm') : null
 })
 function onTimeChange(date){
   const key = currentCategory.value?.key
+  if (!key) return
   const v = date ? date.format('HH:mm') : ''
   state.value = { ...state.value, [key]: v }
   emit('update:modelValue', state.value)
 }
 function clearTime(){ onTimeChange(null) }
 
-const periodValue = ref(null)
+const periodValue = ref<string[] | null>(null)
 watch(() => state.value[currentCategory.value?.key || ''], v => { if (currentCategory.value?.type==='period') periodValue.value = v || null })
 function onPeriodChange(dates){
   const key = currentCategory.value?.key
+  if (!key) return
   const [s,e] = Array.isArray(dates) ? dates : []
   const start = s ? (typeof s==='string' ? s : s.format('YYYY-MM-DD')) : ''
   const end = e ? (typeof e==='string' ? e : e.format('YYYY-MM-DD')) : ''
   state.value = { ...state.value, [key]: (start && end) ? [start,end] : [] }
   emit('update:modelValue', state.value)
 }
-function clearPeriod(){ state.value = { ...state.value, [currentCategory.value?.key]: [] }; emit('update:modelValue', state.value) }
+function clearPeriod(){ const k = currentCategory.value?.key; if (k) { state.value = { ...state.value, [k]: [] }; emit('update:modelValue', state.value) } }
 
 function getPresetsForCategory(c) {
   if (!c) return []
@@ -344,7 +347,7 @@ function applyPeriodPreset(p){
 }
 function isPresetActive(p) {
   const k = currentCategory.value?.key
-  const v = state.value[k]
+  const v = k ? state.value[k] : undefined
   if (!Array.isArray(v) || v.length !== 2) return false
 
   const startMatch = v[0] === p.range[0].format('YYYY-MM-DD')
@@ -359,17 +362,20 @@ function getPresetCount(presetKey: string) {
 }
 
 const startBind = computed(() => {
-  const v = state.value[currentCategory.value?.key]
+  const k = currentCategory.value?.key
+  const v = k ? state.value[k] : undefined
   const s = v?.start || v?.[0] || ''
   return s ? dayjs(s, 'HH:mm') : null
 })
 const endBind = computed(() => {
-  const v = state.value[currentCategory.value?.key]
+  const k = currentCategory.value?.key
+  const v = k ? state.value[k] : undefined
   const e = v?.end || v?.[1] || ''
   return e ? dayjs(e, 'HH:mm') : null
 })
 function onStartTimeChange(date){
   const key = currentCategory.value?.key
+  if (!key) return
   const v = state.value[key] || {}
   const s = date ? date.format('HH:mm') : ''
   const next = Array.isArray(v) ? [s, v?.[1] || ''] : { start: s, end: v?.end || '' }
@@ -377,6 +383,7 @@ function onStartTimeChange(date){
 }
 function onEndTimeChange(date){
   const key = currentCategory.value?.key
+  if (!key) return
   const v = state.value[key] || {}
   const e = date ? date.format('HH:mm') : ''
   const next = Array.isArray(v) ? [v?.[0] || '', e] : { start: v?.start || '', end: e }
@@ -384,6 +391,7 @@ function onEndTimeChange(date){
 }
 function clearTimeRange(){
   const key = currentCategory.value?.key
+  if (!key) return
   state.value = { ...state.value, [key]: { start:'', end:'' } }
   emit('update:modelValue', state.value)
 }
@@ -562,6 +570,7 @@ const addHour = () => {
 }
 const removeHour = (h) => {
   const k = currentCategory.value?.key
+  if (!k) return
   const v = state.value[k]
   const arr = Array.isArray(v) ? v.slice() : []
   const i = arr.indexOf(h)
@@ -571,7 +580,7 @@ const removeHour = (h) => {
 }
 const hoursList = computed(() => {
   const k = currentCategory.value?.key
-  const v = state.value[k]
+  const v = k ? state.value[k] : undefined
   return Array.isArray(v) ? v : []
 })
 const pendingHour = ref('')

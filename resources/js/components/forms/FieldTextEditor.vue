@@ -103,7 +103,7 @@ watch(() => props.disabled, (disabled) => {
 
 // Toolbar actions
 const toolbarActions = computed(() => {
-  const actions = []
+  const actions: { name: string; icon: string; title: string; command: () => void; isActive: () => boolean | undefined }[] = []
   
   if (props.toolbar === 'simple') {
     // Toolbar simplificada

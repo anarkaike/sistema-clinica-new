@@ -7,6 +7,7 @@
     "allowSyntheticDefaultImports": true,
     "jsx": "preserve",
     "strict": false,
+    "strictNullChecks": true,
     "allowJs": true,
     "resolveJsonModule": true,
     "isolatedModules": true,

@@ -3,7 +3,7 @@
     <FormField
       :label="t('sales.fields.professionals')" 
       id="professionals" type="select" mode="tags" class="w-full" 
-      v-model:value="localForm.professionals" :options="professionalsOptions" 
+      v-model:value="(localForm.professionals as any) ?? undefined" :options="professionalsOptions"
       
     />
   </div>

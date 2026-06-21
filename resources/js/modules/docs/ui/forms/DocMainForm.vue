@@ -16,7 +16,7 @@
         data-cy="doc-form-excerpt"
         :label="t('docs.fields.excerpt')"
         type="textarea"
-        v-model:value="localForm.excerpt"
+        v-model:value="(localForm.excerpt ?? undefined)"
         :placeholder="t('docs.fields.excerptPlaceholder')"
         :rows="3"
         :maxlength="500"
@@ -28,7 +28,7 @@
         data-cy="doc-form-content"
         :label="t('docs.fields.content')"
         type="richtext"
-        v-model:value="localForm.content"
+        v-model:value="(localForm.content ?? undefined)"
         :placeholder="t('docs.fields.contentPlaceholder')"
       />
     </div>

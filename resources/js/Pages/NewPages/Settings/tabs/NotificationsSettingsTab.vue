@@ -97,7 +97,7 @@ const channelPrefs = ref(mergeChannelPrefs())
 const channelLoadingState = reactive(buildChannelLoadingState())
 
 const auth = useAuthStore(pinia)
-const existingId = ref(null)
+const existingId = ref<number | null>(null)
 const businessId = computed(() => {
   return Number(
     auth.business?.business_id ||
