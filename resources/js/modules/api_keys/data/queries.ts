@@ -11,8 +11,9 @@ import {
 import { useApiKeysCatalog } from '../catalog/apiKeys.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { normalizeText } from '@utils/text'
+import type { ApiKey } from '../domain/model'
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<ApiKey>({
   keys: apiKeysKeys,
   api: {
     list: async (p: any) => {

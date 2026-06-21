@@ -155,7 +155,7 @@ const submit = async () => {
       savedPackageId = Number(editingEntity.value.id)
     } else {
       const result = await createMutation.mutateAsync(payload)
-      savedPackageId = Number(result?.id || result?.service_package_id || 0)
+      savedPackageId = Number(result?.id || 0)
     }
 
     // Salva os itens do pacote

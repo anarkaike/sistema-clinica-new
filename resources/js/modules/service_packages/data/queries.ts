@@ -4,9 +4,10 @@ import { useServicePackagesCatalog } from '../catalog/service_packages.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
 import { normalizeText } from '@utils/text'
+import type { ServicePackage } from '../domain/model'
 function normalize(val: any) { return normalizeText(val) }
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<ServicePackage>({
   keys: servicePackagesKeys,
   api: {
     list: async (p: any) => { const { service_packages, meta } = await listServicePackages(p); return { items: service_packages, meta } },

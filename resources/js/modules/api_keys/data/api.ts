@@ -1,14 +1,15 @@
 import { createEntityApi } from '@common/api/entityApiFactory'
+import type { ApiKey } from '../domain/model'
 
-const api = createEntityApi({
+const api = createEntityApi<ApiKey>({
   basePath: '/v1/api-keys',
   syncPath: '/v1/api-keys/sync',
-  normalizeListItem: (e: any, business_id: number) => ({
+  normalizeListItem: (e: any, business_id: number): ApiKey => ({
     id: e?.id ?? e?.api_key_id,
     business_id,
     ...e
   }),
-  normalizeById: (e: any, business_id: number) => ({
+  normalizeById: (e: any, business_id: number): ApiKey => ({
     business_id,
     id: e?.id ?? e?.api_key_id,
     ...e

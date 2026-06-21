@@ -15,20 +15,27 @@ last_updated: 2026-06-17
 
 > ![Status](https://img.shields.io/badge/Status-Aberto-orange?style=flat-square) · ![Severidade](https://img.shields.io/badge/Severidade-ALTA-red?style=flat-square) · ![Esforço](https://img.shields.io/badge/Esforço-40h-yellow?style=flat-square)
 
-## 🧨 CAUSA-RAIZ (descoberta 2026-06-18) — `strict: false`
+## 🧨 CAUSA-RAIZ (descoberta 2026-06-18) — `strict: false` → ✅ RESOLVIDA (2026-06-21)
 
-> **`tsconfig.json` tem `"strict": false`.** O **Zod exige strict mode** (em especial `strictNullChecks`) para inferir tipos corretamente. Com strict desligado, `z.infer<typeof Schema>` **degrada**: campos obrigatórios viram opcionais e uniões `| null` são removidas. **Esta é a causa-raiz** por trás de (a) a divergência modelo↔schema (os models foram escritos à mão justamente porque `z.infer` não era confiável), (b) boa parte das ~543 `any`, e (c) a fragilidade ao tipar `createEntityQueries<Entity>`.
+> **`tsconfig.json` tinha `"strict": false`.** O **Zod exige strict mode** (em especial `strictNullChecks`) para inferir tipos corretamente. Com strict desligado, `z.infer<typeof Schema>` **degradava**: campos obrigatórios viravam opcionais e uniões `| null` eram removidas. **Esta era a causa-raiz** por trás de (a) a divergência modelo↔schema (os models foram escritos à mão justamente porque `z.infer` não era confiável), (b) boa parte das `any`, e (c) a fragilidade ao tipar `createEntityQueries<Entity>`.
 
-**Blast radius medido**: habilitar **somente** `strictNullChecks` produz **120 erros** de type-check (full `strict` produz mais). É o número real do trabalho fundacional.
+**Blast radius medido**: habilitar **somente** `strictNullChecks` produziu **120 erros** de type-check.
 
-### ➡️ Sequência fundacional correta (revisa o plano abaixo)
+### ✅ Sequência fundacional — EXECUTADA
 
-1. **Pré-requisito #1 — ligar strict mode** (incremental): habilitar `strictNullChecks: true` e corrigir os ~120 erros; depois `strict: true`. **Nada de remoção séria de `any` faz sentido antes disto** — sem strict, os tipos não são confiáveis.
-2. **Pré-requisito #2 — reconciliar modelo↔schema** via `z.infer` (agora confiável) — derivar `Sale = z.infer<typeof SaleSchema>` etc., eliminando os models duplicados.
-3. **Tornar `createEntityApi` genérico** (`createEntityApi<T>`) — destrava a tipagem de `create/update/getById` em todos os módulos. (Tentado nesta sessão; falhou **porque** os pré-requisitos #1/#2 não estavam prontos — `z.infer` vinha all-optional, gerando 20 erros. Confirmado que o bloqueio é o strict, não o factory.)
-4. **Só então** remover as `any` em massa, módulo a módulo, com `type-check` em 0 como gate.
+1. ✅ **Pré-requisito #1 — strict mode ligado**: `strictNullChecks: true` habilitado e os **120 erros corrigidos** (em 33 arquivos). Gate `vue-tsc --noEmit` em **0 erros**. *(Falta promover para `strict: true` completo — ver próximos passos.)*
+2. ✅ **Pré-requisito #2 — reconciliação modelo↔schema** via `z.infer` (agora confiável): `sales` e `service_package_items` derivam `z.infer<typeof Schema>`; demais models alinhados campo-a-campo.
+3. ✅ **`createEntityApi` tornado genérico** (`createEntityApi<T>`): `NormalizeFn<T>` guia os retornos de `create/update/getById` (`Promise<T>` / `Promise<T | null>`) — **fim do vazamento de `any`**. Com strict ligado funciona; o fracasso anterior confirma que o bloqueio era o strict, não o factory.
+4. 🔄 **Remoção de `any` módulo a módulo** — em andamento (8 módulos tipados: ver tabela).
 
-> 💡 Para um item type-only (ex: tornar o factory genérico), o `vue-tsc` é gate suficiente (sem mudança de runtime). Para mudanças que alteram parsing/validação Zod, é preciso a suíte de frontend.
+> 💡 Para item type-only, `vue-tsc` é gate suficiente. Para mudanças de parsing/validação Zod, usar a suíte de frontend.
+
+### ➡️ Próximos passos
+
+1. ✅ **`service_packages`**: resolvido — removido o fallback morto `result.service_package_id` em `ServicePackageForm.vue:158` (`result` já é `ServicePackage` normalizado) + tipado `<ServicePackage>`.
+2. ✅ **`businesses`**: `Business` derivado de `z.infer<typeof BusinessSchema>`; corrigido `placeholderFilter` que lançava `Error('Function not implemented.')` + tipado `<Business>`.
+3. ✅ **`api_keys`**: tipado `<ApiKey>` via interface existente (módulo ainda não faz Zod-parse). **Follow-up**: criar `ApiKeySchema` e ligar `parse()` no `data/api.ts`.
+4. **Promover `strict: true` completo** (hoje só `strictNullChecks`): medir blast radius de `noImplicitAny` + demais flags e corrigir incrementalmente.
 
 ## 🧭 Descoberta de execução (2026-06-18)
 
@@ -48,24 +55,24 @@ Investigação no ambiente refinou o diagnóstico e o caminho:
 | :--- | :--- |
 | `sales` | `Sale` derivado de `z.infer<typeof SaleSchema>` (model duplicado removido) + `<Sale>` |
 | `services` | `<Service>` (modelo rico em relations preservado; schema-inferido é atribuível) |
-| `service_package_items` | `<ServicePackageItem>` |
-| `market_verticals` | `<MarketVertical>` |
+| `service_package_items` | `ServicePackageItem` derivado de `z.infer` (model exigia `discount_amount`; schema é opcional+nullable) + `<ServicePackageItem>` |
+| `market_verticals` | `<MarketVertical>` (removido fallback morto `market_vertical_id` no re-parse) |
 | `roles` | `<Role>` |
+| `appointments` | `<Appointment>` — destravado pelo factory genérico ✅ |
+| `business_units` | `<BusinessUnit>` — destravado pelo factory genérico ✅ |
+| `sale_items` | `<SaleItem>` — destravado pelo factory genérico ✅ |
+| `transactions` | `<Transaction>` — destravado pelo factory genérico ✅ |
 | `users` / `user_professionals` | corrigidos os 7 erros de baseline (campo legado `role`, chave `users`/`items`) |
+
+> ✅ **Culpado raiz resolvido** — `@common/api/entityApiFactory.ts` agora é `createEntityApi<T>` com `NormalizeFn<T> = (entity: any, business_id: number) => T`. `create`/`update`/`getById` retornam `Promise<T>` / `Promise<T | null>`. Isso destravou a tipagem de **todos** os módulos com schema reconciliado. Validação: `vue-tsc --noEmit` em 0 erros (a suíte de runtime Vitest/Cypress segue recomendada para mudanças de parsing).
 
 ### 🔜 Follow-ups por módulo (bloqueados — exigem decisão de schema)
 
 | Módulo | Bloqueador | Investigação necessária |
 | :--- | :--- | :--- |
-| `appointments` | `<Appointment>` no factory → o retorno inferido de `create/update` aparece como shape **frouxo (todos os campos opcionais, `null` removido)** e não-atribuível ao model — apesar de `AppointmentSchema` ter `id`/campos obrigatórios | Depurar a tipagem genérica de `createEntityApi` (`@common/api/entityApiFactory`): o `api.create/update` parece largar o tipo inferido de `Schema.parse(...)`. **Não é** simplesmente "tornar `id` obrigatório" (já é). |
-| `business_units` | idem | idem |
-| `sale_items` | idem | idem |
-| `transactions` | idem | idem |
 | `service_packages` | Bug latente de consumidor: `ServicePackageForm.vue:158` lê `service_package_id`, ausente no model `ServicePackage` | Decidir: adicionar `service_package_id` ao model **ou** corrigir o form |
 | `businesses` | **Sem schema Zod** em `validation.ts` | Criar `BusinessSchema` e então reconciliar |
 | `api_keys` | **Sem schema Zod** em `validation.ts` | Criar `ApiKeySchema` e então reconciliar |
-
-> ⚠️ **Culpado raiz identificado** — `@common/api/entityApiFactory.ts` declara `type NormalizeFn = (entity: any, business_id: number) => any`. Logo `create`/`update`/`getById` retornam `any`, e a tipagem `<Entity>` no `createEntityQueries` fica frágil/instável. **Fix de maior alavancagem**: tornar `createEntityApi` genérico — `createEntityApi<T>({ normalizeListItem: (e:any,bid:number)=>T, normalizeById: (e:any,bid:number)=>T })` retornando `Promise<T>` em `create/update/getById`. Isso destrava a tipagem de **todos** os módulos de uma vez. É mudança de alto alcance (cada módulo usa o factory) e **precisa da suíte de frontend** (Vitest/Cypress) para validar runtime — indisponível de forma confiável neste ambiente.
 
 
 ## 🔎 Problema

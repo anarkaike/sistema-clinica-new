@@ -2,8 +2,10 @@ import { businessesKeys } from './keys'
 import { getBusinessById, listBusinesses, createBusiness, updateBusiness, removeBusiness, syncDelta } from './api'
 import { useBusinessesCatalog } from '../catalog/businesses.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
+import { normalizeText } from '@utils/text'
+import type { Business } from '../domain/model'
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<Business>({
   keys: businessesKeys,
   api: {
     list: async (p: any) => {
@@ -22,8 +24,9 @@ const q = createEntityQueries<any>({
     syncDelta
   },
   useCatalog: useBusinessesCatalog,
-  placeholderFilter: function (e: any, term: string): boolean {
-    throw new Error('Function not implemented.')
+  placeholderFilter: (e: any, term: string): boolean => {
+    const t = normalizeText(term)
+    return normalizeText(e?.name).includes(t)
   }
 })
 
