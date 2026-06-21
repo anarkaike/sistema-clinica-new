@@ -3,8 +3,9 @@ import { listSaleItems, listSaleItemsNoCache, getSaleItemById, createSaleItem, u
 import { useSaleItemsCatalog } from '../catalog/sale_items.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { saleItemMatches } from '../utils/filter'
+import type { SaleItem } from '../domain/model'
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<SaleItem>({
   keys: saleItemsKeys,
   api: {
     list: async (p: any) => { const { sale_items, meta } = await listSaleItems(p); return { items: sale_items, meta } },

@@ -19,7 +19,7 @@ export async function listTransactionsNoCache(params: { business_id: number; sea
 }
 
 export async function getTransactionById(business_id: number, id: number) { return await api.getById(business_id, id) }
-export async function createTransaction(payload: any) { const parsed = CreateTransactionInput.parse(payload); const data = await api.create(parsed); return TransactionSchema.parse({ business_id: parsed.business_id, ...data }) }
+export async function createTransaction(payload: any) { const parsed = CreateTransactionInput.parse(payload); const data = await api.create(parsed); return TransactionSchema.parse({ ...data }) }
 export async function updateTransaction(id: number, payload: any) { const parsed = UpdateTransactionInput.parse(payload); const data = await api.update(id, parsed); return TransactionSchema.parse({ ...data }) }
 export async function removeTransaction(id: number) { return await api.remove(id) }
 export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {

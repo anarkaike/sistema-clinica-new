@@ -22,7 +22,7 @@ export async function getSaleById(business_id: number, id: number) { return awai
 export async function createSale(payload: any) {
   const parsed = CreateSaleInput.parse(payload)
   const data = await api.create(parsed)
-  return SaleSchema.parse({ business_id: parsed.business_id, ...data })
+  return SaleSchema.parse({ ...data })
 }
 
 export async function updateSale(id: number, payload: any) {

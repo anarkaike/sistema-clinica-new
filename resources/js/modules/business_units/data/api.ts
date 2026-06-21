@@ -25,7 +25,7 @@ export async function getBusinessUnitById(business_id: number, id: number) {
 export async function createBusinessUnit(payload: any) {
   const parsed = CreateBusinessUnitInput.parse(payload)
   const data = await api.create(parsed)
-  return BusinessUnitSchema.parse({ business_id: parsed.business_id, ...data })
+  return BusinessUnitSchema.parse({ ...data })
 }
 
 export async function updateBusinessUnit(id: number, payload: any) {

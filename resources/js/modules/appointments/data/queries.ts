@@ -3,8 +3,9 @@ import { listAppointments, listAppointmentsNoCache, getAppointmentById, createAp
 import { useAppointmentsCatalog } from '../catalog/appointments.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { appointmentMatches } from '../utils/filter'
+import type { Appointment } from '../domain/model'
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<Appointment>({
   keys: appointmentsKeys,
   api: {
     list: async (p: any) => {

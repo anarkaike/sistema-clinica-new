@@ -2,13 +2,13 @@ import { getJSON, getJSONNoCache, postJSON, putJSON, deleteJSON } from '@service
 import { buildListParams } from '@common/http/queryParams'
 import { objectToFormData, hasFile } from '@common/utils/formData'
 
-type NormalizeFn = (entity: any, business_id: number) => any
+type NormalizeFn<T> = (entity: any, business_id: number) => T
 
-export function createEntityApi(options: {
+export function createEntityApi<T>(options: {
   basePath: string
   syncPath?: string
-  normalizeListItem: NormalizeFn
-  normalizeById: NormalizeFn
+  normalizeListItem: NormalizeFn<T>
+  normalizeById: NormalizeFn<T>
 }) {
   const { basePath, syncPath = `/v1${options.basePath}/sync`, normalizeListItem, normalizeById } = options
 
@@ -28,13 +28,13 @@ export function createEntityApi(options: {
     return { items, meta: data?.meta || {} }
   }
 
-  async function getById(business_id: number, id: number) {
+  async function getById(business_id: number, id: number): Promise<T | null> {
     const raw = await getJSON(`${basePath}/${id}`)
     const data = (raw && typeof raw === 'object' && 'data' in raw) ? (raw as any).data : raw
     return data ? normalizeById(data, business_id) : null
   }
 
-  async function create(payload: any) {
+  async function create(payload: any): Promise<T> {
     let finalPayload = payload
     if (hasFile(payload)) {
       finalPayload = objectToFormData(payload)
@@ -45,7 +45,7 @@ export function createEntityApi(options: {
     return normalizeById(data, bid)
   }
 
-  async function update(id: number, payload: any) {
+  async function update(id: number, payload: any): Promise<T> {
     let finalPayload = payload
     let isMultipart = false
 

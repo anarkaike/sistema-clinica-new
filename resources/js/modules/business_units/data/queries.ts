@@ -3,8 +3,9 @@ import { listBusinessUnits, listBusinessUnitsNoCache, getBusinessUnitById, creat
 import { useBusinessUnitsCatalog } from '../catalog/business_units.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { businessUnitMatches } from '../utils/filter'
+import type { BusinessUnit } from '../domain/model'
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<BusinessUnit>({
   keys: businessUnitsKeys,
   api: {
     list: async (p: any) => { const { business_units, meta } = await listBusinessUnits(p); return { items: business_units, meta } },

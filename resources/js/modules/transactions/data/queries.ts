@@ -3,8 +3,9 @@ import { listTransactions, listTransactionsNoCache, getTransactionById, createTr
 import { useTransactionsCatalog } from '../catalog/transactions.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { transactionMatches } from '../utils/filter'
+import type { Transaction } from '../domain/model'
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<Transaction>({
   keys: transactionsKeys,
   api: {
     list: async (p: any) => { const { transactions, meta } = await listTransactions(p); return { items: transactions, meta } },

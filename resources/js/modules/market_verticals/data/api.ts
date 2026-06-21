@@ -42,13 +42,13 @@ export async function getMarketVerticalById(id: number, businessId = 0) {
 export async function createMarketVertical(payload: any) {
   const parsed = CreateMarketVerticalInput.parse(payload)
   const data = await api.create(parsed)
-  return MarketVerticalSchema.parse({ id: data?.id ?? data?.market_vertical_id, ...data }) as MarketVertical
+  return MarketVerticalSchema.parse({ ...data }) as MarketVertical
 }
 
 export async function updateMarketVertical(id: number, payload: any) {
   const parsed = UpdateMarketVerticalInput.parse(payload)
   const data = await api.update(id, parsed)
-  return MarketVerticalSchema.parse({ id: data?.id ?? data?.market_vertical_id, ...data }) as MarketVertical
+  return MarketVerticalSchema.parse({ ...data }) as MarketVertical
 }
 
 export async function removeMarketVertical(id: number) {

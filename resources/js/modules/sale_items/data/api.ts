@@ -19,7 +19,7 @@ export async function listSaleItemsNoCache(params: { business_id: number; search
 }
 
 export async function getSaleItemById(business_id: number, id: number) { return await api.getById(business_id, id) }
-export async function createSaleItem(payload: any) { const parsed = CreateSaleItemInput.parse(payload); const data = await api.create(parsed); return SaleItemSchema.parse({ business_id: parsed.business_id, ...data }) }
+export async function createSaleItem(payload: any) { const parsed = CreateSaleItemInput.parse(payload); const data = await api.create(parsed); return SaleItemSchema.parse({ ...data }) }
 export async function updateSaleItem(id: number, payload: any) { const parsed = UpdateSaleItemInput.parse(payload); const data = await api.update(id, parsed); return SaleItemSchema.parse({ ...data }) }
 export async function removeSaleItem(id: number) { return await api.remove(id) }
 export async function syncDelta(params: { business_id: number; updated_since?: string; exclude_ids?: number[] }) {

@@ -25,7 +25,7 @@ export async function getAppointmentById(business_id: number, id: number) {
 export async function createAppointment(payload: any) {
   const parsed = CreateAppointmentInput.parse(payload)
   const data = await api.create(parsed)
-  return AppointmentSchema.parse({ business_id: parsed.business_id, ...data })
+  return AppointmentSchema.parse({ ...data })
 }
 
 export async function updateAppointment(id: number, payload: any) {
