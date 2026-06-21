@@ -3,9 +3,11 @@ import { listRoles, listRolesNoCache, getRoleById, createRole, updateRole, remov
 import { useRolesCatalog } from '../catalog/roles.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
+import type { Role } from '../domain/model'
+
 function normalize(val: any) { return String(val || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') }
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<Role>({
   keys: rolesKeys,
   api: {
     list: async (p: any) => { const { roles, meta } = await listRoles(p); return { items: roles, meta } },

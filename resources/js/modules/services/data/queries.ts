@@ -3,8 +3,9 @@ import { listServices, listServicesNoCache, getServiceById, createService, updat
 import { useServicesCatalog } from '../catalog/services.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { normalize as normalizeTerm } from '../utils/filter'
+import type { Service } from '../domain/model'
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<Service>({
   keys: servicesKeys,
   api: {
     list: async (p: any) => {

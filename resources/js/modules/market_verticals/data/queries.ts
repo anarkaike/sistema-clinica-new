@@ -3,9 +3,11 @@ import { listMarketVerticals, listMarketVerticalsNoCache, getMarketVerticalById,
 import { useMarketVerticalsCatalog } from '../catalog/market_verticals.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 
+import type { MarketVertical } from '../domain/model'
+
 function norm(s: string){ return String(s || '').trim().toLowerCase() }
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<MarketVertical>({
   keys: marketVerticalsKeys,
   api: {
     list: async (p: any) => {

@@ -3,12 +3,13 @@ import { listServicePackageItems, listServicePackageItemsNoCache, getServicePack
 import { useServicePackageItemsCatalog } from '../catalog/service_package_items.store'
 import { createEntityQueries } from '@common/queries/entityQueriesFactory'
 import { normalizeText } from '@utils/text'
+import type { ServicePackageItem } from '../domain/model'
 
 function normalize(val: any) {
   return normalizeText(val)
 }
 
-const q = createEntityQueries<any>({
+const q = createEntityQueries<ServicePackageItem>({
   keys: servicePackageItemsKeys,
   api: {
     list: async (p: any) => {
