@@ -1,21 +1,9 @@
-export type Sale = {
-  id: number
-  business_id: number
-  business_unit_id?: number | null
-  user_patient_id?: number | null
-  name?: string
-  description?: string | null
-  image?: string | null
-  price?: number
-  total_amount: number
-  discount_amount: number
-  final_amount: number
-  status?: string | null
-  is_active?: boolean
-  notes?: string | null
-  created_at?: string | null
-  updated_at?: string | null
-  pre_sale_recommendations?: string | null
-  pos_sale_recommendations?: string | null
-  professionals?: any[] | null
-}
+import { z } from 'zod'
+import { SaleSchema } from './validation'
+
+/**
+ * Tipo de domínio derivado do schema Zod (fonte única da verdade).
+ * Mantém modelo e validação sempre alinhados — evita divergências que
+ * forçariam o uso de `any` na camada `data/`.
+ */
+export type Sale = z.infer<typeof SaleSchema>
