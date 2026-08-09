@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class PersonalAccessTokenResource extends JsonResource
+class PersonalAccessTokenResource extends BaseResource
 {
     public function toArray($request): array
     {

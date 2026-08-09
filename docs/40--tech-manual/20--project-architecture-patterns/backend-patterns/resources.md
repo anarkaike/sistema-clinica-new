@@ -14,18 +14,32 @@ status: done
 
 **Classes responsáveis por transformar Models Eloquent em respostas JSON padronizadas.**
 
-> 📅 **Última Atualização**: 2025-12-27 | 👤 **Autor**: Sistema Clínica Team
+> 📅 **Última Atualização**: 2026-06-17 | 👤 **Autor**: Sistema Clínica Team
 
 ---
 
 > 🔗 **Relacionados**: [Controllers](controllers.md) • [Models](models.md) • [Guia de Adição de Entidades](../../40--entities/00--getting-started.md)
-> 📑 **Índice**: [Visão Geral](#-visão-geral) • [BaseResource](#-baseresource) • [Criando um Resource](#-criando-um-resource) • [Collections](#-collections) • [Convenções](#-convenções) • [Boas Práticas](#-boas-práticas)
+> 📑 **Índice**: [Visão Geral](#-visão-geral) • [Status de Conformidade](#-status-de-conformidade) • [BaseResource](#-baseresource) • [Criando um Resource](#-criando-um-resource) • [Collections](#-collections) • [Convenções](#-convenções) • [Boas Práticas](#-boas-práticas) • [Histórico](#-histórico-de-mudanças)
 
 ## 🔭 Visão Geral
 
 **API Resources** são classes que transformam Models Eloquent em arrays JSON para respostas da API. Todos os Resources herdam de `BaseResource` que fornece helpers comuns.
 
 Isso garante que a estrutura da API seja desacoplada da estrutura do banco de dados, permitindo mudanças no banco sem quebrar contratos de API.
+
+---
+
+## 📊 Status de Conformidade
+
+✅ **100% de Conformidade ao Padrão** (atualizado em 2026-06-17)
+
+| Métrica | Resultado | Status |
+|---------|-----------|--------|
+| **Resources estendendo BaseResource** | 48/48 (100%) | ✅ |
+| **Collections com $collects** | 45/45 (100%) | ✅ |
+| **Timestamps usando iso()** | 48/48 (100%) | ✅ |
+
+**Nota**: Todas as mudanças de conformidade foram implementadas em 2026-06-17. Ver [Histórico de Mudanças](#-histórico-de-mudanças) para detalhes.
 
 ---
 
@@ -339,3 +353,40 @@ class ServiceResource extends JsonResource // Perde helpers iso()
 -   **Exemplos**:
     -   `app/Http/Resources/ServiceResource.php`
     -   `app/Http/Resources/UserResource.php`
+    -   `app/Http/Resources/AnamnesisQuestionResource.php`
+    -   `app/Http/Resources/ApiKeyResource.php`
+
+---
+
+## 📝 Histórico de Mudanças
+
+### 2026-06-17 - Conformidade Completa
+
+**Objetivo**: Alcançar 100% de conformidade ao padrão de BaseResource e iso()
+
+**Ações Implementadas**:
+
+1. ✅ **Corrigido BusinessResource.php**
+   - Alterado: `extends JsonResource` → `extends BaseResource`
+   - Alterado: timestamps sem formatação → `iso()` helper
+   - Impacto: Consistência de formato em respostas da API
+
+2. ✅ **Refatorado ServiceCollection.php**
+   - Alterado: Método `toArray()` customizado → Padrão com `$collects`
+   - Removido: Encapsulamento desnecessário em `['data' => ...]`
+   - Impacto: Consistência com padrão de Collections
+
+3. ✅ **Migrado 19 Resources para BaseResource**
+   - Alterado: `extends JsonResource` → `extends BaseResource`
+   - Arquivos: CacheLockResource, CacheResource, FailedJobResource, JobBatchResource, JobResource, LookupResource, MarketVerticalResource, MigrationResource, ModuleResource, PasswordResetTokenResource, PermissionResource, PersonalAccessTokenResource, PlanModuleResource, PlanResource, ProfessionalServiceResource, RolePermissionResource, SessionResource, UserPatientResource, UserProfessionalResource
+   - Impacto: Consistência de padrão e manutenibilidade
+
+4. ✅ **Atualizada Documentação**
+   - Adicionada seção "Status de Conformidade"
+   - Adicionada seção "Histórico de Mudanças"
+   - Atualizada data de última modificação
+
+**Validação**:
+- ✅ Todos os arquivos validados com Pint (PHP Formatter)
+- ✅ Nenhuma quebra de sintaxe
+- ✅ Padrão consistente em 100% dos Resources

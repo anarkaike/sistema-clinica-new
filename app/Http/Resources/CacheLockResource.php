@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class CacheLockResource extends JsonResource
+class CacheLockResource extends BaseResource
 {
     public function toArray($request): array
     {
