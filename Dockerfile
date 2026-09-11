@@ -1,8 +1,10 @@
 FROM node:20-alpine AS node-build
 WORKDIR /app
 ENV NPM_CONFIG_LEGACY_PEER_DEPS=true
-COPY package.json package-lock.json* ./
-RUN [ -f package-lock.json ] && npm ci || npm install
+COPY package.json ./
+COPY packages ./packages
+RUN npm pkg delete dependencies.@ai-agent-ide-context-sync/root
+RUN npm install --no-package-lock
 COPY resources ./resources
 COPY vite.config.js ./vite.config.js
 COPY public ./public
