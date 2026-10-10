@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class FailedJobResource extends JsonResource
+class FailedJobResource extends BaseResource
 {
     public function toArray($request): array
     {

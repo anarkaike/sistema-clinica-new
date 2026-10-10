@@ -20,7 +20,7 @@ class AppointmentIntegrationController extends ResourceController
     {
         $this->middleware('auth:sanctum');
         parent::__construct();
-        // $this->authorizeResource(AppointmentIntegration::class, 'appointment_integration');
+        $this->authorizeResource(AppointmentIntegration::class, 'appointment_integration');
     }
 
     public function exposedScopes(): array

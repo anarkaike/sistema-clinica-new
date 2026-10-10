@@ -14,14 +14,25 @@ class PermissionRequest extends Request
 
     public function storeRules(): array
     {
-        return ['permission_name' => 'required|string|max:100|unique:permissions,permission_name', 'slug' => 'required|string|max:255|unique:permissions,slug'];
+        return [
+            'permission_name' => ['required', 'string', 'max:100', Rule::unique('permissions', 'permission_name')],
+            'slug' => ['required', 'string', 'max:255', Rule::unique('permissions', 'slug')],
+        ];
     }
 
     public function updateRules(): array
     {
         return [
-            'permission_name' => [Rule::unique('permissions', 'permission_name')->ignore($this->route('permission'), 'permission_id')],
-            'slug' => [Rule::unique('permissions', 'slug')->ignore($this->route('permission'), 'permission_id')],
+            'permission_name' => ['sometimes', 'string', 'max:100', Rule::unique('permissions', 'permission_name')->ignore($this->route('permission'), 'permission_id')],
+            'slug' => ['sometimes', 'string', 'max:255', Rule::unique('permissions', 'slug')->ignore($this->route('permission'), 'permission_id')],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'permission_name.unique' => 'Nome de permissão já existe',
+            'slug.unique' => 'Slug já existe',
         ];
     }
 }

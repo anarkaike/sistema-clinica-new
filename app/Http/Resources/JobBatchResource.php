@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class JobBatchResource extends JsonResource
+class JobBatchResource extends BaseResource
 {
     public function toArray($request): array
     {

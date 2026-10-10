@@ -22,7 +22,7 @@ class BusinessUnitController extends ResourceController
         protected BusinessUnitService $service
     ) {
         parent::__construct();
-        // $this->authorizeResource(BusinessUnit::class, 'business_unit');
+        $this->authorizeResource(BusinessUnit::class, 'business_unit');
     }
 
     protected $model = BusinessUnit::class;

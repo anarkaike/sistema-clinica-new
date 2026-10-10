@@ -124,6 +124,12 @@
         "ai-presence-stop-all": [
             "npm run ai:presence:stop-all"
         ],
+        "lint:resources": [
+            "@php scripts/lint-resources.php"
+        ],
+        "test:resources": [
+            "@php scripts/lint-resources.php"
+        ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ]

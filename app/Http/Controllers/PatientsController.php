@@ -3,16 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Services\PatientService;
-use Inertia\Inertia;
+use Illuminate\Http\Request;
+use Inertia\Response;
 
-class PatientsController
+class PatientsController extends Controller
 {
     public function __construct(
-        private PatientService $patientService
+        private readonly PatientService $patientService
     ) {
     }
 
-    public function index()
+    public function index(Request $request): Response
     {
         $patients = $this->patientService->getPatientsList();
         $metrics = $this->patientService->getPatientsMetrics();

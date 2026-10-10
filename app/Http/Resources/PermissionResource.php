@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class PermissionResource extends JsonResource
+class PermissionResource extends BaseResource
 {
     public function toArray($request): array
     {

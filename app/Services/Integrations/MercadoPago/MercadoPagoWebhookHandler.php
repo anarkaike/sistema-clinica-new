@@ -184,6 +184,15 @@ class MercadoPagoWebhookHandler
 
             $subscription->save();
 
+            // Aplica/remove bloqueio do tenant conforme o status da assinatura.
+            if ($businessId) {
+                event(new \App\Domain\Finance\Events\SubscriptionStatusChanged(
+                    businessId: (int) $businessId,
+                    status: (string) $subscription->status,
+                    preapprovalId: $subscriptionId,
+                ));
+            }
+
             Log::info('[MercadoPagoWebhookHandler] Subscription processed successfully', [
                 'subscription_id' => $subscription->subscription_id,
                 'status' => $subscription->status,

@@ -29,10 +29,17 @@ Este projeto segue uma arquitetura baseada em **MVC ([Model](backend-patterns/mo
 >
 > Manter os **[Controllers](backend-patterns/controllers.md)** magros, **[Models](backend-patterns/models.md)** ricos em escopos e relacionamentos, e lógica complexa isolada em **[Services](backend-patterns/services.md)** reutilizáveis.
 
+## 🗺️ Mapa de Camadas (ponto de partida)
+
+> **[→ architecture-overview.md](architecture-overview.md)** — Mapa completo de todas as camadas e abstrações (backend DDD-lite + frontend Vue/Inertia), com diagramas Mermaid e tabela de responsabilidades. **Comece aqui.**
+
+---
+
 ## 📚 Catálogo de Padrões
 
 | Categoria | Descrição | Link |
 |-----------|-----------|------|
+| **Visão Geral** | Mapa de camadas e abstrações (backend + frontend). | [architecture-overview.md](architecture-overview.md) |
 | **Backend** | Controllers, Requests, Policies, Services e Integrações. | [Ver Padrões](backend-patterns/README.md) |
 | **Frontend** | Composables, Stores (Pinia), Componentes Vue e TanStack Query. | [Ver Padrões](frontend-patterns/README.md) |
 | **Database** | Migrations, Seeders, Factories e Soft Deletes. | [Ver Padrões](database-patterns/README.md) |

@@ -2,9 +2,7 @@
 
 namespace App\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
-
-class BusinessResource extends JsonResource
+class BusinessResource extends BaseResource
 {
     public function toArray($request): array
     {
@@ -18,9 +16,9 @@ class BusinessResource extends JsonResource
             'slug' => $this->slug,
             'colors' => $this->colors,
             'images' => $this->images,
-            'created_at' => $this->created_at,
-            'updated_at' => $this->updated_at,
-            'deleted_at' => $this->deleted_at,
+            'created_at' => $this->iso($this->created_at),
+            'updated_at' => $this->iso($this->updated_at),
+            'deleted_at' => $this->iso($this->deleted_at),
         ];
     }
 }

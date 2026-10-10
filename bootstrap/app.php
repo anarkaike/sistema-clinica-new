@@ -58,6 +58,7 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         $middleware->alias([
             'apiAuditLogger' => \App\Http\Middleware\ApiAuditLogger::class,
+            'business.active' => \App\Http\Middleware\EnsureBusinessNotBlocked::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

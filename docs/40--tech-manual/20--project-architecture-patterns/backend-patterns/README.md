@@ -45,6 +45,9 @@ Toda entrada de dados deve ser validada por um `FormRequest`.
 *   **Local**: `App\Http\Requests`.
 *   **Regra**: Nunca use `$request->validate()` diretamente no controller.
 *   **Autorização**: O método `authorize()` deve verificar permissões via Policy.
+*   **Padrões**: Orion-based `commonRules()` (59%) e `BaseSyncRequest` (35%).
+
+> 📘 **Detalhes**: Veja [Requests (Validação)](./requests.md) para CommonRules, Sync Requests, mensagens customizadas e best practices.
 
 ### 📦 Resources (API Response)
 
@@ -86,7 +89,9 @@ Integração MCP para ferramentas de diagnóstico e análise, incluindo o AI Log
 
 | Padrão | Descrição |
 |--------|-----------|
+| **[Arquitetura em Camadas](layered-architecture.md)** | DDD-lite: Domain/Application/Infrastructure por contexto (Agenda, Finance, Integrations). |
 | **[Controllers](controllers.md)** | ResourceController, **[Orion](../../../../55--tech-stack/laravel-orion.md)** e API REST. |
+| **[Requests (Validação)](requests.md)** | CommonRules (Orion), BaseSyncRequest, e best practices de FormRequest. |
 | **[Models](models.md)** | Traits, Scopes, Soft Deletes e Multitenancy. |
 | **[Services](services.md)** | Camada de serviço e lógica de negócio. |
 | **[Repositories](repositories.md)** | Abstração de acesso a dados (opcional). |
@@ -100,3 +105,7 @@ Integração MCP para ferramentas de diagnóstico e análise, incluindo o AI Log
 | **[Agenda · Booking Flow](agenda-booking.md)** | Como Domain/Application/Infra cooperam no agendamento. |
 | **[Agenda · Notifications Flow](notifications.md)** | Notificações internas via NotificationService + observers. |
 | **[Integrations · Mail Provider](integrations-mail.md)** | Contrato e providers Mailersend (HTTP/SDK). |
+| **[Sistema de Exportação](export-system.md)** | Pipeline de Adapters: PDF/PNG/HTML/Markdown a partir de templates. |
+| **[Estratégia de Cache](caching-strategy.md)** | Cache services (lookups/permissões/business) com invalidação por tags. |
+| **[Telemetria & Insights](telemetry-insights.md)** | `InsightsRecorder` + log tap para observabilidade. |
+| **[Utilitários de Suporte](support-utilities.md)** | `SearchBuilder`, `SyncValidator`, `LoggingKeyResolver`, debug com IA. |
