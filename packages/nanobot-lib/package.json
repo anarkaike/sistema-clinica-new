@@ -1,7 +1,0 @@
-{
-  "name": "@nanobot-ai/nanobot",
-  "version": "1.0.0",
-  "description": "Local implementation of Nanobot Standard for Trust Network",
-  "main": "index.js",
-  "license": "MIT"
-}
