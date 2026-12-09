@@ -4,6 +4,7 @@ namespace Tests\Unit\Domain\Finance;
 
 use App\Domain\Finance\ValueObjects\PaymentMethod;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class PaymentMethodTest extends TestCase
@@ -40,9 +41,7 @@ class PaymentMethodTest extends TestCase
         $this->assertSame([], $array['metadata']);
     }
 
-    /**
-     * @dataProvider supportedMethodsProvider
-     */
+    #[DataProvider('supportedMethodsProvider')]
     public function test_accepts_all_supported_methods(string $methodName): void
     {
         $method = new PaymentMethod($methodName);

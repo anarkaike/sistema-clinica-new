@@ -26,7 +26,7 @@ describe('User Validation Rules', () => {
         business_id: 1,
         password: 'password123',
         password_confirmation: 'password456',
-        role: 1
+        role_id: 1
       })
       expect(result.success).toBe(false)
       if (!result.success) {
@@ -44,7 +44,7 @@ describe('User Validation Rules', () => {
         business_id: 1,
         password: 'password123',
         password_confirmation: 'password123',
-        role: 1
+        role_id: 1
       })
       expect(result.success).toBe(true)
     })
@@ -56,7 +56,7 @@ describe('User Validation Rules', () => {
         business_id: 1,
         password: '123',
         password_confirmation: '123',
-        role: 1
+        role_id: 1
       })
       expect(result.success).toBe(false)
       if (!result.success) {
@@ -72,7 +72,7 @@ describe('User Validation Rules', () => {
         business_id: 1,
         password: 'password123',
         password_confirmation: '',
-        role: 1
+        role_id: 1
       })
       expect(result.success).toBe(false)
       if (!result.success) {
@@ -84,13 +84,17 @@ describe('User Validation Rules', () => {
   })
 
   describe('UpdateUserInputFrontend', () => {
+    it('accepts a partial update without requiring creation-only fields', () => {
+      expect(UpdateUserInputFrontend.safeParse({ name: 'Updated User' }).success).toBe(true)
+    })
+
     it('should allow empty passwords (not updating)', () => {
       const result = UpdateUserInputFrontend.safeParse({
         name: 'Test User',
         full_name: 'Test User Full',
         email: 'test@example.com',
         business_id: 1,
-        role: 1
+        role_id: 1
       })
       expect(result.success).toBe(true)
     })
@@ -107,7 +111,7 @@ describe('User Validation Rules', () => {
         email: 'test@example.com',
         business_id: 1,
         password: 'password123',
-        role: 1
+        role_id: 1
       })
       // Mismatch because confirmation is undefined
       expect(result.success).toBe(false)

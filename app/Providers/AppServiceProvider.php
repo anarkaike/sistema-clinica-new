@@ -2,21 +2,130 @@
 
 namespace App\Providers;
 
+use App\Console\Commands\AiLogsCommand;
+use App\Console\Commands\InspectMcpResponseCommand;
+use App\Console\Commands\ProcessFinanceOutboxCommand;
+use App\Console\Commands\RequeueFinanceOutboxCommand;
+use App\Console\Commands\TestAiLogProcessorCommand;
 use App\Domain\Integrations\Mail\MailerProviderContract;
 use App\Domain\Integrations\Mail\Providers\MailersendHttpProvider;
 use App\Domain\Integrations\Mail\Providers\MailersendSdkProvider;
+use App\Http\Middleware\VerifyCsrfToken;
+use App\Mcp\Tools\AiLogProcessor;
+use App\Models\AnamnesisAnswer;
+use App\Models\AnamnesisQuestion;
+use App\Models\AnamnesisQuestionScope;
+use App\Models\ApiKey;
+use App\Models\Appointment;
+use App\Models\AppointmentIntegration;
+use App\Models\Business;
+use App\Models\BusinessUnit;
+use App\Models\BusinessUnitHour;
+use App\Models\CalendarIntegration;
+use App\Models\Doc;
+use App\Models\Lookup;
+use App\Models\MarketVertical;
+use App\Models\Membership;
+use App\Models\Module;
+use App\Models\NotificationSetting;
+use App\Models\PasswordResetToken;
+use App\Models\PatientFeedback;
+use App\Models\Permission;
+use App\Models\PersonalAccessToken;
+use App\Models\Plan;
+use App\Models\PlanModule;
+use App\Models\ProfessionalService;
+use App\Models\Role;
+use App\Models\RolePermission;
+use App\Models\Sale;
+use App\Models\SaleItem;
+use App\Models\ScheduleOverride;
+use App\Models\Service;
+use App\Models\ServiceCategory;
+use App\Models\ServicePackage;
+use App\Models\ServicePackageItem;
+use App\Models\SystemNotification;
+use App\Models\Transaction;
+use App\Models\User;
+use App\Models\UserPatient;
+use App\Models\UserProfessional;
+use App\Models\UserWorkSchedule;
+use App\Observers\AnamnesisAnswerObserver;
+use App\Observers\AnamnesisQuestionObserver;
+use App\Observers\AnamnesisQuestionScopeObserver;
+use App\Observers\ApiKeyObserver;
+use App\Observers\AppointmentIntegrationObserver;
+use App\Observers\AppointmentObserver;
+use App\Observers\BusinessObserver;
+use App\Observers\BusinessUnitHourObserver;
+use App\Observers\BusinessUnitObserver;
+use App\Observers\CalendarIntegrationObserver;
+use App\Observers\DocObserver;
+use App\Observers\LookupObserver;
+use App\Observers\MarketVerticalObserver;
+use App\Observers\MembershipObserver;
 use App\Observers\ModelObserver;
+use App\Observers\ModuleObserver;
+use App\Observers\NotificationSettingObserver;
+use App\Observers\PatientFeedbackObserver;
+use App\Observers\PermissionObserver;
+use App\Observers\PlanModuleObserver;
+use App\Observers\PlanObserver;
+use App\Observers\ProfessionalServiceObserver;
+use App\Observers\RoleObserver;
+use App\Observers\RolePermissionObserver;
+use App\Observers\SaleItemObserver;
+use App\Observers\SaleObserver;
+use App\Observers\ScheduleOverrideObserver;
+use App\Observers\ServiceCategoryObserver;
+use App\Observers\ServiceObserver;
+use App\Observers\ServicePackageItemObserver;
+use App\Observers\ServicePackageObserver;
+use App\Observers\SystemNotificationObserver;
+use App\Observers\TransactionObserver;
+use App\Observers\UserObserver;
+use App\Observers\UserPatientObserver;
+use App\Observers\UserProfessionalObserver;
+use App\Observers\UserWorkScheduleObserver;
+use App\Repositories\AppointmentRepository;
+use App\Repositories\BusinessRepository;
+use App\Repositories\BusinessUnitRepository;
+use App\Repositories\Contracts\AppointmentRepositoryInterface;
+use App\Repositories\Contracts\BusinessRepositoryInterface;
+use App\Repositories\Contracts\BusinessUnitRepositoryInterface;
+use App\Repositories\Contracts\MembershipRepositoryInterface;
+use App\Repositories\Contracts\PasswordResetTokenRepositoryInterface;
+use App\Repositories\Contracts\RoleRepositoryInterface;
+use App\Repositories\Contracts\SaleRepositoryInterface;
+use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
+use App\Repositories\Contracts\ServiceRepositoryInterface;
+use App\Repositories\Contracts\TransactionRepositoryInterface;
+use App\Repositories\Contracts\UserChangelogViewRepositoryInterface;
+use App\Repositories\Contracts\UserPatientRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\MembershipRepository;
+use App\Repositories\PasswordResetTokenRepository;
+use App\Repositories\RoleRepository;
+use App\Repositories\SaleRepository;
+use App\Repositories\ServiceCategoryRepository;
+use App\Repositories\ServiceRepository;
+use App\Repositories\TransactionRepository;
+use App\Repositories\UserChangelogViewRepository;
+use App\Repositories\UserPatientRepository;
+use App\Repositories\UserRepository;
 use App\Support\LoggingKeyResolver;
-use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Client\Factory as HttpFactory;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\ParallelTesting;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Mcp\Request as McpRequest;
 use Orion\Contracts\KeyResolver;
@@ -31,56 +140,56 @@ class AppServiceProvider extends ServiceProvider
         $this->registerMailerProvider();
         // Registrar Repositories
         $this->app->bind(
-            \App\Repositories\Contracts\BusinessRepositoryInterface::class,
-            \App\Repositories\BusinessRepository::class
+            BusinessRepositoryInterface::class,
+            BusinessRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\UserRepositoryInterface::class,
-            \App\Repositories\UserRepository::class
+            UserRepositoryInterface::class,
+            UserRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\MembershipRepositoryInterface::class,
-            \App\Repositories\MembershipRepository::class
+            MembershipRepositoryInterface::class,
+            MembershipRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\ServiceRepositoryInterface::class,
-            \App\Repositories\ServiceRepository::class
+            ServiceRepositoryInterface::class,
+            ServiceRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\RoleRepositoryInterface::class,
-            \App\Repositories\RoleRepository::class
+            RoleRepositoryInterface::class,
+            RoleRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\PasswordResetTokenRepositoryInterface::class,
-            \App\Repositories\PasswordResetTokenRepository::class
+            PasswordResetTokenRepositoryInterface::class,
+            PasswordResetTokenRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\UserPatientRepositoryInterface::class,
-            \App\Repositories\UserPatientRepository::class
+            UserPatientRepositoryInterface::class,
+            UserPatientRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\UserChangelogViewRepositoryInterface::class,
-            \App\Repositories\UserChangelogViewRepository::class
+            UserChangelogViewRepositoryInterface::class,
+            UserChangelogViewRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\SaleRepositoryInterface::class,
-            \App\Repositories\SaleRepository::class
+            SaleRepositoryInterface::class,
+            SaleRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\AppointmentRepositoryInterface::class,
-            \App\Repositories\AppointmentRepository::class
+            AppointmentRepositoryInterface::class,
+            AppointmentRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\ServiceCategoryRepositoryInterface::class,
-            \App\Repositories\ServiceCategoryRepository::class
+            ServiceCategoryRepositoryInterface::class,
+            ServiceCategoryRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\BusinessUnitRepositoryInterface::class,
-            \App\Repositories\BusinessUnitRepository::class
+            BusinessUnitRepositoryInterface::class,
+            BusinessUnitRepository::class
         );
         $this->app->bind(
-            \App\Repositories\Contracts\TransactionRepositoryInterface::class,
-            \App\Repositories\TransactionRepository::class
+            TransactionRepositoryInterface::class,
+            TransactionRepository::class
         );
 
         $this->app->bind(KeyResolver::class, LoggingKeyResolver::class);
@@ -137,24 +246,13 @@ class AppServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
-            \Illuminate\Support\Facades\Log::info('AppServiceProvider: registering console commands');
+            Log::info('AppServiceProvider: registering console commands');
             $this->commands([
-                \App\Console\Commands\TestAiLogProcessorCommand::class,
-                \App\Console\Commands\InspectMcpResponseCommand::class,
-                \App\Console\Commands\AiLogsCommand::class,
-                \App\Console\Commands\EntityScaffold::class,
-                \App\Console\Commands\EntityStatus::class,
-                \App\Console\Commands\EntityCli::class,
-                \App\Console\Commands\EntityFillMissing::class,
-                \App\Console\Commands\EntityDescribe::class,
-                \App\Console\Commands\EntityDiff::class,
-                \App\Console\Commands\EntityLint::class,
-                \App\Console\Commands\EntityReport::class,
-                \App\Console\Commands\EntityOpen::class,
-                \App\Console\Commands\EntityPlaybook::class,
-                \App\Console\Commands\EntityStubTests::class,
-                \App\Console\Commands\ProcessFinanceOutboxCommand::class,
-                \App\Console\Commands\RequeueFinanceOutboxCommand::class,
+                TestAiLogProcessorCommand::class,
+                InspectMcpResponseCommand::class,
+                AiLogsCommand::class,
+                ProcessFinanceOutboxCommand::class,
+                RequeueFinanceOutboxCommand::class,
             ]);
         }
 
@@ -168,48 +266,48 @@ class AppServiceProvider extends ServiceProvider
 
         // Otimização: Lazy-load observers - só registra os críticos no boot
         // Observers críticos (necessários para integridade de dados)
-        \App\Models\Business::observe(\App\Observers\BusinessObserver::class);
-        \App\Models\User::observe(\App\Observers\UserObserver::class);
-        \App\Models\Membership::observe(\App\Observers\MembershipObserver::class);
+        Business::observe(BusinessObserver::class);
+        User::observe(UserObserver::class);
+        Membership::observe(MembershipObserver::class);
 
         // Observers não-críticos: registrados sob demanda via defer()
         // Isso reduz overhead no boot e melhora performance de login
         $this->app->booted(function () {
-            if (!app()->runningInConsole() && !app()->environment('testing')) {
+            if (! app()->runningInConsole() && ! app()->environment('testing')) {
                 // Registra observers restantes após boot completo
-                \App\Models\AnamnesisAnswer::observe(\App\Observers\AnamnesisAnswerObserver::class);
-                \App\Models\AnamnesisQuestionScope::observe(\App\Observers\AnamnesisQuestionScopeObserver::class);
-                \App\Models\AnamnesisQuestion::observe(\App\Observers\AnamnesisQuestionObserver::class);
-                \App\Models\ApiKey::observe(\App\Observers\ApiKeyObserver::class);
-                \App\Models\AppointmentIntegration::observe(\App\Observers\AppointmentIntegrationObserver::class);
-                \App\Models\Appointment::observe(\App\Observers\AppointmentObserver::class);
-                \App\Models\BusinessUnitHour::observe(\App\Observers\BusinessUnitHourObserver::class);
-                \App\Models\BusinessUnit::observe(\App\Observers\BusinessUnitObserver::class);
-                \App\Models\CalendarIntegration::observe(\App\Observers\CalendarIntegrationObserver::class);
-                \App\Models\Lookup::observe(\App\Observers\LookupObserver::class);
-                \App\Models\MarketVertical::observe(\App\Observers\MarketVerticalObserver::class);
-                \App\Models\Module::observe(\App\Observers\ModuleObserver::class);
-                \App\Models\NotificationSetting::observe(\App\Observers\NotificationSettingObserver::class);
-                \App\Models\PatientFeedback::observe(\App\Observers\PatientFeedbackObserver::class);
-                \App\Models\Permission::observe(\App\Observers\PermissionObserver::class);
-                \App\Models\PlanModule::observe(\App\Observers\PlanModuleObserver::class);
-                \App\Models\Plan::observe(\App\Observers\PlanObserver::class);
-                \App\Models\ProfessionalService::observe(\App\Observers\ProfessionalServiceObserver::class);
-                \App\Models\RolePermission::observe(\App\Observers\RolePermissionObserver::class);
-                \App\Models\Role::observe(\App\Observers\RoleObserver::class);
-                \App\Models\SaleItem::observe(\App\Observers\SaleItemObserver::class);
-                \App\Models\Sale::observe(\App\Observers\SaleObserver::class);
-                \App\Models\ScheduleOverride::observe(\App\Observers\ScheduleOverrideObserver::class);
-                \App\Models\ServiceCategory::observe(\App\Observers\ServiceCategoryObserver::class);
-                \App\Models\ServicePackageItem::observe(\App\Observers\ServicePackageItemObserver::class);
-                \App\Models\ServicePackage::observe(\App\Observers\ServicePackageObserver::class);
-                \App\Models\Service::observe(\App\Observers\ServiceObserver::class);
-                \App\Models\SystemNotification::observe(\App\Observers\SystemNotificationObserver::class);
-                \App\Models\Transaction::observe(\App\Observers\TransactionObserver::class);
-                \App\Models\UserPatient::observe(\App\Observers\UserPatientObserver::class);
-                \App\Models\UserProfessional::observe(\App\Observers\UserProfessionalObserver::class);
-                \App\Models\UserWorkSchedule::observe(\App\Observers\UserWorkScheduleObserver::class);
-                \App\Models\Doc::observe(\App\Observers\DocObserver::class);
+                AnamnesisAnswer::observe(AnamnesisAnswerObserver::class);
+                AnamnesisQuestionScope::observe(AnamnesisQuestionScopeObserver::class);
+                AnamnesisQuestion::observe(AnamnesisQuestionObserver::class);
+                ApiKey::observe(ApiKeyObserver::class);
+                AppointmentIntegration::observe(AppointmentIntegrationObserver::class);
+                Appointment::observe(AppointmentObserver::class);
+                BusinessUnitHour::observe(BusinessUnitHourObserver::class);
+                BusinessUnit::observe(BusinessUnitObserver::class);
+                CalendarIntegration::observe(CalendarIntegrationObserver::class);
+                Lookup::observe(LookupObserver::class);
+                MarketVertical::observe(MarketVerticalObserver::class);
+                Module::observe(ModuleObserver::class);
+                NotificationSetting::observe(NotificationSettingObserver::class);
+                PatientFeedback::observe(PatientFeedbackObserver::class);
+                Permission::observe(PermissionObserver::class);
+                PlanModule::observe(PlanModuleObserver::class);
+                Plan::observe(PlanObserver::class);
+                ProfessionalService::observe(ProfessionalServiceObserver::class);
+                RolePermission::observe(RolePermissionObserver::class);
+                Role::observe(RoleObserver::class);
+                SaleItem::observe(SaleItemObserver::class);
+                Sale::observe(SaleObserver::class);
+                ScheduleOverride::observe(ScheduleOverrideObserver::class);
+                ServiceCategory::observe(ServiceCategoryObserver::class);
+                ServicePackageItem::observe(ServicePackageItemObserver::class);
+                ServicePackage::observe(ServicePackageObserver::class);
+                Service::observe(ServiceObserver::class);
+                SystemNotification::observe(SystemNotificationObserver::class);
+                Transaction::observe(TransactionObserver::class);
+                UserPatient::observe(UserPatientObserver::class);
+                UserProfessional::observe(UserProfessionalObserver::class);
+                UserWorkSchedule::observe(UserWorkScheduleObserver::class);
+                Doc::observe(DocObserver::class);
             }
         });
 
@@ -220,9 +318,9 @@ class AppServiceProvider extends ServiceProvider
         // \App\Models\JobBatch::observe(ModelObserver::class);
         // \App\Models\Job::observe(ModelObserver::class);
         // \App\Models\Migration::observe(ModelObserver::class);
-        \App\Models\PasswordResetToken::observe(ModelObserver::class);
+        PasswordResetToken::observe(ModelObserver::class);
         // \App\Models\Session::observe(ModelObserver::class);
-        \App\Models\PersonalAccessToken::observe(ModelObserver::class);
+        PersonalAccessToken::observe(ModelObserver::class);
 
         if (config('app.env') !== 'production') {
             // Reduzir frequência do DB Health check para não sobrecarregar logs
@@ -237,7 +335,7 @@ class AppServiceProvider extends ServiceProvider
                         if (! $hasEndpointParam && ! $endpoint) {
                             // Log com cache para evitar repetição excessiva
                             $cacheKey = 'db_health_warning';
-                            if (!Cache::has($cacheKey)) {
+                            if (! Cache::has($cacheKey)) {
                                 Log::warning('[DB Health] pgsql DSN sem endpoint SNI. Defina DB_URL/DATABASE_URL com options=endpoint%3D<id> ou DB_ENDPOINT=ep-xxxx.');
                                 Cache::put($cacheKey, true, 300); // 5 minutos
                             }
@@ -248,7 +346,7 @@ class AppServiceProvider extends ServiceProvider
             }
 
             // Log de queries lentas (apenas em debug e não em testing) com threshold maior
-            if (config('app.debug') && !app()->environment('testing')) {
+            if (config('app.debug') && ! app()->environment('testing')) {
                 DB::listen(function ($query) {
                     $time = $query->time;
                     $sql = $query->sql;
@@ -262,9 +360,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Sobrescrever a rota do Laravel Boost para processamento de logs com IA
         if (config('ai.enabled')) {
-            \Illuminate\Support\Facades\Route::post('/_boost/browser-logs', function (\Illuminate\Http\Request $request) {
+            Route::post('/_boost/browser-logs', function (Request $request) {
                 $logs = $request->input('logs', []);
-                $logger = \Illuminate\Support\Facades\Log::channel('browser');
+                $logger = Log::channel('browser');
 
                 foreach ($logs as $log) {
                     $level = match ($log['type'] ?? 'info') {
@@ -288,9 +386,9 @@ class AppServiceProvider extends ServiceProvider
                 }
 
                 return response()->json(['status' => 'logged']);
-            })->name('boost.browser-logs')->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
+            })->name('boost.browser-logs')->withoutMiddleware(VerifyCsrfToken::class);
 
-            $streamHandler = function (\Illuminate\Http\Request $request) {
+            $streamHandler = function (Request $request) {
                 $token = $request->header('X-Boost-Token');
                 $expectedToken = config('ai.log_processor.token');
                 if ($expectedToken && ! hash_equals($expectedToken, (string) $token)) {
@@ -300,7 +398,7 @@ class AppServiceProvider extends ServiceProvider
                     ], 401);
                 }
 
-                $aiLogProcessor = app(\App\Mcp\Tools\AiLogProcessor::class);
+                $aiLogProcessor = app(AiLogProcessor::class);
                 $payload = [
                     'levels' => $request->get('levels'),
                     'message_contains' => $request->get('message_contains'),
@@ -336,15 +434,15 @@ class AppServiceProvider extends ServiceProvider
                 ]);
             };
 
-            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:30,1'])
+            Route::middleware(['api', 'throttle:30,1'])
                 ->get('/_boost/browser-logs/stream', $streamHandler)
                 ->name('boost.browser-logs.stream')
-                ->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
+                ->withoutMiddleware(VerifyCsrfToken::class);
 
-            \Illuminate\Support\Facades\Route::middleware(['api', 'throttle:30,1'])
+            Route::middleware(['api', 'throttle:30,1'])
                 ->get('/browser-logs/stream', $streamHandler)
                 ->name('browser-logs.stream')
-                ->withoutMiddleware(\App\Http\Middleware\VerifyCsrfToken::class);
+                ->withoutMiddleware(VerifyCsrfToken::class);
         }
     }
 
@@ -361,7 +459,7 @@ class AppServiceProvider extends ServiceProvider
                     baseUrl: $config['base_url'] ?? 'https://api.mailersend.com/v1/',
                     timeoutSeconds: $config['timeout'] ?? 10,
                 ),
-                default => new MailersendSdkProvider(),
+                default => new MailersendSdkProvider,
             };
         });
     }

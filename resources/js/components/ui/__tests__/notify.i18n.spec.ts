@@ -1,10 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
-const successSpy = vi.fn()
-const openSpy = vi.fn()
+const { successSpy, openSpy } = vi.hoisted(() => ({
+  successSpy: vi.fn(),
+  openSpy: vi.fn(),
+}))
 
 vi.mock('ant-design-vue', () => ({
   notification: {
+    config: vi.fn(),
+    close: vi.fn(),
+    destroy: vi.fn(),
     success: (...args: any[]) => successSpy(...args),
     open: (...args: any[]) => openSpy(...args),
     info: vi.fn(),
@@ -26,15 +31,15 @@ describe('notify wrapper i18n', () => {
 
   it('traduz message e description quando são chaves i18n', () => {
     success({ message: 'components.notifications.saved', description: 'components.notifications.savedDesc' })
-    expect(successSpy).toHaveBeenCalledTimes(1)
-    const arg = successSpy.mock.calls[0][0] || {}
+    expect(openSpy).toHaveBeenCalledTimes(1)
+    const arg = openSpy.mock.calls[0][0].message.props
     expect(arg.message).toBe(i18n.global.t('components.notifications.saved'))
     expect(arg.description).toBe(i18n.global.t('components.notifications.savedDesc'))
   })
 
   it('mantém texto quando não é chave i18n', () => {
     open({ message: 'Texto livre', description: 'Descrição livre' })
-    const arg = openSpy.mock.calls[0][0] || {}
+    const arg = openSpy.mock.calls[0][0].message.props
     expect(arg.message).toBe('Texto livre')
     expect(arg.description).toBe('Descrição livre')
   })

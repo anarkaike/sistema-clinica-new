@@ -10,9 +10,6 @@
 - **[00--performance-optimizations.md](./00--performance-optimizations.md)** - Guia completo e definitivo
 
 ### **📊 Relatórios Técnicos**
-- **[AI-PERF-20260111-additional-optimizations.md](../../.ai-workspace/analysis/AI-PERF-20260111-additional-optimizations.md)** - Análise inicial de oportunidades
-- **[AI-PERF-20260111-implementation-summary.md](../../.ai-workspace/analysis/AI-PERF-20260111-implementation-summary.md)** - Resumo das primeiras implementações
-- **[AI-PERF-20260111-advanced-optimizations.md](../../.ai-workspace/analysis/AI-PERF-20260111-advanced-optimizations.md)** - Otimizações avançadas completas
 
 ---
 

@@ -33,5 +33,4 @@
 
 *   [Manual do Usuário](../README.md)
 *   [Primeiros Passos](../00--getting-started.md)
-*   Fila de Tasks (SSoT) — use `npm run ai:tasks:view -- --status in-dev` para abrir o painel e copiar os links oficiais.
 

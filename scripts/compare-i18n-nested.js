@@ -152,7 +152,7 @@ console.log(`📚 Referência (${referenceFile}): ${referenceKeys.size} chaves\n
 // Salvar chaves de referência para debug
 const refKeysArray = Array.from(referenceKeys).sort();
 fs.writeFileSync(
-    path.join(__dirname, '../.ai-workspace/pt-BR-keys.txt'),
+    path.join(__dirname, '../storage/app/private/reports/pt-BR-keys.txt'),
     refKeysArray.join('\n')
 );
 
@@ -178,7 +178,7 @@ for (const targetFile of targetFiles) {
         console.log(`   ❌ Faltam ${missing.length} chaves`);
 
         // Salvar chaves faltantes em arquivo
-        const missingFile = path.join(__dirname, `../.ai-workspace/missing-keys-${targetFile.replace('.ts', '')}.txt`);
+        const missingFile = path.join(__dirname, `../storage/app/private/reports/missing-keys-${targetFile.replace('.ts', '')}.txt`);
         fs.writeFileSync(missingFile, missing.join('\n'));
         console.log(`   📝 Lista completa salva em: ${missingFile}`);
     }
@@ -214,8 +214,8 @@ const report = {
     comparisons: results
 };
 
-const reportPath = path.join(__dirname, '../.ai-workspace/i18n-nested-comparison.json');
+const reportPath = path.join(__dirname, '../storage/app/private/reports/i18n-nested-comparison.json');
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
 console.log(`\n💾 Relatório detalhado salvo em: ${reportPath}`);
-console.log(`📝 Chaves de referência salvas em: .ai-workspace/pt-BR-keys.txt`);
+console.log(`📝 Chaves de referência salvas em: storage/app/private/reports/pt-BR-keys.txt`);

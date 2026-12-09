@@ -1,5 +1,5 @@
-import { defineConfig } from 'vitest/config'
-import path from 'path'
+import { configDefaults, defineConfig } from 'vitest/config'
+import { frontendAliases } from './scripts/lib/frontend-aliases.mjs'
 import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
@@ -15,13 +15,13 @@ export default defineConfig({
     ],
 
     // Excluir testes playwright que necessitam servidor
-    exclude: ['**/node_modules/**', '**/playwright/**'],
+    exclude: [...configDefaults.exclude, '**/playwright/**', '**/cypress/**'],
 
     // Otimizações de desempenho
     isolate: true, // Isolamento para evitar conflitos com mocks
     // Configuração de cobertura otimizada
     coverage: {
-      provider: 'istanbul',
+      provider: 'v8',
       enabled: !!process.env.COVERAGE,
       reporter: ['text', 'json', 'html'],
       exclude: [
@@ -36,12 +36,6 @@ export default defineConfig({
       ],
       clean: true,
       cleanOnRerun: true,
-      thresholds: {
-        lines: 0,
-        functions: 0,
-        branches: 0,
-        statements: 0
-      }
     },
 
     // Relatórios mínimos para execução rápida
@@ -64,22 +58,7 @@ export default defineConfig({
   ],
 
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'resources/js'),
-      '@components': path.resolve(__dirname, 'resources/js/components'),
-      '@modules': path.resolve(__dirname, 'resources/js/modules'),
-      '@common': path.resolve(__dirname, 'resources/js/common'),
-      '@composables': path.resolve(__dirname, 'resources/js/composables'),
-      '@stores': path.resolve(__dirname, 'resources/js/stores'),
-      '@utils': path.resolve(__dirname, 'resources/js/utils'),
-      '@i18n': path.resolve(__dirname, 'resources/js/i18n'),
-      '@pages': path.resolve(__dirname, 'resources/js/Pages'),
-      '@services': path.resolve(__dirname, 'resources/js/services'),
-      '@layouts': path.resolve(__dirname, 'resources/js/Layouts'),
-      '@buttons': path.resolve(__dirname, 'resources/js/components/ui/buttons'),
-      // Adiciona aliases para mocks comuns
-      '@test-utils': path.resolve(__dirname, 'tests/unit/utils'),
-    },
+    alias: frontendAliases,
   },
 
   // Otimização de build

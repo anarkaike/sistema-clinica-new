@@ -145,7 +145,7 @@ export const UpdateUserInputFrontend = z.object({
   email: z.string().email().optional(),
   password: z.string().min(8).optional().nullable().or(z.literal('')),
   password_confirmation: z.string().min(8).optional().nullable().or(z.literal(''))
-}).merge(UserOptionalFields).superRefine((data, ctx) => {
+}).merge(UserOptionalFields.partial()).superRefine((data, ctx) => {
   if (data.password || data.password_confirmation) {
     passwordMatchRefinement(data, ctx)
   }
@@ -156,4 +156,4 @@ export const UpdateUserInput = z.object({
   name: z.string().min(1).optional(),
   email: z.string().email().optional(),
   password: z.string().min(8).optional()
-}).merge(UserOptionalFields)
+}).merge(UserOptionalFields.partial())

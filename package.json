@@ -5,7 +5,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite",
-    "test": "NODE_OPTIONS=--max-old-space-size=4096 vitest run",
+    "test": "vitest run",
     "test:fast": "NODE_OPTIONS=--max-old-space-size=4096 vitest run --no-isolate --no-coverage --passWithNoTests --silent",
     "test:update": "NODE_OPTIONS=--max-old-space-size=4096 vitest run -u",
     "test:changed": "NODE_OPTIONS=--max-old-space-size=4096 vitest run --changed",
@@ -40,9 +40,9 @@
     "test:perf": "NODE_OPTIONS=--max-old-space-size=4096 vitest run --bail 1 --passWithNoTests --silent --coverage=false",
     "test:modified": "./scripts/test/run-changed-tests.sh",
     "i18n:sync": "node ./scripts/sync-i18n.js",
-    "postbuild": "npm run i18n:sync",
     "db:fresh": "php artisan migrate:fresh --seed",
-    "db:fresh-env": "bash scripts/fresh-env.sh"
+    "db:fresh-env": "bash scripts/fresh-env.sh",
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
     "@pinia/testing": "^1.0.3",
@@ -54,10 +54,10 @@
     "axios": "^1.11.0",
     "chalk": "^4.1.2",
     "concurrently": "^9.0.1",
-    "cypress": "^13.6.0",
+    "cypress": "^16.5.1",
     "fuse.js": "^7.0.0",
     "gray-matter": "^4.0.3",
-    "happy-dom": "^20.0.11",
+    "happy-dom": "^21.0.4",
     "jsdom": "^27.2.0",
     "laravel-vite-plugin": "^2.0.0",
     "magic-string": "^0.30.21",
@@ -69,9 +69,8 @@
     "typescript": "^5.6.3",
     "vite": "^7.3.0",
     "vite-node": "^5.2.0",
-    "vite-plugin-vue-mcp": "^0.3.2",
     "vitest": "^4.0.16",
-    "vue-tsc": "^2.1.6"
+    "vue-tsc": "^3.4.1"
   },
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
@@ -96,33 +95,26 @@
     "@types/dompurify": "^3.0.5",
     "@vee-validate/zod": "^4.15.1",
     "@vitejs/plugin-vue": "^6.0.2",
-    "ai-agent-ide-context-sync": "^2.0.4",
     "ant-design-vue": "^4.2.6",
     "apexcharts": "^5.3.6",
-    "commander": "^14.0.3",
     "dayjs": "^1.11.19",
     "dompurify": "^3.3.1",
     "dotenv": "^17.2.4",
-    "express": "^5.2.1",
     "flowbite": "^4.0.1",
     "html2canvas": "^1.4.1",
     "idb-keyval": "^6.2.1",
-    "inquirer": "^13.1.0",
-    "ioredis": "^5.9.2",
     "js-yaml": "^4.1.1",
     "lucide-vue-next": "^0.554.0",
     "msw": "^2.6.7",
     "node-fetch": "^3.3.2",
-    "ora": "^9.0.0",
     "pinia": "^3.0.4",
-    "puppeteer": "^24.36.0",
+    "puppeteer": "^26.1.0",
     "uuid": "^13.0.0",
     "vee-validate": "^4.15.1",
     "vue": "^3.5.24",
     "vue-gpickr": "^1.0.0",
-    "vue-i18n": "^9.14.2",
+    "vue-i18n": "^11.4.27",
     "vue3-apexcharts": "^1.10.0",
-    "ws": "^8.19.0",
     "zod": "^3.23.8"
   },
   "aiI18n": {
@@ -130,5 +122,11 @@
   },
   "overrides": {
     "hono": ">=4.11.4"
+  },
+  "name": "alpha-clinic",
+  "version": "0.1.0",
+  "description": "Multi-tenant clinic management with Laravel, Vue and Inertia",
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

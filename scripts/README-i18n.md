@@ -88,7 +88,6 @@ node scripts/find-missing-i18n-keys.js
 
 ## 📖 Documentação Completa
 
-Consulte: `node_modules/ai-agent-ide-context-sync/modules/core/i18n/instruction.md`
 
 ## 🐛 Troubleshooting
 
@@ -130,5 +129,3 @@ node scripts/complete-translations.js
 - **Última sincronização:** 2026-01-10
 
 ---
-
-**Para mais detalhes:** `node_modules/ai-agent-ide-context-sync/modules/core/i18n/instruction.md`

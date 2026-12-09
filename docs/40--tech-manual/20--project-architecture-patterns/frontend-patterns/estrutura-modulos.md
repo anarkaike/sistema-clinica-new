@@ -149,8 +149,6 @@ const { pages, onSyncNow } = useEntityIndex(..., store, ...)
     <ListServices ... />
   </EntityIndexPage>
 </template>
-```
-```
 
 **Convenções:**
 - Sempre incluir `business_id` no início

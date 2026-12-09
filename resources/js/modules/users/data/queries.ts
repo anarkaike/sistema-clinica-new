@@ -15,8 +15,8 @@ const q = createEntityQueries<User>({
       return { items: users, meta }
     },
     listNoCache: async (p: any) => {
-      const { users, meta } = await listUsersNoCache(p)
-      return { items: users, meta }
+      const { items, meta } = await listUsersNoCache(p)
+      return { items, meta }
     },
     getById: getUserById,
     create: createUser,

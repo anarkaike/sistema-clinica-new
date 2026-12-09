@@ -1,38 +1,14 @@
 import { defineConfig } from 'vite'
-import path from 'path'
+import { frontendAliases } from './scripts/lib/frontend-aliases.mjs'
 import laravel from 'laravel-vite-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
-import os from 'os'
-import { VueMcp } from 'vite-plugin-vue-mcp'
 
-function getLocalIPv4() {
-  const nets = os.networkInterfaces()
-  for (const name of Object.keys(nets)) {
-    for (const net of nets[name] || []) {
-      if (net.family === 'IPv4' && !net.internal) return net.address
-    }
-  }
-  return null
-}
 const devHost = process.env.VITE_DEV_HOST || 'localhost'
 
 export default defineConfig({
   resolve: {
-    alias: {
-      '@': path.resolve(__dirname, 'resources/js'),
-      '@components': path.resolve(__dirname, 'resources/js/components'),
-      '@modules': path.resolve(__dirname, 'resources/js/modules'),
-      '@common': path.resolve(__dirname, 'resources/js/common'),
-      '@composables': path.resolve(__dirname, 'resources/js/composables'),
-      '@stores': path.resolve(__dirname, 'resources/js/stores'),
-      '@utils': path.resolve(__dirname, 'resources/js/utils'),
-      '@i18n': path.resolve(__dirname, 'resources/js/i18n'),
-      '@pages': path.resolve(__dirname, 'resources/js/Pages'),
-      '@services': path.resolve(__dirname, 'resources/js/services'),
-      '@layouts': path.resolve(__dirname, 'resources/js/Layouts'),
-      '@buttons': path.resolve(__dirname, 'resources/js/components/ui/buttons'),
-    },
+    alias: frontendAliases,
   },
   optimizeDeps: {
     include: [
@@ -61,13 +37,6 @@ export default defineConfig({
           'vendor-utils': ['dayjs', 'pinia'],
           'vendor-i18n': ['vue-i18n'],
           'vendor-forms': ['vee-validate', '@vee-validate/zod'],
-          // Páginas grandes em chunks separados
-          'pages-agenda': [
-            './resources/js/Pages/Agenda/AgendaPage.vue',
-            './resources/js/Pages/Appointments/AppointmentsPage.vue'
-          ].filter(p => {
-            try { return require.resolve(p); } catch { return false; }
-          }),
         },
         // Nomes de chunk mais limpos
         chunkFileNames: 'js/[name]-[hash].js',
@@ -117,9 +86,6 @@ export default defineConfig({
       refresh: true,
     }),
     vue(),
-    VueMcp({
-      host: devHost,
-    }),
     tailwindcss(),
   ],
   server: {

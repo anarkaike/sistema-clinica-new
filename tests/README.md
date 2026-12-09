@@ -1,104 +1,40 @@
-# 🧪 Testes do Sistema Clínica
+# Testes
 
-## 📋 Estrutura
+## Backend
 
-```
-tests/
-├── Unit/           # Testes unitários (não usam banco de dados)
-├── Feature/        # Testes de integração (usam banco de dados PostgreSQL)
-├── Integration/    # Testes de integração específicos
-└── Concerns/       # Traits compartilhados
-```
-
-## ⚡ Executando os Testes
-
-### Testes Unitários (Recomendado para desenvolvimento rápido)
-```bash
-php artisan test --testsuite=Unit
-```
-
-### Testes Feature (Requer banco PostgreSQL configurado)
-```bash
-# IMPORTANTE: Execute as migrações ANTES de rodar testes Feature
-php artisan migrate --env=testing
-
-# Depois, execute os testes
-php artisan test --testsuite=Feature
-```
-
-### Suite Completa
-```bash
-php artisan test
-```
-
-## 🔧 Configuração Importante
-
-### Banco de Dados de Teste
-O projeto usa **PostgreSQL** para testes. SQLite **NÃO** é suportado.
-
-Configure em `phpunit.xml`:
-```xml
-<env name="DB_CONNECTION" value="pgsql"/>
-<env name="DB_DATABASE" value="sistema_clinica_test"/>
-```
-
-### Observers Desabilitados em Testes
-Os observers de modelos são **automaticamente desabilitados** em ambiente de teste para evitar:
-- Cascatas de eventos síncronos
-- Travamentos causados por `SerializesModels` com chaves primárias customizadas
-- Deadlocks no PostgreSQL
-
-Isso é configurado em `AppServiceProvider.php`:
-```php
-if ($this->app->environment('testing')) {
-    return; // Pular registro de TODOS os observers em testes
-}
-```
-
-### Trait `RefreshesPostgresDatabase`
-Use este trait em testes que precisam de banco de dados:
-
-```php
-use Tests\Concerns\RefreshesPostgresDatabase;
-
-class MeuTest extends TestCase
-{
-    use RefreshesPostgresDatabase;
-}
-```
-
-Este trait usa `DatabaseTransactions` internamente, que:
-- ✅ Inicia uma transação antes de cada teste
-- ✅ Faz rollback após cada teste
-- ✅ **NÃO** executa `migrate:fresh` (evita travamentos)
-- ✅ É muito mais rápido que `RefreshDatabase`
-
-## 🚨 Solução de Problemas
-
-### Testes Travando
-Se os testes travarem, verifique conexões órfãs no PostgreSQL:
+Use PHP 8.4, as dependências de desenvolvimento do Composer e um banco PostgreSQL exclusivo de testes. Copie `.env.testing.example` para `.env.testing`, configure o acesso ao banco e gere a chave:
 
 ```bash
-# Ver conexões ativas
-psql -U postgres -d sistema_clinica_test -c "SELECT pid, state, query FROM pg_stat_activity WHERE datname = 'sistema_clinica_test';"
-
-# Matar todas as conexões órfãs
-psql -U postgres -d postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'sistema_clinica_test' AND pid <> pg_backend_pid();"
+php artisan key:generate --env=testing
+php artisan migrate --env=testing --no-interaction
+php artisan test --env=testing
 ```
 
-### Banco de Dados Desatualizado
-Se os testes falharem por tabelas/colunas faltando:
+A suíte contém testes que exigem PostgreSQL tanto em `Unit` quanto em `Feature`. O trait `RefreshesPostgresDatabase` usa transações e pressupõe migrações já aplicadas. Outros testes usam `RefreshDatabase`; o banco de teste é descartável. Nunca use o banco de desenvolvimento ou produção.
 
 ```bash
-php artisan migrate:fresh --env=testing
+php artisan test --env=testing --filter=ChangelogServiceTest
+php artisan test --env=testing --testsuite=Unit
 ```
 
-## 📊 Cobertura
+Os observers são parcialmente desabilitados em ambiente de teste pelo `AppServiceProvider`. Isso limita a cobertura das consequências assíncronas e dos efeitos desses observers; não equivale a validar os fluxos completos em produção.
 
-Para gerar relatório de cobertura:
+## Frontend
+
 ```bash
-php artisan test --coverage
+npm ci
+npm test
+npm run test:coverage
+npm run type-check
+npm run build
 ```
 
----
-*Última atualização: Janeiro 2026*
+A configuração única do Vitest é `vitest.config.ts`, com Happy DOM e cobertura V8. Playwright e Cypress não são coletados pelo Vitest.
+
+## Navegador
+
+Os testes em `tests/playwright` e `cypress` precisam de uma aplicação acessível e dados fictícios preparados. Não são executados pela suíte unitária nem autorizam usar contas ou bancos reais.
+
+## Integração contínua
+
+O workflow de qualidade executa verificações frontend, testes backend com PostgreSQL isolado e build da imagem Docker. Falhas não são convertidas em sucesso nem ignoradas.

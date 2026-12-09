@@ -199,7 +199,7 @@ function setValueAtPath(obj, path, value) {
 console.log('🤖 Iniciando tradução automática PT-BR → EN-US...\n');
 
 const messagesDir = path.join(__dirname, '../resources/js/i18n/messages');
-const missingKeysFile = path.join(__dirname, '../.ai-workspace/missing-keys-en-US.txt');
+const missingKeysFile = path.join(__dirname, '../storage/app/private/reports/missing-keys-en-US.txt');
 
 // Ler chaves faltantes
 const missingKeys = fs.readFileSync(missingKeysFile, 'utf-8')

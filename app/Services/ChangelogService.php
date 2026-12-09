@@ -42,7 +42,7 @@ class ChangelogService
 
     public function loadChangelogData(): array
     {
-        $changelogPath = base_path('.ai-workspace/changelog/changelog.json');
+        $changelogPath = resource_path('changelog.json');
 
         if (! File::exists($changelogPath)) {
             throw new \RuntimeException('file_not_found');
@@ -51,7 +51,7 @@ class ChangelogService
         $changelogContent = File::get($changelogPath);
         $changelogData = json_decode($changelogContent, true);
 
-        if (json_last_error() !== JSON_ERROR_NONE) {
+        if (json_last_error() !== JSON_ERROR_NONE || ! is_array($changelogData)) {
             Log::error('Erro ao decodificar changelog.json', ['error' => json_last_error_msg()]);
             throw new \RuntimeException('invalid_json');
         }

@@ -4,12 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\Test;
 use Spatie\Activitylog\Models\Activity;
 use Tests\TestCase;
 
 /**
  * Testes de Activity Log
- * 
+ *
  * Testa a funcionalidade de log de atividades usando spatie/laravel-activitylog
  */
 class ActivityLogTest extends TestCase
@@ -21,11 +22,11 @@ class ActivityLogTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         $this->user = User::factory()->create();
     }
 
-    /** @test */
+    #[Test]
     public function it_can_log_activity_manually()
     {
         activity()
@@ -39,7 +40,7 @@ class ActivityLogTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_log_activity_with_subject()
     {
         $subject = User::factory()->create();
@@ -57,7 +58,7 @@ class ActivityLogTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_log_activity_with_properties()
     {
         activity()
@@ -75,7 +76,7 @@ class ActivityLogTest extends TestCase
         $this->assertEquals('export', $activity->properties['action']);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_retrieve_activities_for_causer()
     {
         activity()->causedBy($this->user)->log('Activity 1');
@@ -87,7 +88,7 @@ class ActivityLogTest extends TestCase
         $this->assertEquals(3, $activities->count());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_retrieve_activities_for_subject()
     {
         $subject = User::factory()->create();
@@ -100,7 +101,7 @@ class ActivityLogTest extends TestCase
         $this->assertEquals(2, $activities->count());
     }
 
-    /** @test */
+    #[Test]
     public function it_can_filter_activities_by_description()
     {
         activity()->causedBy($this->user)->log('Viewed profile');

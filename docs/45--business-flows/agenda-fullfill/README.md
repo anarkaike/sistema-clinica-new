@@ -12,7 +12,6 @@
 - **Models**: `App\Models\Appointment`, `App\Models\Business`, `App\Models\UserProfessional`.
 - **Controllers**: `App\Http\Controllers\Api\AppointmentController`, `.../AgendaController`.
 - **Events/Listeners**: `App\Domain\Agenda\Events\AppointmentBooked`, notificações pós agendamento.
-- **Tasks**: use `npm run ai:tasks:view -- --status in-dev` para copiar o link oficial do SSoT `.ai-workspace/tasks/`.
 
 ## 🔄 Sequência
 1. **Recepção** acessa Agenda.
@@ -35,9 +34,7 @@
 - Policies/Scopes: `AppointmentPolicy`, `scopes/forBusiness`.
 
 ## 📊 Telemetria & Alertas
-- Sensores: rodar `npm run ai:sensors -- agenda_fullfill ...`.
 - Dashboards: `docs/99--metrics/dashboard.md`.
-- Insights: liste eventos com `npm run ai:analysis:list -- --type insights` e acesse os arquivos correspondentes em `.ai-workspace/analysis/insights/events/*`.
 - Coffee-posts para executar handover (AI-JAY / AI-INUYASHA).
 
 ## ✅ Checklists Operacionais

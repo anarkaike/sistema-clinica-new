@@ -13,7 +13,8 @@ export function useExport() {
         responseType: 'blob'
       })
   
-      if (response.headers['content-type']?.includes('application/json')) {
+      const contentType = String(response.headers['content-type'] || 'application/octet-stream')
+      if (contentType.includes('application/json')) {
           const text = await response.data.text()
           try {
               const json = JSON.parse(text)
@@ -25,11 +26,11 @@ export function useExport() {
           return
       }
 
-      const blob = new Blob([response.data], { type: response.headers['content-type'] })
+      const blob = new Blob([response.data], { type: contentType })
       const link = document.createElement('a')
       link.href = window.URL.createObjectURL(blob)
       
-      const disposition = response.headers['content-disposition']
+      const disposition = String(response.headers['content-disposition'] || '')
       let filename = `export-${entityKey}.${target === 'image_png' ? 'png' : 'pdf'}`
       
       if (disposition && disposition.indexOf('attachment') !== -1) {

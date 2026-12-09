@@ -1,39 +1,12 @@
-# 📚 Stack Tecnológica
+# Tecnologias
 
-> Documento sincronizado automaticamente a partir de `.ai-workspace/memory/tech-stack.md`.
-> Última geração: 2026-01-05T18:58:00.951Z
+As versões resolvidas são registradas nos lockfiles; os manifests definem as faixas suportadas.
 
-_Não edite manualmente: utilize o SSoT ou ajuste o builder via `npx ai-doc build`._
+- PHP 8.4 e Laravel 12: backend, validação e autenticação.
+- PostgreSQL: persistência e testes de integração.
+- Vue 3 e Inertia 2: interface e navegação.
+- Tailwind CSS 4 e Ant Design Vue: estilos e componentes compartilhados.
+- Pinia e TanStack Vue Query: estado e dados assíncronos.
+- PHPUnit, Vitest, Playwright e Cypress: camadas de teste com pré-requisitos distintos.
 
-<!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION START ------------------------------------ -->
-## 🛠️ Stack Principal
-
-- **Framework Backend**: Laravel 12 (PHP 8.2)
-- **APIs/Libraries**: Sanctum 4.2, Inertia.js Laravel ^2, Laravel MCP ^0.3.4
-- **Framework Frontend**: Vue 3 (Composition API, `<script setup>`)
-- **Estado**: Pinia (preferencial) e composables locais
-- **Adaptador**: Inertia.js v2 (Stack Laravel + Vue)
-- **Estilização**: Tailwind CSS v4 + padrões próprios
-- **Banco de Dados**: PostgreSQL (produção), SQLite para testes
-- **Infra**: Docker (dev), queue workers PHP, pipelines GitHub Actions (ver `.github/workflows`)
-
-## 📐 Padrões de Arquitetura (Backend)
-
-- **Service Layer**: Toda regra de negócio complexa deve estar em uma classe `Service` em `app/Services/`.
-- **Repository Pattern**: Acesso a dados via `app/Repositories/` (Opcional para queries simples, obrigatório para complexas).
-- **FormRequests**: Validação deve ser feita via FormRequest, nunca no Controller.
-- **DTOs**: Use Data Transfer Objects para passar dados entre camadas.
-
-## 🎨 Padrões de Arquitetura (Frontend)
-
-- **Componentes**: Use componentes atômicos em `resources/js/Components/` e layouts em `resources/js/Layouts/`.
-- **Estado**: Pinia para estado global; preferir composables/estado local para fluxos específicos.
-- **Roteamento**: Inertia (controlado via Laravel) + arquivos em `resources/js/Pages`.
-- **Ícones/UI**: Phosphor Icons, Heroicons e Headless UI; seguir tokens definidos em `resources/theme.json`.
-
-## ⚠️ Regras Críticas
-
-- **Não use jQuery**.
-- **Não use Facades dentro de Models**.
-- **Não comite secrets (.env)**.
-<!-- ------------------------------------ [AI-DOC-SMART] AUTO-GENERATED SECTION END ------------------------------------ -->
+Consulte a [instalação](../../README.md), os [testes](../../tests/README.md) e a [arquitetura](../README.md).

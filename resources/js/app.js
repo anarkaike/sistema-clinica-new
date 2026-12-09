@@ -3,8 +3,8 @@ import 'flowbite';
 import '../css/tailwind.css'
 import '../css/app.scss'
 
-// Interceptador de logs do console para enviar para o backend (ATIVADO)
-if (typeof window !== 'undefined') {
+// Browser diagnostics are restricted to development builds.
+if (import.meta.env.DEV && typeof window !== 'undefined') {
     const originalConsoleLog = console.log;
     const originalConsoleWarn = console.warn;
     const originalConsoleError = console.error;

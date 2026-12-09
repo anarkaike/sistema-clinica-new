@@ -4,11 +4,15 @@ namespace Tests\Unit\Forms;
 
 use App\Forms\CreateUserForm;
 use Illuminate\Validation\ValidationException;
-use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\Concerns\RefreshesPostgresDatabase;
+use Tests\TestCase;
 
 class CreateUserFormTest extends TestCase
 {
-    /** @test */
+    use RefreshesPostgresDatabase;
+
+    #[Test]
     public function creates_form_object_with_valid_data(): void
     {
         $data = [
@@ -32,7 +36,7 @@ class CreateUserFormTest extends TestCase
         $this->assertTrue($form->is_active);
     }
 
-    /** @test */
+    #[Test]
     public function requires_name(): void
     {
         $data = [
@@ -45,7 +49,7 @@ class CreateUserFormTest extends TestCase
         CreateUserForm::validate($data);
     }
 
-    /** @test */
+    #[Test]
     public function requires_valid_email(): void
     {
         $data = [
@@ -59,7 +63,7 @@ class CreateUserFormTest extends TestCase
         CreateUserForm::validate($data);
     }
 
-    /** @test */
+    #[Test]
     public function requires_password_min_length(): void
     {
         $data = [
@@ -73,7 +77,7 @@ class CreateUserFormTest extends TestCase
         CreateUserForm::validate($data);
     }
 
-    /** @test */
+    #[Test]
     public function requires_password_confirmation_match(): void
     {
         $data = [
@@ -87,7 +91,7 @@ class CreateUserFormTest extends TestCase
         CreateUserForm::validate($data);
     }
 
-    /** @test */
+    #[Test]
     public function allows_nullable_fields(): void
     {
         $data = [
@@ -105,7 +109,7 @@ class CreateUserFormTest extends TestCase
         $this->assertTrue($form->is_active);
     }
 
-    /** @test */
+    #[Test]
     public function validates_cpf_format(): void
     {
         $data = [
@@ -120,7 +124,7 @@ class CreateUserFormTest extends TestCase
         CreateUserForm::validate($data);
     }
 
-    /** @test */
+    #[Test]
     public function validates_phone_format(): void
     {
         $data = [
@@ -135,7 +139,7 @@ class CreateUserFormTest extends TestCase
         CreateUserForm::validate($data);
     }
 
-    /** @test */
+    #[Test]
     public function converts_to_array_with_hashed_password(): void
     {
         $data = [

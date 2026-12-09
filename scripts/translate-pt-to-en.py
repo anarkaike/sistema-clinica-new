@@ -72,7 +72,7 @@ def translate_simple(text):
 
 def load_missing_keys():
     """Carrega lista de chaves faltantes"""
-    path = Path('.ai-workspace/missing-keys-en-US.txt')
+    path = Path('storage/app/private/reports/missing-keys-en-US.txt')
     with open(path) as f:
         return [line.strip() for line in f if line.strip()]
 

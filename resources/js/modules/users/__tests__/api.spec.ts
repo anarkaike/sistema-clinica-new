@@ -1,8 +1,9 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import * as api from '../data/api'
 import * as httpMod from '@services/http'
 
 describe('users api', () => {
+  afterEach(() => vi.restoreAllMocks())
   it('listUsers achata filters em params e parseia', async () => {
     const getJSON = vi.spyOn(httpMod, 'getJSON').mockResolvedValue({
       data: [
@@ -16,6 +17,16 @@ describe('users api', () => {
     expect(res.users.map(u => u.name)).toEqual(['A','B'])
     const params = (getJSON.mock.calls[0][1] as any).params
     expect(params).toMatchObject({ business_id: 1, page: 1, limit: 10, role: 'admin' })
+  })
+
+  it('listUsersNoCache preserva os itens e metadados', async () => {
+    vi.spyOn(httpMod, 'getJSONNoCache').mockResolvedValueOnce({
+      data: [{ id: 8, name: 'User', email: 'user@example.com', membership: { membership_id: 8, business_id: 1, role_id: 1 } }],
+      meta: { total: 1, per_page: 10, current_page: 1 },
+    })
+    const result = await api.listUsersNoCache({ business_id: 1 })
+    expect(result.items.map(user => user.id)).toEqual([8])
+    expect(result.meta.total).toBe(1)
   })
 
   it('getUserById retorna usuário parseado', async () => {
@@ -45,7 +56,7 @@ describe('users api', () => {
       membership: { membership_id: 1, business_id: 1, role_id: 1 }
     } as any)
     vi.spyOn(httpMod, 'deleteJSON').mockResolvedValueOnce({ ok: true } as any)
-    const created = await api.createUser({ business_id: 1, name: 'C', email: 'c@c.com', password: 'password123', password_confirmation: 'password123' })
+    const created = await api.createUser({ business_id: 1, name: 'C', full_name: 'User C', role_id: 1, email: 'c@c.com', password: 'password123', password_confirmation: 'password123' })
     expect(created).toMatchObject({ id: 3, name: 'C' })
     const updated = await api.updateUser(1, { name: 'A2' })
     expect(updated).toMatchObject({ id: 1, name: 'A2' })

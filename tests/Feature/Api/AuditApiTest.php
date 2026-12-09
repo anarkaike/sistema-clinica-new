@@ -3,13 +3,15 @@
 namespace Tests\Feature\Api;
 
 use App\Models\User;
+use Illuminate\Auth\Middleware\Authenticate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use OwenIt\Auditing\Models\Audit;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
  * Testes de API de Auditoria
- * 
+ *
  * Testa os endpoints de consulta e exportação de audits
  */
 class AuditApiTest extends TestCase
@@ -21,12 +23,12 @@ class AuditApiTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         $this->user = User::factory()->create();
         $this->actingAs($this->user, 'sanctum');
     }
 
-    /** @test */
+    #[Test]
     public function it_can_list_audits()
     {
         // Criar audit manualmente para garantir existência
@@ -64,7 +66,7 @@ class AuditApiTest extends TestCase
             ]);
     }
 
-    /** @test */
+    #[Test]
     public function it_can_filter_audits_by_type()
     {
         Audit::create([
@@ -76,10 +78,10 @@ class AuditApiTest extends TestCase
             'user_agent' => 'Testing',
         ]);
 
-        $response = $this->getJson('/api/v1/audits?auditable_type=' . urlencode(User::class));
+        $response = $this->getJson('/api/v1/audits?auditable_type='.urlencode(User::class));
 
         $response->assertOk();
-        
+
         $data = $response->json('data.data');
         $this->assertNotEmpty($data);
         foreach ($data as $audit) {
@@ -87,7 +89,7 @@ class AuditApiTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_can_filter_audits_by_date_range()
     {
         $startDate = now()->subDays(7)->format('Y-m-d');
@@ -98,11 +100,11 @@ class AuditApiTest extends TestCase
         $response->assertOk();
     }
 
-    /** @test */
+    #[Test]
     public function it_can_get_audits_for_specific_model()
     {
         $testUser = User::factory()->create();
-        
+
         Audit::create([
             'auditable_type' => User::class,
             'auditable_id' => $testUser->id,
@@ -112,7 +114,7 @@ class AuditApiTest extends TestCase
             'user_agent' => 'Testing',
         ]);
 
-        $response = $this->getJson('/api/v1/audits/for-model?' . http_build_query([
+        $response = $this->getJson('/api/v1/audits/for-model?'.http_build_query([
             'auditable_type' => User::class,
             'auditable_id' => $testUser->id,
         ]));
@@ -138,11 +140,11 @@ class AuditApiTest extends TestCase
         }
     }
 
-    /** @test */
+    #[Test]
     public function it_requires_authentication_for_audits()
     {
-        $this->withoutMiddleware(\Illuminate\Auth\Middleware\Authenticate::class);
-        
+        $this->withoutMiddleware(Authenticate::class);
+
         $response = $this->getJson('/api/v1/audits');
 
         // Com middleware desabilitado, deve passar
@@ -150,7 +152,7 @@ class AuditApiTest extends TestCase
         $response->assertOk();
     }
 
-    /** @test */
+    #[Test]
     public function it_can_get_audit_stats()
     {
         // Criar alguns audits manualmente
@@ -181,7 +183,7 @@ class AuditApiTest extends TestCase
         $this->assertGreaterThan(0, $response->json('data.total_audits'));
     }
 
-    /** @test */
+    #[Test]
     public function it_can_export_audits_as_csv()
     {
         Audit::create([
@@ -206,7 +208,7 @@ class AuditApiTest extends TestCase
         $this->assertStringContainsString('attachment', $response->headers->get('Content-Disposition'));
     }
 
-    /** @test */
+    #[Test]
     public function it_can_export_audits_as_json()
     {
         Audit::create([
@@ -226,14 +228,14 @@ class AuditApiTest extends TestCase
 
         $response->assertOk();
         // Erro anterior: found [application/json] but expected [application/json; charset=UTF-8]
-        // O header pode vir com ou sem charset dependendo da config do servidor/laravel, 
+        // O header pode vir com ou sem charset dependendo da config do servidor/laravel,
         // mas o erro indicou que veio sem charset explícito "application/json".
         $contentType = $response->headers->get('Content-Type');
         $this->assertStringContainsString('application/json', $contentType);
         $this->assertStringContainsString('attachment', $response->headers->get('Content-Disposition'));
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_required_fields_for_export()
     {
         $response = $this->getJson('/api/v1/audits/export/csv');
@@ -242,7 +244,7 @@ class AuditApiTest extends TestCase
             ->assertJsonValidationErrors(['start_date', 'end_date']);
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_date_range_for_export()
     {
         $response = $this->getJson('/api/v1/audits/export/csv?start_date=2026-01-31&end_date=2026-01-01');

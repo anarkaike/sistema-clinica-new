@@ -3,6 +3,7 @@
 namespace Tests\Unit\Rules;
 
 use App\Rules\CpfRule;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class CpfRuleTest extends TestCase
@@ -12,31 +13,31 @@ class CpfRuleTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->rule = new CpfRule();
+        $this->rule = new CpfRule;
     }
 
-    /** @test */
+    #[Test]
     public function passes_with_valid_cpf_no_mask(): void
     {
         // CPF válido: 123.456.789-09
         $this->assertTrue($this->rule->passes('cpf', '12345678909'));
     }
 
-    /** @test */
+    #[Test]
     public function passes_with_valid_cpf_with_mask(): void
     {
         // Mesmo CPF com máscara
         $this->assertTrue($this->rule->passes('cpf', '123.456.789-09'));
     }
 
-    /** @test */
+    #[Test]
     public function fails_with_invalid_cpf(): void
     {
         // Dígito verificador errado
         $this->assertFalse($this->rule->passes('cpf', '12345678901'));
     }
 
-    /** @test */
+    #[Test]
     public function fails_with_all_same_digits(): void
     {
         // CPF onde todos dígitos são iguais é inválido
@@ -44,7 +45,7 @@ class CpfRuleTest extends TestCase
         $this->assertFalse($this->rule->passes('cpf', '00000000000'));
     }
 
-    /** @test */
+    #[Test]
     public function fails_with_wrong_length(): void
     {
         // CPF com número de dígitos incorreto
@@ -52,7 +53,7 @@ class CpfRuleTest extends TestCase
         $this->assertFalse($this->rule->passes('cpf', '123456789012'));
     }
 
-    /** @test */
+    #[Test]
     public function passes_with_empty_value(): void
     {
         // Vazio é válido (use 'required' para obrigatório)
@@ -60,7 +61,7 @@ class CpfRuleTest extends TestCase
         $this->assertTrue($this->rule->passes('cpf', null));
     }
 
-    /** @test */
+    #[Test]
     public function message_returns_string(): void
     {
         $this->assertIsString($this->rule->message());

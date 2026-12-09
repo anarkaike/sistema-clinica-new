@@ -2,16 +2,18 @@
 
 namespace Tests\Feature;
 
-use App\Models\User;
-use App\Models\Sale;
 use App\Models\Appointment;
+use App\Models\Sale;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use OwenIt\Auditing\Models\Audit;
+use OwenIt\Auditing\Auditable;
+use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 /**
  * Testes de Auditoria de Modelos
- * 
+ *
  * Testa a funcionalidade de auditoria automática usando owen-it/laravel-auditing
  */
 class AuditTest extends TestCase
@@ -23,10 +25,10 @@ class AuditTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // Habilitar auditoria para testes
         config(['audit.enabled' => true]);
-        
+
         // Criar usuário de teste
         $this->user = User::factory()->create([
             'name' => 'Test User',
@@ -34,38 +36,38 @@ class AuditTest extends TestCase
         ]);
     }
 
-    /** @test */
+    #[Test]
     public function user_model_has_auditable_trait()
     {
         $this->assertTrue(
-            in_array(\OwenIt\Auditing\Auditable::class, class_uses_recursive(User::class)),
+            in_array(Auditable::class, class_uses_recursive(User::class)),
             'User model should use Auditable trait'
         );
     }
 
-    /** @test */
+    #[Test]
     public function sale_model_has_auditable_trait()
     {
         $this->assertTrue(
-            in_array(\OwenIt\Auditing\Auditable::class, class_uses_recursive(Sale::class)),
+            in_array(Auditable::class, class_uses_recursive(Sale::class)),
             'Sale model should use Auditable trait'
         );
     }
 
-    /** @test */
+    #[Test]
     public function appointment_model_has_auditable_trait()
     {
         $this->assertTrue(
-            in_array(\OwenIt\Auditing\Auditable::class, class_uses_recursive(Appointment::class)),
+            in_array(Auditable::class, class_uses_recursive(Appointment::class)),
             'Appointment model should use Auditable trait'
         );
     }
 
-    /** @test */
+    #[Test]
     public function user_model_has_correct_audit_configuration()
     {
-        $user = new User();
-        
+        $user = new User;
+
         // Verificar atributos incluídos
         $this->assertIsArray($user->getAuditInclude());
         $this->assertContains('name', $user->getAuditInclude());
@@ -75,21 +77,21 @@ class AuditTest extends TestCase
         $this->assertContains('is_active', $user->getAuditInclude());
     }
 
-    /** @test */
+    #[Test]
     public function user_model_excludes_sensitive_fields()
     {
-        $user = new User();
-        
+        $user = new User;
+
         $this->assertIsArray($user->getAuditExclude());
         $this->assertContains('password', $user->getAuditExclude());
         $this->assertContains('remember_token', $user->getAuditExclude());
     }
 
-    /** @test */
+    #[Test]
     public function sale_model_has_correct_audit_configuration()
     {
-        $sale = new Sale();
-        
+        $sale = new Sale;
+
         $this->assertIsArray($sale->getAuditInclude());
         $this->assertContains('total_amount', $sale->getAuditInclude());
         $this->assertContains('discount_amount', $sale->getAuditInclude());
@@ -97,11 +99,11 @@ class AuditTest extends TestCase
         $this->assertContains('status_lookup_id', $sale->getAuditInclude());
     }
 
-    /** @test */
+    #[Test]
     public function appointment_model_has_correct_audit_configuration()
     {
-        $appointment = new Appointment();
-        
+        $appointment = new Appointment;
+
         $this->assertIsArray($appointment->getAuditInclude());
         $this->assertContains('user_id', $appointment->getAuditInclude());
         $this->assertContains('status_lookup_id', $appointment->getAuditInclude());
@@ -109,7 +111,7 @@ class AuditTest extends TestCase
         $this->assertContains('end_time', $appointment->getAuditInclude());
     }
 
-    /** @test */
+    #[Test]
     public function audit_table_exists()
     {
         $this->assertTrue(
@@ -118,7 +120,7 @@ class AuditTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function audit_table_has_correct_columns()
     {
         $this->assertTrue(\Schema::hasColumn('audits', 'id'));
@@ -134,11 +136,11 @@ class AuditTest extends TestCase
         $this->assertTrue(\Schema::hasColumn('audits', 'user_agent'));
     }
 
-    /** @test */
+    #[Test]
     public function user_can_access_audits_relationship()
     {
         $this->assertInstanceOf(
-            \Illuminate\Database\Eloquent\Relations\MorphMany::class,
+            MorphMany::class,
             $this->user->audits()
         );
     }

@@ -149,10 +149,10 @@ const report = {
 };
 
 fs.writeFileSync(
-    path.join(__dirname, '../.ai-workspace/i18n-language-purity-report.json'),
+    path.join(__dirname, '../storage/app/private/reports/i18n-language-purity-report.json'),
     JSON.stringify(report, null, 2)
 );
 
 console.log(`📊 Resumo:`);
 console.log(`Total de arquivos com problemas: ${Object.keys(issues).length}`);
-console.log(`\n💾 Relatório salvo em: .ai-workspace/i18n-language-purity-report.json`);
+console.log(`\n💾 Relatório salvo em: storage/app/private/reports/i18n-language-purity-report.json`);

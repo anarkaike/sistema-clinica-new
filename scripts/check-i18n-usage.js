@@ -10,7 +10,7 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const projectRoot = path.join(__dirname, '..');
-const missingKeysFile = path.join(projectRoot, '.ai-workspace/missing-keys-en-US.txt');
+const missingKeysFile = path.join(projectRoot, 'storage/app/private/reports/missing-keys-en-US.txt');
 
 // Ler chaves faltantes
 const missingKeys = fs.readFileSync(missingKeysFile, 'utf-8')
@@ -61,7 +61,7 @@ const report = {
 };
 
 fs.writeFileSync(
-    path.join(projectRoot, '.ai-workspace/i18n-usage-report.json'),
+    path.join(projectRoot, 'storage/app/private/reports/i18n-usage-report.json'),
     JSON.stringify(report, null, 2)
 );
 
@@ -70,4 +70,4 @@ console.log(`✅ Chaves USADAS: ${usedKeys.length}`);
 console.log(`⚪ Chaves NÃO USADAS: ${unusedKeys.length}`);
 console.log(`📝 Total: ${missingKeys.length}`);
 
-console.log(`\n💾 Relatório salvo em: .ai-workspace/i18n-usage-report.json`);
+console.log(`\n💾 Relatório salvo em: storage/app/private/reports/i18n-usage-report.json`);

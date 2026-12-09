@@ -30,7 +30,7 @@ O contexto de clínica utiliza `business_id` para o isolamento lógico de dados.
 
 ## Preparação do desenvolvimento
 
-Requisitos: PHP 8.4 com as extensões exigidas pelo Composer, Composer, Node.js compatível com as dependências, PostgreSQL e Redis configurados. Se já existir um ambiente do projeto, reutilize-o.
+Requisitos: PHP 8.4 com as extensões exigidas pelo Composer, Composer, Node.js 22.12+, PostgreSQL e Redis configurados. Se já existir um ambiente do projeto, reutilize-o.
 
 ```bash
 composer install
@@ -77,4 +77,21 @@ docs/                Documentação técnica e funcional
 
 Não versione arquivos de ambiente privados, bancos, sessões, logs, uploads privados ou capturas de testes. Antes de publicar um repositório existente, examine também seu histórico Git e revogue credenciais que tenham sido versionadas. Consulte [SECURITY.md](SECURITY.md).
 
+O build não altera traduções; a manutenção de idiomas é explícita (`npm run i18n:sync`).
+
+O TypeScript ainda permite código legado sem modo estrito global; `npm run type-check` valida os contratos atuais.
+
 A documentação técnica contém material histórico; confirme as instruções contra o código e as configurações atuais. Este repositório não declara certificação de segurança ou conformidade com a LGPD.
+
+
+## Docker
+
+A imagem usa PHP 8.4 e Apache, com assets gerados pelo Vite e dependências instaladas pelos lockfiles. Não instala ferramentas de agentes nem inclui bancos locais.
+
+No `.env`, configure `APP_KEY` e `DB_PASSWORD` antes de usar o Compose existente. As portas são expostas somente em loopback por padrão. O container não gera chaves nem aplica migrações automaticamente. Aplique-as explicitamente no ambiente escolhido; `RUN_MIGRATIONS=1` é uma opção deliberada de inicialização.
+
+## Qualidade e limitações
+
+O workflow [Quality](.github/workflows/quality.yml) verifica TypeScript, testes frontend, testes backend em PostgreSQL isolado e build Docker. Os testes de navegador e o QA visual são etapas separadas.
+
+As integrações externas exigem configuração e credenciais próprias. O repositório não inclui dados reais de pacientes ou uma instalação de produção pronta. A licença do código é [MIT](LICENSE); as dependências mantêm suas próprias licenças.

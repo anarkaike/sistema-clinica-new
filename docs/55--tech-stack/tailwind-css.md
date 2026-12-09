@@ -65,4 +65,4 @@ tailwind.config.js     # (Opcional na v4, mas usado para temas customizados)
 *   [Tailwind UI (Referências)](https://tailwindui.com/)
 
 ### 📘 Documentação Interna Relacionada
-*   [Guia de UI](../../00--intro/ai-agents-ui-guide.md)
+*   [Guia de UI](../../00--intro/ui-guide.md)

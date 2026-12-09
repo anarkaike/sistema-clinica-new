@@ -112,7 +112,7 @@ const report = {
     comparisons: results
 };
 
-const reportPath = path.join(__dirname, '../.ai-workspace/i18n-comparison-report.json');
+const reportPath = path.join(__dirname, '../storage/app/private/reports/i18n-comparison-report.json');
 fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
 
 console.log(`\n💾 Relatório detalhado salvo em: ${reportPath}`);
