@@ -134,20 +134,6 @@ Abaixo, detalhamos os templates realmente disponíveis no repositório (`../node
 > [!TIP]
 > Há outros templates auxiliares (context-root, context-sub, meta-epic, space, etc.). Consulte o `README.md` dessa pasta para escolher o melhor formato antes de iniciar uma documentação nova.
 
-### 🛠️ Gerar Documentação via Builder
-
-Use o script `npx ai-doc build` para reconstruir `/docs` a partir do modelo em `.ai-workspace`.
-
-1. **Modo padrão (`--mode=test`)** → escreve em `/docs-new` e mantém `/docs` intacto. O script valida se `doc_test` está configurado no `config.json` e aborta com instruções caso o campo esteja ausente.
-2. **Modo produção (`--mode=prod`)** → sobrescreve `/docs`. Utilize apenas com autorização explícita.
-3. Após copiar a estrutura, o builder faz pós-processamento automático:
-   - Garante frontmatter mínimo (`title`, `status`, `last_updated`) em todos os `.md`.
-   - Remove arquivos vazios não Markdown ou adiciona nota `TODO` em placeholders e imprime um resumo com a contagem de arquivos ajustados/removidos.
-
-> ✅ **Checklist rápido após rodar o builder**
-> - Verifique o conteúdo da pasta alvo (`ls -R docs-new | head -n 20`);
-> - Confirme que `node_modules/ai-agent-ide-context-sync/modules/templates/assets` foi sincronizada;
-> - Revise placeholders marcados para preenchimento antes de promover o build para `/docs`.
 
 ---
 
