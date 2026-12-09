@@ -53,7 +53,7 @@ tests/
 ```
 
 ### 🧩 Padrões Adotados
-*   **RefreshDatabase**: Todo teste roda em uma transação ou recria o banco (SQLite em memória ou Postgres de teste), garantindo isolamento.
+*   **RefreshDatabase**: Todo teste roda em uma transação ou recria o banco (PostgreSQL exclusivo de teste), garantindo isolamento.
 *   **Factories**: Usamos Model Factories para gerar dados de teste expressivos (`User::factory()->create()`).
 *   **HTTP Tests**: Focamos em testar os endpoints JSON. Enviamos um request, verificamos o status code e a estrutura do JSON de resposta.
 *   **Happy Path & Edge Cases**: Testamos o caminho feliz (sucesso) e os erros (validação, permissão negada).

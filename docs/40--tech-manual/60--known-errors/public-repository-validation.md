@@ -34,3 +34,5 @@ Os testes backend completos requerem PostgreSQL exclusivo. A imagem Docker e ess
 A atualização dentro das faixas compatíveis eliminou os avisos de segurança do Composer e os avisos críticos do npm. Permanecem um aviso alto em Zod 3 e quatro moderados na árvore JavaScript. A integração atual `@vee-validate/zod` exige Zod 3; trocar o schema para Zod 4 requer uma migração conjunta, não um override que viole o contrato do formulário. Os advisories não comprovam exploração no produto.
 
 O TypeScript valida os contratos existentes, mas o modo estrito global permanece desabilitado para o código legado. A migração deve ser incremental, acompanhada pelos testes de cada módulo.
+
+O CI também revelou duas dependências implícitas: o cache de consultas Lada Cache continuava tentando Redis mesmo com `CACHE_STORE=array`, e placeholders de e-mail não escapavam `@` para o compilador de mensagens. O ambiente de testes agora desabilita o cache de consultas explicitamente; os literais usam o escape do Vue I18n. Um teste verifica o placeholder renderizado.

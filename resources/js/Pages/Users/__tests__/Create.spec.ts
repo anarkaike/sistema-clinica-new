@@ -17,7 +17,7 @@ describe('Users Create', () => {
     const wrapper = mount(Create, { global: { plugins: [createPinia()], stubs: { AppShell: { template: '<div><slot /></div>' } } } })
 
     // Teste simplificado - apenas verifica renderização
-    expect(wrapper.exists()).toBe(true)
+    expect(wrapper.find('input[type="email"]').attributes('placeholder')).toBe('email@exemplo.com')
   })
 })
 

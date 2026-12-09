@@ -11,8 +11,8 @@
 ## ⚡ Instalação e Execução
 
 ### Pré-requisitos
-*   PHP 8.2+
-*   Node.js 20+
+*   PHP 8.4+
+*   Node.js 22.12+
 *   PostgreSQL 14+
 *   Composer
 *   Redis (Opcional para dev, recomendado)
