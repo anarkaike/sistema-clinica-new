@@ -22,7 +22,7 @@ trait HasVisibility
 
         $ctx = TenantContext::fromRequest(request());
         $businessId = $ctx->businessId();
-        $businessUnitId = $user->membershipForBusiness($businessId)?->business_unit_id;
+        $businessUnitId = $businessId !== null ? $user->membershipForBusiness($businessId)?->business_unit_id : null;
 
         return $query->where(function ($q) use ($user, $businessId, $businessUnitId) {
             // Private: apenas o dono pode ver
@@ -136,7 +136,7 @@ trait HasVisibility
         $user = Auth::user();
         $ctx = TenantContext::fromRequest(request());
         $businessId = $ctx->businessId();
-        $membership = $user->membershipForBusiness($businessId);
+        $membership = $businessId !== null ? $user->membershipForBusiness($businessId) : null;
         $businessUnitId = $membership?->business_unit_id;
 
         // Private: apenas o dono
@@ -146,12 +146,12 @@ trait HasVisibility
 
         // Unit: mesma unidade
         if ($this->visibility_level === 'unit') {
-            return $this->business_unit_id === $businessUnitId;
+            return $businessUnitId !== null && $this->business_unit_id === $businessUnitId;
         }
 
         // Business: mesmo business
         if ($this->visibility_level === 'business') {
-            return $this->business_id === $businessId;
+            return $businessId !== null && $this->business_id === $businessId;
         }
 
         // Public link: sempre acessível (validação de token no middleware)

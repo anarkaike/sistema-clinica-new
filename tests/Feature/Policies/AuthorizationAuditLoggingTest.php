@@ -7,7 +7,9 @@ use App\Models\AuthorizationFailure;
 use App\Models\Business;
 use App\Models\Membership;
 use App\Models\User;
+use App\Policies\Examples\AppointmentPolicyWithAudit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Gate;
 use Tests\TestCase;
 
 class AuthorizationAuditLoggingTest extends TestCase
@@ -25,6 +27,7 @@ class AuthorizationAuditLoggingTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Gate::policy(Appointment::class, AppointmentPolicyWithAudit::class);
 
         $this->business = Business::factory()->create();
         $this->userWithAccess = User::factory()->create();
@@ -37,7 +40,7 @@ class AuthorizationAuditLoggingTest extends TestCase
         ]);
     }
 
-    public function test_authorization_failure_is_logged_when_user_lacks_membership(): void
+    public function test_opt_in_policy_logs_denial_when_user_lacks_membership(): void
     {
         config(['authorization.audit_logging_enabled' => true]);
 

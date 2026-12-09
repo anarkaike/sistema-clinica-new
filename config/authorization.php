@@ -6,7 +6,7 @@ return [
     | Audit Logging
     |--------------------------------------------------------------------------
     |
-    | Quando habilitado, todas as falhas de autorização são registradas na tabela
+    | Quando habilitado nas policies que usam LogsAuthorizationFailures, as falhas são registradas na tabela
     | authorization_failures para análise e auditoria posterior.
     |
     | Em desenvolvimento (debug=true), audit logging é SEMPRE ativo.

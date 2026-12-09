@@ -85,6 +85,7 @@ class DocPolicyTest extends TestCase
         ]);
         $doc = Doc::factory()->create([
             'business_id' => $business->business_id,
+            'owner_id' => $user->id,
         ]);
 
         $this->actingAs($user);
@@ -148,5 +149,17 @@ class DocPolicyTest extends TestCase
         $this->actingAs($user2);
         request()->headers->set('X-Business-Id', (string) $business->business_id);
         $this->assertFalse($user2->can('delete', $doc));
+    }
+
+    public function test_non_public_doc_without_a_tenant_context_is_not_accessible(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user);
+
+        foreach (['unit', 'business'] as $visibility) {
+            $doc = Doc::factory()->create(['visibility_level' => $visibility]);
+            $this->assertFalse($doc->isAccessibleBy($user->id));
+            $this->assertFalse($user->can('view', $doc));
+        }
     }
 }
