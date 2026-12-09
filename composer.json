@@ -106,24 +106,6 @@
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi"
         ],
-        "ai-lint": [
-            "npm run ai:lint"
-        ],
-        "ai-dashboard": [
-            "npm run ai:dashboard"
-        ],
-        "ai-analyze": [
-            "npm run ai:analyze"
-        ],
-        "ai-fix": [
-            "npm run ai:fix-warnings"
-        ],
-        "ai-clean": [
-            "npm run ai:clean"
-        ],
-        "ai-presence-stop-all": [
-            "npm run ai:presence:stop-all"
-        ],
         "lint:resources": [
             "@php scripts/lint-resources.php"
         ],

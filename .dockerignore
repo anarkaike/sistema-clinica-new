@@ -17,3 +17,18 @@ yarn-error.log
 /.vscode
 /.zed
 /.vercel
+
+# Never include private local state in an image context
+.git
+.env
+sistema_clinica
+*.sqlite
+*.sqlite3
+*.db
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/cache/data/*
+storage/logs/*
+.ai-doc
+.ai-workspace
+tmp

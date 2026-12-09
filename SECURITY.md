@@ -1,142 +1,22 @@
-# 🔒 Security Policy
+# Segurança
 
-## Reporting Security Issues
+## Comunicação de vulnerabilidades
 
-If you discover a security vulnerability, please email: **[seu-email@exemplo.com]**
+Não publique credenciais, dados de pacientes ou detalhes exploráveis em issues públicas. Utilize o canal privado de segurança do repositório, quando habilitado, ou entre em contato com o mantenedor por um canal privado previamente confirmado.
 
-**DO NOT** create a public GitHub issue for security vulnerabilities.
+## Credenciais e dados
 
----
+- Use `.env.example` e `.env.testing.example` apenas como modelos; mantenha os valores reais em arquivos ignorados pelo Git.
+- Use dados fictícios para testes e demonstrações.
+- Não versione bancos, sessões, logs, uploads privados ou capturas de navegador.
+- Uma exclusão no commit atual não remove o conteúdo do histórico Git.
+- Revogue e substitua qualquer credencial que tenha sido versionada antes de tornar o repositório público; remova o conteúdo sensível do histórico que será publicado.
 
-## Environment Variables
-
-This project requires several environment variables to run. **NEVER commit `.env` files** to the repository.
-
-### Setup
-
-1. Copy the example file:
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Fill in your credentials:
-   ```bash
-   # Edit .env with your actual values
-   nano .env
-   ```
-
-3. Generate application key:
-   ```bash
-   php artisan key:generate
-   ```
-
-### Required Variables
-
-See `.env.example` for a complete list of required environment variables.
-
-**Critical variables:**
-- `APP_KEY` - Laravel encryption key
-- `DB_PASSWORD` - Database password
-- `AI_GEMINI_API_KEY` - Google Gemini API key
-- `AI_OPENAI_API_KEY` - OpenAI API key
-- `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` - S3 storage credentials
-- `MAILERSEND_API_KEY` - Email service API key
-
----
-
-## MCP Configuration
-
-The `.mcp.json` file contains Model Context Protocol server configurations.
-
-### Setup
-
-1. Copy the example file:
-   ```bash
-   cp .mcp.json.example .mcp.json
-   ```
-
-2. Update with your actual credentials and paths
-
-**NEVER commit `.mcp.json`** - it's already in `.gitignore`
-
----
-
-## Pre-commit Hooks
-
-We use `git-secrets` to prevent accidental commits of sensitive data.
-
-### Installation
+## Verificações antes de publicar
 
 ```bash
-# Install git-secrets
-brew install git-secrets
-
-# Configure in repository
-git secrets --install
-git secrets --register-aws
-
-# Add custom patterns
-git secrets --add 'AIzaSy[A-Za-z0-9_-]{33}'
-git secrets --add 'sk-proj-[A-Za-z0-9_-]+'
+gitleaks dir --redact .
+gitleaks git --redact --log-opts="--all" .
 ```
 
----
-
-## Security Best Practices
-
-1. **Never commit credentials**
-   - Use `.env` files (already in `.gitignore`)
-   - Use environment variables
-   - Use secrets managers in production
-
-2. **Rotate credentials regularly**
-   - API keys every 90 days
-   - Database passwords every 6 months
-   - Application keys after security incidents
-
-3. **Use strong passwords**
-   - Minimum 16 characters
-   - Mix of letters, numbers, symbols
-   - Use password managers
-
-4. **Keep dependencies updated**
-   ```bash
-   composer update
-   npm update
-   ```
-
-5. **Review code before committing**
-   ```bash
-   git diff --cached
-   ```
-
----
-
-## GitHub Security Features
-
-This repository uses:
-- ✅ Secret scanning
-- ✅ Push protection
-- ✅ Dependabot alerts
-
----
-
-## Incident Response
-
-If credentials are exposed:
-
-1. **Immediately revoke** the exposed credentials
-2. **Generate new** credentials
-3. **Update** all environments
-4. **Review** access logs for unauthorized usage
-5. **Report** to security team
-
----
-
-## Contact
-
-Security Team: **[seu-email@exemplo.com]**
-
----
-
-Last updated: 2026-01-15
+Examine os resultados: exemplos e fixtures podem gerar alertas, e a ausência de alertas não garante ausência de dados privados. Verifique também permissões de acesso entre clínicas e configurações de produção. Os recursos de secret scanning e push protection dependem da configuração da plataforma; sua ativação não é garantida por este arquivo.

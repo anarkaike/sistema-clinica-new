@@ -1,3 +1,0 @@
-components.catalog.tabs.cards
-components.catalog.tabs.tags
-entities.user.roles.title
