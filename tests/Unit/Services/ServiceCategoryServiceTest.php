@@ -11,13 +11,14 @@ use App\Repositories\Contracts\ServiceCategoryRepositoryInterface;
 use App\Services\ServiceCategoryService;
 use App\Services\UploadService;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mockery;
-use Tests\TestCase;
 use Tests\Concerns\RefreshesPostgresDatabase;
+use Tests\TestCase;
 
 class ServiceCategoryServiceTest extends TestCase
 {
@@ -36,7 +37,7 @@ class ServiceCategoryServiceTest extends TestCase
         Storage::fake('s3');
         $this->repository = Mockery::mock(ServiceCategoryRepositoryInterface::class);
         $this->repository->shouldReceive('query')->andReturn(ServiceCategory::query())->byDefault();
-        $this->uploadService = Mockery::mock(\App\Services\UploadService::class);
+        $this->uploadService = Mockery::mock(UploadService::class);
         $this->service = new ServiceCategoryService($this->repository, $this->uploadService);
     }
 
@@ -98,7 +99,7 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
-            'image' => 'service-categories/path/to/image.jpg'
+            'image' => 'service-categories/path/to/image.jpg',
         ]);
 
         $this->uploadService->shouldReceive('uploadToDirectory')
@@ -118,7 +119,7 @@ class ServiceCategoryServiceTest extends TestCase
         $this->assertEquals('service-categories/path/to/image.jpg', $model->image);
     }
 
-    public function test_create_stores_image_on_s3(): void
+    public function test_create_persists_the_uploaded_image_path(): void
     {
         $business = $this->createBusiness();
         $file = UploadedFile::fake()->image('category.png', 100, 100);
@@ -132,7 +133,7 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
-            'image' => 'service-categories/path/to/image.png'
+            'image' => 'service-categories/path/to/image.png',
         ]);
 
         $this->uploadService->shouldReceive('uploadToDirectory')
@@ -143,7 +144,8 @@ class ServiceCategoryServiceTest extends TestCase
             ->once()
             ->andReturn($model);
 
-        $this->service->createWithTranslation($data);
+        $result = $this->service->createWithTranslation($data);
+        $this->assertSame('service-categories/path/to/image.png', $result->image);
     }
 
     public function test_update_with_translation_updates_name(): void
@@ -176,7 +178,7 @@ class ServiceCategoryServiceTest extends TestCase
             'business_id' => $business->business_id,
             'image' => $oldPath,
         ]);
-        
+
         $newFile = UploadedFile::fake()->image('new.jpg', 100, 100);
         $data = ['image' => $newFile];
 
@@ -191,9 +193,12 @@ class ServiceCategoryServiceTest extends TestCase
 
         $this->repository->shouldReceive('update')
             ->once()
-            ->andReturn(true);
+            ->andReturnUsing(function ($id, $values) use ($category) {
+                return $category->update($values);
+            });
 
-        $this->service->updateWithTranslation($category, $data);
+        $result = $this->service->updateWithTranslation($category, $data);
+        $this->assertSame('new-path.jpg', $result->image);
     }
 
     public function test_update_handles_image_upload_error(): void
@@ -285,13 +290,13 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
-            'image' => 'service-categories/generated/path.jpg'
+            'image' => 'service-categories/generated/path.jpg',
         ]);
 
         $this->uploadService->shouldReceive('uploadToDirectory')
             ->once()
             ->with(
-                $file, 
+                $file,
                 Mockery::pattern('#service-categories/\d+/\d{4}/\d{2}/\d{2}#'),
                 Mockery::pattern('#\d+_.*\.jpg#')
             )
@@ -355,7 +360,7 @@ class ServiceCategoryServiceTest extends TestCase
             $result->isEmpty(),
             'Expected collection to be empty when no categories exist'
         );
-        $this->assertInstanceOf(\Illuminate\Support\Collection::class, $result);
+        $this->assertInstanceOf(Collection::class, $result);
     }
 
     public function test_get_categories_with_services_returns_empty_items_when_no_services(): void
@@ -686,7 +691,7 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
-            'image' => 'service-categories/large/image.jpg'
+            'image' => 'service-categories/large/image.jpg',
         ]);
 
         $this->uploadService->shouldReceive('uploadToDirectory')
@@ -718,7 +723,7 @@ class ServiceCategoryServiceTest extends TestCase
         $model = ServiceCategory::factory()->make([
             'business_id' => $business->business_id,
             'is_active' => true,
-            'image' => 'service-categories/docs/document.pdf'
+            'image' => 'service-categories/docs/document.pdf',
         ]);
 
         $this->uploadService->shouldReceive('uploadToDirectory')

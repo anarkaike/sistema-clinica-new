@@ -28,6 +28,7 @@ class DocPolicyTest extends TestCase
     {
         $doc = Doc::factory()->create([
             'is_global' => true,
+            'visibility_level' => 'public_link',
         ]);
         $user = User::factory()->create();
 
@@ -46,11 +47,8 @@ class DocPolicyTest extends TestCase
         $doc = Doc::factory()->create([
             'business_id' => $business->business_id,
             'visibility_level' => 'private',
+            'owner_id' => $user->id,
         ]);
-        // Mock isAccessibleBy to return true
-        $doc->isAccessibleBy = function ($userId) {
-            return true;
-        };
 
         $this->actingAs($user);
         request()->headers->set('X-Business-Id', (string) $business->business_id);
@@ -69,6 +67,7 @@ class DocPolicyTest extends TestCase
         $doc = Doc::factory()->create([
             'business_id' => $business2->business_id,
             'visibility_level' => 'private',
+            'owner_id' => $user->id,
         ]);
 
         $this->actingAs($user);
@@ -87,10 +86,6 @@ class DocPolicyTest extends TestCase
         $doc = Doc::factory()->create([
             'business_id' => $business->business_id,
         ]);
-        // Mock canBeEditedBy to return true
-        $doc->canBeEditedBy = function ($userId) {
-            return true;
-        };
 
         $this->actingAs($user);
         request()->headers->set('X-Business-Id', (string) $business->business_id);
@@ -108,10 +103,6 @@ class DocPolicyTest extends TestCase
         $doc = Doc::factory()->create([
             'business_id' => $business->business_id,
         ]);
-        // Mock canBeEditedBy to return false
-        $doc->canBeEditedBy = function ($userId) {
-            return false;
-        };
 
         $this->actingAs($user);
         request()->headers->set('X-Business-Id', (string) $business->business_id);

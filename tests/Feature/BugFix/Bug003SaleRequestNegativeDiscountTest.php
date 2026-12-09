@@ -10,7 +10,6 @@ use App\Models\Service;
 use App\Models\User;
 use App\Models\UserPatient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Tests\TestCase;
 
@@ -20,7 +19,7 @@ class Bug003SaleRequestNegativeDiscountTest extends TestCase
 
     protected function getSaleRequestValidator(array $data): array
     {
-        $saleRequest = new SaleRequest();
+        $saleRequest = new SaleRequest;
         $rules = $saleRequest->commonRules();
 
         return Validator::make($data, $rules)->errors()->all();
@@ -41,7 +40,7 @@ class Bug003SaleRequestNegativeDiscountTest extends TestCase
             'total_amount' => 100.00,
             'discount_amount' => -10.00,
             'final_amount' => 110.00,
-            'payment_method' => PaymentMethod::Credit,
+            'payment_method' => PaymentMethod::CREDIT_CARD,
             'items' => [
                 [
                     'service_id' => $service->service_id,
@@ -73,7 +72,7 @@ class Bug003SaleRequestNegativeDiscountTest extends TestCase
             'total_amount' => 100.00,
             'discount_amount' => 150.00,
             'final_amount' => -50.00,
-            'payment_method' => PaymentMethod::Credit,
+            'payment_method' => PaymentMethod::CREDIT_CARD,
             'items' => [
                 [
                     'service_id' => $service->service_id,
@@ -104,7 +103,7 @@ class Bug003SaleRequestNegativeDiscountTest extends TestCase
             'total_amount' => 100.00,
             'discount_amount' => 10.00,
             'final_amount' => 90.00,
-            'payment_method' => PaymentMethod::Credit,
+            'payment_method' => PaymentMethod::CREDIT_CARD,
             'items' => [
                 [
                     'service_id' => $service->service_id,

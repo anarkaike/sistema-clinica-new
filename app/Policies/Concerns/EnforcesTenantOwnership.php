@@ -65,7 +65,7 @@ trait EnforcesTenantOwnership
 
         $fallbackBusinessId = $user->memberships()
             ->orderBy('created_at', 'desc')
-            ->orderBy('id', 'desc')
+            ->orderBy('membership_id', 'desc')
             ->value('business_id');
 
         if (config('app.debug')) {

@@ -2,12 +2,21 @@
 
 namespace Tests\Unit;
 
-use App\Services\Integrations\EvolutionApi;
+use App\Domain\Integrations\Data\SendTextMessageData;
+use App\Services\Integrations\EvolutionService;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class EvolutionServiceIdempotencyTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Http::preventStrayRequests();
+        Schema::shouldReceive('hasTable')->with('business_integrations')->andReturn(false)->byDefault();
+    }
+
     public function test_send_text_uses_idempotency_and_apikey_headers()
     {
         config()->set('evolution.base_url', 'http://localhost');
@@ -26,8 +35,8 @@ class EvolutionServiceIdempotencyTest extends TestCase
             },
         ]);
 
-        $api = new EvolutionApi(1);
-        $res = $api->messageSendText('inst1', ['number' => '5599', 'text' => 'hello'], 'IDEMP-123');
+        $api = new EvolutionService(1);
+        $res = $api->sendText(SendTextMessageData::from(['number' => '5599', 'text' => 'hello'] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         $this->assertSame('MSG123', (string) ($res['key']['id'] ?? ''));
         $this->assertSame('sent', (string) ($res['status'] ?? ''));

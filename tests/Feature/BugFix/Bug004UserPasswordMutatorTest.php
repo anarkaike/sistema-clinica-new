@@ -80,6 +80,6 @@ class Bug004UserPasswordMutatorTest extends TestCase
             'password' => '',
         ]);
 
-        $this->assertArrayNotHasKey('password', $user->attributes);
+        $this->assertArrayNotHasKey('password', $user->getAttributes());
     }
 }

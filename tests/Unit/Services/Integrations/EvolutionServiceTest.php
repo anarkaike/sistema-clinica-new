@@ -5,8 +5,11 @@ namespace Tests\Unit\Services\Integrations;
 use App\Domain\Integrations\Data\SendMediaMessageData;
 use App\Domain\Integrations\Data\SendTextMessageData;
 use App\Services\Integrations\EvolutionService;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class EvolutionServiceTest extends TestCase
@@ -14,6 +17,8 @@ class EvolutionServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Http::preventStrayRequests();
+        Schema::shouldReceive('hasTable')->with('business_integrations')->andReturn(false)->byDefault();
         Config::set('evolution.base_url', 'https://evolution.local/api');
         Config::set('evolution.default_token', 'TEST_TOKEN');
         Config::set('evolution.retry.times', 1);
@@ -212,17 +217,17 @@ class EvolutionServiceTest extends TestCase
         Config::set('evolution.timeout', 30);
 
         Http::fake([
-            'evolution.local/api/messages/text' => Http::response([
+            'evolution.local/api/message/sendText/inst1' => Http::response([
                 'status' => 'sent',
                 'key' => ['id' => 'MSG123'],
             ], 200),
         ]);
 
-        $api = new EvolutionApi(1);
-        $api->messageSendText('inst1', [
+        $api = new EvolutionService(1);
+        $api->sendText(SendTextMessageData::from([
             'number' => '+5511999999999',
             'text' => 'Teste',
-        ], 'IDEMP-123');
+        ] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         Http::assertSent(function ($request) {
             return true;
@@ -234,76 +239,92 @@ class EvolutionServiceTest extends TestCase
         Config::set('evolution.retry.times', 0);
 
         Http::fake([
-            'evolution.local/api/messages/text' => Http::response([], 200),
+            'evolution.local/api/message/sendText/inst1' => Http::response([], 200),
         ]);
 
-        $api = new EvolutionApi(1);
-        $result = $api->messageSendText('inst1', [
+        $api = new EvolutionService(1);
+        $result = $api->sendText(SendTextMessageData::from([
             'number' => '+5511999999999',
             'text' => 'Teste',
-        ], 'IDEMP-123');
+        ] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         $this->assertIsArray($result);
     }
 
-    public function test_message_send_text_validates_business_id_in_header(): void
+    public function test_message_send_text_uses_business_scoped_credentials(): void
     {
+        Schema::shouldReceive('hasTable')->with('business_integrations')->andReturn(true);
+        $query = \Mockery::mock(Builder::class);
+        DB::shouldReceive('table')->once()->with('business_integrations')->andReturn($query);
+        $query->shouldReceive('where')->once()->with('business_id', 999)->andReturnSelf();
+        $query->shouldReceive('where')->once()->with('provider', 'evolution')->andReturnSelf();
+        $query->shouldReceive('where')->once()->with('status', 'active')->andReturnSelf();
+        $query->shouldReceive('first')->once()->andReturn((object) ['credentials' => ['token' => 'tenant-token-999']]);
+
         Http::fake([
-            'evolution.local/api/messages/text' => Http::response([
+            'evolution.local/api/message/sendText/inst1' => Http::response([
                 'status' => 'sent',
                 'key' => ['id' => 'MSG123'],
             ], 200),
         ]);
 
-        $api = new EvolutionApi(999);
-        $api->messageSendText('inst1', [
+        $api = new EvolutionService(999);
+        $api->sendText(SendTextMessageData::from([
             'number' => '+5511999999999',
             'text' => 'Teste',
-        ], 'IDEMP-123');
+        ] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         Http::assertSent(function ($request) {
-            return $request->hasHeader('X-Business-Id', '999');
+            return $request->hasHeader('apikey', 'tenant-token-999');
         });
     }
 
-    public function test_message_send_media_validates_business_id_in_header(): void
+    public function test_message_send_media_uses_business_scoped_credentials(): void
     {
+        Schema::shouldReceive('hasTable')->with('business_integrations')->andReturn(true);
+        $query = \Mockery::mock(Builder::class);
+        DB::shouldReceive('table')->once()->with('business_integrations')->andReturn($query);
+        $query->shouldReceive('where')->once()->with('business_id', 888)->andReturnSelf();
+        $query->shouldReceive('where')->once()->with('provider', 'evolution')->andReturnSelf();
+        $query->shouldReceive('where')->once()->with('status', 'active')->andReturnSelf();
+        $query->shouldReceive('first')->once()->andReturn((object) ['credentials' => ['token' => 'tenant-token-888']]);
+
         Http::fake([
-            'evolution.local/api/messages/media' => Http::response([
+            'evolution.local/api/message/sendMedia/inst1' => Http::response([
                 'status' => 'queued',
                 'key' => ['id' => 'MSG456'],
             ], 200),
         ]);
 
-        $api = new EvolutionApi(888);
-        $api->messageSendMedia('inst1', [
+        $api = new EvolutionService(888);
+        $api->sendMedia(SendMediaMessageData::from([
             'number' => '+5511888888888',
             'mediatype' => 'image',
             'mimetype' => 'image/png',
             'caption' => 'Teste',
             'media' => 'data:image/png;base64,AAA',
             'fileName' => 'test.png',
-        ], 'IDEMP-456');
+        ] + ['idempotencyKey' => 'IDEMP-456']), 'inst1')->raw;
 
         Http::assertSent(function ($request) {
-            return $request->hasHeader('X-Business-Id', '888');
+            return $request->hasHeader('apikey', 'tenant-token-888');
         });
     }
 
     public function test_message_send_text_handles_different_status_codes(): void
     {
         Http::fake([
-            'evolution.local/api/messages/text' => Http::response([
+            'evolution.local/api/message/sendText/inst1' => Http::response([
                 'status' => 'pending',
                 'key' => ['id' => 'MSG123'],
             ], 202),
         ]);
 
-        $api = new EvolutionApi(1);
-        $result = $api->messageSendText('inst1', [
+        $api = new EvolutionService(1);
+        $result = $api->sendText(SendTextMessageData::from([
             'number' => '+5511999999999',
             'text' => 'Teste',
-        ], 'IDEMP-123');
+        ] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         $this->assertSame('pending', $result['status']);
     }
@@ -314,21 +335,21 @@ class EvolutionServiceTest extends TestCase
 
         foreach ($mediaTypes as $mediaType) {
             Http::fake([
-                'evolution.local/api/messages/media' => Http::response([
+                'evolution.local/api/message/sendMedia/inst1' => Http::response([
                     'status' => 'queued',
                     'key' => ['id' => 'MSG'.$mediaType],
                 ], 200),
             ]);
 
-            $api = new EvolutionApi(1);
-            $result = $api->messageSendMedia('inst1', [
+            $api = new EvolutionService(1);
+            $result = $api->sendMedia(SendMediaMessageData::from([
                 'number' => '+5511888888888',
                 'mediatype' => $mediaType,
                 'mimetype' => $mediaType === 'image' ? 'image/png' : 'application/pdf',
                 'caption' => 'Teste',
                 'media' => 'data:image/png;base64,AAA',
                 'fileName' => 'test.'.($mediaType === 'image' ? 'png' : 'pdf'),
-            ], 'IDEMP-'.$mediaType);
+            ] + ['idempotencyKey' => 'IDEMP-'.$mediaType]), 'inst1')->raw;
 
             $this->assertSame('queued', $result['status']);
         }
@@ -352,11 +373,11 @@ class EvolutionServiceTest extends TestCase
             ], 200);
         });
 
-        $api = new EvolutionApi(1);
-        $result = $api->messageSendText('inst1', [
+        $api = new EvolutionService(1);
+        $result = $api->sendText(SendTextMessageData::from([
             'number' => '+5511999999999',
             'text' => 'Teste',
-        ], 'IDEMP-123');
+        ] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         $this->assertSame('sent', $result['status']);
         $this->assertSame(2, $attempts);
@@ -367,17 +388,17 @@ class EvolutionServiceTest extends TestCase
         Config::set('evolution.base_url', 'https://evolution.local/');
 
         Http::fake([
-            'evolution.local/api/messages/text' => Http::response([
+            'evolution.local/message/sendText/inst1' => Http::response([
                 'status' => 'sent',
                 'key' => ['id' => 'MSG123'],
             ], 200),
         ]);
 
-        $api = new EvolutionApi(1);
-        $result = $api->messageSendText('inst1', [
+        $api = new EvolutionService(1);
+        $result = $api->sendText(SendTextMessageData::from([
             'number' => '+5511999999999',
             'text' => 'Teste',
-        ], 'IDEMP-123');
+        ] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         $this->assertSame('sent', $result['status']);
     }
@@ -385,22 +406,22 @@ class EvolutionServiceTest extends TestCase
     public function test_message_send_media_handles_long_captions(): void
     {
         Http::fake([
-            'evolution.local/api/messages/media' => Http::response([
+            'evolution.local/api/message/sendMedia/inst1' => Http::response([
                 'status' => 'queued',
                 'key' => ['id' => 'MSG456'],
             ], 200),
         ]);
 
-        $api = new EvolutionApi(1);
+        $api = new EvolutionService(1);
         $longCaption = str_repeat('A', 1000);
-        $result = $api->messageSendMedia('inst1', [
+        $result = $api->sendMedia(SendMediaMessageData::from([
             'number' => '+5511888888888',
             'mediatype' => 'image',
             'mimetype' => 'image/png',
             'caption' => $longCaption,
             'media' => 'data:image/png;base64,AAA',
             'fileName' => 'test.png',
-        ], 'IDEMP-456');
+        ] + ['idempotencyKey' => 'IDEMP-456']), 'inst1')->raw;
 
         Http::assertSent(function ($request) use ($longCaption) {
             return $request->data()['caption'] === $longCaption;
@@ -410,18 +431,18 @@ class EvolutionServiceTest extends TestCase
     public function test_message_send_text_handles_special_characters(): void
     {
         Http::fake([
-            'evolution.local/api/messages/text' => Http::response([
+            'evolution.local/api/message/sendText/inst1' => Http::response([
                 'status' => 'sent',
                 'key' => ['id' => 'MSG123'],
             ], 200),
         ]);
 
-        $api = new EvolutionApi(1);
+        $api = new EvolutionService(1);
         $specialText = 'Mensagem com acentos: áéíóú ção';
-        $result = $api->messageSendText('inst1', [
+        $result = $api->sendText(SendTextMessageData::from([
             'number' => '+5511999999999',
             'text' => $specialText,
-        ], 'IDEMP-123');
+        ] + ['idempotencyKey' => 'IDEMP-123']), 'inst1')->raw;
 
         Http::assertSent(function ($request) use ($specialText) {
             return $request->data()['text'] === $specialText;
