@@ -88,7 +88,7 @@ A documentação técnica contém material histórico; confirme as instruções 
 
 A imagem usa PHP 8.4 e Apache, com assets gerados pelo Vite e dependências instaladas pelos lockfiles. Não instala ferramentas de agentes nem inclui bancos locais.
 
-No `.env`, configure `APP_KEY` e `DB_PASSWORD` antes de usar o Compose existente. As portas são expostas somente em loopback por padrão. O container não gera chaves nem aplica migrações automaticamente. Aplique-as explicitamente no ambiente escolhido; `RUN_MIGRATIONS=1` é uma opção deliberada de inicialização.
+No `.env`, configure `APP_KEY` e `DB_PASSWORD` antes de usar o Compose existente. As portas são expostas somente em loopback por padrão. O Compose usa cache no PostgreSQL e desativa o cache opcional Lada, portanto não depende de um Redis não declarado. O container não gera chaves nem aplica migrações automaticamente. Aplique-as explicitamente no ambiente escolhido; `RUN_MIGRATIONS=1` é uma opção deliberada de inicialização.
 
 ## Qualidade e limitações
 

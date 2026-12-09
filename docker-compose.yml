@@ -37,6 +37,7 @@ services:
       - SESSION_DRIVER=database
       - QUEUE_CONNECTION=database
       - CACHE_STORE=database
+      - LADA_CACHE_ACTIVE=false
     ports:
       - "127.0.0.1:8080:80"
     volumes:
