@@ -23,7 +23,7 @@
         "league/flysystem-aws-s3-v3": "^3.0",
         "mailersend/laravel-driver": "^2.12",
         "mercadopago/dx-php": "^3.8",
-        "minishlink/web-push": "^10.0",
+        "minishlink/web-push": "^11.0",
         "owen-it/laravel-auditing": "^14.0",
         "predis/predis": "^3.3",
         "spatie/browsershot": "^5.2",
