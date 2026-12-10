@@ -59,7 +59,7 @@
     "gray-matter": "^4.0.3",
     "happy-dom": "^21.0.4",
     "jsdom": "^27.2.0",
-    "laravel-vite-plugin": "^2.0.0",
+    "laravel-vite-plugin": "^3.2.1",
     "magic-string": "^0.30.21",
     "nodemon": "^3.1.11",
     "oxc-parser": "^0.103.0",
