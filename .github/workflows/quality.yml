@@ -87,7 +87,7 @@ jobs:
           APP_KEY: compose-validation-only
           DB_PASSWORD: compose-validation-only
         run: docker compose config --quiet
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - uses: docker/build-push-action@v6
         with:
           context: .
