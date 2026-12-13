@@ -1,4 +1,4 @@
-# Alpha Clinic
+# Sistema de Clinica
 
 Sistema de gestão de clínicas com arquitetura SaaS multi-tenant, desenvolvido com Laravel, Vue e Inertia. Este repositório apresenta o código e as decisões técnicas do projeto para estudo e avaliação profissional.
 
